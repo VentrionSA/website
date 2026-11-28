@@ -59,8 +59,8 @@ export function Values() {
             </SplitHeading>
             <Reveal className="mt-8 max-w-[38rem]">
               <p className="text-balance text-[17px] leading-[1.8] text-mist">
-                We honour our commitments, and we owe every client a duty of care: to their time, their interests and
-                their confidence, from the first meeting to the last.
+                We honour our commitments, and we look after every client&rsquo;s time, interests and confidence, from the
+                first meeting to the last.
               </p>
             </Reveal>
           </div>
