@@ -43,21 +43,16 @@ export function Navigation() {
             solid ? "h-[68px]" : "h-[clamp(84px,7.5vw,128px)]"
           }`}
         >
-          <a href="/#top" className="relative z-10 -m-2 p-2" aria-label="Ventrion, Global Commerce — back to top">
+          <a href="/#top" className="relative z-10 -m-2 p-2" aria-label="Ventrion — back to top">
             <LogoLockup
-              tagline
               className={`${morph} ${solid ? "gap-3" : "gap-3 lg:gap-[1.14vw]"}`}
               markClassName={`w-auto ${morph} ${solid ? "h-[30px]" : "h-[38px] lg:h-[clamp(44px,4.2vw,72px)]"}`}
               wordClassName={`h-auto ${morph} ${solid ? "w-[104px]" : "w-[118px] lg:w-[clamp(132px,12.3vw,212px)]"}`}
-              // the type size holds while the tagline folds away, so it never widens the lock-up
-              taglineClassName={`${morph} text-[7px] lg:text-[clamp(7px,0.623vw,10.75px)] ${
-                solid ? "mt-0 max-h-0 opacity-0" : "mt-[0.95em] max-h-[2em] opacity-100"
-              }`}
             />
           </a>
 
           <nav aria-label="Primary" className={`hidden lg:-mr-[0.9vw] lg:block ${morph} ${solid ? "" : "-translate-y-[0.8vw]"}`}>
-            <ul className="flex items-center gap-[clamp(2.25rem,4.3vw,4.5rem)]">
+            <ul className="flex items-center gap-[clamp(1.4rem,2.3vw,3rem)]">
               {NAV_LINKS.map((link) => {
                 const id = link.href.replace("/#", "");
                 const isActive = active === id;
@@ -66,7 +61,7 @@ export function Navigation() {
                     <a
                       href={link.href}
                       aria-current={isActive ? "true" : undefined}
-                      className={`link-draw font-text text-[clamp(17px,1.294vw,22px)] tracking-[0.025em] text-ivory transition-opacity duration-500 ${
+                      className={`link-draw font-text text-[clamp(15px,1.12vw,20px)] tracking-[0.025em] text-ivory transition-opacity duration-500 ${
                         isActive ? "" : "opacity-90 hover:opacity-100"
                       }`}
                     >
@@ -75,9 +70,9 @@ export function Navigation() {
                   </li>
                 );
               })}
-              <li className="flex items-center gap-[clamp(2.25rem,4.3vw,4.5rem)]">
+              <li className="flex items-center gap-[clamp(1.4rem,2.3vw,3rem)]">
                 <span aria-hidden="true" className="h-5 w-px bg-mark/30" />
-                <PortalTrigger className="link-draw flex items-center gap-2 font-text text-[clamp(15px,1.12vw,19px)] tracking-[0.025em] text-ivory opacity-90 transition-opacity duration-500 hover:opacity-100">
+                <PortalTrigger className="link-draw flex items-center gap-2 font-text text-[clamp(14px,1.02vw,18px)] tracking-[0.025em] text-ivory opacity-90 transition-opacity duration-500 hover:opacity-100">
                   <KeyRound className="h-[0.95em] w-[0.95em]" strokeWidth={1.5} aria-hidden="true" />
                   Client portal
                 </PortalTrigger>

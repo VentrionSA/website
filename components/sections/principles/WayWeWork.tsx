@@ -5,6 +5,8 @@ import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { Reveal } from "@/components/ui/Reveal";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Ornament } from "@/components/ui/Ornament";
 import eagles from "@/assets/images/art/trust-eagles.jpg";
 
 /**
@@ -37,21 +39,21 @@ export function WayWeWork() {
   );
 
   return (
-    <section ref={root} aria-labelledby="way-title" className="relative isolate mt-[clamp(1rem,3vw,3rem)] overflow-hidden">
-      <div className="xl:flex xl:min-h-[min(42vw,calc(100svh-11rem))] xl:items-center">
+    <section ref={root} id="ethos" aria-labelledby="way-title" className="relative isolate overflow-hidden bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
+      <div className="shell">
+        <Ornament />
+      </div>
+      <div className="relative xl:flex xl:min-h-[min(42vw,calc(100svh-11rem))] xl:items-center">
         <div className="shell w-full pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2rem,4vw,4rem)] xl:py-[clamp(2.5rem,3.5vw,3.5rem)]">
           <div className="xl:max-w-[28rem]">
             <Reveal>
-              <p className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
-                <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
-                The way we work
-              </p>
+              <Eyebrow index="04">Ethos</Eyebrow>
               <h3
                 id="way-title"
                 className="mt-6 font-accent text-[clamp(3.2rem,6vw,6.2rem)] font-normal leading-[0.95] tracking-[-0.02em] text-ivory"
                 style={{ fontVariationSettings: '"opsz" 90' }}
               >
-                Trust takes two.
+                The way we work.
               </h3>
             </Reveal>
 
@@ -78,21 +80,18 @@ export function WayWeWork() {
             </div>
 
             <Reveal stagger={0.1} className="mt-8 max-w-[31rem]">
-              <p data-reveal className="font-text text-[17px] leading-[1.5] text-ivory xl:leading-[1.45]">
-                In a remarkable display between potential partners, bald eagles clasp talons and spiral earthward, releasing
-                their hold before reaching the ground.
+              <p data-reveal className="eyebrow text-[11px] text-burgundy sm:text-[12px]">A fact of nature</p>
+              <p data-reveal className="mt-3 font-text text-[17px] leading-[1.5] text-ivory xl:leading-[1.45]">
+                Bald eagles lock talons in flight and spiral earthward together, letting go only moments before they reach
+                the ground.
               </p>
               <p data-reveal className="mt-5 font-text text-[17px] leading-[1.5] text-ivory xl:mt-4 xl:leading-[1.45]">
-                To us, the timing of that release expresses trust in one another—a powerful image of connection and shared
-                responsibility.
-              </p>
-              <p data-reveal className="mt-5 font-text text-[17px] leading-[1.5] text-ivory xl:mt-4 xl:leading-[1.45]">
-                At Ventrion, we value transparency and trust above all else. They guide every conversation, every
-                commitment, and every relationship we build.
+                It is all in the timing, and in knowing the other will let go when you do. That is how we work with our
+                clients: in step, at every stage, until the deal lands.
               </p>
               <p data-reveal className="mt-7 xl:mt-6">
                 <a
-                  href="#commitments"
+                  href="#commitment"
                   className="group inline-flex items-center gap-3 font-text text-[17px] text-burgundy transition-colors duration-500 hover:text-burgundy-deep"
                 >
                   Our commitment to you
@@ -108,19 +107,19 @@ export function WayWeWork() {
         </div>
       </div>
 
-      {/* The Ventrion principle */}
+      {/* The line we work by */}
       <div className="bg-ivory text-paper">
         <div className="shell flex flex-col gap-5 py-[clamp(2.25rem,4vw,3.25rem)] lg:flex-row lg:items-center lg:gap-12">
           <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-paper/90 sm:text-[13px]">
-            The Ventrion principle
+            How we see it
           </p>
           <span aria-hidden="true" className="h-px w-12 shrink-0 bg-burgundy lg:h-14 lg:w-px" />
           <div>
             <p className="font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
-              Confidence is earned, conversation by conversation.
+              If it isn&rsquo;t right for both sides, it isn&rsquo;t right.
             </p>
             <p className="mt-2 font-text text-[15px] tracking-[0.02em] text-paper/80 sm:text-[17px]">
-              Clear expectations. Honest communication. Commitments honoured.
+              Every opportunity is engineered, not found.
             </p>
           </div>
         </div>

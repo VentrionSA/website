@@ -46,8 +46,8 @@ function flowLines(l: Layout) {
     return {
       d: `M${x0.toFixed(1)},${y.toFixed(1)} C${l.c1},${y.toFixed(1)} ${l.c2},${(cy + (y - cy) * pull).toFixed(1)} ${cx},${cy}`,
       opacity: 0.16 + rand() * 0.3,
-      // a light runs along some of them, toward the centre
-      pulse: i % 3 === 1,
+      // one in five is burgundy, and light runs along it toward the centre
+      red: i % 5 === 2,
       delay: -(rand() * 4).toFixed(2),
       speed: (3.2 + rand() * 2.4).toFixed(2),
     };
@@ -122,20 +122,20 @@ function Selection() {
                 d={line.d}
                 pathLength={1}
                 strokeDasharray="1"
-                stroke="#184335"
-                strokeOpacity={line.opacity}
+                stroke={line.red ? "#b52336" : "#184335"}
+                strokeOpacity={line.red ? 0.55 : line.opacity}
                 strokeWidth={l.stroke}
               />
             ))}
             {lines.map((line, i) =>
-              line.pulse ? (
+              line.red ? (
                 <path
                   key={`p${i}`}
                   d={line.d}
                   pathLength={1}
                   className="flow-pulse"
-                  stroke="#184335"
-                  strokeOpacity={0.75}
+                  stroke="#b52336"
+                  strokeOpacity={0.9}
                   strokeWidth={l.stroke * 1.4}
                   style={{ animationDuration: `${line.speed}s`, animationDelay: `${line.delay}s` }}
                 />
@@ -210,7 +210,7 @@ function Selection() {
 const STEPS = [
   {
     title: "Tell us what you need.",
-    body: "One candid conversation is enough to begin: the product, the volume, the timing, and what matters most to you.",
+    body: "One meeting is enough to begin: the product, the volume, the timing, and what matters most to you.",
   },
   {
     title: "We find the right counterpart.",
@@ -218,7 +218,7 @@ const STEPS = [
   },
   {
     title: "We bring both sides together.",
-    body: "Personally and discreetly, with our name behind it. Then we stay close as the conversation moves forward.",
+    body: "Personally, with our name behind it. Then we stay close and think it through with you, until the deal is done.",
   },
 ];
 
@@ -252,23 +252,123 @@ function Steps() {
   );
 }
 
+/* ── Two minds: how opportunities are engineered ───────────────────────── */
+
+/** A head in profile, facing right: forehead, brow, nose, lips, chin, neck. */
+const PROFILE =
+  "M8 250 C4 205 -6 160 -2 108 C2 46 16 6 44 0 C66 10 78 32 80 58 C81 72 78 82 82 90 L100 114 C102 118 98 121 92 122 C94 129 96 133 91 137 C96 141 96 148 89 152 C87 162 91 174 82 182 C74 188 66 192 64 214 L64 250 Z";
+
+/** The thinking, drawn as a constellation inside each head. */
+const NODES: [number, number][] = [
+  [18, 44],
+  [40, 28],
+  [58, 50],
+  [30, 70],
+  [52, 84],
+  [16, 98],
+];
+const LINKS: [number, number][] = [
+  [0, 1],
+  [1, 2],
+  [0, 3],
+  [2, 3],
+  [3, 4],
+  [2, 4],
+  [3, 5],
+];
+const STAR = { x: 240, y: 92 };
+
+function Head({ mirror }: { mirror?: boolean }) {
+  const t = mirror ? "translate(430 6) scale(-1 1)" : "translate(50 6)";
+  return (
+    <g transform={t}>
+      <path d={PROFILE} fill="#e3e6dd" stroke="#184335" strokeOpacity={0.55} strokeWidth={1.1} />
+      <g stroke="#184335" strokeOpacity={0.4} strokeWidth={0.9}>
+        {LINKS.map(([a, b]) => (
+          <line key={`${a}-${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} />
+        ))}
+      </g>
+      {NODES.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={i === 2 ? 3.4 : 2.4} fill={i === 2 ? "#b52336" : "#184335"} className={i === 2 ? "mind-node" : undefined} />
+      ))}
+    </g>
+  );
+}
+
+/**
+ * Two people thinking one problem through: two heads face each other, the thinking in
+ * each drawn as a small constellation, and a line runs from each to the Ventrion star
+ * that lights between them, the opportunity neither would have found alone.
+ */
+function TwoMinds() {
+  // the brightest node of each head, in drawing coordinates
+  const left = { x: 50 + NODES[2][0], y: 6 + NODES[2][1] };
+  const right = { x: 430 - NODES[2][0], y: 6 + NODES[2][1] };
+  return (
+    <svg viewBox="0 0 480 256" className="block h-auto w-full" role="img" aria-label="Two heads in profile face each other; a star lights between them.">
+      <Head />
+      <Head mirror />
+      <g fill="none" stroke="#b52336" strokeWidth={1.2} strokeLinecap="round">
+        <path d={`M${left.x} ${left.y} Q${(left.x + STAR.x) / 2} ${STAR.y - 26} ${STAR.x - 16} ${STAR.y}`} strokeDasharray="2 5" className="mind-thread" />
+        <path d={`M${right.x} ${right.y} Q${(right.x + STAR.x) / 2} ${STAR.y - 26} ${STAR.x + 16} ${STAR.y}`} strokeDasharray="2 5" className="mind-thread" />
+      </g>
+      <g className="mind-spark" style={{ transformOrigin: `${STAR.x}px ${STAR.y}px` }}>
+        <circle cx={STAR.x} cy={STAR.y} r={22} fill="none" stroke="#b52336" strokeOpacity={0.25} strokeWidth={0.8} />
+        <path transform={`translate(${STAR.x} ${STAR.y}) scale(2.3)`} d="M0-6 1.4-1.4 6 0 1.4 1.4 0 6-1.4 1.4-6 0-1.4-1.4Z" fill="#184335" />
+      </g>
+    </svg>
+  );
+}
+
+const STORIES = [
+  "A client once came to a meeting to discuss a single product. By asking what else their market was short of, we found a second opportunity that neither side had come looking for.",
+  "Another deal had stalled over price, with neither side willing to move first. One question moved it forward: what price does the buyer need to make it work? From there, the deal took shape.",
+];
+
+function Minds() {
+  return (
+    <div className="mx-auto mt-[clamp(4.5rem,9vw,8rem)] grid w-full max-w-6xl items-center gap-10 text-left lg:grid-cols-12 lg:gap-8">
+      <Reveal className="lg:col-span-6">
+        <TwoMinds />
+      </Reveal>
+      <Reveal stagger={0.1} className="lg:col-span-5 lg:col-start-8">
+        <p data-reveal className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
+          <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
+          Engineering opportunity
+        </p>
+        <h3 data-reveal className="mt-6 font-serif text-[clamp(2.1rem,3.6vw,3.2rem)] font-medium leading-[1.05] text-ivory">
+          Two minds are <em className="text-burgundy">better than one.</em>
+        </h3>
+        {STORIES.map((story) => (
+          <p key={story.slice(0, 20)} data-reveal className="mt-5 text-[16px] leading-[1.8] text-mist">
+            {story}
+          </p>
+        ))}
+        <p data-reveal className="mt-6 font-serif text-[1.3rem] italic leading-snug text-ivory sm:text-[1.45rem]">
+          We sit on the same side of the table as our clients, and shape every opportunity with them.
+        </p>
+      </Reveal>
+    </div>
+  );
+}
+
 export function Introduction() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pb-[clamp(4rem,8vw,7rem)] pt-[clamp(7rem,14vw,12rem)]">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pt-[clamp(1.75rem,3vw,2.75rem)]">
       <div className="shell flex flex-col items-center text-center">
         <Eyebrow index="01" align="center">
-          Independent Trade Facilitation
+          About us
         </Eyebrow>
-        <SplitHeading id="about-title" className="display-lg mt-8 max-w-[13ch] text-ivory">
-          A private network for <em className="text-burgundy">trusted trade.</em>
+        <SplitHeading id="about-title" className="display-lg mt-8 max-w-[14ch] text-ivory">
+          Opportunities are <em className="text-burgundy">created,</em> not found.
         </SplitHeading>
         <Reveal stagger={0.12} className="mt-8 flex max-w-[44rem] flex-col items-center">
           <p data-reveal className="display-sm text-balance text-ivory">
             Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
           </p>
-          <p data-reveal className="mt-6 max-w-[34rem] text-[17px] leading-[1.8] text-mist">
-            We facilitate trade for a private circle of clients and counterparts: candid with them, and discreet about
-            them.
+          <p data-reveal className="mt-6 max-w-[36rem] text-[17px] leading-[1.8] text-mist">
+            Based in the Kingdom of Saudi Arabia, we facilitate trade for buyers and sellers who mean business, and we
+            shape each opportunity together with them.
           </p>
         </Reveal>
 
@@ -277,7 +377,27 @@ export function Introduction() {
           Many names in a crowded market; Ventrion qualifies, then facilitates; the right counterpart, ready to do business.
         </p>
 
+        <Minds />
+
         <Steps />
+      </div>
+
+      {/* who is welcome: a burgundy band, the size of the green one in "The way we work" */}
+      <div className="mt-[clamp(2rem,4vw,3.5rem)] bg-burgundy text-paper">
+        <div className="shell flex flex-col gap-5 py-[clamp(2.25rem,4vw,3.25rem)] lg:flex-row lg:items-center lg:gap-12">
+          <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-paper/90 sm:text-[13px]">
+            Our door is open
+          </p>
+          <span aria-hidden="true" className="h-px w-12 shrink-0 bg-paper/60 lg:h-14 lg:w-px" />
+          <div>
+            <p className="font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
+              Every serious buyer and seller is welcome.
+            </p>
+            <p className="mt-2 font-text text-[15px] tracking-[0.02em] text-paper/85 sm:text-[17px]">
+              All we ask is that they pass our due diligence. It protects them as much as everyone they meet through us.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

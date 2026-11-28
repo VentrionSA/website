@@ -6,29 +6,28 @@
 export type NavLink = { href: string; label: string };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: "/#about", label: "About" },
-  { href: "/#network", label: "Network" },
+  { href: "/#about", label: "About us" },
+  { href: "/#reach", label: "Our reach" },
+  { href: "/#mission", label: "Mission" },
+  { href: "/#ethos", label: "Ethos" },
+  { href: "/#commitment", label: "Commitment" },
   { href: "/#contact", label: "Contact" },
 ];
 
 /**
  * The phone menu: every section, numbered as on the page, each with a line of its own.
  * `sections` lists the page sections that count as this entry when marking where the
- * reader is (Mission, Vision & Values runs over two).
+ * reader is.
  */
 export type MenuLink = NavLink & { index: string; note: string; sections: string[] };
 
 export const MENU_LINKS: MenuLink[] = [
-  { href: "/#about", label: "About", index: "01", note: "Independent trade facilitation", sections: ["about"] },
-  { href: "/#network", label: "Network", index: "02", note: "Middle East · Central Asia · Asia", sections: ["network"] },
-  {
-    href: "/#mission",
-    label: "Mission, Vision & Values",
-    index: "03",
-    note: "A steady course. A clear horizon.",
-    sections: ["mission", "values"],
-  },
-  { href: "/#contact", label: "Contact", index: "04", note: "Every engagement begins with a meeting.", sections: ["contact"] },
+  { href: "/#about", label: "About us", index: "01", note: "Opportunities are created, not found.", sections: ["about"] },
+  { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
+  { href: "/#mission", label: "Mission, Vision & Values", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
+  { href: "/#ethos", label: "Ethos", index: "04", note: "The way we work", sections: ["ethos"] },
+  { href: "/#commitment", label: "Commitment", index: "05", note: "What we commit to, every time.", sections: ["commitment"] },
+  { href: "/#contact", label: "Contact", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
 ];
 
 /** The regions named in the band beneath the hero. */
@@ -51,9 +50,9 @@ export type Market = {
 // outlines (lib/geo/countries.json); run `npm run build:map` after changing the markets.
 export const MARKETS: Market[] = [
   { id: "saudi-arabia", name: "Saudi Arabia", region: "Middle East", lat: 24.2, lon: 45.1 },
-  { id: "united-arab-emirates", name: "United Arab Emirates", region: "Middle East", lat: 24.4, lon: 54.4 },
-  { id: "qatar", name: "Qatar", region: "Middle East", lat: 25.3, lon: 51.2 },
   { id: "bahrain", name: "Bahrain", region: "Middle East", lat: 26.07, lon: 50.55 },
+  { id: "qatar", name: "Qatar", region: "Middle East", lat: 25.3, lon: 51.2 },
+  { id: "united-arab-emirates", name: "United Arab Emirates", region: "Middle East", lat: 24.4, lon: 54.4 },
   { id: "kazakhstan", name: "Kazakhstan", region: "Central Asia & Caspian", lat: 48.0, lon: 67.5 },
   { id: "azerbaijan", name: "Azerbaijan", region: "Central Asia & Caspian", lat: 40.3, lon: 47.7 },
   { id: "china", name: "China", region: "Asia", lat: 34.5, lon: 104.0 },
@@ -72,14 +71,16 @@ export type Statement = {
   support: string;
 };
 
-export const VISION: Statement = {
-  statement: "To be the *first choice* for trusted trade across the Middle East, Central Asia and Asia.",
-  support: "Known for the opportunities we create, the time we save and the trust we keep.",
+export const MISSION: Statement = {
+  statement:
+    "To take the friction out of global trade: finding *the fairest and best opportunity* for both sides, so that strangers can deal as if they had done business for years.",
+  support: "Swiftly, efficiently, and without a minute of anyone’s time wasted.",
 };
 
-export const MISSION: Statement = {
-  statement: "To create opportunities for our clients by facilitating trade with counterparts *we know and trust.*",
-  support: "Every counterpart vetted. Every conversation candid. Every commitment kept.",
+export const VISION: Statement = {
+  statement:
+    "To be the *first choice* in global trade facilitation: the company people rely on, known for the opportunities we create, the time we save and the word we keep.",
+  support: "From the Middle East, Central Asia and Asia, to wherever our clients need to go.",
 };
 
 /* ── Values ────────────────────────────────────────────────────────────── */
@@ -87,10 +88,9 @@ export const MISSION: Statement = {
 export type Value = { name: string; line: string };
 
 export const VALUES: Value[] = [
-  { name: "Trust", line: "The ground every relationship we build stands on." },
-  { name: "Transparency", line: "Clear expectations and honest answers, from the first meeting." },
+  { name: "Transparency", line: "Clear expectations and straight answers, at every stage." },
   { name: "Accountability", line: "Our name stands behind everything we facilitate." },
-  { name: "Discretion", line: "Candid with our clients, and discreet about them." },
+  { name: "Privacy", line: "What our clients share with us stays with us." },
 ];
 
 /* ── The commitments that put the values into practice ─────────────────── */
@@ -113,7 +113,7 @@ export const PRINCIPLES: Principle[] = [
     title: "Principals We *Know*",
     lead: "We build *direct relationships*, not chains of intermediaries.",
     body: [
-      "Ventrion works with the principals themselves, as peers: the decision-makers our clients need to reach, whether they are looking for a buyer or a seller. Many of these relationships have grown through years of cooperation.",
+      "We work with the principals themselves: the people who make the decisions, whether our client is buying or selling. Many of these relationships have grown over years of working together.",
       "This creates something no chain of intermediaries can match:",
     ],
     closing: "accountability between people who expect to work together again.",
@@ -123,7 +123,7 @@ export const PRINCIPLES: Principle[] = [
     title: "*Quality* Over Quantity",
     lead: "We do not measure our network by the *number of names* in it.",
     body: [
-      "A large network has little value if its people are unknown or unreliable. Every counterparty we work with has passed our due diligence and vetting, and shares our standards of communication, transparency and conduct.",
+      "A large network has little value if its people are unknown or unreliable. Every counterparty we work with has passed our due diligence and vetting, and meets our standards of communication and conduct.",
     ],
     closing: "Everything we facilitate carries our name.",
   },
@@ -133,8 +133,8 @@ export const PRINCIPLES: Principle[] = [
     title: "Distance Changes *Nothing*",
     lead: "However far an engagement reaches, *it stays personal.*",
     body: [
-      "Our network spans markets thousands of kilometres apart. Our clients are never passed along a chain: they deal with the people at Ventrion who know their engagement, and who answer to them personally.",
+      "Our network spans markets thousands of kilometres apart, yet our clients are never passed from one person to the next. The same Ventrion team stays with them from the first meeting to the last, and is always within reach.",
     ],
-    closing: "One meeting opens the whole network.",
+    closing: "Wherever the deal goes, we go with it.",
   },
 ];

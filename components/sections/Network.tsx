@@ -7,7 +7,8 @@ import { useGraphicsTier, useInViewport, useNearViewport, usePrefersReducedMotio
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { ElementTable } from "./network/ElementTable";
+import Image from "next/image";
+import earth from "@/assets/images/reach/earth-sunrise.jpg";
 import { MarketTicker } from "./network/MarketTicker";
 
 const loadGlobe = () => import("@/components/three/GlobeCanvas");
@@ -92,11 +93,11 @@ export function Network() {
   }, []);
 
   return (
-    <section id="network" aria-labelledby="network-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6rem)]">
+    <section id="reach" aria-labelledby="network-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6rem)]">
       <MarketTicker />
 
       <div className="shell relative mt-[clamp(4.5rem,9vw,8rem)]">
-        <Eyebrow index="02">The Network</Eyebrow>
+        <Eyebrow index="02">Our reach</Eyebrow>
         <Reveal className="mt-10">
           <p className="display-sm max-w-[30ch] text-balance text-mist">
             <em className="text-ivory">International reach</em> is not created by having thousands of names in a directory.
@@ -158,6 +159,16 @@ export function Network() {
         </div>
       </div>
 
+      {/* the key promise, set large beneath the globe */}
+      <div className="shell relative mt-[clamp(4rem,8vw,7rem)] text-center">
+        <Reveal>
+          <p className="eyebrow text-[11px] text-mist sm:text-[12px]">Wherever you are in it</p>
+          <p className="mx-auto mt-5 max-w-[18ch] text-balance font-serif text-[clamp(2.6rem,6.4vw,5.6rem)] font-medium leading-[1] tracking-[-0.015em] text-ivory">
+            One meeting opens <em className="text-burgundy">the whole network.</em>
+          </p>
+        </Reveal>
+      </div>
+
       <div className="shell relative">
         <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
@@ -189,6 +200,9 @@ export function Network() {
                               }`}
                             />
                             {market.name}
+                            {market.id === "saudi-arabia" ? (
+                              <span className="eyebrow ml-1 border border-burgundy/40 px-1.5 py-0.5 text-[8.5px] not-italic text-burgundy">Home base</span>
+                            ) : null}
                           </button>
                         </li>
                       ) : null,
@@ -198,23 +212,36 @@ export function Network() {
               ))}
             </div>
 
-            {/* What moves through the network: the table of elements, in the globe's colours */}
-            <Reveal className="mt-14 max-w-[34rem] border-t border-line pt-10 lg:mt-16">
-              <ElementTable />
-            </Reveal>
           </div>
 
           <Reveal stagger={0.12} className="lg:col-span-4 lg:col-start-9">
-            <p data-reveal className="font-serif text-[1.45rem] leading-snug text-ivory sm:text-[1.65rem]">
-              The shortest path to a <em className="text-burgundy">serious</em> counterpart.
-            </p>
-            <p data-reveal className="mt-6 text-[16px] leading-[1.8] text-mist">
-              We value our clients&rsquo; time as much as they do, and we are candid from the first meeting. We work with
-              principals as peers, and only with counterparts we know and trust. Every counterpart is qualified before we
-              bring them to the table, so our clients meet only parties who are serious and ready to do business.
+            <p data-reveal className="text-[16px] leading-[1.8] text-mist">
+              We value our clients&rsquo; time as much as they do, and we stay direct with them at every stage of the
+              relationship. We work with principals, and only with counterparts who meet our standards. Every counterpart
+              is qualified before we bring them to the table, so our clients meet only parties who are serious and ready
+              to do business.
             </p>
           </Reveal>
         </div>
+
+        {/* the world, at first light: the shortest path to a serious counterpart */}
+        <Reveal className="relative mt-[clamp(3.5rem,7vw,6rem)] aspect-[4/5] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
+          <Image
+            src={earth}
+            alt="The curve of the Earth seen from space, lit by the rising sun."
+            fill
+            quality={82}
+            placeholder="blur"
+            sizes="(min-width: 1440px) 1320px, 100vw"
+            className="object-cover object-[50%_75%]"
+          />
+          <div className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[clamp(2.5rem,7vw,6rem)] text-center">
+            <span aria-hidden="true" className="h-px w-12 bg-paper/50" />
+            <p className="mt-6 max-w-[20ch] text-balance font-serif text-[clamp(2rem,4.6vw,4.2rem)] font-medium leading-[1.05] text-paper">
+              The shortest path to a <em>serious</em> counterpart.
+            </p>
+          </div>
+        </Reveal>
 
         <p className="mt-12 text-xs leading-relaxed text-mist/70">
           Highlighted markets reflect the reach of our network. They do not indicate office locations.

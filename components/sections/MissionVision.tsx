@@ -10,7 +10,6 @@ import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
 import { Horizon } from "./vision/Horizon";
 import { Compass, COURSE } from "./vision/Compass";
-import { ValuesStar } from "./vision/ValuesStar";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 const STATEMENT = "mt-6 max-w-[24ch] text-balance font-serif text-[clamp(1.9rem,2.7vw,2.6rem)] font-medium leading-[1.12] text-ivory";
@@ -94,24 +93,20 @@ export function MissionVision() {
 
           {/* The values: the third panel, across both columns from 1024px (the drawing beneath
               the mission's, the words beneath the vision's) */}
-          <article className="border-t border-line py-12 sm:py-14 lg:col-span-2 lg:grid lg:grid-cols-2 lg:py-0">
-            <div className="lg:py-16 lg:pr-12 xl:pr-16">
-              <div className="w-full max-w-[30rem]">
-                <ValuesStar />
-              </div>
-            </div>
-            <Reveal stagger={0.1} className="mt-10 lg:mt-0 lg:border-l lg:border-line lg:py-16 lg:pl-12 xl:pl-16">
+          <article className="border-t border-line py-12 sm:py-14 lg:col-span-2 lg:py-16">
+            <Reveal stagger={0.1}>
               <p data-reveal className={LABEL}>
                 <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
                 Our values
               </p>
               <p data-reveal className={STATEMENT}>
-                <Emphasis text="What we hold to, *in everything we facilitate.*" />
+                <Emphasis text="Three things we hold to, *in everything we facilitate.*" />
               </p>
-              <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                {VALUES.map((value) => (
-                  <li key={value.name} data-reveal>
-                    <p className="font-serif text-[1.5rem] leading-tight text-ivory">{value.name}</p>
+              <ul className="mt-10 grid gap-y-8 border-t border-line pt-10 md:grid-cols-3 md:gap-x-0">
+                {VALUES.map((value, i) => (
+                  <li key={value.name} data-reveal className={`md:px-8 lg:px-12 ${i === 0 ? "md:pl-0 lg:pl-0" : "md:border-l md:border-line"}`}>
+                    <p className="font-serif text-[0.95rem] text-burgundy">0{i + 1}</p>
+                    <p className="mt-2 font-serif text-[clamp(1.8rem,2.6vw,2.4rem)] leading-tight text-ivory">{value.name}</p>
                     <p className="mt-1.5 text-[15px] leading-[1.65] text-mist">{value.line}</p>
                   </li>
                 ))}

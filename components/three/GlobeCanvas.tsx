@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type RefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Line, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
@@ -382,6 +382,57 @@ const Marker = memo(function Marker({
   );
 });
 
+/* ── Home base: Saudi Arabia, marked with the Ventrion star ─────────────── */
+
+/** The four-pointed star of the logo, as a flat shape one unit across. */
+const STAR_GEOMETRY = (() => {
+  const shape = new THREE.Shape();
+  const pts: [number, number][] = [[0, 6], [1.4, 1.4], [6, 0], [1.4, -1.4], [0, -6], [-1.4, -1.4], [-6, 0], [-1.4, 1.4]];
+  pts.forEach(([x, y], i) => (i ? shape.lineTo(x / 6, y / 6) : shape.moveTo(x / 6, y / 6)));
+  shape.closePath();
+  return new THREE.ShapeGeometry(shape);
+})();
+
+function HomeBase({ calm, label }: { calm: boolean; label: RefObject<HTMLDivElement | null> }) {
+  const home = MARKETS.find((m) => m.id === "saudi-arabia")!;
+  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.012), [home]);
+  const quaternion = useMemo(
+    () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), position.clone().normalize()),
+    [position],
+  );
+  const star = useRef<THREE.Mesh>(null);
+  const halo = useRef<THREE.Mesh>(null);
+  const world = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(({ clock, camera, size }) => {
+    const t = clock.getElapsedTime();
+    if (star.current) star.current.rotation.z = calm ? 0 : Math.sin(t * 0.6) * 0.08;
+    if (halo.current) {
+      const phase = calm ? 0.4 : (t * 0.35) % 1;
+      halo.current.scale.setScalar(1.6 + phase * 2.2);
+      (halo.current.material as THREE.MeshBasicMaterial).opacity = (1 - phase) * 0.55;
+    }
+    if (star.current && label.current) {
+      star.current.getWorldPosition(world);
+      const facing = world.clone().normalize().dot(camera.position.clone().normalize()) > 0.35;
+      world.project(camera);
+      label.current.style.transform = `translate(${((world.x + 1) / 2) * size.width}px, ${((1 - world.y) / 2) * size.height + 22}px) translate(-50%, 0)`;
+      label.current.style.opacity = facing ? "1" : "0";
+    }
+  });
+
+  return (
+    <group position={position} quaternion={quaternion}>
+      <mesh ref={halo} geometry={PULSE_GEOMETRY} renderOrder={4}>
+        <meshBasicMaterial color={BURGUNDY} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh ref={star} geometry={STAR_GEOMETRY} scale={0.042} position={[0, 0, 0.002]} renderOrder={5}>
+        <meshBasicMaterial color="#f4f0e6" toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  );
+}
+
 /* ── Routes: the network, alive ────────────────────────────────────────── */
 
 const DOT_GEOMETRY = new THREE.SphereGeometry(1, 12, 10);
@@ -591,6 +642,7 @@ function releaseVelocity(samples: { t: number; x: number }[], now: number, speed
 
 export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect, onInteract, tier, calm = false }: GlobeProps) {
   const wrap = useRef<HTMLDivElement>(null);
+  const homeLabel = useRef<HTMLDivElement>(null);
   const drag = useRef<DragState>({
     pressed: false,
     dragging: false,
@@ -717,11 +769,15 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
         <Rig orientIndex={orientIndex} drag={drag}>
           <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
           <Routes focusIndex={focusIndex} calm={calm} />
+          <HomeBase calm={calm} label={homeLabel} />
           {MARKETS.map((_, i) => (
             <Marker key={i} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} />
           ))}
         </Rig>
       </Canvas>
+      <div ref={homeLabel} aria-hidden="true" className="home-base-label pointer-events-none absolute left-0 top-0 opacity-0">
+        Home base
+      </div>
     </div>
   );
 }

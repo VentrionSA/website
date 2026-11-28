@@ -54,7 +54,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)] pt-[clamp(3.5rem,7vw,6.5rem)]">
       <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} />
       <div className="shell relative flex flex-col items-center text-center">
-        <Eyebrow index="04" align="center">
+        <Eyebrow index="06" align="center">
           Contact
         </Eyebrow>
         <SplitHeading id="contact-title" className="display-xl mt-8 max-w-[17ch] text-balance text-ivory">
@@ -62,7 +62,7 @@ export function Contact() {
         </SplitHeading>
         <Reveal className="mt-7 max-w-[30rem]">
           <p className="text-balance text-[17px] leading-relaxed text-mist">
-            Speak with Ventrion directly. Every conversation is candid and confidential.
+            Speak with Ventrion directly. In confidence, from the first meeting.
           </p>
         </Reveal>
 

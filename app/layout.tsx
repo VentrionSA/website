@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "Ventrion",
     "Trade facilitation",
     "Independent trade facilitation",
-    "Trusted trade network",
+    "Saudi Arabia trade facilitation",
     "International trade network",
     "Middle East trade",
     "Central Asia trade",

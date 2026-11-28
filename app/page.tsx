@@ -3,6 +3,7 @@ import { Introduction } from "@/components/sections/Introduction";
 import { MissionVision } from "@/components/sections/MissionVision";
 import { Network } from "@/components/sections/Network";
 import { Values } from "@/components/sections/Values";
+import { WayWeWork } from "@/components/sections/principles/WayWeWork";
 import { Closing } from "@/components/sections/Closing";
 import { Contact } from "@/components/sections/Contact";
 import { Preloader } from "@/components/layout/Preloader";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Introduction />
       <Network />
       <MissionVision />
+      <WayWeWork />
       <Values />
       <Closing />
       <Contact />
