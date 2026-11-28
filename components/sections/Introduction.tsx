@@ -5,7 +5,10 @@ import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import Image from "next/image";
 import { LogoMark } from "@/components/brand/Logo";
+import { SaudiFlag } from "@/components/ui/SaudiFlag";
+import twoMinds from "@/assets/images/about/two-minds.jpg";
 
 /* ── The selection: many names in, the right counterpart out ─────────── */
 
@@ -254,69 +257,34 @@ function Steps() {
 
 /* ── Two minds: how opportunities are engineered ───────────────────────── */
 
-/** A head in profile, facing right: forehead, brow, nose, lips, chin, neck. */
-const PROFILE =
-  "M8 250 C4 205 -6 160 -2 108 C2 46 16 6 44 0 C66 10 78 32 80 58 C81 72 78 82 82 90 L100 114 C102 118 98 121 92 122 C94 129 96 133 91 137 C96 141 96 148 89 152 C87 162 91 174 82 182 C74 188 66 192 64 214 L64 250 Z";
-
-/** The thinking, drawn as a constellation inside each head. */
-const NODES: [number, number][] = [
-  [18, 44],
-  [40, 28],
-  [58, 50],
-  [30, 70],
-  [52, 84],
-  [16, 98],
-];
-const LINKS: [number, number][] = [
-  [0, 1],
-  [1, 2],
-  [0, 3],
-  [2, 3],
-  [3, 4],
-  [2, 4],
-  [3, 5],
-];
-const STAR = { x: 240, y: 92 };
-
-function Head({ mirror }: { mirror?: boolean }) {
-  const t = mirror ? "translate(430 6) scale(-1 1)" : "translate(50 6)";
-  return (
-    <g transform={t}>
-      <path d={PROFILE} fill="#e3e6dd" stroke="#184335" strokeOpacity={0.55} strokeWidth={1.1} />
-      <g stroke="#184335" strokeOpacity={0.4} strokeWidth={0.9}>
-        {LINKS.map(([a, b]) => (
-          <line key={`${a}-${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} />
-        ))}
-      </g>
-      {NODES.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={i === 2 ? 3.4 : 2.4} fill={i === 2 ? "#b52336" : "#184335"} className={i === 2 ? "mind-node" : undefined} />
-      ))}
-    </g>
-  );
-}
-
 /**
- * Two people thinking one problem through: two heads face each other, the thinking in
- * each drawn as a small constellation, and a line runs from each to the Ventrion star
- * that lights between them, the opportunity neither would have found alone.
+ * Two minds on one problem: a marble head in profile, met by its mirror image across
+ * Ventrion green, and the Ventrion star lighting in the space between them: the
+ * opportunity neither would have found alone.
  */
 function TwoMinds() {
-  // the brightest node of each head, in drawing coordinates
-  const left = { x: 50 + NODES[2][0], y: 6 + NODES[2][1] };
-  const right = { x: 430 - NODES[2][0], y: 6 + NODES[2][1] };
   return (
-    <svg viewBox="0 0 480 256" className="block h-auto w-full" role="img" aria-label="Two heads in profile face each other; a star lights between them.">
-      <Head />
-      <Head mirror />
-      <g fill="none" stroke="#b52336" strokeWidth={1.2} strokeLinecap="round">
-        <path d={`M${left.x} ${left.y} Q${(left.x + STAR.x) / 2} ${STAR.y - 26} ${STAR.x - 16} ${STAR.y}`} strokeDasharray="2 5" className="mind-thread" />
-        <path d={`M${right.x} ${right.y} Q${(right.x + STAR.x) / 2} ${STAR.y - 26} ${STAR.x + 16} ${STAR.y}`} strokeDasharray="2 5" className="mind-thread" />
-      </g>
-      <g className="mind-spark" style={{ transformOrigin: `${STAR.x}px ${STAR.y}px` }}>
-        <circle cx={STAR.x} cy={STAR.y} r={22} fill="none" stroke="#b52336" strokeOpacity={0.25} strokeWidth={0.8} />
-        <path transform={`translate(${STAR.x} ${STAR.y}) scale(2.3)`} d="M0-6 1.4-1.4 6 0 1.4 1.4 0 6-1.4 1.4-6 0-1.4-1.4Z" fill="#184335" />
-      </g>
-    </svg>
+    <div className="relative overflow-hidden">
+      <Image
+        src={twoMinds}
+        alt="Two classical marble heads in profile, facing each other across a deep green ground."
+        placeholder="blur"
+        quality={84}
+        sizes="(min-width: 1280px) 1152px, 100vw"
+        className="block h-auto w-full"
+      />
+      <svg viewBox="0 0 2400 740" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <g fill="none" stroke="#f4f0e6" strokeOpacity={0.55} strokeWidth={3} strokeLinecap="round" strokeDasharray="3 16" className="mind-thread">
+          <path d="M640 250 Q920 150 1150 290" />
+          <path d="M1760 250 Q1480 150 1250 290" />
+        </g>
+        <g className="mind-spark" style={{ transformOrigin: "1200px 300px" }}>
+          <circle cx={1200} cy={300} r={74} fill="none" stroke="#f4f0e6" strokeOpacity={0.3} strokeWidth={2.5} />
+          <circle cx={1200} cy={300} r={112} fill="none" stroke="#f4f0e6" strokeOpacity={0.14} strokeWidth={2} />
+          <path transform="translate(1200 300) scale(7.5)" d="M0-6 1.4-1.4 6 0 1.4 1.4 0 6-1.4 1.4-6 0-1.4-1.4Z" fill="#f4f0e6" />
+        </g>
+      </svg>
+    </div>
   );
 }
 
@@ -327,27 +295,31 @@ const STORIES = [
 
 function Minds() {
   return (
-    <div className="mx-auto mt-[clamp(4.5rem,9vw,8rem)] grid w-full max-w-6xl items-center gap-10 text-left lg:grid-cols-12 lg:gap-8">
-      <Reveal className="lg:col-span-6">
+    <div className="mx-auto mt-[clamp(4.5rem,9vw,8rem)] w-full max-w-6xl text-left">
+      <Reveal>
         <TwoMinds />
       </Reveal>
-      <Reveal stagger={0.1} className="lg:col-span-5 lg:col-start-8">
-        <p data-reveal className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
-          <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
-          Engineering opportunity
-        </p>
-        <h3 data-reveal className="mt-6 font-serif text-[clamp(2.1rem,3.6vw,3.2rem)] font-medium leading-[1.05] text-ivory">
-          Two minds are <em className="text-burgundy">better than one.</em>
-        </h3>
-        {STORIES.map((story) => (
-          <p key={story.slice(0, 20)} data-reveal className="mt-5 text-[16px] leading-[1.8] text-mist">
-            {story}
+      <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12">
+        <Reveal stagger={0.1} className="lg:col-span-5">
+          <p data-reveal className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
+            <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
+            Engineering opportunity
           </p>
-        ))}
-        <p data-reveal className="mt-6 font-serif text-[1.3rem] italic leading-snug text-ivory sm:text-[1.45rem]">
-          We sit on the same side of the table as our clients, and shape every opportunity with them.
-        </p>
-      </Reveal>
+          <h3 data-reveal className="mt-6 font-serif text-[clamp(2.1rem,3.6vw,3.2rem)] font-medium leading-[1.05] text-ivory">
+            Two minds are <em className="text-burgundy">better than one.</em>
+          </h3>
+        </Reveal>
+        <Reveal stagger={0.1} className="lg:col-span-6 lg:col-start-7">
+          {STORIES.map((story, i) => (
+            <p key={story.slice(0, 20)} data-reveal className={`${i ? "mt-5" : ""} text-[16px] leading-[1.8] text-mist`}>
+              {story}
+            </p>
+          ))}
+          <p data-reveal className="mt-6 font-serif text-[1.3rem] italic leading-snug text-ivory sm:text-[1.45rem]">
+            We sit on the same side of the table as our clients, and shape every opportunity with them.
+          </p>
+        </Reveal>
+      </div>
     </div>
   );
 }
@@ -367,7 +339,7 @@ export function Introduction() {
             Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
           </p>
           <p data-reveal className="mt-6 max-w-[36rem] text-[17px] leading-[1.8] text-mist">
-            Based in the Kingdom of Saudi Arabia, we facilitate trade for buyers and sellers who mean business, and we
+            Based in the Kingdom of Saudi Arabia <SaudiFlag className="mx-0.5" />, we facilitate trade for buyers and sellers who mean business, and we
             shape each opportunity together with them.
           </p>
         </Reveal>

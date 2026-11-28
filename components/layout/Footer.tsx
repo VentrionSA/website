@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
+import { SaudiFlag } from "@/components/ui/SaudiFlag";
 import { Ornament } from "@/components/ui/Ornament";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { NAV_LINKS } from "@/lib/content";
@@ -41,6 +42,10 @@ export function Footer() {
               <em className="block text-burgundy">In every direction.</em>
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist">An independent trade facilitation company.</p>
+            <p className="mt-5 flex items-center gap-2.5 text-sm text-ivory">
+              <SaudiFlag className="h-[14px]" />
+              Based in the Kingdom of Saudi Arabia
+            </p>
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-8">

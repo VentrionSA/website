@@ -50,6 +50,12 @@ export function Values() {
             <SplitHeading id="commitment-title" className="display-md mt-8 max-w-[22ch] text-balance text-ivory">
               Every counterpart vetted. Every meeting in confidence. <em className="text-burgundy">Every commitment kept.</em>
             </SplitHeading>
+            <Reveal className="mt-8 max-w-[38rem]">
+              <p className="text-balance text-[17px] leading-[1.8] text-mist">
+                We honour our commitments, and we owe every client a duty of care: to their time, their interests and
+                their confidence, from the first meeting to the last.
+              </p>
+            </Reveal>
           </div>
         </div>
         <ul className="mt-10 lg:mt-14">

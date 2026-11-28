@@ -776,6 +776,8 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
         </Rig>
       </Canvas>
       <div ref={homeLabel} aria-hidden="true" className="home-base-label pointer-events-none absolute left-0 top-0 opacity-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/flags/sa.svg" alt="" width={15} height={10} className="mr-2 inline-block h-[10px] w-[15px] object-cover align-[-1px]" />
         Home base
       </div>
     </div>

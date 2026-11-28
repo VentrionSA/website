@@ -135,6 +135,6 @@ export const PRINCIPLES: Principle[] = [
     body: [
       "Our network spans markets thousands of kilometres apart, yet our clients are never passed from one person to the next. The same Ventrion team stays with them from the first meeting to the last, and is always within reach.",
     ],
-    closing: "Wherever the deal goes, we go with it.",
+    closing: "Wherever the deal goes, we honour our commitments.",
   },
 ];
