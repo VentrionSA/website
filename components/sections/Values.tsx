@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { TradingHouse } from "./principles/diagrams/TradingHouse";
 import { PhotoPrinciple, PRINCIPLE_TITLE } from "./principles/PhotoPrinciple";
+import columns from "@/assets/images/principles/columns.jpg";
 import wheatField from "@/assets/images/principles/wheat-field.jpg";
 import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
 
@@ -19,6 +20,12 @@ import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
  * The first principle keeps the trading house, drawn in the colours of the network globe.
  */
 const PHOTOS: Partial<Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string }>> = {
+  principals: {
+    image: columns,
+    side: "left",
+    position: "50% 45%",
+    alt: "Marble columns at the top of a broad flight of steps, a doorway open between them in the morning light.",
+  },
   quality: {
     image: wheatField,
     side: "right",
