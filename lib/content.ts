@@ -10,7 +10,7 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/#reach", label: "Our reach" },
   { href: "/#mission", label: "Mission" },
   { href: "/#ethos", label: "Ethos" },
-  { href: "/#commitment", label: "Commitment" },
+  { href: "/#commitment", label: "Our commitment" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -26,7 +26,7 @@ export const MENU_LINKS: MenuLink[] = [
   { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
   { href: "/#mission", label: "Mission, Vision & Values", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
   { href: "/#ethos", label: "Ethos", index: "04", note: "The way we work", sections: ["ethos"] },
-  { href: "/#commitment", label: "Commitment", index: "05", note: "What we commit to, every time.", sections: ["commitment"] },
+  { href: "/#commitment", label: "Our commitment", index: "05", note: "What we commit to, every time.", sections: ["commitment"] },
   { href: "/#contact", label: "Contact", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
 ];
 
