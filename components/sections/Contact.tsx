@@ -9,6 +9,7 @@ import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { BACKDROPS } from "@/lib/backdrops";
 import { MarketClocks } from "./contact/MarketClocks";
 import { SaudiFlag } from "@/components/ui/SaudiFlag";
+import { LogoMark } from "@/components/brand/Logo";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
 function CallBar() {
@@ -52,9 +53,20 @@ export function Contact() {
   const mail = getMailtoHref();
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)] pt-[clamp(3.5rem,7vw,6.5rem)]">
-      <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} />
-      <div className="shell relative flex flex-col items-center text-center">
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink">
+      <SectionBackdrop src={BACKDROPS.closing} wash={0.55} side="both" saturate={0.55} />
+      <div className="relative flex min-h-[88svh] items-center overflow-hidden pb-[clamp(3.5rem,7vw,6.5rem)] pt-[clamp(7rem,14vw,12rem)]">
+        <div className="shell relative flex flex-col items-center text-center">
+          <span className="inline-block text-mark"><LogoMark className="h-14 w-auto sm:h-16" /></span>
+          <SplitHeading id="closing-title" className="display-xl mt-12 max-w-[17ch] text-balance text-ivory">
+            Our clients deal with Ventrion.{" "}
+            <span className="mt-2 block">We bring the world <em className="text-burgundy">to them.</em></span>
+          </SplitHeading>
+        </div>
+      </div>
+      <div className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)] pt-[clamp(3.5rem,7vw,6.5rem)]">
+        <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} />
+        <div className="shell relative flex flex-col items-center text-center">
         <Eyebrow index="06" align="center">
           Contact us
         </Eyebrow>
@@ -120,6 +132,7 @@ export function Contact() {
         <Reveal className="mt-20 w-full max-w-[60rem] border-t border-line pt-12 sm:mt-24" delay={0.1}>
           <MarketClocks />
         </Reveal>
+        </div>
       </div>
     </section>
   );

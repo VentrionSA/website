@@ -33,7 +33,6 @@ export function PhotoPrinciple({
   alt: string;
 }) {
   const photoRight = side === "right";
-  const titleInPhoto = principle.id === "principals";
 
   return (
     <li className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
@@ -44,15 +43,6 @@ export function PhotoPrinciple({
         <Drift className="absolute inset-x-0 -inset-y-[7%]" distance={6} scale={1.06}>
           <Image src={image} alt={alt} fill sizes="100vw" quality={82} placeholder="blur" className="object-cover" style={{ objectPosition: position }} />
         </Drift>
-        {titleInPhoto ? (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(1.5rem,4vw,3.5rem)] z-10">
-            <div className="shell">
-              <h3 className="max-w-[11ch] text-balance font-serif text-[clamp(2.35rem,5vw,4.7rem)] font-medium leading-[0.98] tracking-[-0.025em] text-ink">
-                <Emphasis text={principle.title} />
-              </h3>
-            </div>
-          </div>
-        ) : null}
         {/* 1280px up: the page colour reaches in from the copy's side */}
         <div
           aria-hidden="true"
@@ -71,12 +61,10 @@ export function PhotoPrinciple({
             stagger={0.1}
             className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:w-[40%] xl:max-w-none xl:py-24 ${photoRight ? "" : "sm:ml-auto"}`}
           >
-            {titleInPhoto ? null : (
-              <h3 data-reveal className={PRINCIPLE_TITLE}>
-                <Emphasis text={principle.title} />
-              </h3>
-            )}
-            <p data-reveal className={`${titleInPhoto ? "mt-0" : "mt-7"} max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]`}>
+            <h3 data-reveal className={PRINCIPLE_TITLE}>
+              <Emphasis text={principle.title} />
+            </h3>
+            <p data-reveal className="mt-7 max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
               <Emphasis text={principle.lead} className="text-ivory" />
             </p>
             {principle.body.map((paragraph) => (

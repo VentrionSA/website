@@ -2,10 +2,9 @@
 
 import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Line, PerformanceMonitor } from "@react-three/drei";
+import { Html, Line, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
-import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
-import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
+import { LogoMark } from "@/components/brand/Logo";
 import type { Line2, LineSegments2 } from "three-stdlib";
 import { MARKETS } from "@/lib/content";
 import countryData from "@/lib/geo/countries.json";
@@ -390,58 +389,19 @@ const Marker = memo(function Marker({
   );
 });
 
-/* ── Saudi Arabia: marked with the Ventrion emblem ─────────────────────── */
+/* ── Saudi Arabia: the Ventrion emblem, kept as crisp vector artwork ───── */
 
-/** Build the on-globe emblem from the same traced SVG path used by the website logo. */
-function createVentrionMarkGeometry() {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_VIEWBOX}"><path d="${MARK_PATH}" fill="#fff" fill-rule="evenodd" /></svg>`;
-  const parsed = new SVGLoader().parse(svg);
-  const shapes = parsed.paths.flatMap((path) => SVGLoader.createShapes(path));
-  const geometry = new THREE.ShapeGeometry(shapes, 24);
-  geometry.computeBoundingBox();
-  const bounds = geometry.boundingBox;
-  if (bounds) {
-    const centerX = (bounds.min.x + bounds.max.x) / 2;
-    const centerY = (bounds.min.y + bounds.max.y) / 2;
-    const width = bounds.max.x - bounds.min.x;
-    const height = bounds.max.y - bounds.min.y;
-    const scale = 2 / Math.max(width, height);
-    geometry.translate(-centerX, -centerY, 0);
-    geometry.scale(scale, scale, 1);
-  }
-  geometry.computeVertexNormals();
-  return geometry;
-}
-
-function HomeBase({ calm }: { calm: boolean }) {
-  const home = MARKETS.find((m) => m.id === "saudi-arabia")!;
-  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.014), [home]);
-  const markGeometry = useMemo(createVentrionMarkGeometry, []);
-  const quaternion = useMemo(
-    () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), position.clone().normalize()),
-    [position],
-  );
-  const mark = useRef<THREE.Mesh>(null);
-  const halo = useRef<THREE.Mesh>(null);
-
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime();
-    if (mark.current) mark.current.rotation.z = calm ? 0 : Math.sin(t * 0.6) * 0.035;
-    if (halo.current) {
-      const phase = calm ? 0.4 : (t * 0.35) % 1;
-      halo.current.scale.setScalar(1.7 + phase * 2.1);
-      (halo.current.material as THREE.MeshBasicMaterial).opacity = (1 - phase) * 0.48;
-    }
-  });
+function HomeBase() {
+  const home = MARKETS.find((market) => market.id === "saudi-arabia")!;
+  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.018), [home]);
 
   return (
-    <group position={position} quaternion={quaternion}>
-      <mesh ref={halo} geometry={PULSE_GEOMETRY} renderOrder={4}>
-        <meshBasicMaterial color={BURGUNDY} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh ref={mark} geometry={markGeometry} scale={0.082} position={[0, 0, 0.003]} renderOrder={5}>
-        <meshBasicMaterial color="#fffaf0" toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
-      </mesh>
+    <group position={position}>
+      <Html center occlude zIndexRange={[20, 0]}>
+        <div className="pointer-events-none h-9 w-9">
+          <LogoMark className="h-full w-full text-[#fffaf0] drop-shadow-[0_0_2px_rgba(8,17,14,0.95)]" />
+        </div>
+      </Html>
     </group>
   );
 }
@@ -781,7 +741,7 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
         <Rig orientIndex={orientIndex} drag={drag}>
           <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
           <Routes focusIndex={focusIndex} calm={calm} />
-          <HomeBase calm={calm} />
+          <HomeBase />
           {MARKETS.map((market, i) => (
             <Marker key={market.id} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} showPin={market.id !== "saudi-arabia"} />
           ))}

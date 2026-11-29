@@ -22,12 +22,12 @@ export const NAV_LINKS: NavLink[] = [
 export type MenuLink = NavLink & { index: string; note: string; sections: string[] };
 
 export const MENU_LINKS: MenuLink[] = [
-  { href: "/#about", label: "About us", index: "01", note: "The network for *trusted trade*.", sections: ["about"] },
-  { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
-  { href: "/#mission", label: "Mission, Vision & Values", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
-  { href: "/#ethos", label: "Our ethos", index: "04", note: "The way we work", sections: ["ethos"] },
-  { href: "/#commitment", label: "Our commitment", index: "05", note: "What we commit to, every time.", sections: ["commitment"] },
-  { href: "/#contact", label: "Contact us", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
+  { ...NAV_LINKS[0], index: "01", note: "The network for *trusted trade*.", sections: ["about"] },
+  { ...NAV_LINKS[1], index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
+  { ...NAV_LINKS[2], index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
+  { ...NAV_LINKS[3], index: "04", note: "The way we work", sections: ["ethos"] },
+  { ...NAV_LINKS[4], index: "05", note: "What we commit to, every time.", sections: ["commitment"] },
+  { ...NAV_LINKS[5], index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
 ];
 
 /** The regions named in the band beneath the hero. */

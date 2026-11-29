@@ -57,7 +57,7 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <p className="eyebrow mb-6 text-ivory">Contact</p>
+            <p className="eyebrow mb-6 text-ivory">Contact us</p>
             <ul className="space-y-4 text-sm">
               {tel && phone ? (
                 <li className="flex flex-col gap-1">

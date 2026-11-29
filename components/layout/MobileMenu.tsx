@@ -138,9 +138,9 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                         </span>
                         <span className="min-w-0 flex-1">
                           <span
-                            className={`block font-serif text-[clamp(1.85rem,8.2vw,2.4rem)] leading-[1.08] text-ivory [@media(max-height:620px)]:text-[1.6rem] ${current ? "italic" : ""} ${link.href === "/#mission" ? "tracking-[-0.025em]" : ""}`}
+                            className={`block font-serif text-[clamp(1.85rem,8.2vw,2.4rem)] leading-[1.08] text-ivory [@media(max-height:620px)]:text-[1.6rem] ${current ? "italic" : ""}`}
                           >
-                            {link.href === "/#mission" ? <>Mission<span className="-ml-[0.025em]">,</span> Vision &amp; Values</> : link.label}
+                            {link.label}
                           </span>
                           <span className="mt-1 hidden truncate font-text text-[12.5px] tracking-[0.01em] text-mist [@media(min-height:820px)]:block">
                             <Emphasis text={link.note} className="text-burgundy" />

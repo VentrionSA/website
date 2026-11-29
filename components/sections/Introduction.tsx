@@ -229,8 +229,7 @@ export function Introduction() {
 
         <Reveal className="mt-10 max-w-[43rem] text-center sm:mt-12">
           <p className="text-balance text-[16px] leading-[1.8] text-mist sm:text-[17px]">
-            We look beyond the immediate transaction—thinking with our clients, exploring possibilities and bringing together the
-            insight, relationships and judgement that help sound opportunities move forward.
+            We look beyond the immediate transaction by thinking with our clients, exploring possibilities and bringing together the insight, relationships and judgement that help sound opportunities move forward.
           </p>
         </Reveal>
       </div>
