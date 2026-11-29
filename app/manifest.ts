@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Ventrion — Creating opportunities. In every direction.",
     short_name: "Ventrion",
-    description: "An independent trade facilitation company.",
+    description: "An independent partner for commercial opportunities across markets.",
     start_url: "/",
     display: "standalone",
     background_color: "#f4f0e6",

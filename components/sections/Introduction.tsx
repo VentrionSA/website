@@ -5,10 +5,7 @@ import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import Image from "next/image";
 import { LogoMark } from "@/components/brand/Logo";
-import { SaudiFlag } from "@/components/ui/SaudiFlag";
-import twoMinds from "@/assets/images/about/two-minds.jpg";
 
 /* ── The selection: many names in, the right counterpart out ─────────── */
 
@@ -197,7 +194,7 @@ function Selection() {
         </p>
         <p data-flow-label className="text-center">
           <span className="block font-serif text-[1.05rem] italic leading-tight text-ivory sm:text-[1.45rem]">Ventrion</span>
-          <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Qualifies, then facilitates</span>
+          <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Insight &amp; judgement</span>
         </p>
         <p data-flow-label className="text-right">
           <span className="block font-serif text-[1.05rem] italic leading-tight text-burgundy sm:text-[1.45rem]">The right counterpart</span>
@@ -208,121 +205,6 @@ function Selection() {
   );
 }
 
-/* ── How an engagement works ───────────────────────────────────────────── */
-
-const STEPS = [
-  {
-    title: "Tell us what you need.",
-    body: "One meeting is enough to begin: the product, the volume, the timing, and what matters most to you.",
-  },
-  {
-    title: "We find the right counterpart.",
-    body: "We go to the people in our network who can genuinely deliver, and complete our due diligence and vetting before any of your time is spent.",
-  },
-  {
-    title: "We bring both sides together.",
-    body: "Personally, with our name behind it. Then we stay close and think it through with you, until the deal is done.",
-  },
-];
-
-function Steps() {
-  return (
-    <div className="mx-auto mt-[clamp(4.5rem,9vw,8rem)] w-full max-w-6xl text-left">
-      <Reveal>
-        <p className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
-          <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
-          How we facilitate
-        </p>
-      </Reveal>
-      <Reveal as="ol" stagger={0.14} className="mt-8 grid border-t border-line md:mt-10 md:grid-cols-3">
-        {STEPS.map((step, i) => (
-          <li
-            key={step.title}
-            data-reveal
-            className={`relative border-b border-line py-8 last:border-b-0 md:border-b-0 md:py-10 ${i > 0 ? "md:border-l md:pl-8 lg:pl-10" : ""} ${i < 2 ? "md:pr-8 lg:pr-10" : ""}`}
-          >
-            {/* a mark on the rule above each step: the last one in burgundy */}
-            <span
-              aria-hidden="true"
-              className={`absolute -top-[4.5px] left-0 h-2 w-2 rounded-full ${i === 2 ? "bg-burgundy" : "bg-mark"} ${i > 0 ? "md:left-8 lg:left-10" : ""}`}
-            />
-            <h3 className="font-serif text-[1.6rem] leading-[1.15] text-ivory sm:text-[1.85rem]">{step.title}</h3>
-            <p className="mt-4 max-w-[30rem] text-[16px] leading-[1.75] text-mist">{step.body}</p>
-          </li>
-        ))}
-      </Reveal>
-    </div>
-  );
-}
-
-/* ── Two minds: how opportunities are engineered ───────────────────────── */
-
-/**
- * Two minds on one problem: a marble head in profile, met by its mirror image across
- * Ventrion green, and the Ventrion star lighting in the space between them: the
- * opportunity neither would have found alone.
- */
-function TwoMinds() {
-  return (
-    <div className="relative overflow-hidden">
-      <Image
-        src={twoMinds}
-        alt="Two classical marble heads in profile, facing each other across a deep green ground."
-        placeholder="blur"
-        quality={84}
-        sizes="(min-width: 1280px) 1152px, 100vw"
-        className="block h-auto w-full"
-      />
-      <svg viewBox="0 0 2400 740" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        <g fill="none" stroke="#f4f0e6" strokeOpacity={0.55} strokeWidth={3} strokeLinecap="round" strokeDasharray="3 16" className="mind-thread">
-          <path d="M640 250 Q920 150 1150 290" />
-          <path d="M1760 250 Q1480 150 1250 290" />
-        </g>
-        <g className="mind-spark" style={{ transformOrigin: "1200px 300px" }}>
-          <circle cx={1200} cy={300} r={74} fill="none" stroke="#f4f0e6" strokeOpacity={0.3} strokeWidth={2.5} />
-          <circle cx={1200} cy={300} r={112} fill="none" stroke="#f4f0e6" strokeOpacity={0.14} strokeWidth={2} />
-          <path transform="translate(1200 300) scale(7.5)" d="M0-6 1.4-1.4 6 0 1.4 1.4 0 6-1.4 1.4-6 0-1.4-1.4Z" fill="#f4f0e6" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-const STORIES = [
-  "A client once came to a meeting to discuss a single product. By asking what else their market was short of, we found a second opportunity that neither side had come looking for.",
-  "Another deal had stalled over price, with neither side willing to move first. One question moved it forward: what price does the buyer need to make it work? From there, the deal took shape.",
-];
-
-function Minds() {
-  return (
-    <div className="mx-auto mt-[clamp(4.5rem,9vw,8rem)] w-full max-w-6xl text-left">
-      <Reveal>
-        <TwoMinds />
-      </Reveal>
-      <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12">
-        <Reveal stagger={0.1} className="lg:col-span-5">
-          <p data-reveal className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
-            <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
-            Engineering opportunity
-          </p>
-          <h3 data-reveal className="mt-6 font-serif text-[clamp(2.1rem,3.6vw,3.2rem)] font-medium leading-[1.05] text-ivory">
-            Two minds are <em className="text-burgundy">better than one.</em>
-          </h3>
-        </Reveal>
-        <Reveal stagger={0.1} className="lg:col-span-6 lg:col-start-7">
-          {STORIES.map((story, i) => (
-            <p key={story.slice(0, 20)} data-reveal className={`${i ? "mt-5" : ""} text-[16px] leading-[1.8] text-mist`}>
-              {story}
-            </p>
-          ))}
-          <p data-reveal className="mt-6 font-serif text-[1.3rem] italic leading-snug text-ivory sm:text-[1.45rem]">
-            We sit on the same side of the table as our clients, and shape every opportunity with them.
-          </p>
-        </Reveal>
-      </div>
-    </div>
-  );
-}
 
 export function Introduction() {
   return (
@@ -332,23 +214,25 @@ export function Introduction() {
           About us
         </Eyebrow>
         <SplitHeading id="about-title" className="display-lg mt-8 max-w-[14ch] text-ivory">
-          Opportunities are <em className="text-burgundy">created,</em> not found.
+          The network for <em className="text-burgundy">trusted trade.</em>
         </SplitHeading>
         <Reveal stagger={0.12} className="mt-8 flex max-w-[44rem] flex-col items-center">
           <p data-reveal className="display-sm text-balance text-ivory">
             Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
           </p>
-          <p data-reveal className="mt-6 max-w-[36rem] text-[17px] leading-[1.8] text-mist">
-            Based in the Kingdom of Saudi Arabia <SaudiFlag className="mx-0.5" />, we facilitate trade for buyers and sellers who mean business, and we
-            shape each opportunity together with them.
-          </p>
         </Reveal>
 
         <Selection />
         <p className="sr-only">
-          Many names in a crowded market; Ventrion qualifies, then facilitates; the right counterpart, ready to do business.
+          Many names in a crowded market; Ventrion brings insight, relationships and judgement; the right counterpart, ready to do business.
         </p>
 
+        <Reveal className="mt-10 max-w-[43rem] text-center sm:mt-12">
+          <p className="text-balance text-[16px] leading-[1.8] text-mist sm:text-[17px]">
+            We look beyond the immediate transaction—thinking with our clients, exploring possibilities and bringing together the
+            insight, relationships and judgement that help sound opportunities move forward.
+          </p>
+        </Reveal>
         <Minds />
 
         <Steps />
@@ -356,14 +240,10 @@ export function Introduction() {
 
       {/* who is welcome: a burgundy band, the size of the green one in "The way we work" */}
       <div className="mt-[clamp(2rem,4vw,3.5rem)] bg-burgundy text-paper">
-        <div className="shell flex flex-col gap-5 py-[clamp(2.25rem,4vw,3.25rem)] lg:flex-row lg:items-center lg:gap-12">
-          <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-paper/90 sm:text-[13px]">
-            Our door is open
-          </p>
-          <span aria-hidden="true" className="h-px w-12 shrink-0 bg-paper/60 lg:h-14 lg:w-px" />
+        <div className="shell flex flex-col py-[clamp(2.25rem,4vw,3.25rem)]">
           <div>
             <p className="font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
-              Every serious buyer and seller is welcome.
+              Known for the opportunities we create, the time we save and the trust we keep.
             </p>
             <p className="mt-2 font-text text-[15px] tracking-[0.02em] text-paper/85 sm:text-[17px]">
               All we ask is that they pass our due diligence. It protects them as much as everyone they meet through us.

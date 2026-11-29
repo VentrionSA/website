@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import countryData from "@/lib/geo/countries.json";
 import { MARKETS } from "@/lib/content";
+import { LogoMark } from "@/components/brand/Logo";
 
 type CountryData = { w: number; h: number; countries: { id: string | null; d: string }[] };
 
@@ -98,9 +99,13 @@ export function FlatMap({
               className="absolute -translate-x-1/2 -translate-y-1/2 p-2"
               style={{ left: `${x}%`, top: `${y}%` }}
             >
-              <span
-                className={`block rounded-full border-2 bg-paper transition-transform duration-300 ${focused ? "h-3.5 w-3.5 border-burgundy" : "h-2.5 w-2.5 border-mark"}`}
-              />
+              {m.id === "saudi-arabia" ? (
+                <LogoMark className={`h-8 w-8 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-transform duration-300 ${focused ? "scale-110 text-burgundy" : "text-paper"}`} />
+              ) : (
+                <span
+                  className={`block rounded-full border-2 bg-paper transition-transform duration-300 ${focused ? "h-3.5 w-3.5 border-burgundy" : "h-2.5 w-2.5 border-mark"}`}
+                />
+              )}
             </button>
           );
         })}

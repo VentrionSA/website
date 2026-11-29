@@ -9,9 +9,9 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/#about", label: "About us" },
   { href: "/#reach", label: "Our reach" },
   { href: "/#mission", label: "Mission" },
-  { href: "/#ethos", label: "Ethos" },
+  { href: "/#ethos", label: "Our ethos" },
   { href: "/#commitment", label: "Our commitment" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#contact", label: "Contact us" },
 ];
 
 /**
@@ -22,12 +22,12 @@ export const NAV_LINKS: NavLink[] = [
 export type MenuLink = NavLink & { index: string; note: string; sections: string[] };
 
 export const MENU_LINKS: MenuLink[] = [
-  { href: "/#about", label: "About us", index: "01", note: "Opportunities are created, not found.", sections: ["about"] },
+  { href: "/#about", label: "About us", index: "01", note: "The network for *trusted trade*.", sections: ["about"] },
   { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
   { href: "/#mission", label: "Mission, Vision & Values", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
-  { href: "/#ethos", label: "Ethos", index: "04", note: "The way we work", sections: ["ethos"] },
+  { href: "/#ethos", label: "Our ethos", index: "04", note: "The way we work", sections: ["ethos"] },
   { href: "/#commitment", label: "Our commitment", index: "05", note: "What we commit to, every time.", sections: ["commitment"] },
-  { href: "/#contact", label: "Contact", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
+  { href: "/#contact", label: "Contact us", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
 ];
 
 /** The regions named in the band beneath the hero. */
@@ -110,7 +110,7 @@ export type Principle = {
 export const PRINCIPLES: Principle[] = [
   {
     id: "principals",
-    title: "Principals We *Know*",
+    title: "Principals With *a Shared History*",
     lead: "We build *direct relationships*, not chains of intermediaries.",
     body: [
       "We work with the principals themselves: the people who make the decisions, whether our client is buying or selling. Many of these relationships have grown over years of working together.",

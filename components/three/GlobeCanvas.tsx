@@ -1,9 +1,11 @@
 "use client";
 
-import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type RefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Line, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
+import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
 import type { Line2, LineSegments2 } from "three-stdlib";
 import { MARKETS } from "@/lib/content";
 import countryData from "@/lib/geo/countries.json";
@@ -307,9 +309,11 @@ const Marker = memo(function Marker({
   drag,
   onHover,
   onSelect,
+  showPin,
 }: {
   index: number;
   focused: boolean;
+  showPin: boolean;
   calm: boolean;
   drag: MutableRefObject<DragState>;
   onHover: (index: number | null) => void;
@@ -347,15 +351,19 @@ const Marker = memo(function Marker({
 
   return (
     <group ref={group} position={position} quaternion={quaternion}>
-      <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
-        <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
-      </mesh>
-      <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
-        <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
-      </mesh>
-      <mesh ref={pulse} geometry={PULSE_GEOMETRY} renderOrder={3}>
-        <meshBasicMaterial color={focused ? BURGUNDY : GREEN} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
-      </mesh>
+      {showPin ? (
+        <>
+          <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
+            <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
+          </mesh>
+          <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
+            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
+          </mesh>
+          <mesh ref={pulse} geometry={PULSE_GEOMETRY} renderOrder={3}>
+            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+          </mesh>
+        </>
+      ) : null}
       {/* Generous invisible hit area */}
       <mesh
         geometry={HIT_GEOMETRY}
@@ -382,42 +390,47 @@ const Marker = memo(function Marker({
   );
 });
 
-/* ── Home base: Saudi Arabia, marked with the Ventrion star ─────────────── */
+/* ── Saudi Arabia: marked with the Ventrion emblem ─────────────────────── */
 
-/** The four-pointed star of the logo, as a flat shape one unit across. */
-const STAR_GEOMETRY = (() => {
-  const shape = new THREE.Shape();
-  const pts: [number, number][] = [[0, 6], [1.4, 1.4], [6, 0], [1.4, -1.4], [0, -6], [-1.4, -1.4], [-6, 0], [-1.4, 1.4]];
-  pts.forEach(([x, y], i) => (i ? shape.lineTo(x / 6, y / 6) : shape.moveTo(x / 6, y / 6)));
-  shape.closePath();
-  return new THREE.ShapeGeometry(shape);
-})();
+/** Build the on-globe emblem from the same traced SVG path used by the website logo. */
+function createVentrionMarkGeometry() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_VIEWBOX}"><path d="${MARK_PATH}" fill="#fff" fill-rule="evenodd" /></svg>`;
+  const parsed = new SVGLoader().parse(svg);
+  const shapes = parsed.paths.flatMap((path) => SVGLoader.createShapes(path));
+  const geometry = new THREE.ShapeGeometry(shapes, 24);
+  geometry.computeBoundingBox();
+  const bounds = geometry.boundingBox;
+  if (bounds) {
+    const centerX = (bounds.min.x + bounds.max.x) / 2;
+    const centerY = (bounds.min.y + bounds.max.y) / 2;
+    const width = bounds.max.x - bounds.min.x;
+    const height = bounds.max.y - bounds.min.y;
+    const scale = 2 / Math.max(width, height);
+    geometry.translate(-centerX, -centerY, 0);
+    geometry.scale(scale, scale, 1);
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
 
-function HomeBase({ calm, label }: { calm: boolean; label: RefObject<HTMLDivElement | null> }) {
+function HomeBase({ calm }: { calm: boolean }) {
   const home = MARKETS.find((m) => m.id === "saudi-arabia")!;
-  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.012), [home]);
+  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.014), [home]);
+  const markGeometry = useMemo(createVentrionMarkGeometry, []);
   const quaternion = useMemo(
     () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), position.clone().normalize()),
     [position],
   );
-  const star = useRef<THREE.Mesh>(null);
+  const mark = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Mesh>(null);
-  const world = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame(({ clock, camera, size }) => {
+  useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
-    if (star.current) star.current.rotation.z = calm ? 0 : Math.sin(t * 0.6) * 0.08;
+    if (mark.current) mark.current.rotation.z = calm ? 0 : Math.sin(t * 0.6) * 0.035;
     if (halo.current) {
       const phase = calm ? 0.4 : (t * 0.35) % 1;
-      halo.current.scale.setScalar(1.6 + phase * 2.2);
-      (halo.current.material as THREE.MeshBasicMaterial).opacity = (1 - phase) * 0.55;
-    }
-    if (star.current && label.current) {
-      star.current.getWorldPosition(world);
-      const facing = world.clone().normalize().dot(camera.position.clone().normalize()) > 0.35;
-      world.project(camera);
-      label.current.style.transform = `translate(${((world.x + 1) / 2) * size.width}px, ${((1 - world.y) / 2) * size.height + 22}px) translate(-50%, 0)`;
-      label.current.style.opacity = facing ? "1" : "0";
+      halo.current.scale.setScalar(1.7 + phase * 2.1);
+      (halo.current.material as THREE.MeshBasicMaterial).opacity = (1 - phase) * 0.48;
     }
   });
 
@@ -426,8 +439,8 @@ function HomeBase({ calm, label }: { calm: boolean; label: RefObject<HTMLDivElem
       <mesh ref={halo} geometry={PULSE_GEOMETRY} renderOrder={4}>
         <meshBasicMaterial color={BURGUNDY} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
-      <mesh ref={star} geometry={STAR_GEOMETRY} scale={0.042} position={[0, 0, 0.002]} renderOrder={5}>
-        <meshBasicMaterial color="#f4f0e6" toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
+      <mesh ref={mark} geometry={markGeometry} scale={0.082} position={[0, 0, 0.003]} renderOrder={5}>
+        <meshBasicMaterial color="#fffaf0" toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
@@ -642,7 +655,6 @@ function releaseVelocity(samples: { t: number; x: number }[], now: number, speed
 
 export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect, onInteract, tier, calm = false }: GlobeProps) {
   const wrap = useRef<HTMLDivElement>(null);
-  const homeLabel = useRef<HTMLDivElement>(null);
   const drag = useRef<DragState>({
     pressed: false,
     dragging: false,
@@ -769,17 +781,12 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
         <Rig orientIndex={orientIndex} drag={drag}>
           <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
           <Routes focusIndex={focusIndex} calm={calm} />
-          <HomeBase calm={calm} label={homeLabel} />
-          {MARKETS.map((_, i) => (
-            <Marker key={i} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} />
+          <HomeBase calm={calm} />
+          {MARKETS.map((market, i) => (
+            <Marker key={market.id} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} showPin={market.id !== "saudi-arabia"} />
           ))}
         </Rig>
       </Canvas>
-      <div ref={homeLabel} aria-hidden="true" className="home-base-label pointer-events-none absolute left-0 top-0 opacity-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/flags/sa.svg" alt="" width={15} height={10} className="mr-2 inline-block h-[10px] w-[15px] object-cover align-[-1px]" />
-        Home base
-      </div>
     </div>
   );
 }

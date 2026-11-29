@@ -47,7 +47,7 @@ export function WayWeWork() {
         <div className="shell w-full pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2rem,4vw,4rem)] xl:py-[clamp(2.5rem,3.5vw,3.5rem)]">
           <div className="xl:max-w-[28rem]">
             <Reveal>
-              <Eyebrow index="04">Ethos</Eyebrow>
+              <Eyebrow index="04">Our ethos</Eyebrow>
               <h3
                 id="way-title"
                 className="mt-6 font-accent text-[clamp(3.2rem,6vw,6.2rem)] font-normal leading-[0.95] tracking-[-0.02em] text-ivory"
@@ -86,8 +86,8 @@ export function WayWeWork() {
                 the ground.
               </p>
               <p data-reveal className="mt-5 font-text text-[17px] leading-[1.5] text-ivory xl:mt-4 xl:leading-[1.45]">
-                It is all in the timing, and in knowing the other will let go when you do. That is how we work with our
-                clients: in step, at every stage, until the deal lands.
+                We work quietly alongside our clients, attuned to their priorities and alert to what may be needed next—bringing our
+                judgement to bear at the right moment, without ever taking the lead from them.
               </p>
               <p data-reveal className="mt-7 xl:mt-6">
                 <a
@@ -116,10 +116,10 @@ export function WayWeWork() {
           <span aria-hidden="true" className="h-px w-12 shrink-0 bg-burgundy lg:h-14 lg:w-px" />
           <div>
             <p className="font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
-              If it isn&rsquo;t right for both sides, it isn&rsquo;t right.
+              Good business begins with a clear view of the opportunity.
             </p>
             <p className="mt-2 font-text text-[15px] tracking-[0.02em] text-paper/80 sm:text-[17px]">
-              Every opportunity is engineered, not found.
+              We bring insight, relationships and commercial judgement to help it move forward.
             </p>
           </div>
         </div>

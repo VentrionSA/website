@@ -8,6 +8,7 @@ import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib
 import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { BACKDROPS } from "@/lib/backdrops";
 import { MarketClocks } from "./contact/MarketClocks";
+import { SaudiFlag } from "@/components/ui/SaudiFlag";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
 function CallBar() {
@@ -55,7 +56,7 @@ export function Contact() {
       <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} />
       <div className="shell relative flex flex-col items-center text-center">
         <Eyebrow index="06" align="center">
-          Contact
+          Contact us
         </Eyebrow>
         <SplitHeading id="contact-title" className="display-xl mt-8 max-w-[17ch] text-balance text-ivory">
           Every engagement begins with a <em className="text-burgundy">meeting.</em>
@@ -63,6 +64,10 @@ export function Contact() {
         <Reveal className="mt-7 max-w-[30rem]">
           <p className="text-balance text-[17px] leading-relaxed text-mist">
             Speak with Ventrion directly. In confidence, from the first meeting.
+          </p>
+          <p className="mt-4 inline-flex items-center gap-2.5 text-sm text-ivory/85">
+            <SaudiFlag className="h-[13px]" />
+            Based in the Kingdom of Saudi Arabia
           </p>
         </Reveal>
 

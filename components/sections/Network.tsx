@@ -7,8 +7,6 @@ import { useGraphicsTier, useInViewport, useNearViewport, usePrefersReducedMotio
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import Image from "next/image";
-import earth from "@/assets/images/reach/earth-sunrise.jpg";
 import { MarketTicker } from "./network/MarketTicker";
 
 const loadGlobe = () => import("@/components/three/GlobeCanvas");
@@ -200,9 +198,6 @@ export function Network() {
                               }`}
                             />
                             {market.name}
-                            {market.id === "saudi-arabia" ? (
-                              <span className="eyebrow ml-1 border border-burgundy/40 px-1.5 py-0.5 text-[8.5px] not-italic text-burgundy">Home base</span>
-                            ) : null}
                           </button>
                         </li>
                       ) : null,
@@ -224,24 +219,6 @@ export function Network() {
           </Reveal>
         </div>
 
-        {/* the world, at first light: the shortest path to a serious counterpart */}
-        <Reveal className="relative mt-[clamp(3.5rem,7vw,6rem)] aspect-[4/5] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
-          <Image
-            src={earth}
-            alt="The curve of the Earth seen from space, lit by the rising sun."
-            fill
-            quality={82}
-            placeholder="blur"
-            sizes="(min-width: 1440px) 1320px, 100vw"
-            className="object-cover object-[50%_75%]"
-          />
-          <div className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[clamp(2.5rem,7vw,6rem)] text-center">
-            <span aria-hidden="true" className="h-px w-12 bg-paper/50" />
-            <p className="mt-6 max-w-[20ch] text-balance font-serif text-[clamp(2rem,4.6vw,4.2rem)] font-medium leading-[1.05] text-paper">
-              The shortest path to a <em>serious</em> counterpart.
-            </p>
-          </div>
-        </Reveal>
 
         <p className="mt-12 text-xs leading-relaxed text-mist/70">
           Highlighted markets reflect the reach of our network. They do not indicate office locations.
