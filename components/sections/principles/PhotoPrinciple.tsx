@@ -33,13 +33,14 @@ export function PhotoPrinciple({
   alt: string;
 }) {
   const photoRight = side === "right";
+  const isFinalPrinciple = principle.id === "distance";
 
   return (
-    <li className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
+    <li className={`relative isolate xl:flex xl:items-center ${isFinalPrinciple ? "" : "xl:min-h-[min(88svh,52vw)]"}`}>
       {/* The photograph: a block above the copy, then from 1280px the band's background. Its edges
           fade out by a mask on the photograph itself (photo-fade), not by a layer of page colour laid
           over it: Safari can leave a hairline of the moving picture showing past such a layer. */}
-      <div className="photo-fade relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
+      <div className={`photo-fade relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto ${isFinalPrinciple ? "photo-fade-last" : ""}`}>
         <Drift className="absolute inset-x-0 -inset-y-[7%]" distance={6} scale={1.06}>
           <Image src={image} alt={alt} fill sizes="100vw" quality={82} placeholder="blur" className="object-cover" style={{ objectPosition: position }} />
         </Drift>
@@ -59,7 +60,7 @@ export function PhotoPrinciple({
         <div className="shell">
           <Reveal
             stagger={0.1}
-            className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:w-[40%] xl:max-w-none xl:py-24 ${photoRight ? "" : "sm:ml-auto"}`}
+            className={`sm:max-w-[36rem] xl:w-[40%] xl:max-w-none ${isFinalPrinciple ? "pb-6 sm:pb-8 xl:py-12" : "pb-16 sm:pb-20 xl:py-24"} ${photoRight ? "" : "sm:ml-auto"}`}
           >
             <h3 data-reveal className={PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />

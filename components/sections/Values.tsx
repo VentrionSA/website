@@ -47,7 +47,7 @@ const PHOTOS: Partial<Record<PrincipleId, { image: StaticImageData; side: "left"
 export function Values() {
   return (
     <section id="commitment" aria-labelledby="commitment-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
-      <div className="relative pb-[clamp(2rem,5vw,4rem)]">
+      <div className="relative pb-0">
         <div className="shell">
           <Ornament />
           <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">
@@ -65,7 +65,7 @@ export function Values() {
             </Reveal>
           </div>
         </div>
-        <ul className="mt-10 lg:mt-14">
+        <ul className="mt-8 lg:mt-10">
           {PRINCIPLES.map((principle) => {
             const photo = PHOTOS[principle.id];
             if (photo) {

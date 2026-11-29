@@ -351,18 +351,16 @@ const Marker = memo(function Marker({
   return (
     <group ref={group} position={position} quaternion={quaternion}>
       {showPin ? (
-        <>
-          <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
-            <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
-          </mesh>
-          <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
-            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
-          </mesh>
-          <mesh ref={pulse} geometry={PULSE_GEOMETRY} renderOrder={3}>
-            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
-          </mesh>
-        </>
+        <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
+          <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
+        </mesh>
       ) : null}
+      <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
+        <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
+      </mesh>
+      <mesh ref={pulse} geometry={PULSE_GEOMETRY} renderOrder={3}>
+        <meshBasicMaterial color={focused ? BURGUNDY : GREEN} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+      </mesh>
       {/* Generous invisible hit area */}
       <mesh
         geometry={HIT_GEOMETRY}
@@ -417,9 +415,8 @@ function createVentrionMarkTexture() {
 
 function HomeBase() {
   const home = MARKETS.find((market) => market.id === "saudi-arabia")!;
-  // Set the logo a little north-west of the original market dot, but still clearly
-  // within Saudi Arabia; the dot remains visible at the precise market coordinates.
-  const logoPosition = useMemo(() => latLonToVector3(home.lat + 2.8, home.lon - 2.2, 1.018), [home]);
+  // The emblem replaces the white market dot: its centre is the exact Saudi market coordinate.
+  const logoPosition = useMemo(() => latLonToVector3(home.lat, home.lon, 1.03), [home]);
   const normal = useMemo(() => logoPosition.clone().normalize(), [logoPosition]);
   const quaternion = useMemo(
     () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal),
@@ -434,7 +431,7 @@ function HomeBase() {
       map: texture,
       transparent: true,
       alphaTest: 0.08,
-      depthTest: true,
+      depthTest: false,
       depthWrite: false,
       side: THREE.DoubleSide,
       toneMapped: false,
@@ -459,7 +456,7 @@ function HomeBase() {
 
   return (
     <group ref={group} position={logoPosition} quaternion={quaternion}>
-      <mesh geometry={geometry} material={material} position={[0, 0, 0.008]} renderOrder={8} />
+      <mesh geometry={geometry} material={material} position={[0, 0, 0.012]} renderOrder={30} />
     </group>
   );
 }
@@ -468,7 +465,7 @@ function HomeBase() {
 
 const DOT_GEOMETRY = new THREE.SphereGeometry(1, 12, 10);
 /** Seconds: each route draws out, then a light travels it, rests, and goes again. */
-const ROUTE = { draw: 1.1, stagger: 0.08, travel: 2.6, rest: 1.2 };
+const ROUTE = { draw: 1.1, stagger: 0.18, travel: 3.4, rest: 0.8 };
 
 /**
  * One route from the market in focus: a fine line that draws itself out along the great
@@ -477,6 +474,7 @@ const ROUTE = { draw: 1.1, stagger: 0.08, travel: 2.6, rest: 1.2 };
 function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number; calm: boolean }) {
   const line = useRef<Line2 | LineSegments2>(null);
   const light = useRef<THREE.Mesh>(null);
+  const halo = useRef<THREE.Mesh>(null);
   const born = useRef<number | null>(null);
   const segments = points.length - 1;
 
@@ -490,19 +488,27 @@ function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number
       geometry.instanceCount = Math.round((1 - Math.pow(1 - drawn, 3)) * segments);
     }
     const dot = light.current;
-    if (!dot) return;
+    const glow = halo.current;
+    if (!dot || !glow) return;
     const t = calm || age < ROUTE.draw ? -1 : ((age - ROUTE.draw) % (ROUTE.travel + ROUTE.rest)) / ROUTE.travel;
     dot.visible = t >= 0 && t <= 1;
+    glow.visible = dot.visible;
     if (!dot.visible) return;
     const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     const f = eased * segments;
     const i = Math.min(Math.floor(f), segments - 1);
     dot.position.lerpVectors(points[i], points[i + 1], f - i);
+    glow.position.copy(dot.position);
+    const breath = 0.82 + 0.18 * Math.sin(now * 4.2 + order);
+    glow.scale.setScalar(0.02 * breath);
   });
 
   return (
     <>
       <Line ref={line} points={points} color={GREEN} lineWidth={1.25} transparent opacity={0.5} depthWrite={false} />
+      <mesh ref={halo} geometry={DOT_GEOMETRY} scale={0.02} visible={false} renderOrder={3}>
+        <meshBasicMaterial color={BURGUNDY} transparent opacity={0.18} depthWrite={false} toneMapped={false} />
+      </mesh>
       <mesh ref={light} geometry={DOT_GEOMETRY} scale={0.0085} visible={false} renderOrder={4}>
         <meshBasicMaterial color={BURGUNDY} toneMapped={false} />
       </mesh>
@@ -510,15 +516,16 @@ function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number
   );
 }
 
-/** Routes from the market in focus to the rest of the network, drawn afresh whenever the focus moves. */
-function Routes({ focusIndex, calm }: { focusIndex: number; calm: boolean }) {
+/** Ventrion network routes always flow outward from Saudi Arabia. */
+function Routes({ calm }: { calm: boolean }) {
   const routes = useMemo(() => {
-    const from = MARKETS[focusIndex];
-    return MARKETS.flatMap((to, i) => (i === focusIndex ? [] : [{ i, points: arcPoints(from, to, { radius: 1.004, segments: 180 }) }]));
-  }, [focusIndex]);
+    const fromIndex = MARKETS.findIndex((market) => market.id === "saudi-arabia");
+    const from = MARKETS[fromIndex];
+    return MARKETS.flatMap((to, i) => (i === fromIndex ? [] : [{ i, points: arcPoints(from, to, { radius: 1.004, segments: 180 }) }]));
+  }, []);
 
   return (
-    <group key={focusIndex}>
+    <group>
       {routes.map((route, n) => (
         <Route key={route.i} points={route.points} order={n} calm={calm} />
       ))}
@@ -798,10 +805,10 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
         />
         <Rig orientIndex={orientIndex} drag={drag}>
           <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
-          <Routes focusIndex={focusIndex} calm={calm} />
+          <Routes calm={calm} />
           <HomeBase />
           {MARKETS.map((market, i) => (
-            <Marker key={market.id} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} showPin />
+            <Marker key={market.id} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} showPin={market.id !== "saudi-arabia"} />
           ))}
         </Rig>
       </Canvas>

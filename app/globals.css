@@ -451,6 +451,17 @@
       mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
     }
   }
+  /* The final commitment photograph dissolves fully into the closing section, without a visible lower rule. */
+  .photo-fade-last {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 58%, rgb(0 0 0 / 0.78) 74%, rgb(0 0 0 / 0.34) 89%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 58%, rgb(0 0 0 / 0.78) 74%, rgb(0 0 0 / 0.34) 89%, transparent 100%);
+  }
+  @media (min-width: 1280px) {
+    .photo-fade-last {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 23%, #000 58%, rgb(0 0 0 / 0.76) 74%, rgb(0 0 0 / 0.3) 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 23%, #000 58%, rgb(0 0 0 / 0.76) 74%, rgb(0 0 0 / 0.3) 90%, transparent 100%);
+    }
+  }
 
   /* The markets passing by at the head of the Network section; the band fades at its ends */
   .ticker-band {
