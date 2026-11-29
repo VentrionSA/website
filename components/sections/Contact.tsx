@@ -65,7 +65,7 @@ export function Contact() {
         </div>
       </div>
       <div className="relative isolate -mt-24 overflow-clip pb-[clamp(3rem,6vw,5rem)] pt-[calc(clamp(3.5rem,7vw,6.5rem)+6rem)]">
-        <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} />
+        <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} edges={false} fadeTop />
         <div className="shell relative flex flex-col items-center text-center">
         <Eyebrow index="06" align="center">
           Contact us

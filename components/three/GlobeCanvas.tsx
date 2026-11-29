@@ -4,7 +4,7 @@ import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Html, Line, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
-import { LogoMark } from "@/components/brand/Logo";
+import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
 import type { Line2, LineSegments2 } from "three-stdlib";
 import { MARKETS } from "@/lib/content";
 import countryData from "@/lib/geo/countries.json";
@@ -86,7 +86,7 @@ function useMapTextures(tier: Tier) {
   const gl = useThree((s) => s.gl);
   const textures = useMemo(() => {
     const data = countryData as CountryData;
-    const W = tier === "high" ? 4096 : 2048;
+    const W = tier === "high" ? 4096 : 3072;
     const H = W / 2;
     const scale = W / data.w;
     const paths = data.countries.map((c) => ({
@@ -240,16 +240,16 @@ function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier;
     const v = new THREE.Vector3();
     const w = new THREE.Vector3();
     for (let lat = -60; lat <= 60; lat += 30) {
-      for (let lon = -180; lon < 180; lon += 2) {
+      for (let lon = -180; lon < 180; lon += 1) {
         latLonToVector3(lat, lon, 1.001, v);
-        latLonToVector3(lat, lon + 2, 1.001, w);
+        latLonToVector3(lat, lon + 1, 1.001, w);
         verts.push(v.x, v.y, v.z, w.x, w.y, w.z);
       }
     }
     for (let lon = -180; lon < 180; lon += 30) {
-      for (let lat = -88; lat < 88; lat += 2) {
+      for (let lat = -88; lat < 88; lat += 1) {
         latLonToVector3(lat, lon, 1.001, v);
-        latLonToVector3(lat + 2, lon, 1.001, w);
+        latLonToVector3(lat + 1, lon, 1.001, w);
         verts.push(v.x, v.y, v.z, w.x, w.y, w.z);
       }
     }
@@ -389,32 +389,77 @@ const Marker = memo(function Marker({
   );
 });
 
-/* ── Saudi Arabia: the Ventrion emblem, kept as crisp vector artwork ───── */
+/* ── Saudi Arabia: original Ventrion emblem and market marker ──────────── */
+
+function createVentrionMarkTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+
+  const path = new Path2D(MARK_PATH);
+  const [, , viewWidth, viewHeight] = MARK_VIEWBOX.split(" ").map(Number);
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.save();
+  context.scale(canvas.width / viewWidth, canvas.height / viewHeight);
+  context.fillStyle = "#f4f0e6";
+  context.fill(path, "evenodd");
+  context.restore();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  return texture;
+}
 
 function HomeBase() {
   const home = MARKETS.find((market) => market.id === "saudi-arabia")!;
-  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.04), [home]);
+  // Set the logo a little north-west of the original market dot, but still clearly
+  // within Saudi Arabia; the dot remains visible at the precise market coordinates.
+  const logoPosition = useMemo(() => latLonToVector3(home.lat + 2.8, home.lon - 2.2, 1.018), [home]);
+  const normal = useMemo(() => logoPosition.clone().normalize(), [logoPosition]);
+  const quaternion = useMemo(
+    () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal),
+    [normal],
+  );
   const group = useRef<THREE.Group>(null);
-  const label = useRef<HTMLDivElement>(null);
   const worldPosition = useMemo(() => new THREE.Vector3(), []);
+  const texture = useMemo(createVentrionMarkTexture, []);
+  const geometry = useMemo(() => new THREE.PlaneGeometry(0.13, 0.13), []);
+  const material = useMemo(
+    () => new THREE.MeshBasicMaterial({
+      map: texture,
+      transparent: true,
+      alphaTest: 0.08,
+      depthTest: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    }),
+    [texture],
+  );
 
-  // Keep the SVG crisp as HTML, and hide it only while Saudi Arabia rotates to the far side.
   useFrame(({ camera }) => {
-    if (!group.current || !label.current) return;
+    if (!group.current) return;
     group.current.getWorldPosition(worldPosition);
     const facing = worldPosition.clone().normalize().dot(camera.position.clone().sub(worldPosition).normalize());
-    const visible = facing > 0.08;
-    label.current.style.opacity = visible ? "1" : "0";
-    label.current.style.visibility = visible ? "visible" : "hidden";
+    group.current.visible = facing > 0.08;
   });
 
+  useEffect(() => () => {
+    texture?.dispose();
+    geometry.dispose();
+    material.dispose();
+  }, [texture, geometry, material]);
+
+  if (!texture) return null;
+
   return (
-    <group ref={group} position={position}>
-      <Html center zIndexRange={[100, 0]}>
-        <div ref={label} className="pointer-events-none h-9 w-9 opacity-0 transition-opacity duration-100">
-          <LogoMark className="h-full w-full text-[#f4f0e6] drop-shadow-[0_1px_2px_rgba(8,17,14,0.8)]" />
-        </div>
-      </Html>
+    <group ref={group} position={logoPosition} quaternion={quaternion}>
+      <mesh geometry={geometry} material={material} position={[0, 0, 0.008]} renderOrder={8} />
     </group>
   );
 }
@@ -469,7 +514,7 @@ function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number
 function Routes({ focusIndex, calm }: { focusIndex: number; calm: boolean }) {
   const routes = useMemo(() => {
     const from = MARKETS[focusIndex];
-    return MARKETS.flatMap((to, i) => (i === focusIndex ? [] : [{ i, points: arcPoints(from, to, { radius: 1.004, segments: 72 }) }]));
+    return MARKETS.flatMap((to, i) => (i === focusIndex ? [] : [{ i, points: arcPoints(from, to, { radius: 1.004, segments: 180 }) }]));
   }, [focusIndex]);
 
   return (
@@ -644,12 +689,12 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
 
   // Resolution: as sharp as the screen allows, stepped down automatically if the device
   // cannot hold its full frame rate, so rotation never drops frames.
-  const cap = tier === "high" ? 1.75 : 1.4;
+  const cap = tier === "high" ? 2 : 1.75;
   const [dpr, setDpr] = useState(() => Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, cap));
-  // On high-density screens the pixels already smooth the edges; skip multisampling there.
+  // Keep multisample antialiasing enabled at every device-pixel ratio; the globe has many fine curved edges.
   const gl = useMemo(
     () => ({
-      antialias: typeof window === "undefined" || (window.devicePixelRatio || 1) < 1.5,
+      antialias: true,
       alpha: true,
       powerPreference: "high-performance" as const,
     }),
@@ -756,7 +801,7 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
           <Routes focusIndex={focusIndex} calm={calm} />
           <HomeBase />
           {MARKETS.map((market, i) => (
-            <Marker key={market.id} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} showPin={market.id !== "saudi-arabia"} />
+            <Marker key={market.id} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} showPin />
           ))}
         </Rig>
       </Canvas>
