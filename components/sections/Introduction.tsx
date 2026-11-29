@@ -233,9 +233,6 @@ export function Introduction() {
             insight, relationships and judgement that help sound opportunities move forward.
           </p>
         </Reveal>
-        <Minds />
-
-        <Steps />
       </div>
 
       {/* who is welcome: a burgundy band, the size of the green one in "The way we work" */}
