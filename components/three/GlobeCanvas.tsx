@@ -393,13 +393,26 @@ const Marker = memo(function Marker({
 
 function HomeBase() {
   const home = MARKETS.find((market) => market.id === "saudi-arabia")!;
-  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.018), [home]);
+  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.04), [home]);
+  const group = useRef<THREE.Group>(null);
+  const label = useRef<HTMLDivElement>(null);
+  const worldPosition = useMemo(() => new THREE.Vector3(), []);
+
+  // Keep the SVG crisp as HTML, and hide it only while Saudi Arabia rotates to the far side.
+  useFrame(({ camera }) => {
+    if (!group.current || !label.current) return;
+    group.current.getWorldPosition(worldPosition);
+    const facing = worldPosition.clone().normalize().dot(camera.position.clone().sub(worldPosition).normalize());
+    const visible = facing > 0.08;
+    label.current.style.opacity = visible ? "1" : "0";
+    label.current.style.visibility = visible ? "visible" : "hidden";
+  });
 
   return (
-    <group position={position}>
-      <Html center occlude zIndexRange={[20, 0]}>
-        <div className="pointer-events-none h-9 w-9">
-          <LogoMark className="h-full w-full text-[#fffaf0] drop-shadow-[0_0_2px_rgba(8,17,14,0.95)]" />
+    <group ref={group} position={position}>
+      <Html center zIndexRange={[100, 0]}>
+        <div ref={label} className="pointer-events-none h-9 w-9 opacity-0 transition-opacity duration-100">
+          <LogoMark className="h-full w-full text-[#f4f0e6] drop-shadow-[0_1px_2px_rgba(8,17,14,0.8)]" />
         </div>
       </Html>
     </group>
