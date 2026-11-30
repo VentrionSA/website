@@ -55,7 +55,7 @@ export function PhotoPrinciple({
       </div>
 
       {/* The copy */}
-      <div className="relative -mt-12 w-full sm:-mt-20 xl:mt-0">
+      <div className="relative -mt-24 w-full sm:-mt-28 xl:mt-0">
         <div className="shell">
           <Reveal
             stagger={0.1}
