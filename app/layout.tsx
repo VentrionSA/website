@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { ClientPortalProvider } from "@/components/portal/ClientPortal";
 import { MARKETS } from "@/lib/content";
 import { getPhoneDisplay, getSiteUrl, isPlaceholder, siteConfig } from "@/lib/site";
@@ -134,9 +135,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <SmoothScroll>
           <ClientPortalProvider>
-            <Navigation />
-            {children}
-            <Footer />
+            <SiteChrome navigation={<Navigation />} footer={<Footer />}>
+              {children}
+            </SiteChrome>
           </ClientPortalProvider>
         </SmoothScroll>
         <div className="grain" aria-hidden="true" />
