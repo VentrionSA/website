@@ -7,6 +7,9 @@ import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib/site";
 import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { BACKDROPS } from "@/lib/backdrops";
+import { Emphasis } from "@/components/ui/Emphasis";
+import { SaudiFlag } from "@/components/ui/SaudiFlag";
+import { STANDARDS } from "@/lib/content";
 import { MarketClocks } from "./contact/MarketClocks";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
@@ -51,18 +54,22 @@ export function Contact() {
   const mail = getMailtoHref();
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)] pt-[clamp(3.5rem,7vw,6.5rem)]">
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
       <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} />
       <div className="shell relative flex flex-col items-center text-center">
-        <Eyebrow index="04" align="center">
-          Contact
+        <Eyebrow index="06" align="center">
+          Contact us
         </Eyebrow>
         <SplitHeading id="contact-title" className="display-xl mt-8 max-w-[17ch] text-balance text-ivory">
           Every engagement begins with a <em className="text-burgundy">meeting.</em>
         </SplitHeading>
         <Reveal className="mt-7 max-w-[30rem]">
           <p className="text-balance text-[17px] leading-relaxed text-mist">
-            Speak with Ventrion directly. Every conversation is candid and confidential.
+            Speak with Ventrion directly. In confidence, from the first meeting.
+          </p>
+          <p className="mt-5 inline-flex items-center gap-2.5 text-[15px] text-ivory">
+            <SaudiFlag className="h-[14px]" />
+            Based in the Kingdom of Saudi Arabia
           </p>
         </Reveal>
 
@@ -109,6 +116,16 @@ export function Contact() {
               </span>
             </PortalTrigger>
           </div>
+        </Reveal>
+
+        {/* how we treat enquiries: substance over speculation */}
+        <Reveal className="mt-14 w-full max-w-[46rem] border-t border-line pt-10 sm:mt-16 sm:pt-12" delay={0.1}>
+          <p className="font-serif text-[clamp(1.7rem,2.8vw,2.3rem)] font-medium leading-tight text-ivory">
+            <Emphasis text={STANDARDS.title} />
+          </p>
+          <p className="mx-auto mt-4 max-w-[40rem] text-balance text-[15px] leading-[1.75] text-mist sm:text-[16px]">
+            {STANDARDS.body}
+          </p>
         </Reveal>
 
         {/* the clock wall: the time where our markets are, right now */}

@@ -55,8 +55,7 @@ export function Hero() {
               className="hero-fade font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-ivory md:text-[13px] lg:text-[clamp(12px,1.027vw,18px)]"
               style={i(0)}
             >
-              Ventrion <span aria-hidden="true">/</span>
-              <span className="sr-only">,</span> Global Commerce
+              Ventrion
             </p>
 
             <h1

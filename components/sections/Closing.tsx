@@ -4,16 +4,12 @@ import { useRef } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { LogoMark } from "@/components/brand/Logo";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { ArrowLink } from "@/components/ui/ArrowLink";
 import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { BACKDROPS } from "@/lib/backdrops";
-import { getCallAction } from "@/lib/site";
 
 /** Full-bleed closing statement: the relationship stays with Ventrion, wherever the work happens. */
 export function Closing() {
   const root = useRef<HTMLElement>(null);
-  const call = getCallAction();
 
   useGSAP(
     () => {
@@ -35,7 +31,7 @@ export function Closing() {
       ref={root}
       id="closing"
       aria-labelledby="closing-title"
-      className="relative isolate flex min-h-[88svh] items-center overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6.5rem)] pt-[clamp(7rem,14vw,12rem)]"
+      className="relative isolate flex min-h-[62svh] items-center overflow-clip bg-ink pb-[clamp(1.5rem,3vw,2.5rem)] pt-[clamp(6rem,12vw,10rem)]"
     >
       <SectionBackdrop src={BACKDROPS.closing} wash={0.55} side="both" saturate={0.55} />
       <div className="shell relative flex flex-col items-center text-center">
@@ -48,11 +44,6 @@ export function Closing() {
             We bring the world <em className="text-burgundy">to them.</em>
           </span>
         </SplitHeading>
-        <Reveal className="mt-12" delay={0.2}>
-          <ArrowLink href={call.href} icon="up-right" magnetic>
-            {call.label}
-          </ArrowLink>
-        </Reveal>
       </div>
     </section>
   );

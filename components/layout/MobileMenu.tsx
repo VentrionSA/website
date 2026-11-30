@@ -16,7 +16,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const SECTION_IDS = MENU_LINKS.flatMap((l) => l.sections);
 
 /**
- * The phone menu: the page's five sections, numbered as on the page, the one in view
+ * The phone menu: the page's six sections, numbered as on the page, the one in view
  * marked in burgundy, each with a line of its own where the screen is tall enough. The
  * Ventrion star rests half off the right edge, as in the footer, and the tagline and the
  * two ways in (a meeting, the client portal) close it.
@@ -112,7 +112,11 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_10%,rgba(24,67,53,0.06),transparent_70%)]"
           />
 
-          <div className="shell relative flex h-full flex-col overflow-y-auto pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[5.75rem]">
+          {/* scrolls on its own when a short screen cannot hold it all (Lenis leaves it alone) */}
+          <div
+            data-lenis-prevent
+            className="shell relative flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[5.75rem]"
+          >
             <nav aria-label="Mobile">
               <ul className="border-t border-line">
                 {MENU_LINKS.map((link, i) => {
@@ -134,7 +138,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                         </span>
                         <span className="min-w-0 flex-1">
                           <span
-                            className={`block font-serif text-[clamp(1.85rem,8.2vw,2.4rem)] leading-[1.08] text-ivory [@media(max-height:620px)]:text-[1.6rem] ${current ? "italic" : ""}`}
+                            className={`block whitespace-nowrap font-serif leading-[1.08] text-ivory ${
+                              // the one long label ("Mission, Vision & Values") a size down, so it holds one line
+                              link.label.length > 18 ? "text-[clamp(1.4rem,6.2vw,2.4rem)]" : "text-[clamp(1.85rem,8.2vw,2.4rem)] [@media(max-height:620px)]:text-[1.6rem]"
+                            } ${current ? "italic" : ""}`}
                           >
                             {link.label}
                           </span>
@@ -155,17 +162,17 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </nav>
 
             <motion.div
-              className="mt-auto pt-7"
+              className="mt-auto shrink-0 pt-7"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, transition: { duration: 0.2 } }}
               transition={{ delay: 0.7, duration: 0.9, ease: EASE_OUT }}
             >
-              <p className="font-serif text-[1.4rem] leading-[1.15] text-ivory [@media(max-height:620px)]:hidden">
+              <p className="font-serif text-[1.4rem] leading-[1.15] text-ivory [@media(max-height:759px)]:hidden">
                 <span className="block">Creating opportunities.</span>
                 <em className="block text-burgundy">In every direction.</em>
               </p>
-              <div className="mt-5 flex flex-col gap-2.5 [@media(max-height:620px)]:mt-0">
+              <div className="mt-5 flex flex-col gap-2.5 [@media(max-height:759px)]:mt-0">
                 <a href={call.href} className="flex items-center gap-4 bg-burgundy px-5 py-3 text-paper shadow-[0_18px_40px_-24px_rgba(150,25,42,0.7)]">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper/40">
                     <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

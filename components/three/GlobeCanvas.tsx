@@ -5,6 +5,8 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { Line, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import type { Line2, LineSegments2 } from "three-stdlib";
+import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
+import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
 import { MARKETS } from "@/lib/content";
 import countryData from "@/lib/geo/countries.json";
 import { arcPoints, latLonToVector3 } from "./geo";
@@ -304,6 +306,7 @@ const Marker = memo(function Marker({
   index,
   focused,
   calm,
+  emblem = false,
   drag,
   onHover,
   onSelect,
@@ -311,6 +314,8 @@ const Marker = memo(function Marker({
   index: number;
   focused: boolean;
   calm: boolean;
+  /** Marked by the Ventrion emblem (HomeBase) instead of a pin: only the hit area is drawn here. */
+  emblem?: boolean;
   drag: MutableRefObject<DragState>;
   onHover: (index: number | null) => void;
   onSelect: (index: number) => void;
@@ -347,15 +352,19 @@ const Marker = memo(function Marker({
 
   return (
     <group ref={group} position={position} quaternion={quaternion}>
-      <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
-        <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
-      </mesh>
-      <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
-        <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
-      </mesh>
-      <mesh ref={pulse} geometry={PULSE_GEOMETRY} renderOrder={3}>
-        <meshBasicMaterial color={focused ? BURGUNDY : GREEN} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
-      </mesh>
+      {emblem ? null : (
+        <>
+          <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
+            <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
+          </mesh>
+          <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
+            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
+          </mesh>
+          <mesh ref={pulse} geometry={PULSE_GEOMETRY} renderOrder={3}>
+            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+          </mesh>
+        </>
+      )}
       {/* Generous invisible hit area */}
       <mesh
         geometry={HIT_GEOMETRY}
@@ -381,6 +390,58 @@ const Marker = memo(function Marker({
     </group>
   );
 });
+
+/* ── Home base: the Ventrion emblem, in white, at the heart of Saudi Arabia ── */
+
+/** Width of the emblem across the globe (radius 1): about two fifths of Saudi Arabia. */
+const EMBLEM_SIZE = 0.15;
+
+/** The Ventrion mark as flat geometry, from the same vector path as the logo, one unit = the globe's radius. */
+function createEmblemGeometry() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_VIEWBOX}"><path d="${MARK_PATH}" fill-rule="evenodd"/></svg>`;
+  const shapes = new SVGLoader().parse(svg).paths.flatMap((path) => SVGLoader.createShapes(path));
+  const geometry = new THREE.ShapeGeometry(shapes, 12);
+  const [, , w, h] = MARK_VIEWBOX.split(" ").map(Number);
+  const s = EMBLEM_SIZE / Math.max(w, h);
+  geometry.scale(s, -s, 1); // SVG runs downwards
+  geometry.center();
+  return geometry;
+}
+
+function HomeBase() {
+  const home = MARKETS.find((m) => m.id === "saudi-arabia")!;
+  // just clear of the surface, and of the route lines that start beneath it
+  const position = useMemo(() => latLonToVector3(home.lat, home.lon, 1.012), [home]);
+  // flat on the surface and upright: its top points due north, as on a map
+  const quaternion = useMemo(() => {
+    const up = position.clone().normalize();
+    const north = new THREE.Vector3(0, 1, 0).addScaledVector(up, -up.y).normalize();
+    const east = new THREE.Vector3().crossVectors(north, up);
+    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(east, north, up));
+  }, [position]);
+  const geometry = useMemo(createEmblemGeometry, []);
+  const group = useRef<THREE.Group>(null);
+  const world = useMemo(() => new THREE.Vector3(), []);
+  const toCamera = useMemo(() => new THREE.Vector3(), []);
+
+  useEffect(() => () => geometry.dispose(), [geometry]);
+
+  // drawn only on the side of the globe facing the viewer
+  useFrame(({ camera }) => {
+    if (!group.current) return;
+    group.current.getWorldPosition(world);
+    toCamera.copy(camera.position).sub(world).normalize();
+    group.current.visible = world.normalize().dot(toCamera) > 0.05;
+  });
+
+  return (
+    <group ref={group} position={position} quaternion={quaternion}>
+      <mesh geometry={geometry} renderOrder={6}>
+        <meshBasicMaterial color="#fdfcf8" toneMapped={false} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  );
+}
 
 /* ── Routes: the network, alive ────────────────────────────────────────── */
 
@@ -717,9 +778,19 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
         <Rig orientIndex={orientIndex} drag={drag}>
           <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
           <Routes focusIndex={focusIndex} calm={calm} />
-          {MARKETS.map((_, i) => (
-            <Marker key={i} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} />
+          {MARKETS.map((market, i) => (
+            <Marker
+              key={market.id}
+              index={i}
+              focused={i === focusIndex}
+              calm={calm}
+              emblem={market.id === "saudi-arabia"}
+              drag={drag}
+              onHover={onHover}
+              onSelect={onSelect}
+            />
           ))}
+          <HomeBase />
         </Rig>
       </Canvas>
     </div>

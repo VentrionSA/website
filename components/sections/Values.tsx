@@ -1,25 +1,30 @@
 "use client";
 
-import { useRef } from "react";
 import type { StaticImageData } from "next/image";
-import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
-import { PRINCIPLES, type PrincipleId } from "@/lib/content";
+import { DUE_DILIGENCE, PRINCIPLES, type PrincipleId } from "@/lib/content";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
-import { WayWeWork } from "./principles/WayWeWork";
-import { TradingHouse } from "./principles/diagrams/TradingHouse";
-import { PhotoPrinciple, PRINCIPLE_TITLE } from "./principles/PhotoPrinciple";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SplitHeading } from "@/components/ui/SplitHeading";
+import { PhotoPrinciple } from "./principles/PhotoPrinciple";
+import columns from "@/assets/images/principles/columns.jpg";
 import wheatField from "@/assets/images/principles/wheat-field.jpg";
 import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
 
 /**
- * Photographs behind two of the principles, graded to the page's ivory: ripe wheat with
- * the nearest ears in focus and the field soft behind them (the few that are chosen), and
- * a ship crossing a calm sea under a dawn sky, a bank of fog beyond (however far it goes).
- * The first principle keeps the trading house, drawn in the colours of the network globe.
+ * The photographs behind the three commitments, graded to the page's ivory: marble columns
+ * at the head of a flight of steps, a doorway open between them (our relationships); ripe
+ * wheat with the nearest ears in focus and the field soft behind them (the few that are
+ * chosen); and a ship crossing a calm sea under a dawn sky (however far it goes).
  */
-const PHOTOS: Partial<Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string }>> = {
+const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string }> = {
+  principals: {
+    image: columns,
+    side: "left",
+    position: "50% 45%",
+    alt: "Marble columns at the top of a broad flight of steps, a doorway open between them in the morning light.",
+  },
   quality: {
     image: wheatField,
     side: "right",
@@ -34,120 +39,80 @@ const PHOTOS: Partial<Record<PrincipleId, { image: StaticImageData; side: "left"
   },
 };
 
-/** "Trust does." oversized; "Trust" in burgundy italic, filled by a sweep of light as it scrolls into view. */
-function TrustStatement() {
-  const ref = useRef<HTMLHeadingElement>(null);
+const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_QUERIES.motion, () => {
-        gsap.fromTo(
-          "[data-trust-sweep]",
-          { backgroundPosition: "100% 0%" },
-          {
-            backgroundPosition: "0% 0%",
-            ease: "none",
-            scrollTrigger: { trigger: ref.current, start: "top 92%", end: "center 62%", scrub: 0.6 },
-          },
-        );
-      });
-    },
-    { scope: ref },
-  );
-
+/** What every party is checked for before a meeting is arranged: set out plainly, four checks. */
+function DueDiligence() {
   return (
-    <h2
-      ref={ref}
-      id="values-title"
-      className="mt-5 font-serif text-[clamp(4.2rem,13vw,13rem)] leading-[0.95] tracking-[-0.02em] text-ivory"
-    >
-      <span
-        data-trust-sweep
-        className="mr-[-0.04em] inline-block pb-[0.14em] pl-[0.04em] pr-[0.06em] italic"
-        style={{
-          backgroundImage: "linear-gradient(90deg, #b52336 0%, #b52336 48%, transparent 52%, transparent 100%)",
-          backgroundSize: "210% 100%",
-          backgroundPosition: "0% 0%",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
-          WebkitTextStroke: "1px rgba(181,35,54,0.5)",
-        }}
-      >
-        Trust
-      </span>{" "}
-      does.
-    </h2>
+    <div className="shell mt-[clamp(3.5rem,7vw,6rem)]">
+      <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-8 lg:pt-14">
+        <Reveal stagger={0.1} className="lg:col-span-5">
+          <p data-reveal className={LABEL}>
+            <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
+            Due diligence
+          </p>
+          <h3 data-reveal className="mt-6 max-w-[14ch] font-serif text-[clamp(2.2rem,3.8vw,3.4rem)] font-medium leading-[1.04] text-ivory">
+            <Emphasis text={DUE_DILIGENCE.title} />
+          </h3>
+          <p data-reveal className="mt-6 max-w-[30rem] text-[16px] leading-[1.8] text-mist">
+            {DUE_DILIGENCE.lead}
+          </p>
+        </Reveal>
+
+        <div className="lg:col-span-6 lg:col-start-7">
+          <Reveal as="ol" stagger={0.1} className="grid border-t border-line sm:grid-cols-2 lg:border-t-0">
+            {DUE_DILIGENCE.checks.map((check, i) => (
+              <li
+                key={check.title}
+                data-reveal
+                className={`border-b border-line py-6 sm:py-7 ${i % 2 === 1 ? "sm:border-l sm:pl-7 lg:pl-8" : "sm:pr-7 lg:pr-8"} ${i < 2 ? "lg:pt-0" : ""}`}
+              >
+                <p className="font-sans text-[12px] font-medium tracking-[0.2em] text-burgundy tabular-nums">0{i + 1}</p>
+                <p className="mt-2 font-serif text-[1.5rem] leading-tight text-ivory sm:text-[1.6rem]">{check.title}</p>
+                <p className="mt-2 text-[15px] leading-[1.65] text-mist">{check.line}</p>
+              </li>
+            ))}
+          </Reveal>
+          <Reveal>
+            <p className="mt-8 flex items-center gap-4 font-serif text-[1.4rem] italic leading-snug text-burgundy sm:text-[1.6rem]">
+              <svg viewBox="-6 -6 12 12" aria-hidden="true" className="h-4 w-4 shrink-0">
+                <path d="M0-6 1.4-1.4 6 0 1.4 1.4 0 6-1.4 1.4-6 0-1.4-1.4Z" fill="currentColor" />
+              </svg>
+              {DUE_DILIGENCE.closing}
+            </p>
+          </Reveal>
+        </div>
+      </div>
+    </div>
   );
 }
 
 /**
- * The values in practice, closing "Mission, Vision & Values" (the values themselves are its
- * third panel, in MissionVision.tsx): "Trust does.", the eagles ("The way we work"), and the
- * commitments.
+ * "Our commitment" (05): the line that sums it up, how every party is checked, and the
+ * three commitments that put the values into practice.
  */
 export function Values() {
   return (
-    <section id="values" aria-labelledby="values-title" className="relative isolate overflow-clip bg-ink pt-[clamp(3.5rem,7vw,6rem)]">
-      <div className="shell relative flex flex-col items-center text-center">
-        <Ornament />
-        <Reveal className="mt-[clamp(3rem,6vw,4.5rem)]">
-          <p className="display-md max-w-[24ch] text-balance text-mist">
-            <em className="text-ivory">Network size alone</em> is not what matters to us.
-          </p>
-        </Reveal>
-        <TrustStatement />
-      </div>
-
-      <WayWeWork />
-
-      {/* What we commit to: the principles */}
-      <div id="commitments" className="relative scroll-mt-24 pb-[clamp(2rem,5vw,4rem)] pt-[clamp(5rem,10vw,9rem)]">
+    <section id="commitment" aria-labelledby="commitment-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
+      <div className="relative pb-[clamp(1rem,3vw,2.5rem)]">
         <div className="shell">
-          <Reveal>
-            <p className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
-              <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
-              Our commitment to you
-            </p>
-          </Reveal>
+          <Ornament />
+          <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">
+            <Eyebrow index="05" align="center">
+              Our commitment
+            </Eyebrow>
+            <SplitHeading id="commitment-title" className="display-md mt-8 max-w-[22ch] text-balance text-ivory">
+              Every counterpart vetted. Every meeting in confidence. <em className="text-burgundy">Every commitment kept.</em>
+            </SplitHeading>
+          </div>
         </div>
-        <ul className="mt-10 lg:mt-14">
-          {PRINCIPLES.map((principle) => {
-            const photo = PHOTOS[principle.id];
-            if (photo) {
-              return <PhotoPrinciple key={principle.id} principle={principle} {...photo} />;
-            }
-            return (
-              <li key={principle.id} className="shell">
-                <div className="grid gap-7 border-y border-line py-[clamp(3rem,6vw,5.5rem)] lg:grid-cols-12 lg:gap-8">
-                  <Reveal className="lg:col-span-5">
-                    <h3 className={PRINCIPLE_TITLE}>
-                      <Emphasis text={principle.title} />
-                    </h3>
-                    <div className="mt-8 w-full max-w-[28rem] lg:mt-12">
-                      <TradingHouse />
-                    </div>
-                  </Reveal>
-                  <Reveal stagger={0.1} className="lg:col-span-6 lg:col-start-7">
-                    <p data-reveal className="max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
-                      <Emphasis text={principle.lead} className="text-ivory" />
-                    </p>
-                    {principle.body.map((paragraph) => (
-                      <p key={paragraph.slice(0, 24)} data-reveal className="mt-5 max-w-[34rem] text-[16px] leading-[1.8] text-mist">
-                        {paragraph}
-                      </p>
-                    ))}
-                    {principle.closing ? (
-                      <p data-reveal className="mt-6 max-w-[28ch] font-serif text-[1.35rem] italic leading-snug text-ivory sm:text-[1.5rem]">
-                        {principle.closing}
-                      </p>
-                    ) : null}
-                  </Reveal>
-                </div>
-              </li>
-            );
-          })}
+
+        <DueDiligence />
+
+        <ul className="mt-[clamp(3.5rem,7vw,6rem)]">
+          {PRINCIPLES.map((principle) => (
+            <PhotoPrinciple key={principle.id} principle={principle} {...PHOTOS[principle.id]} />
+          ))}
         </ul>
       </div>
     </section>

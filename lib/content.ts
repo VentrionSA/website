@@ -6,29 +6,28 @@
 export type NavLink = { href: string; label: string };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: "/#about", label: "About" },
-  { href: "/#network", label: "Network" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#about", label: "About us" },
+  { href: "/#reach", label: "Our reach" },
+  { href: "/#mission", label: "Mission" },
+  { href: "/#ethos", label: "Our ethos" },
+  { href: "/#commitment", label: "Our commitment" },
+  { href: "/#contact", label: "Contact us" },
 ];
 
 /**
  * The phone menu: every section, numbered as on the page, each with a line of its own.
  * `sections` lists the page sections that count as this entry when marking where the
- * reader is (Mission, Vision & Values runs over two).
+ * reader is.
  */
 export type MenuLink = NavLink & { index: string; note: string; sections: string[] };
 
 export const MENU_LINKS: MenuLink[] = [
-  { href: "/#about", label: "About", index: "01", note: "Independent trade facilitation", sections: ["about"] },
-  { href: "/#network", label: "Network", index: "02", note: "Middle East · Central Asia · Asia", sections: ["network"] },
-  {
-    href: "/#mission",
-    label: "Mission, Vision & Values",
-    index: "03",
-    note: "A steady course. A clear horizon.",
-    sections: ["mission", "values"],
-  },
-  { href: "/#contact", label: "Contact", index: "04", note: "Every engagement begins with a meeting.", sections: ["contact"] },
+  { href: "/#about", label: "About us", index: "01", note: "The network for trusted trade.", sections: ["about"] },
+  { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
+  { href: "/#mission", label: "Mission, Vision & Values", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
+  { href: "/#ethos", label: "Our ethos", index: "04", note: "The way we work.", sections: ["ethos"] },
+  { href: "/#commitment", label: "Our commitment", index: "05", note: "Every counterpart vetted. Every commitment kept.", sections: ["commitment"] },
+  { href: "/#contact", label: "Contact us", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
 ];
 
 /** The regions named in the band beneath the hero. */
@@ -51,9 +50,9 @@ export type Market = {
 // outlines (lib/geo/countries.json); run `npm run build:map` after changing the markets.
 export const MARKETS: Market[] = [
   { id: "saudi-arabia", name: "Saudi Arabia", region: "Middle East", lat: 24.2, lon: 45.1 },
-  { id: "united-arab-emirates", name: "United Arab Emirates", region: "Middle East", lat: 24.4, lon: 54.4 },
-  { id: "qatar", name: "Qatar", region: "Middle East", lat: 25.3, lon: 51.2 },
   { id: "bahrain", name: "Bahrain", region: "Middle East", lat: 26.07, lon: 50.55 },
+  { id: "qatar", name: "Qatar", region: "Middle East", lat: 25.3, lon: 51.2 },
+  { id: "united-arab-emirates", name: "United Arab Emirates", region: "Middle East", lat: 24.4, lon: 54.4 },
   { id: "kazakhstan", name: "Kazakhstan", region: "Central Asia & Caspian", lat: 48.0, lon: 67.5 },
   { id: "azerbaijan", name: "Azerbaijan", region: "Central Asia & Caspian", lat: 40.3, lon: 47.7 },
   { id: "china", name: "China", region: "Asia", lat: 34.5, lon: 104.0 },
@@ -63,23 +62,23 @@ export const MARKETS: Market[] = [
 
 export const REGIONS: Region[] = ["Middle East", "Central Asia & Caspian", "Asia"];
 
-/* ── Vision and mission ────────────────────────────────────────────────── */
+/* ── Mission and vision ────────────────────────────────────────────────── */
 
 export type Statement = {
   /** Set large in the serif. *Starred* words are emphasised. */
   statement: string;
-  /** The line beneath it. */
-  support: string;
-};
-
-export const VISION: Statement = {
-  statement: "To be the *first choice* for trusted trade across the Middle East, Central Asia and Asia.",
-  support: "Known for the opportunities we create, the time we save and the trust we keep.",
+  /** An optional line beneath it. */
+  support?: string;
 };
 
 export const MISSION: Statement = {
-  statement: "To create opportunities for our clients by facilitating trade with counterparts *we know and trust.*",
-  support: "Every counterpart vetted. Every conversation candid. Every commitment kept.",
+  statement:
+    "Our mission is to create opportunities that deliver *the best possible outcomes* for our counterparties through efficient execution, transparent communication, and the peace of mind that comes from knowing every detail is handled with care.",
+};
+
+export const VISION: Statement = {
+  statement:
+    "To be the *first choice* in global trade: the company people rely on, known for the opportunities we create, the time we save and the word we keep.",
 };
 
 /* ── Values ────────────────────────────────────────────────────────────── */
@@ -87,10 +86,9 @@ export const MISSION: Statement = {
 export type Value = { name: string; line: string };
 
 export const VALUES: Value[] = [
-  { name: "Trust", line: "The ground every relationship we build stands on." },
-  { name: "Transparency", line: "Clear expectations and honest answers, from the first meeting." },
+  { name: "Transparency", line: "Clear expectations and straight answers, at every stage." },
   { name: "Accountability", line: "Our name stands behind everything we facilitate." },
-  { name: "Discretion", line: "Candid with our clients, and discreet about them." },
+  { name: "Privacy", line: "What our clients share with us stays with us." },
 ];
 
 /* ── The commitments that put the values into practice ─────────────────── */
@@ -110,10 +108,10 @@ export type Principle = {
 export const PRINCIPLES: Principle[] = [
   {
     id: "principals",
-    title: "Principals We *Know*",
+    title: "Our *Relationships*",
     lead: "We build *direct relationships*, not chains of intermediaries.",
     body: [
-      "Ventrion works with the principals themselves, as peers: the decision-makers our clients need to reach, whether they are looking for a buyer or a seller. Many of these relationships have grown through years of cooperation.",
+      "We work with the principals themselves: the people who make the decisions, whether our client is buying or selling. Many of these relationships have grown over years of working together.",
       "This creates something no chain of intermediaries can match:",
     ],
     closing: "accountability between people who expect to work together again.",
@@ -123,18 +121,39 @@ export const PRINCIPLES: Principle[] = [
     title: "*Quality* Over Quantity",
     lead: "We do not measure our network by the *number of names* in it.",
     body: [
-      "A large network has little value if its people are unknown or unreliable. Every counterparty we work with has passed our due diligence and vetting, and shares our standards of communication, transparency and conduct.",
+      "A large network has little value if its people are unknown or unreliable. Every counterparty we work with has passed our due diligence and vetting, and meets our standards of communication and conduct.",
     ],
     closing: "Everything we facilitate carries our name.",
   },
   {
-    // global reach, personal accountability: said in other words
+    // global reach, personal accountability
     id: "distance",
     title: "Distance Changes *Nothing*",
     lead: "However far an engagement reaches, *it stays personal.*",
-    body: [
-      "Our network spans markets thousands of kilometres apart. Our clients are never passed along a chain: they deal with the people at Ventrion who know their engagement, and who answer to them personally.",
-    ],
-    closing: "One meeting opens the whole network.",
+    body: [],
+    closing: "Wherever the deal goes, we honour our commitments.",
   },
 ];
+
+/* ── Due diligence: what every party is checked for before a meeting is arranged ── */
+
+export type Check = { title: string; line: string };
+
+export const DUE_DILIGENCE = {
+  title: "Due diligence comes *first.*",
+  lead: "In international trade, the greatest risk is a counterpart nobody has checked. Every party we work with is examined before any meeting is arranged, and only those who pass are brought to the table.",
+  checks: [
+    { title: "Identity and ownership", line: "Who the company is, who owns it, and who has the authority to sign." },
+    { title: "Standing and track record", line: "Their history in the market, their references, and how they have performed before." },
+    { title: "Capability", line: "Evidence that they can deliver, or pay for, what they say they can." },
+    { title: "Compliance", line: "Screening against international sanctions and the rules that govern the trade." },
+  ] satisfies Check[],
+  closing: "If a party does not pass, we do not proceed.",
+};
+
+/* ── How we treat enquiries ────────────────────────────────────────────── */
+
+export const STANDARDS = {
+  title: "Substance over *speculation.*",
+  body: "We have little regard for wasted time, empty enquiries or promises without foundation. We reserve the right to decline, discontinue or refrain from responding to any enquiry we consider speculative, unserious, commercially unsubstantiated or inconsistent with our professional standards.",
+};

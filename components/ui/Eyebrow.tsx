@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
 /**
- * Small uppercase section label, e.g. "01 — About".
+ * Uppercase section label, e.g. "01 — About us". The number is set in the same face as
+ * the label (as the labels were first designed), both a size up from the small eyebrow.
  *
- * `align="center"` is for centred sections: the label itself sits exactly on the centre
- * line, over the heading. From sm up the index and its rule hang to the label's left (an
- * empty column of the same width balances them on the right); on phones the index sits
- * between two short rules on a line of its own, above the label.
+ * `align="center"` is for centred sections: the number sits between two short rules on a
+ * line of its own, the label beneath it, so the whole label is symmetrical about the
+ * centre line of the heading below at every width.
  */
 export function Eyebrow({
   index,
@@ -22,26 +22,26 @@ export function Eyebrow({
   align?: "start" | "center";
 }) {
   const color = tone === "accent" ? "text-ivory" : "text-mist";
+  const size = "text-[13px] sm:text-[15px]";
 
   if (align === "center") {
     return (
-      <p
-        className={`eyebrow flex flex-col items-center gap-3 text-center sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4 ${color} ${className}`}
-      >
-        <span className="flex items-center gap-3 sm:gap-4 sm:justify-self-end">
-          <span aria-hidden="true" className="h-px w-6 bg-current opacity-60 sm:hidden" />
-          {index ? <span className="tabular-nums">{index}</span> : null}
-          <span aria-hidden="true" className="h-px w-6 bg-current opacity-60 sm:w-10" />
-        </span>
-        {/* the negative margin cancels the trailing letter-spacing, so the words centre optically */}
+      <p className={`eyebrow flex flex-col items-center gap-3 text-center sm:gap-3.5 ${size} ${color} ${className}`}>
+        {index ? (
+          <span className="flex items-center gap-3 sm:gap-4">
+            <span aria-hidden="true" className="h-px w-6 bg-current opacity-60 sm:w-10" />
+            {/* the negative margin cancels the trailing letter-spacing, so the number centres optically */}
+            <span className="-mr-[0.28em] tabular-nums">{index}</span>
+            <span aria-hidden="true" className="h-px w-6 bg-current opacity-60 sm:w-10" />
+          </span>
+        ) : null}
         <span className="-mr-[0.28em]">{children}</span>
-        <span aria-hidden="true" className="hidden sm:block" />
       </p>
     );
   }
 
   return (
-    <p className={`eyebrow flex items-center gap-4 ${color} ${className}`}>
+    <p className={`eyebrow flex items-center gap-4 ${size} ${color} ${className}`}>
       {index ? <span className="tabular-nums">{index}</span> : null}
       <span aria-hidden="true" className="h-px w-10 bg-current opacity-60" />
       <span>{children}</span>
