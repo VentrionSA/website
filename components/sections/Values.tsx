@@ -94,7 +94,7 @@ function DueDiligence() {
 export function Values() {
   return (
     <section id="commitment" aria-labelledby="commitment-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
-      <div className="relative pb-[clamp(1rem,3vw,2.5rem)]">
+      <div className="relative">
         <div className="shell">
           <Ornament />
           <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">

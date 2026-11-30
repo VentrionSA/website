@@ -8,7 +8,7 @@ export type NavLink = { href: string; label: string };
 export const NAV_LINKS: NavLink[] = [
   { href: "/#about", label: "About us" },
   { href: "/#reach", label: "Our reach" },
-  { href: "/#mission", label: "Mission" },
+  { href: "/#mission", label: "Our mission" },
   { href: "/#ethos", label: "Our ethos" },
   { href: "/#commitment", label: "Our commitment" },
   { href: "/#contact", label: "Contact us" },
@@ -24,7 +24,7 @@ export type MenuLink = NavLink & { index: string; note: string; sections: string
 export const MENU_LINKS: MenuLink[] = [
   { href: "/#about", label: "About us", index: "01", note: "The network for trusted trade.", sections: ["about"] },
   { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
-  { href: "/#mission", label: "Mission, Vision & Values", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
+  { href: "/#mission", label: "Our mission", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
   { href: "/#ethos", label: "Our ethos", index: "04", note: "The way we work.", sections: ["ethos"] },
   { href: "/#commitment", label: "Our commitment", index: "05", note: "Every counterpart vetted. Every commitment kept.", sections: ["commitment"] },
   { href: "/#contact", label: "Contact us", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },

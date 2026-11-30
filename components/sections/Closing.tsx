@@ -31,7 +31,7 @@ export function Closing() {
       ref={root}
       id="closing"
       aria-labelledby="closing-title"
-      className="relative isolate flex min-h-[62svh] items-center overflow-clip bg-ink pb-[clamp(1.5rem,3vw,2.5rem)] pt-[clamp(6rem,12vw,10rem)]"
+      className="relative isolate flex items-center overflow-clip bg-ink pb-[clamp(1.5rem,3vw,2.5rem)] pt-[clamp(1.5rem,3vw,2.5rem)]"
     >
       <SectionBackdrop src={BACKDROPS.closing} wash={0.55} side="both" saturate={0.55} />
       <div className="shell relative flex flex-col items-center text-center">

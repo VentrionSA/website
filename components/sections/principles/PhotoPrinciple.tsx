@@ -35,7 +35,7 @@ export function PhotoPrinciple({
   const photoRight = side === "right";
 
   return (
-    <li className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
+    <li className={`relative isolate xl:flex xl:items-center ${principle.id === "distance" ? "xl:min-h-[min(70svh,42vw)]" : "xl:min-h-[min(88svh,52vw)]"}`}>
       {/* The photograph: a block above the copy, then from 1280px the band's background. Its edges
           fade out by a mask on the photograph itself (photo-fade), not by a layer of page colour laid
           over it: Safari can leave a hairline of the moving picture showing past such a layer. */}
@@ -59,7 +59,7 @@ export function PhotoPrinciple({
         <div className="shell">
           <Reveal
             stagger={0.1}
-            className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:w-[40%] xl:max-w-none xl:py-24 ${photoRight ? "" : "sm:ml-auto"}`}
+            className={`sm:max-w-[36rem] xl:w-[40%] xl:max-w-none ${principle.id === "distance" ? "pb-4 xl:py-16" : "pb-16 sm:pb-20 xl:py-24"} ${photoRight ? "" : "sm:ml-auto"}`}
           >
             <h3 data-reveal className={PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />
