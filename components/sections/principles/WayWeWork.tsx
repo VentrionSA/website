@@ -98,10 +98,7 @@ export function WayWeWork() {
           <span aria-hidden="true" className="h-px w-12 shrink-0 bg-burgundy lg:h-14 lg:w-px" />
           <div>
             <p className="font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
-              If it isn&rsquo;t right for both sides, it isn&rsquo;t right.
-            </p>
-            <p className="mt-2 font-text text-[15px] tracking-[0.02em] text-paper/80 sm:text-[17px]">
-              Every opportunity is engineered, not found.
+              Wherever the deal goes, we honour our commitments.
             </p>
           </div>
         </div>

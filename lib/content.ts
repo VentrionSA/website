@@ -130,8 +130,8 @@ export const PRINCIPLES: Principle[] = [
     id: "distance",
     title: "Distance Changes *Nothing*",
     lead: "However far an engagement reaches, *it stays personal.*",
+    // its closing line, "Wherever the deal goes, we honour our commitments.", is the green band in "Our ethos"
     body: [],
-    closing: "Wherever the deal goes, we honour our commitments.",
   },
 ];
 

@@ -231,13 +231,9 @@ export function Introduction() {
         </p>
       </div>
 
-      {/* what Ventrion is known for: a burgundy band, the size of the green one in "Our ethos" */}
+      {/* what Ventrion is known for: a plain burgundy band, the size of the green one in "Our ethos" */}
       <div className="mt-[clamp(4rem,8vw,7rem)] bg-burgundy text-paper">
-        <div className="shell flex flex-col gap-5 py-[clamp(2.25rem,4vw,3.25rem)] lg:flex-row lg:items-center lg:gap-12">
-          <svg viewBox="-6 -6 12 12" aria-hidden="true" className="h-7 w-7 shrink-0 text-paper/90 lg:h-9 lg:w-9">
-            <path d="M0-6 1.4-1.4 6 0 1.4 1.4 0 6-1.4 1.4-6 0-1.4-1.4Z" fill="currentColor" />
-          </svg>
-          <span aria-hidden="true" className="hidden h-14 w-px shrink-0 bg-paper/50 lg:block" />
+        <div className="shell py-[clamp(2.25rem,4vw,3.25rem)]">
           <p className="max-w-[40ch] font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
             Known for the opportunities we create, the time we save and the trust we keep.
           </p>

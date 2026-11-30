@@ -7,6 +7,9 @@ import { useGraphicsTier, useInViewport, useNearViewport, usePrefersReducedMotio
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import Image from "next/image";
+import { BACKDROPS } from "@/lib/backdrops";
+import { Drift } from "@/components/ui/Drift";
 import { MarketTicker } from "./network/MarketTicker";
 
 const loadGlobe = () => import("@/components/three/GlobeCanvas");
@@ -94,20 +97,41 @@ export function Network() {
     <section id="reach" aria-labelledby="network-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6rem)]">
       <MarketTicker />
 
-      <div className="shell relative mt-[clamp(4.5rem,9vw,8rem)]">
-        <Eyebrow index="02">Our reach</Eyebrow>
-        <Reveal className="mt-10">
-          <p className="display-sm max-w-[30ch] text-balance text-mist">
-            <em className="text-ivory">International reach</em> is not created by having thousands of names in a directory.
-          </p>
-        </Reveal>
-        <SplitHeading id="network-title" className="display-xl mt-6 max-w-[16ch] text-balance text-ivory">
-          It is created by knowing <em className="text-burgundy">the right people.</em>
-        </SplitHeading>
+      {/* The opening lines over a Gulf city at sunset: the photograph melts into the page at
+          top and bottom (a mask, as with .photo-fade), and an ivory wash keeps the words clear */}
+      <div className="relative isolate pb-[clamp(4rem,9vw,8rem)] pt-[clamp(4.5rem,9vw,8rem)]">
+        <div aria-hidden="true" className="reach-sky pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          {/* anchored to the bottom of the block, so the towers stand on its lower edge */}
+          <Drift className="absolute inset-x-0 -top-[10%] bottom-0" distance={5} scale={1.03}>
+            <Image
+              src={BACKDROPS.reach}
+              alt=""
+              fill
+              sizes="100vw"
+              quality={82}
+              placeholder="blur"
+              className="object-cover object-[46%_100%] md:object-[50%_100%]"
+              style={{ filter: "saturate(0.92)" }}
+            />
+          </Drift>
+          {/* the wash: even on phones; from 768px strongest behind the words, light over the city */}
+          <div className="absolute inset-0 bg-ink/[0.7] md:bg-transparent md:bg-[radial-gradient(62%_78%_at_18%_44%,var(--color-ink)_0%,color-mix(in_srgb,var(--color-ink)_86%,transparent)_48%,color-mix(in_srgb,var(--color-ink)_22%,transparent)_100%)]" />
+        </div>
+        <div className="shell relative">
+          <Eyebrow index="02">Our reach</Eyebrow>
+          <Reveal className="mt-10">
+            <p className="display-sm max-w-[30ch] text-balance text-mist">
+              <em className="text-ivory">International reach</em> is not created by having thousands of names in a directory.
+            </p>
+          </Reveal>
+          <SplitHeading id="network-title" className="display-xl mt-6 max-w-[16ch] text-balance text-ivory">
+            It is created by knowing <em className="text-burgundy">the right people.</em>
+          </SplitHeading>
+        </div>
       </div>
 
       {/* The globe, as large as the screen allows: edge to edge on phones */}
-      <div className="relative mt-10 sm:mt-14 lg:mt-16">
+      <div className="relative">
         <div ref={globeBox} className={`relative mx-auto aspect-square ${STAGE}`}>
           <CornerFrame />
           {/* soft shadow grounding the porcelain globe */}
