@@ -20,7 +20,6 @@ export function SectionBackdrop({
   sizes = "100vw",
   objectClassName,
   priority = false,
-  fadeTop = false,
 }: {
   src: StaticImageData;
   position?: string;
@@ -37,8 +36,6 @@ export function SectionBackdrop({
   /** Responsive object-position classes; when set, they replace `position`. */
   objectClassName?: string;
   priority?: boolean;
-  /** Fade this background in from transparent at the top, for seamless section transitions. */
-  fadeTop?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -71,12 +68,7 @@ export function SectionBackdrop({
         : "bg-gradient-to-l from-ink via-ink/75 to-ink/10";
 
   return (
-    <div
-      ref={root}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-30 overflow-clip"
-      style={fadeTop ? { WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 22rem)", maskImage: "linear-gradient(to bottom, transparent 0%, #000 22rem)" } : undefined}
-    >
+    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 overflow-clip">
       {/* Viewport-sized sticky layer: the photo is never stretched over tall sections */}
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <div data-backdrop-media className="absolute inset-0 will-change-transform">

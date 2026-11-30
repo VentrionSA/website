@@ -46,8 +46,8 @@ function flowLines(l: Layout) {
     return {
       d: `M${x0.toFixed(1)},${y.toFixed(1)} C${l.c1},${y.toFixed(1)} ${l.c2},${(cy + (y - cy) * pull).toFixed(1)} ${cx},${cy}`,
       opacity: 0.16 + rand() * 0.3,
-      // one in five is burgundy, and light runs along it toward the centre
-      red: i % 5 === 2,
+      // a light runs along some of them, toward the centre
+      pulse: i % 3 === 1,
       delay: -(rand() * 4).toFixed(2),
       speed: (3.2 + rand() * 2.4).toFixed(2),
     };
@@ -122,20 +122,20 @@ function Selection() {
                 d={line.d}
                 pathLength={1}
                 strokeDasharray="1"
-                stroke={line.red ? "#b52336" : "#184335"}
-                strokeOpacity={line.red ? 0.55 : line.opacity}
+                stroke="#184335"
+                strokeOpacity={line.opacity}
                 strokeWidth={l.stroke}
               />
             ))}
             {lines.map((line, i) =>
-              line.red ? (
+              line.pulse ? (
                 <path
                   key={`p${i}`}
                   d={line.d}
                   pathLength={1}
                   className="flow-pulse"
-                  stroke="#b52336"
-                  strokeOpacity={0.9}
+                  stroke="#184335"
+                  strokeOpacity={0.75}
                   strokeWidth={l.stroke * 1.4}
                   style={{ animationDuration: `${line.speed}s`, animationDelay: `${line.delay}s` }}
                 />
@@ -194,7 +194,7 @@ function Selection() {
         </p>
         <p data-flow-label className="text-center">
           <span className="block font-serif text-[1.05rem] italic leading-tight text-ivory sm:text-[1.45rem]">Ventrion</span>
-          <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Insight &amp; judgement</span>
+          <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Qualifies, then facilitates</span>
         </p>
         <p data-flow-label className="text-right">
           <span className="block font-serif text-[1.05rem] italic leading-tight text-burgundy sm:text-[1.45rem]">The right counterpart</span>
@@ -205,47 +205,79 @@ function Selection() {
   );
 }
 
+/* ── How an engagement works ───────────────────────────────────────────── */
+
+const STEPS = [
+  {
+    title: "Tell us what you need.",
+    body: "One candid conversation is enough to begin: the product, the volume, the timing, and what matters most to you.",
+  },
+  {
+    title: "We find the right counterpart.",
+    body: "We go to the people in our network who can genuinely deliver, and complete our due diligence and vetting before any of your time is spent.",
+  },
+  {
+    title: "We bring both sides together.",
+    body: "Personally and discreetly, with our name behind it. Then we stay close as the conversation moves forward.",
+  },
+];
+
+function Steps() {
+  return (
+    <div className="mx-auto mt-[clamp(4.5rem,9vw,8rem)] w-full max-w-6xl text-left">
+      <Reveal>
+        <p className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
+          <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
+          How we facilitate
+        </p>
+      </Reveal>
+      <Reveal as="ol" stagger={0.14} className="mt-8 grid border-t border-line md:mt-10 md:grid-cols-3">
+        {STEPS.map((step, i) => (
+          <li
+            key={step.title}
+            data-reveal
+            className={`relative border-b border-line py-8 last:border-b-0 md:border-b-0 md:py-10 ${i > 0 ? "md:border-l md:pl-8 lg:pl-10" : ""} ${i < 2 ? "md:pr-8 lg:pr-10" : ""}`}
+          >
+            {/* a mark on the rule above each step: the last one in burgundy */}
+            <span
+              aria-hidden="true"
+              className={`absolute -top-[4.5px] left-0 h-2 w-2 rounded-full ${i === 2 ? "bg-burgundy" : "bg-mark"} ${i > 0 ? "md:left-8 lg:left-10" : ""}`}
+            />
+            <h3 className="font-serif text-[1.6rem] leading-[1.15] text-ivory sm:text-[1.85rem]">{step.title}</h3>
+            <p className="mt-4 max-w-[30rem] text-[16px] leading-[1.75] text-mist">{step.body}</p>
+          </li>
+        ))}
+      </Reveal>
+    </div>
+  );
+}
 
 export function Introduction() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pt-[clamp(1.75rem,3vw,2.75rem)]">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pb-[clamp(4rem,8vw,7rem)] pt-[clamp(7rem,14vw,12rem)]">
       <div className="shell flex flex-col items-center text-center">
         <Eyebrow index="01" align="center">
-          About us
+          Independent Trade Facilitation
         </Eyebrow>
-        <SplitHeading id="about-title" className="display-lg mt-8 max-w-[14ch] text-ivory">
-          The network for <em className="text-burgundy">trusted trade.</em>
+        <SplitHeading id="about-title" className="display-lg mt-8 max-w-[13ch] text-ivory">
+          A private network for <em className="text-burgundy">trusted trade.</em>
         </SplitHeading>
         <Reveal stagger={0.12} className="mt-8 flex max-w-[44rem] flex-col items-center">
           <p data-reveal className="display-sm text-balance text-ivory">
             Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
           </p>
+          <p data-reveal className="mt-6 max-w-[34rem] text-[17px] leading-[1.8] text-mist">
+            We facilitate trade for a private circle of clients and counterparts: candid with them, and discreet about
+            them.
+          </p>
         </Reveal>
 
         <Selection />
         <p className="sr-only">
-          Many names in a crowded market; Ventrion brings insight, relationships and judgement; the right counterpart, ready to do business.
+          Many names in a crowded market; Ventrion qualifies, then facilitates; the right counterpart, ready to do business.
         </p>
 
-        <Reveal className="mt-10 max-w-[43rem] text-center sm:mt-12">
-          <p className="text-balance text-[16px] leading-[1.8] text-mist sm:text-[17px]">
-            We look beyond the immediate transaction by thinking with our clients, exploring possibilities and bringing together the insight, relationships and judgement that help sound opportunities move forward.
-          </p>
-        </Reveal>
-      </div>
-
-      {/* who is welcome: a burgundy band, the size of the green one in "The way we work" */}
-      <div className="mt-[clamp(2rem,4vw,3.5rem)] bg-burgundy text-paper">
-        <div className="shell flex flex-col py-[clamp(2.25rem,4vw,3.25rem)]">
-          <div>
-            <p className="font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
-              Known for the opportunities we create, the time we save and the trust we keep.
-            </p>
-            <p className="mt-2 font-text text-[15px] tracking-[0.02em] text-paper/85 sm:text-[17px]">
-              All we ask is that they pass our due diligence. It protects them as much as everyone they meet through us.
-            </p>
-          </div>
-        </div>
+        <Steps />
       </div>
     </section>
   );

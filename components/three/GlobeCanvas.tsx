@@ -2,9 +2,8 @@
 
 import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Html, Line, PerformanceMonitor } from "@react-three/drei";
+import { Line, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
-import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
 import type { Line2, LineSegments2 } from "three-stdlib";
 import { MARKETS } from "@/lib/content";
 import countryData from "@/lib/geo/countries.json";
@@ -86,7 +85,7 @@ function useMapTextures(tier: Tier) {
   const gl = useThree((s) => s.gl);
   const textures = useMemo(() => {
     const data = countryData as CountryData;
-    const W = tier === "high" ? 4096 : 3072;
+    const W = tier === "high" ? 4096 : 2048;
     const H = W / 2;
     const scale = W / data.w;
     const paths = data.countries.map((c) => ({
@@ -240,16 +239,16 @@ function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier;
     const v = new THREE.Vector3();
     const w = new THREE.Vector3();
     for (let lat = -60; lat <= 60; lat += 30) {
-      for (let lon = -180; lon < 180; lon += 1) {
+      for (let lon = -180; lon < 180; lon += 2) {
         latLonToVector3(lat, lon, 1.001, v);
-        latLonToVector3(lat, lon + 1, 1.001, w);
+        latLonToVector3(lat, lon + 2, 1.001, w);
         verts.push(v.x, v.y, v.z, w.x, w.y, w.z);
       }
     }
     for (let lon = -180; lon < 180; lon += 30) {
-      for (let lat = -88; lat < 88; lat += 1) {
+      for (let lat = -88; lat < 88; lat += 2) {
         latLonToVector3(lat, lon, 1.001, v);
-        latLonToVector3(lat + 1, lon, 1.001, w);
+        latLonToVector3(lat + 2, lon, 1.001, w);
         verts.push(v.x, v.y, v.z, w.x, w.y, w.z);
       }
     }
@@ -308,11 +307,9 @@ const Marker = memo(function Marker({
   drag,
   onHover,
   onSelect,
-  showPin,
 }: {
   index: number;
   focused: boolean;
-  showPin: boolean;
   calm: boolean;
   drag: MutableRefObject<DragState>;
   onHover: (index: number | null) => void;
@@ -350,11 +347,9 @@ const Marker = memo(function Marker({
 
   return (
     <group ref={group} position={position} quaternion={quaternion}>
-      {showPin ? (
-        <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
-          <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
-        </mesh>
-      ) : null}
+      <mesh ref={pin} geometry={PIN_GEOMETRY} renderOrder={3}>
+        <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
+      </mesh>
       <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
         <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
       </mesh>
@@ -387,85 +382,11 @@ const Marker = memo(function Marker({
   );
 });
 
-/* ── Saudi Arabia: original Ventrion emblem and market marker ──────────── */
-
-function createVentrionMarkTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 512;
-  const context = canvas.getContext("2d");
-  if (!context) return null;
-
-  const path = new Path2D(MARK_PATH);
-  const [, , viewWidth, viewHeight] = MARK_VIEWBOX.split(" ").map(Number);
-  context.clearRect(0, 0, canvas.width, canvas.height);
-  context.save();
-  context.scale(canvas.width / viewWidth, canvas.height / viewHeight);
-  context.fillStyle = "#f4f0e6";
-  context.fill(path, "evenodd");
-  context.restore();
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.generateMipmaps = true;
-  texture.minFilter = THREE.LinearMipmapLinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  return texture;
-}
-
-function HomeBase() {
-  const home = MARKETS.find((market) => market.id === "saudi-arabia")!;
-  // The emblem replaces the white market dot: its centre is the exact Saudi market coordinate.
-  const logoPosition = useMemo(() => latLonToVector3(home.lat, home.lon, 1.03), [home]);
-  const normal = useMemo(() => logoPosition.clone().normalize(), [logoPosition]);
-  const quaternion = useMemo(
-    () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal),
-    [normal],
-  );
-  const group = useRef<THREE.Group>(null);
-  const worldPosition = useMemo(() => new THREE.Vector3(), []);
-  const texture = useMemo(createVentrionMarkTexture, []);
-  const geometry = useMemo(() => new THREE.PlaneGeometry(0.13, 0.13), []);
-  const material = useMemo(
-    () => new THREE.MeshBasicMaterial({
-      map: texture,
-      transparent: true,
-      alphaTest: 0.08,
-      depthTest: false,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      toneMapped: false,
-    }),
-    [texture],
-  );
-
-  useFrame(({ camera }) => {
-    if (!group.current) return;
-    group.current.getWorldPosition(worldPosition);
-    const facing = worldPosition.clone().normalize().dot(camera.position.clone().sub(worldPosition).normalize());
-    group.current.visible = facing > 0.08;
-  });
-
-  useEffect(() => () => {
-    texture?.dispose();
-    geometry.dispose();
-    material.dispose();
-  }, [texture, geometry, material]);
-
-  if (!texture) return null;
-
-  return (
-    <group ref={group} position={logoPosition} quaternion={quaternion}>
-      <mesh geometry={geometry} material={material} position={[0, 0, 0.012]} renderOrder={30} />
-    </group>
-  );
-}
-
 /* ── Routes: the network, alive ────────────────────────────────────────── */
 
 const DOT_GEOMETRY = new THREE.SphereGeometry(1, 12, 10);
 /** Seconds: each route draws out, then a light travels it, rests, and goes again. */
-const ROUTE = { draw: 1.1, stagger: 0.18, travel: 3.4, rest: 0.8 };
+const ROUTE = { draw: 1.1, stagger: 0.08, travel: 2.6, rest: 1.2 };
 
 /**
  * One route from the market in focus: a fine line that draws itself out along the great
@@ -474,7 +395,6 @@ const ROUTE = { draw: 1.1, stagger: 0.18, travel: 3.4, rest: 0.8 };
 function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number; calm: boolean }) {
   const line = useRef<Line2 | LineSegments2>(null);
   const light = useRef<THREE.Mesh>(null);
-  const halo = useRef<THREE.Mesh>(null);
   const born = useRef<number | null>(null);
   const segments = points.length - 1;
 
@@ -488,27 +408,19 @@ function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number
       geometry.instanceCount = Math.round((1 - Math.pow(1 - drawn, 3)) * segments);
     }
     const dot = light.current;
-    const glow = halo.current;
-    if (!dot || !glow) return;
+    if (!dot) return;
     const t = calm || age < ROUTE.draw ? -1 : ((age - ROUTE.draw) % (ROUTE.travel + ROUTE.rest)) / ROUTE.travel;
     dot.visible = t >= 0 && t <= 1;
-    glow.visible = dot.visible;
     if (!dot.visible) return;
     const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     const f = eased * segments;
     const i = Math.min(Math.floor(f), segments - 1);
     dot.position.lerpVectors(points[i], points[i + 1], f - i);
-    glow.position.copy(dot.position);
-    const breath = 0.82 + 0.18 * Math.sin(now * 4.2 + order);
-    glow.scale.setScalar(0.02 * breath);
   });
 
   return (
     <>
       <Line ref={line} points={points} color={GREEN} lineWidth={1.25} transparent opacity={0.5} depthWrite={false} />
-      <mesh ref={halo} geometry={DOT_GEOMETRY} scale={0.02} visible={false} renderOrder={3}>
-        <meshBasicMaterial color={BURGUNDY} transparent opacity={0.18} depthWrite={false} toneMapped={false} />
-      </mesh>
       <mesh ref={light} geometry={DOT_GEOMETRY} scale={0.0085} visible={false} renderOrder={4}>
         <meshBasicMaterial color={BURGUNDY} toneMapped={false} />
       </mesh>
@@ -516,16 +428,15 @@ function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number
   );
 }
 
-/** Ventrion network routes always flow outward from Saudi Arabia. */
-function Routes({ calm }: { calm: boolean }) {
+/** Routes from the market in focus to the rest of the network, drawn afresh whenever the focus moves. */
+function Routes({ focusIndex, calm }: { focusIndex: number; calm: boolean }) {
   const routes = useMemo(() => {
-    const fromIndex = MARKETS.findIndex((market) => market.id === "saudi-arabia");
-    const from = MARKETS[fromIndex];
-    return MARKETS.flatMap((to, i) => (i === fromIndex ? [] : [{ i, points: arcPoints(from, to, { radius: 1.004, segments: 180 }) }]));
-  }, []);
+    const from = MARKETS[focusIndex];
+    return MARKETS.flatMap((to, i) => (i === focusIndex ? [] : [{ i, points: arcPoints(from, to, { radius: 1.004, segments: 72 }) }]));
+  }, [focusIndex]);
 
   return (
-    <group>
+    <group key={focusIndex}>
       {routes.map((route, n) => (
         <Route key={route.i} points={route.points} order={n} calm={calm} />
       ))}
@@ -696,12 +607,12 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
 
   // Resolution: as sharp as the screen allows, stepped down automatically if the device
   // cannot hold its full frame rate, so rotation never drops frames.
-  const cap = tier === "high" ? 2 : 1.75;
+  const cap = tier === "high" ? 1.75 : 1.4;
   const [dpr, setDpr] = useState(() => Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, cap));
-  // Keep multisample antialiasing enabled at every device-pixel ratio; the globe has many fine curved edges.
+  // On high-density screens the pixels already smooth the edges; skip multisampling there.
   const gl = useMemo(
     () => ({
-      antialias: true,
+      antialias: typeof window === "undefined" || (window.devicePixelRatio || 1) < 1.5,
       alpha: true,
       powerPreference: "high-performance" as const,
     }),
@@ -805,10 +716,9 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
         />
         <Rig orientIndex={orientIndex} drag={drag}>
           <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
-          <Routes calm={calm} />
-          <HomeBase />
-          {MARKETS.map((market, i) => (
-            <Marker key={market.id} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} showPin={market.id !== "saudi-arabia"} />
+          <Routes focusIndex={focusIndex} calm={calm} />
+          {MARKETS.map((_, i) => (
+            <Marker key={i} index={i} focused={i === focusIndex} calm={calm} drag={drag} onHover={onHover} onSelect={onSelect} />
           ))}
         </Rig>
       </Canvas>

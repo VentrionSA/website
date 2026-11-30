@@ -11,7 +11,7 @@ import { useInViewport, usePrefersReducedMotion } from "@/lib/device";
  * shown on Western Indonesia Time).
  */
 const ZONES = [
-  { label: "Saudi Arabia · Bahrain · Qatar", offset: 180 },
+  { label: "Saudi Arabia · Qatar · Bahrain", offset: 180 },
   { label: "United Arab Emirates · Azerbaijan", offset: 240 },
   { label: "Kazakhstan", offset: 300 },
   { label: "India", offset: 330 },

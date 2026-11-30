@@ -2,9 +2,8 @@ import { Hero } from "@/components/sections/Hero";
 import { Introduction } from "@/components/sections/Introduction";
 import { MissionVision } from "@/components/sections/MissionVision";
 import { Network } from "@/components/sections/Network";
-import { Counterpart } from "@/components/sections/Counterpart";
 import { Values } from "@/components/sections/Values";
-import { WayWeWork } from "@/components/sections/principles/WayWeWork";
+import { Closing } from "@/components/sections/Closing";
 import { Contact } from "@/components/sections/Contact";
 import { Preloader } from "@/components/layout/Preloader";
 
@@ -18,10 +17,9 @@ export default function HomePage() {
       <Hero />
       <Introduction />
       <Network />
-      <Counterpart />
       <MissionVision />
-      <WayWeWork />
       <Values />
+      <Closing />
       <Contact />
     </main>
   );

@@ -20,7 +20,7 @@ export const siteConfig = {
   legalName: process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME || "Ventrion Company",
   tagline: "Creating opportunities. In every direction.",
   description:
-    "Ventrion is an independent partner for commercial opportunities, bringing insight, relationships and judgement to markets across the Middle East, Central Asia and Asia.",
+    "Ventrion is an independent trade facilitation company, bringing trusted counterparts together through an established network across the Middle East, Central Asia and Asia.",
 
   /** Business contact details — placeholders until confirmed. */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@ventrion.sa",

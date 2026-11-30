@@ -10,7 +10,6 @@ import { scrollToId, startScroll, stopScroll } from "@/lib/scroll";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { useClientPortal } from "@/components/portal/ClientPortal";
 import { LogoMark } from "@/components/brand/Logo";
-import { Emphasis } from "@/components/ui/Emphasis";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -113,11 +112,8 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_10%,rgba(24,67,53,0.06),transparent_70%)]"
           />
 
-          <div
-            data-lenis-prevent
-            className="shell relative flex h-full min-h-0 flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[5.75rem] [-webkit-overflow-scrolling:touch]"
-          >
-            <nav aria-label="Mobile" className="shrink-0">
+          <div className="shell relative flex h-full flex-col overflow-y-auto pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[5.75rem]">
+            <nav aria-label="Mobile">
               <ul className="border-t border-line">
                 {MENU_LINKS.map((link, i) => {
                   const current = active !== null && link.sections.includes(active);
@@ -143,7 +139,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                             {link.label}
                           </span>
                           <span className="mt-1 hidden truncate font-text text-[12.5px] tracking-[0.01em] text-mist [@media(min-height:820px)]:block">
-                            <Emphasis text={link.note} className="text-burgundy" />
+                            {link.note}
                           </span>
                         </span>
                         <ArrowRight
@@ -159,7 +155,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </nav>
 
             <motion.div
-              className="mt-auto shrink-0 pt-7"
+              className="mt-auto pt-7"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, transition: { duration: 0.2 } }}

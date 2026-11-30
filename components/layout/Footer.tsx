@@ -40,7 +40,7 @@ export function Footer() {
               <span className="block">Creating opportunities.</span>
               <em className="block text-burgundy">In every direction.</em>
             </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist">An independent partner for commercial opportunities across markets.</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist">An independent trade facilitation company.</p>
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-8">
@@ -57,7 +57,7 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <p className="eyebrow mb-6 text-ivory">Contact us</p>
+            <p className="eyebrow mb-6 text-ivory">Contact</p>
             <ul className="space-y-4 text-sm">
               {tel && phone ? (
                 <li className="flex flex-col gap-1">
