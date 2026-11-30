@@ -117,14 +117,14 @@ export function Network() {
           {/* the wash: even on phones; from 768px strongest behind the words, light over the city */}
           <div className="absolute inset-0 bg-ink/[0.7] md:bg-transparent md:bg-[radial-gradient(62%_78%_at_18%_44%,var(--color-ink)_0%,color-mix(in_srgb,var(--color-ink)_86%,transparent)_48%,color-mix(in_srgb,var(--color-ink)_22%,transparent)_100%)]" />
         </div>
-        <div className="shell relative">
+        <div className="shell relative max-sm:text-center">
           <Eyebrow index="02">Our reach</Eyebrow>
           <Reveal className="mt-10">
-            <p className="display-sm max-w-[30ch] text-balance text-mist">
+            <p className="display-sm max-w-[30ch] text-balance text-mist max-sm:mx-auto">
               <em className="text-ivory">International reach</em> is not created by having thousands of names in a directory.
             </p>
           </Reveal>
-          <SplitHeading id="network-title" className="display-xl mt-6 max-w-[16ch] text-balance text-ivory">
+          <SplitHeading id="network-title" className="display-xl mt-6 max-w-[16ch] text-balance text-ivory max-sm:mx-auto">
             It is created by knowing <em className="text-burgundy">the right people.</em>
           </SplitHeading>
         </div>

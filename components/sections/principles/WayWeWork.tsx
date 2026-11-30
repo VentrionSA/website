@@ -45,7 +45,7 @@ export function WayWeWork() {
       <div className="relative mt-[clamp(1rem,2.5vw,2.5rem)] xl:flex xl:min-h-[min(42vw,calc(100svh-11rem))] xl:items-center">
         <div className="shell w-full pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2rem,4vw,4rem)] xl:py-[clamp(2.5rem,3.5vw,3.5rem)]">
           <div className="xl:max-w-[28rem]">
-            <Reveal>
+            <Reveal className="max-sm:text-center">
               <Eyebrow index="04">Our ethos</Eyebrow>
               <h3
                 id="way-title"

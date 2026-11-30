@@ -26,7 +26,7 @@ export function Eyebrow({
 
   if (align === "center") {
     return (
-      <p className={`eyebrow flex flex-col items-center gap-3 text-center sm:gap-3.5 ${size} ${color} ${className}`}>
+      <p data-section-label={index ? "" : undefined} className={`eyebrow flex flex-col items-center gap-3 text-center sm:gap-3.5 ${size} ${color} ${className}`}>
         {index ? (
           <span className="flex items-center gap-3 sm:gap-4">
             <span aria-hidden="true" className="h-px w-6 bg-current opacity-60 sm:w-10" />
@@ -40,11 +40,22 @@ export function Eyebrow({
     );
   }
 
+  // phones: stacked and centred, exactly as the centred labels; from 640px, in one line at the left
   return (
-    <p className={`eyebrow flex items-center gap-4 ${size} ${color} ${className}`}>
-      {index ? <span className="tabular-nums">{index}</span> : null}
-      <span aria-hidden="true" className="h-px w-10 bg-current opacity-60" />
-      <span>{children}</span>
+    <p
+      data-section-label={index ? "" : undefined}
+      className={`eyebrow flex flex-col items-center gap-3 text-center sm:flex-row sm:gap-4 sm:text-left ${size} ${color} ${className}`}
+    >
+      {index ? (
+        <span className="flex items-center gap-3 sm:gap-4">
+          <span aria-hidden="true" className="h-px w-6 bg-current opacity-60 sm:hidden" />
+          <span className="-mr-[0.28em] tabular-nums sm:mr-0">{index}</span>
+          <span aria-hidden="true" className="h-px w-6 bg-current opacity-60 sm:w-10" />
+        </span>
+      ) : (
+        <span aria-hidden="true" className="h-px w-10 bg-current opacity-60" />
+      )}
+      <span className="-mr-[0.28em] sm:mr-0">{children}</span>
     </p>
   );
 }

@@ -26,6 +26,14 @@ export function startScroll() {
   lenisInstance?.start();
 }
 
+/** An element's distance from the top of the page, ignoring transforms (a label still
+ *  sliding in with its reveal animation measures where it will come to rest). */
+function pageTop(el: HTMLElement) {
+  let top = 0;
+  for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+  return top;
+}
+
 /** Smoothly scrolls to an element id (with or without "#"), then moves focus there. */
 export function scrollToId(id: string, { updateHash = true } = {}) {
   const cleanId = id.replace(/^.*#/, "");
@@ -39,16 +47,24 @@ export function scrollToId(id: string, { updateHash = true } = {}) {
     }
   };
 
+  // Land on the section's number label (01, 02…) with its rules, just clear of the fixed
+  // header, rather than on the section's top edge.
+  const label = target instanceof HTMLElement ? target.querySelector<HTMLElement>("[data-section-label]") : null;
+  const header = document.querySelector("header")?.getBoundingClientRect().height ?? 68;
+  const top =
+    cleanId === "top"
+      ? 0
+      : pageTop(label ?? target) - (label ? Math.min(header, 72) + 28 : 0);
+
   if (lenisInstance) {
-    lenisInstance.scrollTo(cleanId === "top" ? 0 : (target as HTMLElement), {
+    lenisInstance.scrollTo(top, {
       duration: 1.6,
       easing: (t) => 1 - Math.pow(1 - t, 4),
       onComplete: focusTarget,
     });
   } else {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (cleanId === "top") window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     window.setTimeout(focusTarget, reduce ? 0 : 700);
   }
 
