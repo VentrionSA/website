@@ -5,7 +5,7 @@ import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { LogoMark } from "@/components/brand/Logo";
+import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
 import { EdgeBand } from "./about/EdgeBand";
 
 /* ── The selection: many names in, the right counterpart out ─────────── */
@@ -98,7 +98,7 @@ function Selection() {
           { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", stagger: { each: 0.03, from: "edges" } },
         )
           .fromTo("[data-flow-rings]", { scale: 0.7, autoAlpha: 0, transformOrigin: "50% 50%" }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: "expo.out" }, 0.7)
-          .fromTo("[data-flow-star]", { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: "expo.out" }, 0.8)
+          .fromTo("[data-flow-star]", { scale: 0.55, autoAlpha: 0, transformOrigin: "50% 50%" }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: "expo.out" }, 0.8)
           .fromTo("[data-flow-out]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 1.45)
           .fromTo("[data-flow-node]", { scale: 0, autoAlpha: 0, transformOrigin: "50% 50%" }, { scale: 1, autoAlpha: 1, duration: 0.7, ease: "back.out(2.2)" }, 2.1)
           .fromTo("[data-flow-label]", { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out", stagger: 0.14 }, 1.5);
@@ -160,6 +160,21 @@ function Selection() {
             />
           </g>
 
+          {/* the Ventrion star, exactly as the logo: upright, its tips just inside the inner ring,
+              its centre on the ring's centre */}
+          <g data-flow-star>
+            <svg
+              x={cx - (l.rings[0] * 0.86 * 759) / 767}
+              y={cy - l.rings[0] * 0.86}
+              width={(l.rings[0] * 1.72 * 759) / 767}
+              height={l.rings[0] * 1.72}
+              viewBox={MARK_VIEWBOX}
+              overflow="visible"
+            >
+              <path d={MARK_PATH} fill="#184335" fillRule="evenodd" />
+            </svg>
+          </g>
+
           {/* one line out: direct, to the right counterpart */}
           <path
             data-flow-out
@@ -177,14 +192,6 @@ function Selection() {
           </g>
         </svg>
 
-        {/* the Ventrion star, exactly as the logo: upright, centred on the meeting point */}
-        <span
-          data-flow-star
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-mark"
-          style={{ width: `${((l.rings[0] * 1.25) / l.w) * 100}%` }}
-        >
-          <LogoMark className="h-auto w-full" />
-        </span>
       </div>
 
       {/* what the drawing says */}
@@ -198,8 +205,7 @@ function Selection() {
           <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Qualifies, then facilitates</span>
         </p>
         <p data-flow-label className="text-right">
-          <span className="block font-serif text-[1.05rem] italic leading-tight text-burgundy sm:text-[1.45rem]">The right counterpart</span>
-          <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Ready to trade</span>
+          <span className="block font-serif text-[1.05rem] italic leading-tight text-burgundy sm:text-[1.45rem]">The trade-ready counterpart</span>
         </p>
       </div>
     </div>
@@ -224,7 +230,7 @@ export function Introduction() {
 
         <Selection />
         <p className="sr-only">
-          Many names in a crowded market; Ventrion qualifies, then facilitates; the right counterpart, ready to trade.
+          Many names in a crowded market; Ventrion qualifies, then facilitates; the trade-ready counterpart.
         </p>
       </div>
 
