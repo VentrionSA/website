@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
 import type { Principle } from "@/lib/content";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
@@ -23,8 +24,11 @@ export function PhotoPrinciple({
   side,
   position,
   alt,
+  children,
 }: {
-  principle: Principle;
+  principle: Pick<Principle, "title" | "lead" | "body" | "closing">;
+  /** Anything that follows the principle's own words (the due diligence adds its standards). */
+  children?: ReactNode;
   image: StaticImageData;
   /** Where the photograph opens out; the copy takes the other side. */
   side: "left" | "right";
@@ -35,7 +39,7 @@ export function PhotoPrinciple({
   const photoRight = side === "right";
 
   return (
-    <li className={`relative isolate xl:flex xl:items-center ${principle.id === "distance" ? "xl:min-h-[min(70svh,42vw)]" : "xl:min-h-[min(88svh,52vw)]"}`}>
+    <li className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
       {/* The photograph: a block above the copy, then from 1280px the band's background. Its edges
           fade out by a mask on the photograph itself (photo-fade), not by a layer of page colour laid
           over it: Safari can leave a hairline of the moving picture showing past such a layer. */}
@@ -59,16 +63,22 @@ export function PhotoPrinciple({
         <div className="shell">
           <Reveal
             stagger={0.1}
-            className={`sm:max-w-[36rem] xl:w-[40%] xl:max-w-none ${principle.id === "distance" ? "pb-4 xl:py-16" : "pb-16 sm:pb-20 xl:py-24"} ${photoRight ? "" : "sm:ml-auto"}`}
+            className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:w-[40%] xl:max-w-none xl:py-24 ${photoRight ? "" : "sm:ml-auto"}`}
           >
             <h3 data-reveal className={PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />
             </h3>
-            <p data-reveal className="mt-7 max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
-              <Emphasis text={principle.lead} className="text-ivory" />
-            </p>
-            {principle.body.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} data-reveal className="mt-5 max-w-[34rem] text-[16px] leading-[1.8] text-mist">
+            {principle.lead ? (
+              <p data-reveal className="mt-7 max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
+                <Emphasis text={principle.lead} className="text-ivory" />
+              </p>
+            ) : null}
+            {principle.body.map((paragraph, i) => (
+              <p
+                key={paragraph.slice(0, 24)}
+                data-reveal
+                className={`max-w-[34rem] text-[16px] leading-[1.8] text-mist ${i === 0 && !principle.lead ? "mt-7" : "mt-5"}`}
+              >
                 {paragraph}
               </p>
             ))}
@@ -77,6 +87,7 @@ export function PhotoPrinciple({
                 {principle.closing}
               </p>
             ) : null}
+            {children}
           </Reveal>
         </div>
       </div>

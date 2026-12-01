@@ -1,4 +1,4 @@
-import { ArrowUpRight, KeyRound, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, KeyRound, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,9 +7,6 @@ import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib/site";
 import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { BACKDROPS } from "@/lib/backdrops";
-import { Emphasis } from "@/components/ui/Emphasis";
-import { SaudiFlag } from "@/components/ui/SaudiFlag";
-import { STANDARDS } from "@/lib/content";
 import { MarketClocks } from "./contact/MarketClocks";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
@@ -60,27 +57,32 @@ export function Contact() {
         <Eyebrow index="06" align="center">
           Contact us
         </Eyebrow>
-        <SplitHeading id="contact-title" className="display-xl mt-8 max-w-[17ch] text-balance text-ivory">
-          Every engagement begins with a <em className="text-burgundy">meeting.</em>
+        <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-ivory">
+          Speak with Ventrion <em className="text-burgundy">directly.</em>
         </SplitHeading>
-        <Reveal className="mt-7 max-w-[30rem]">
-          <p className="text-balance text-[17px] leading-relaxed text-mist">
-            Speak with Ventrion directly. In confidence, from the first meeting.
-          </p>
-          <p className="mt-5 inline-flex items-center gap-2.5 text-[15px] text-ivory">
-            <SaudiFlag className="h-[14px]" />
-            Based in the Kingdom of Saudi Arabia
-          </p>
+        <Reveal className="mt-6 max-w-[30rem]">
+          <p className="text-balance text-[17px] leading-relaxed text-mist">In confidence, from the first meeting.</p>
         </Reveal>
 
         <Reveal className="mt-12 w-full max-w-[46rem] sm:mt-14" y={30}>
           <CallBar />
         </Reveal>
 
-        <Reveal className="mt-9 flex w-full max-w-[46rem] justify-center border-t border-line pt-8" delay={0.1}>
-          {/* stacked on phones with the icons in one column; a single centred row from sm up */}
-          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-0">
+        <Reveal className="mt-9 flex w-full max-w-[60rem] justify-center border-t border-line pt-8" delay={0.1}>
+          {/* stacked on phones with the icons in one column; a single centred row from 768px up */}
+          <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-0">
+            <div className={linkClass}>
+              <span className={iconClass}>
+                <MapPin className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <span className="flex flex-col text-left">
+                <span className="eyebrow text-[9.5px] text-mist">Location</span>
+                <span className="mt-0.5">Kingdom of Saudi Arabia</span>
+              </span>
+            </div>
             {mail ? (
+              <>
+                <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
               <a href={mail} className={linkClass}>
                 <span className={iconClass}>
                   <Mail className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
@@ -90,10 +92,11 @@ export function Contact() {
                   <span className="mt-0.5">{siteConfig.email}</span>
                 </span>
               </a>
+              </>
             ) : null}
             {whatsapp ? (
               <>
-                <span aria-hidden="true" className="mx-10 hidden h-9 w-px bg-line-strong sm:block" />
+                <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <span className={iconClass}>
                     <WhatsAppIcon className="h-4 w-4 text-mark" />
@@ -105,7 +108,7 @@ export function Contact() {
                 </a>
               </>
             ) : null}
-            <span aria-hidden="true" className="mx-10 hidden h-9 w-px bg-line-strong sm:block" />
+            <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
             <PortalTrigger className={linkClass}>
               <span className={iconClass}>
                 <KeyRound className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
@@ -116,16 +119,6 @@ export function Contact() {
               </span>
             </PortalTrigger>
           </div>
-        </Reveal>
-
-        {/* how we treat enquiries: substance over speculation */}
-        <Reveal className="mt-14 w-full max-w-[46rem] border-t border-line pt-10 sm:mt-16 sm:pt-12" delay={0.1}>
-          <p className="font-serif text-[clamp(1.7rem,2.8vw,2.3rem)] font-medium leading-tight text-ivory">
-            <Emphasis text={STANDARDS.title} />
-          </p>
-          <p className="mx-auto mt-4 max-w-[40rem] text-balance text-[15px] leading-[1.75] text-mist sm:text-[16px]">
-            {STANDARDS.body}
-          </p>
         </Reveal>
 
         {/* the clock wall: the time where our markets are, right now */}

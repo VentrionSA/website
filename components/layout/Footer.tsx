@@ -107,6 +107,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/control" prefetch={false} className="link-draw transition-colors duration-500 hover:text-ivory">
+                Company intranet
+              </Link>
+            </li>
+            <li>
               <a href="/#top" className="link-draw transition-colors duration-500 hover:text-ivory">
                 Back to top ↑
               </a>

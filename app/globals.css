@@ -461,11 +461,37 @@
     }
   }
 
-  /* Our reach: the Gulf at sunset behind the opening lines, melting into the page above
-     and below */
+  /* Our reach: the Gulf at sunset behind the opening, Distance Changes Nothing and the globe,
+     melting into the page above and below */
   .reach-sky {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10rem, #000 calc(100% - 16rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 10rem, #000 calc(100% - 16rem), transparent 100%);
+  }
+  /* About us: the burgundy band. A few of its lines brighten in turn, its glow drifts and a
+     sheen crosses it. */
+  .edge-line {
+    animation: edge-line 6s ease-in-out infinite;
+  }
+  .edge-glow {
+    animation: edge-glow 16s ease-in-out infinite alternate;
+  }
+  .edge-sheen {
+    animation: edge-sheen 9s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .edge-sheen {
+      display: none;
+    }
+    .edge-glow,
+    .edge-line {
+      animation: none;
+    }
+  }
+
+  /* An inset photograph that melts into whatever lies behind it on every side */
+  .soft-frame {
+    -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
   }
 
   /* The markets passing by at the head of the Network section; the band fades at its ends */
@@ -544,6 +570,35 @@
   }
   to {
     stroke-dashoffset: -0.95;
+  }
+}
+
+@keyframes edge-glow {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-14%, 10%) scale(1.12);
+  }
+}
+
+@keyframes edge-line {
+  0%,
+  100% {
+    stroke-opacity: 0.08;
+  }
+  50% {
+    stroke-opacity: 0.55;
+  }
+}
+
+@keyframes edge-sheen {
+  0%,
+  35% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(460%);
   }
 }
 

@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { LogoMark } from "@/components/brand/Logo";
+import { EdgeBand } from "./about/EdgeBand";
 
 /* ── The selection: many names in, the right counterpart out ─────────── */
 
@@ -198,7 +199,7 @@ function Selection() {
         </p>
         <p data-flow-label className="text-right">
           <span className="block font-serif text-[1.05rem] italic leading-tight text-burgundy sm:text-[1.45rem]">The right counterpart</span>
-          <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Ready to do business</span>
+          <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Ready to trade</span>
         </p>
       </div>
     </div>
@@ -219,26 +220,16 @@ export function Introduction() {
           <p data-reveal className="display-sm text-balance text-ivory">
             Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
           </p>
-          <p data-reveal className="mt-6 max-w-[36rem] text-balance text-[17px] leading-[1.8] text-mist">
-            We look beyond the immediate transaction by exploring the possibilities with our clients and bringing
-            together the insight, relationships and judgement that help sound opportunities move forward.
-          </p>
         </Reveal>
 
         <Selection />
         <p className="sr-only">
-          Many names in a crowded market; Ventrion qualifies, then facilitates; the right counterpart, ready to do business.
+          Many names in a crowded market; Ventrion qualifies, then facilitates; the right counterpart, ready to trade.
         </p>
       </div>
 
-      {/* what Ventrion is known for: a plain burgundy band, the size of the green one in "Our ethos" */}
-      <div className="mt-[clamp(4rem,8vw,7rem)] bg-burgundy text-paper">
-        <div className="shell py-[clamp(2.25rem,4vw,3.25rem)]">
-          <p className="max-w-[40ch] font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
-            Known for the opportunities we create, the time we save and the trust we keep.
-          </p>
-        </div>
-      </div>
+      {/* what sets Ventrion apart */}
+      <EdgeBand />
     </section>
   );
 }

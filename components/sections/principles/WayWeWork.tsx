@@ -84,6 +84,10 @@ export function WayWeWork() {
                 Eagles lock talons in flight and spiral earthward together, letting go only moments before they reach the
                 ground. If both sides reach that critical moment, they continue the rest of their lives with one another.
               </p>
+              <p data-reveal className="mt-5 font-text text-[17px] leading-[1.5] text-ivory xl:mt-4 xl:leading-[1.45]">
+                At Ventrion, we value transparency and common ground above all else. They guide every conversation, every
+                commitment, and every relationship we build.
+              </p>
             </Reveal>
           </div>
         </div>

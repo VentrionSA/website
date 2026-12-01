@@ -2,9 +2,9 @@ import type { CSSProperties } from "react";
 
 /**
  * The vision, drawn in the colours of the network globe: a clear horizon with the sun
- * rising over it, light on the water, and a ship holding its course towards it. The sea
- * keeps moving, the ship rides it, and the sun climbs as the drawing scrolls into view
- * (see MissionVision.tsx).
+ * rising over it, light on the water, and ships, near and far, holding their course
+ * towards it. The sea keeps moving, the ships ride it, and the sun climbs as the drawing
+ * scrolls into view (see MissionVision.tsx).
  */
 
 const LINE = "rgb(24 67 53 / 0.5)";
@@ -41,9 +41,86 @@ const GLINTS = [
   { dy: 47, w: 7 },
 ];
 
+/** A bulk carrier in profile, bow to the right (or mirrored, bow to the left). */
+function Ship({
+  x,
+  scale,
+  drift,
+  bob,
+  delay,
+  heading = "right",
+}: {
+  x: number;
+  scale: number;
+  drift: number;
+  bob: number;
+  delay: number;
+  heading?: "left" | "right";
+}) {
+  const sx = heading === "left" ? -scale : scale;
+  return (
+    <g
+      className="vm-drift"
+      style={{
+        animationDuration: `${drift}s`,
+        animationDelay: `${delay}s`,
+        animationDirection: heading === "left" ? "alternate-reverse" : "alternate",
+      }}
+    >
+      <g transform={`translate(${x} ${HORIZON}) scale(${sx} ${scale})`}>
+        <g className="vm-ship" style={{ animationDuration: `${bob}s`, animationDelay: `${delay / 3}s` }}>
+          {/* hull and boot-top */}
+          <path d="M2 0 L54 0 L59 -7 L-1 -7 Z" fill={GREEN} />
+          <rect x={2.5} y={-1.3} width={51} height={1.3} fill={BURGUNDY} />
+          {/* hatch covers */}
+          {[17, 26, 35, 44].map((hx) => (
+            <rect key={hx} x={hx} y={-9} width={6.5} height={2} fill={FACADE} stroke={GREEN} strokeWidth={0.4} />
+          ))}
+          {/* deck cranes */}
+          <g stroke={GREEN} strokeWidth={0.7} strokeLinecap="round">
+            {[24.5, 33.5, 42.5].map((cx) => (
+              <g key={cx}>
+                <line x1={cx} y1={-7} x2={cx} y2={-15} />
+                <line x1={cx} y1={-14} x2={cx + 6} y2={-10.5} />
+              </g>
+            ))}
+          </g>
+          {/* accommodation, bridge and funnel at the stern */}
+          <rect x={3} y={-17} width={10} height={10} fill={FACADE} stroke={GREEN} strokeWidth={0.6} />
+          <line x1={3} y1={-13.5} x2={13} y2={-13.5} stroke={GREEN} strokeWidth={0.4} />
+          <rect x={1.5} y={-18.2} width={13} height={1.2} fill={GREEN} />
+          <rect x={6.5} y={-23} width={4} height={4.8} fill={GREEN} />
+          <rect x={6.5} y={-21.6} width={4} height={1} fill={BURGUNDY} />
+        </g>
+      </g>
+    </g>
+  );
+}
+
+/** A dhow under sail, nearer the viewer: the Gulf's own trading boat, in the same hand. */
+function Dhow({ x, y, scale }: { x: number; y: number; scale: number }) {
+  return (
+    <g className="vm-drift" style={{ animationDuration: "46s", animationDelay: "-23s", animationDirection: "alternate-reverse" }}>
+      <g transform={`translate(${x} ${y}) scale(${scale})`}>
+        <g className="vm-ship" style={{ animationDuration: "3.8s" }}>
+          {/* hull, rising to a high stern */}
+          <path d="M-2 -6 L22 -6 L26 -10 L19 0 L3 0 Z" fill={GREEN} />
+          <line x1={0} y1={-3} x2={21} y2={-3} stroke={BURGUNDY} strokeWidth={0.9} />
+          {/* mast and the lateen sail */}
+          <line x1={11} y1={-6} x2={11} y2={-27} stroke={GREEN} strokeWidth={0.8} strokeLinecap="round" />
+          <path d="M1 -9 L23 -31 L13 -7 Z" fill={FACADE} stroke={GREEN} strokeWidth={0.6} strokeLinejoin="round" />
+          <line x1={0} y1={-8} x2={25} y2={-33} stroke={GREEN} strokeWidth={0.7} strokeLinecap="round" />
+          {/* pennant */}
+          <path d="M11 -27 L15 -26 L11 -25 Z" fill={BURGUNDY} />
+        </g>
+      </g>
+    </g>
+  );
+}
+
 export function Horizon() {
   return (
-    <svg viewBox={`0 0 ${W} 200`} className="block h-auto w-full" role="img" aria-label="A ship holding its course towards the sun rising over a clear horizon.">
+    <svg viewBox={`0 0 ${W} 200`} className="block h-auto w-full" role="img" aria-label="Ships and a dhow holding their course towards the sun rising over a clear horizon.">
       <defs>
         <clipPath id="vm-sky">
           <rect x={0} y={-40} width={W} height={HORIZON + 40} />
@@ -108,35 +185,12 @@ export function Horizon() {
         ))}
       </g>
 
-      {/* a ship on the horizon, bow to the sun: it rides the swell and makes slow headway */}
-      <g className="vm-drift">
-        <g transform={`translate(96 ${HORIZON})`}>
-          <g className="vm-ship">
-            {/* hull and boot-top */}
-            <path d="M2 0 L54 0 L59 -7 L-1 -7 Z" fill={GREEN} />
-            <rect x={2.5} y={-1.3} width={51} height={1.3} fill={BURGUNDY} />
-            {/* hatch covers */}
-            {[17, 26, 35, 44].map((x) => (
-              <rect key={x} x={x} y={-9} width={6.5} height={2} fill={FACADE} stroke={GREEN} strokeWidth={0.4} />
-            ))}
-            {/* deck cranes */}
-            <g stroke={GREEN} strokeWidth={0.7} strokeLinecap="round">
-              {[24.5, 33.5, 42.5].map((x) => (
-                <g key={x}>
-                  <line x1={x} y1={-7} x2={x} y2={-15} />
-                  <line x1={x} y1={-14} x2={x + 6} y2={-10.5} />
-                </g>
-              ))}
-            </g>
-            {/* accommodation, bridge and funnel at the stern */}
-            <rect x={3} y={-17} width={10} height={10} fill={FACADE} stroke={GREEN} strokeWidth={0.6} />
-            <line x1={3} y1={-13.5} x2={13} y2={-13.5} stroke={GREEN} strokeWidth={0.4} />
-            <rect x={1.5} y={-18.2} width={13} height={1.2} fill={GREEN} />
-            <rect x={6.5} y={-23} width={4} height={4.8} fill={GREEN} />
-            <rect x={6.5} y={-21.6} width={4} height={1} fill={BURGUNDY} />
-          </g>
-        </g>
-      </g>
+      {/* ships on the horizon, all heading for the sun: they ride the swell and make slow
+          headway, each at its own pace; the nearer the ship, the larger it is drawn */}
+      <Ship x={214} scale={0.42} drift={41} bob={5.4} delay={-9} />
+      <Ship x={96} scale={1} drift={34} bob={4.6} delay={0} />
+      <Ship x={458} scale={0.62} drift={38} bob={5} delay={-17} heading="left" />
+      <Dhow x={392} y={HORIZON + 31} scale={0.95} />
     </svg>
   );
 }

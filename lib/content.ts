@@ -27,7 +27,7 @@ export const MENU_LINKS: MenuLink[] = [
   { href: "/#mission", label: "Our mission", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
   { href: "/#ethos", label: "Our ethos", index: "04", note: "The way we work.", sections: ["ethos"] },
   { href: "/#commitment", label: "Our commitment", index: "05", note: "Every counterpart vetted. Every commitment kept.", sections: ["commitment"] },
-  { href: "/#contact", label: "Contact us", index: "06", note: "Every engagement begins with a meeting.", sections: ["contact"] },
+  { href: "/#contact", label: "Contact us", index: "06", note: "Speak with Ventrion directly.", sections: ["contact"] },
 ];
 
 /** The regions named in the band beneath the hero. */
@@ -87,19 +87,34 @@ export type Value = { name: string; line: string };
 
 export const VALUES: Value[] = [
   { name: "Transparency", line: "Clear expectations and straight answers, at every stage." },
-  { name: "Accountability", line: "Our name stands behind everything we facilitate." },
+  { name: "Accountability", line: "Everything we facilitate carries our name." },
   { name: "Privacy", line: "What our clients share with us stays with us." },
 ];
 
+/* ── What sets Ventrion apart: the burgundy band in "About us" ──────────── */
+
+export const EDGE = {
+  statement: "Where others see a transaction, *we see the opportunity.*",
+  body: "We look beyond the immediate deal, exploring the possibilities with our clients and bringing together the insight, relationships and judgement that turn sound opportunities into exceptional results.",
+  pillars: ["Insight", "Relationships", "Judgement"],
+};
+
+/* ── Distance: set above the globe in "Our reach" ──────────────────────── */
+
+export const DISTANCE = {
+  title: "Distance Changes *Nothing*",
+  lead: "However far an engagement reaches, *it stays personal.*",
+};
+
 /* ── The commitments that put the values into practice ─────────────────── */
 
-export type PrincipleId = "principals" | "quality" | "distance";
+export type PrincipleId = "principals" | "quality";
 
 export type Principle = {
   id: PrincipleId;
   title: string;
   /** Opening sentence, set in the serif. *Starred* words are emphasised. */
-  lead: string;
+  lead?: string;
   body: string[];
   /** Closing line, set in green italic. */
   closing?: string;
@@ -109,9 +124,8 @@ export const PRINCIPLES: Principle[] = [
   {
     id: "principals",
     title: "Our *Relationships*",
-    lead: "We build *direct relationships*, not chains of intermediaries.",
     body: [
-      "We work with the principals themselves: the people who make the decisions, whether our client is buying or selling. Many of these relationships have grown over years of working together.",
+      "We work with the principals themselves: the people who make the decisions, whether our client is procuring or distributing. Many of these relationships have grown over years of working together.",
       "This creates something no chain of intermediaries can match:",
     ],
     closing: "accountability between people who expect to work together again.",
@@ -119,41 +133,25 @@ export const PRINCIPLES: Principle[] = [
   {
     id: "quality",
     title: "*Quality* Over Quantity",
-    lead: "We do not measure our network by the *number of names* in it.",
+    lead: "Quality runs through *everything we facilitate*: the people, and the product.",
     body: [
-      "A large network has little value if its people are unknown or unreliable. Every counterparty we work with has passed our due diligence and vetting, and meets our standards of communication and conduct.",
+      "A large network has little value if its people are unknown or unreliable, so every counterparty we work with has passed our due diligence. And it never stops at the network: the product behind every engagement is held to the highest standard of specification and quality, every time.",
     ],
-    closing: "Everything we facilitate carries our name.",
-  },
-  {
-    // global reach, personal accountability
-    id: "distance",
-    title: "Distance Changes *Nothing*",
-    lead: "However far an engagement reaches, *it stays personal.*",
-    // its closing line, "Wherever the deal goes, we honour our commitments.", is the green band in "Our ethos"
-    body: [],
+    closing: "The best counterparts. The best product. Every time.",
   },
 ];
 
-/* ── Due diligence: what every party is checked for before a meeting is arranged ── */
-
-export type Check = { title: string; line: string };
+/* ── Due diligence, and how we treat enquiries: closing "Our commitment" ── */
 
 export const DUE_DILIGENCE = {
-  title: "Due diligence comes *first.*",
-  lead: "In international trade, the greatest risk is a counterpart nobody has checked. Every party we work with is examined before any meeting is arranged, and only those who pass are brought to the table.",
-  checks: [
-    { title: "Identity and ownership", line: "Who the company is, who owns it, and who has the authority to sign." },
-    { title: "Standing and track record", line: "Their history in the market, their references, and how they have performed before." },
-    { title: "Capability", line: "Evidence that they can deliver, or pay for, what they say they can." },
-    { title: "Compliance", line: "Screening against international sanctions and the rules that govern the trade." },
-  ] satisfies Check[],
-  closing: "If a party does not pass, we do not proceed.",
-};
-
-/* ── How we treat enquiries ────────────────────────────────────────────── */
-
-export const STANDARDS = {
-  title: "Substance over *speculation.*",
-  body: "We have little regard for wasted time, empty enquiries or promises without foundation. We reserve the right to decline, discontinue or refrain from responding to any enquiry we consider speculative, unserious, commercially unsubstantiated or inconsistent with our professional standards.",
+  title: "Due *Diligence*",
+  lead: "Applied to every party, *without exception.*",
+  body: [
+    "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds. It is carried out on every engagement, in line with international compliance standards, and it is never waived.",
+    "It protects our clients, our counterparts and our name.",
+  ],
+  standards: {
+    title: "Substance over *speculation.*",
+    body: "We reserve the right to decline, discontinue or refrain from responding to any enquiry we consider speculative, unserious, commercially unsubstantiated or inconsistent with our professional standards.",
+  },
 };

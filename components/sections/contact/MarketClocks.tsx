@@ -5,14 +5,14 @@ import { useInViewport, usePrefersReducedMotion } from "@/lib/device";
 
 /**
  * The local time across the network's markets, as on the clock walls of the old trading
- * houses: one dial per time zone, its hands in the network's colours, the seconds in
- * burgundy. None of these countries changes its clocks for summer, so each keeps a fixed
- * offset from UTC (Kazakhstan has kept one time, UTC+5, since March 2024; Indonesia is
- * shown on Western Indonesia Time).
+ * houses: one dial per time zone, each named for the zone's leading market, its hands in
+ * the network's colours, the seconds in burgundy. None of these countries changes its
+ * clocks for summer, so each keeps a fixed offset from UTC (Kazakhstan has kept one time,
+ * UTC+5, since March 2024; Indonesia is shown on Western Indonesia Time).
  */
 const ZONES = [
-  { label: "Saudi Arabia · Bahrain · Qatar", offset: 180 },
-  { label: "United Arab Emirates · Azerbaijan", offset: 240 },
+  { label: "Saudi Arabia", offset: 180 },
+  { label: "United Arab Emirates", offset: 240 },
   { label: "Kazakhstan", offset: 300 },
   { label: "India", offset: 330 },
   { label: "Indonesia", offset: 420 },
@@ -77,11 +77,12 @@ export function MarketClocks() {
   const reduce = usePrefersReducedMotion();
   const [now, setNow] = useState<number | null>(null);
 
-  // Tick on the second (on the minute with reduced motion), only while the clocks are on screen.
+  // Tick on the second, only while the clocks are on screen (the dials' second hands are
+  // left out for reduced motion; the digits still count).
   useEffect(() => {
     setNow(Date.now());
     if (!visible) return;
-    const step = reduce ? 60_000 : 1_000;
+    const step = 1_000;
     let id = 0;
     const schedule = () => {
       id = window.setTimeout(() => {
@@ -91,7 +92,7 @@ export function MarketClocks() {
     };
     schedule();
     return () => window.clearTimeout(id);
-  }, [visible, reduce]);
+  }, [visible]);
 
   return (
     <div ref={root} className="w-full">
@@ -99,7 +100,8 @@ export function MarketClocks() {
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-2">
         {ZONES.map((zone) => {
           const t = now === null ? null : new Date(now + zone.offset * 60_000);
-          const time = t ? `${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}` : "--:--";
+          const pad = (n: number) => String(n).padStart(2, "0");
+          const time = t ? `${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}` : "--:--:--";
           return (
             <li key={zone.offset} className="flex flex-col items-center text-center">
               <Dial now={now} offset={zone.offset} seconds={!reduce} />
