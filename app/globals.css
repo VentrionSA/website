@@ -488,6 +488,36 @@
     }
   }
 
+  /* Our ethos: the green band. Its spiral turns slowly, the ring at its centre breathes and
+     its glow drifts. */
+  .band-spiral {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: flow-spin 150s linear infinite;
+  }
+  .band-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-pulse 3.6s ease-out infinite;
+  }
+  .band-glow {
+    animation: band-glow 14s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .band-spiral,
+    .band-ring,
+    .band-glow {
+      animation: none;
+    }
+  }
+
+  /* Mission, Vision & Values: the lone tree behind the heading, melting into the page above
+     and below */
+  .mission-sky {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 50%, rgb(0 0 0 / 0.62) 68%, rgb(0 0 0 / 0.28) 84%, rgb(0 0 0 / 0.08) 94%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 50%, rgb(0 0 0 / 0.62) 68%, rgb(0 0 0 / 0.28) 84%, rgb(0 0 0 / 0.08) 94%, transparent 100%);
+  }
+
   /* An inset photograph that melts into whatever lies behind it on every side */
   .soft-frame {
     -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
@@ -579,6 +609,17 @@
   }
   to {
     transform: translate(-14%, 10%) scale(1.12);
+  }
+}
+
+@keyframes band-glow {
+  from {
+    opacity: 0.75;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1.06;
   }
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, type ReactNode } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { MISSION, VALUES, VISION, type Statement } from "@/lib/content";
@@ -8,6 +9,8 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
+import { Drift } from "@/components/ui/Drift";
+import loneTree from "@/assets/images/principles/lone-tree.jpg";
 import { Horizon } from "./vision/Horizon";
 import { Compass, COURSE } from "./vision/Compass";
 
@@ -73,6 +76,14 @@ export function MissionVision() {
 
   return (
     <section ref={root} id="mission" aria-labelledby="mission-title" className="relative isolate overflow-clip bg-ink pb-[clamp(1rem,2vw,2rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
+      {/* behind the heading: a lone tree in still water at dusk, the horizon clear behind it,
+          washed into the page and melting away above and below */}
+      <div aria-hidden="true" className="mission-sky pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(24rem,40vw,35rem)] overflow-hidden">
+        <Drift className="absolute inset-x-0 -inset-y-[8%]" distance={6} scale={1.05}>
+          <Image src={loneTree} alt="" fill sizes="100vw" quality={80} placeholder="blur" className="object-cover object-[16%_46%] md:object-[50%_46%]" />
+        </Drift>
+        <div className="absolute inset-0 bg-ink/[0.58] md:bg-transparent md:bg-[radial-gradient(46%_62%_at_50%_58%,color-mix(in_srgb,var(--color-ink)_82%,transparent)_0%,color-mix(in_srgb,var(--color-ink)_52%,transparent)_60%,color-mix(in_srgb,var(--color-ink)_28%,transparent)_100%)]" />
+      </div>
       <div className="shell relative">
         <Ornament />
         <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">

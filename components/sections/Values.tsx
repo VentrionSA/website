@@ -9,13 +9,13 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 import { PhotoPrinciple } from "./principles/PhotoPrinciple";
 import columns from "@/assets/images/principles/columns.jpg";
 import wheatField from "@/assets/images/principles/wheat-field.jpg";
-import loneTree from "@/assets/images/principles/lone-tree.jpg";
+import boardroom from "@/assets/images/principles/boardroom.jpg";
 
 /**
  * The photographs behind the commitments, graded to the page's ivory: marble columns at
  * the head of a flight of steps, a doorway open between them (our relationships); ripe
- * wheat with the nearest ears in focus and the field soft behind them (quality); and a
- * lone tree standing in still water at dusk, the horizon clear behind it (due diligence).
+ * wheat with the nearest ears in focus and the field soft behind them (quality); and two
+ * people in conversation in a boardroom at dusk, the sea beyond the glass (due diligence).
  */
 const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string }> = {
   principals: {
@@ -37,10 +37,11 @@ function DueDiligence() {
   return (
     <PhotoPrinciple
       principle={{ title: DUE_DILIGENCE.title, lead: DUE_DILIGENCE.lead, body: DUE_DILIGENCE.body }}
-      image={loneTree}
+      image={boardroom}
       side="left"
-      position="22% 50%"
-      alt="A lone tree standing in still water at dusk, the horizon clear behind it."
+      position="30% 40%"
+      alt="Two people in conversation by the windows of a boardroom at dusk, the sea beyond the glass."
+      overlap={false}
     >
       <div data-reveal className="mt-9 max-w-[34rem] border-l-2 border-burgundy pl-6">
         <p className="font-serif text-[1.5rem] font-medium leading-tight text-ivory sm:text-[1.7rem]">

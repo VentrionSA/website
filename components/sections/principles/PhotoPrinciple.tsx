@@ -24,6 +24,7 @@ export function PhotoPrinciple({
   side,
   position,
   alt,
+  overlap = true,
   children,
 }: {
   principle: Pick<Principle, "title" | "lead" | "body" | "closing">;
@@ -35,6 +36,9 @@ export function PhotoPrinciple({
   /** object-position of the photograph, keeping its subject on its own side. */
   position: string;
   alt: string;
+  /** Below 1280px the title rises over the photograph's faded lower edge; a photograph that
+   *  stays dark there (the boardroom) sets the copy beneath it instead. */
+  overlap?: boolean;
 }) {
   const photoRight = side === "right";
 
@@ -59,7 +63,7 @@ export function PhotoPrinciple({
       </div>
 
       {/* The copy */}
-      <div className="relative -mt-24 w-full sm:-mt-28 xl:mt-0">
+      <div className={`relative w-full xl:mt-0 ${overlap ? "-mt-24 sm:-mt-28" : "mt-2 sm:mt-4"}`}>
         <div className="shell">
           <Reveal
             stagger={0.1}

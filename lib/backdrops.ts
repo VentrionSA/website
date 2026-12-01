@@ -1,22 +1,21 @@
 /**
  * Section photography. The hero image (hero-wake.jpg) is the wake from Ventrion's own
- * hero design, cleaned of its type and set to the page ivory.
- * The others are placeholder photography from Pexels (free licence, no
- * attribution required). Replace files in assets/images/backdrops at the same paths.
+ * hero design, cleaned of its type and set to the page ivory. The others are Ventrion's
+ * own choices of photograph. Replace files in assets/images/backdrops at the same paths.
  */
 import hero from "@/assets/images/backdrops/hero-wake.jpg";
-import clouds from "@/assets/images/backdrops/clouds.jpg";
-import expertise from "@/assets/images/backdrops/expertise.jpg";
 import gulfSunset from "@/assets/images/backdrops/gulf-sunset.jpg";
+import cityCall from "@/assets/images/backdrops/city-call.jpg";
+import worldFlags from "@/assets/images/backdrops/world-flags.jpg";
 
 export const BACKDROPS = {
   /** A ship's wake on misted green water, running to the top right */
   hero,
-  /** Above a sea of clouds at first light: the world, seen from altitude */
-  closing: clouds,
-  /** Port cranes at night, gold reflections */
-  contact: expertise,
-  /** A Gulf city at sunset across the water, the sky alight above its towers (Ventrion's
-   *  own photograph; the roadside lamp post, barrier and a road sign taken out) */
+  /** A Gulf city at sunset across the water, the sky alight above its towers (the roadside
+   *  lamp post, barrier and a road sign taken out) */
   reach: gulfSunset,
+  /** A call taken high above a city in the haze ("Speak with Ventrion directly") */
+  contact: cityCall,
+  /** A gilded figure before the flags of many nations ("We bring the world to them") */
+  closing: worldFlags,
 };

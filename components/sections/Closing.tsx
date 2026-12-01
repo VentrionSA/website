@@ -1,13 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { LogoMark } from "@/components/brand/Logo";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
+import { Drift } from "@/components/ui/Drift";
 import { BACKDROPS } from "@/lib/backdrops";
 
-/** Full-bleed closing statement: the relationship stays with Ventrion, wherever the work happens. */
+/**
+ * The closing statement, over a gilded figure before the flags of many nations: the
+ * relationship stays with Ventrion, and the world comes to the client. A deep green shade
+ * gathers behind the words (at the foot on phones, at the left from 1024px) so they read
+ * clearly, while the gold and the flags keep their colour on the other side.
+ */
 export function Closing() {
   const root = useRef<HTMLElement>(null);
 
@@ -27,23 +33,37 @@ export function Closing() {
   );
 
   return (
-    <section
-      ref={root}
-      id="closing"
-      aria-labelledby="closing-title"
-      className="relative isolate flex items-center overflow-clip bg-ink pb-[clamp(1.5rem,3vw,2.5rem)] pt-[clamp(1.5rem,3vw,2.5rem)]"
-    >
-      <SectionBackdrop src={BACKDROPS.closing} wash={0.55} side="both" saturate={0.55} />
-      <div className="shell relative flex flex-col items-center text-center">
-        <span data-closing-star className="inline-block text-mark">
-          <LogoMark className="h-14 w-auto sm:h-16" />
-        </span>
-        <SplitHeading id="closing-title" className="display-xl mt-12 max-w-[17ch] text-balance text-ivory">
-          Our clients deal with Ventrion.{" "}
-          <span className="mt-2 block">
-            We bring the world <em className="text-burgundy">to them.</em>
+    <section ref={root} id="closing" aria-labelledby="closing-title" className="relative isolate overflow-clip bg-[#0b1d17] text-paper">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+        <Drift className="absolute inset-x-0 -inset-y-[8%]" distance={8} scale={1.06}>
+          <Image
+            src={BACKDROPS.closing}
+            alt=""
+            fill
+            sizes="100vw"
+            quality={84}
+            placeholder="blur"
+            className="object-cover object-[57%_50%] lg:object-[50%_45%]"
+          />
+        </Drift>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,24,19,0.25)_0%,rgba(9,24,19,0.45)_42%,rgba(9,24,19,0.88)_78%,rgba(9,24,19,0.94)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.92)_0%,rgba(9,24,19,0.82)_32%,rgba(9,24,19,0.38)_56%,rgba(9,24,19,0.08)_78%,rgba(9,24,19,0.04)_100%)]" />
+      </div>
+
+      <div className="shell grid min-h-[min(86svh,48rem)] items-end pb-[clamp(3.5rem,8vw,6rem)] pt-[min(46svh,22rem)] lg:grid-cols-12 lg:items-center lg:py-[clamp(5rem,8vw,7rem)]">
+        <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
+          <span data-closing-star className="inline-block text-paper/90">
+            <LogoMark className="h-12 w-auto sm:h-14" />
           </span>
-        </SplitHeading>
+          <SplitHeading
+            id="closing-title"
+            className="mt-8 max-w-[15ch] text-balance font-serif text-[clamp(2.6rem,5vw,4.9rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper"
+          >
+            Our clients deal with Ventrion.{" "}
+            <span className="mt-2 block">
+              We bring the world <em className="text-[#f6dcb0]">to them.</em>
+            </span>
+          </SplitHeading>
+        </div>
       </div>
     </section>
   );

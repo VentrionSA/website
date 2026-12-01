@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Ornament } from "@/components/ui/Ornament";
 import eagles from "@/assets/images/art/trust-eagles.jpg";
+import { CommitmentBand } from "./CommitmentBand";
 
 /**
  * "Our ethos" (04): the way we work, told through the eagles and Ventrion's own words for
@@ -94,19 +95,7 @@ export function WayWeWork() {
       </div>
 
       {/* The line we work by */}
-      <div className="bg-ivory text-paper">
-        <div className="shell flex flex-col gap-5 py-[clamp(2.25rem,4vw,3.25rem)] lg:flex-row lg:items-center lg:gap-12">
-          <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-paper/90 sm:text-[13px]">
-            How we see it
-          </p>
-          <span aria-hidden="true" className="h-px w-12 shrink-0 bg-burgundy lg:h-14 lg:w-px" />
-          <div>
-            <p className="font-text text-[clamp(1.45rem,2.5vw,2.35rem)] leading-[1.2] text-paper">
-              Wherever the deal goes, we honour our commitments.
-            </p>
-          </div>
-        </div>
-      </div>
+      <CommitmentBand />
     </section>
   );
 }

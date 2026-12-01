@@ -52,7 +52,8 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
-      <SectionBackdrop src={BACKDROPS.contact} wash={0.8} side="both" saturate={0.45} />
+      {/* a call taken high above a city in the haze: the figure to the left, the words over the city */}
+      <SectionBackdrop src={BACKDROPS.contact} wash={0.42} side="both" saturate={0.85} objectClassName="object-[68%_50%] md:object-[50%_42%]" />
       <div className="shell relative flex flex-col items-center text-center">
         <Eyebrow index="06" align="center">
           Contact us
