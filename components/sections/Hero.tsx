@@ -98,8 +98,9 @@ export function Hero() {
               className="hero-fade mt-6 max-w-[36rem] font-text text-[16px] leading-[1.6] text-paper/90 md:text-[18px] lg:mt-8"
               style={i(2)}
             >
-              Ventrion is an independent trade facilitation house in Saudi Arabia&rsquo;s Eastern Province. We act for principals across the
-              Middle East, Central Asia and Asia, qualifying every counterpart so our clients deal only with parties ready to do business.
+              Ventrion is an independent trade facilitation house in Saudi Arabia. We create opportunities for our clients across the Middle
+              East, Central Asia and Asia. Every counterpart is qualified before they reach the table, so our clients deal only with parties
+              ready to do business.
             </p>
 
             <div className="hero-fade mt-8 flex flex-wrap gap-3 lg:mt-10" style={i(3)}>
