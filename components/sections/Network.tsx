@@ -274,13 +274,12 @@ export function Network() {
         </Reveal>
 
         {/* standing on its own: the spectrum of markets the network covers */}
-        <Reveal className="mt-[clamp(3.5rem,7vw,6rem)] flex justify-center">
-          <figure className="relative w-full max-w-[34rem]">
-            <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20 sm:-inset-3" />
+        <Reveal className="mt-[clamp(3.5rem,7vw,6rem)] -mx-[clamp(1.25rem,4.6vw,5rem)]">
+          <figure className="relative w-full">
             <Image
               src={spectrum}
               alt="Ribbons of blue, green, red and yellow light flowing across a dark field, over the words: We’re covering the spectrum."
-              sizes="(min-width: 640px) 34rem, 92vw"
+              sizes="100vw"
               quality={86}
               placeholder="blur"
               className="block h-auto w-full"
@@ -288,9 +287,6 @@ export function Network() {
           </figure>
         </Reveal>
 
-        <p className="mt-12 text-xs leading-relaxed text-mist/70">
-          Highlighted markets reflect the reach of our network. They do not indicate office locations.
-        </p>
       </div>
     </section>
   );
