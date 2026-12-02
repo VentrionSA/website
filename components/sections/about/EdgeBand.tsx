@@ -72,7 +72,7 @@ export function EdgeBand() {
           <p data-reveal className="max-w-[18ch] text-balance font-serif text-[clamp(2.3rem,4.6vw,4.4rem)] font-medium leading-[1.04] tracking-[-0.01em] text-paper">
             <Emphasis text={EDGE.statement} className="text-[#f6dcb0]" />
           </p>
-          <p data-reveal className="mt-6 max-w-[38rem] text-[16px] leading-[1.8] text-paper/85 sm:text-[17px]">
+          <p data-reveal className="mt-5 max-w-[38rem] font-serif text-[1.2rem] italic leading-snug text-paper/90 sm:text-[1.45rem]">
             {EDGE.body}
           </p>
         </Reveal>

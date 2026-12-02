@@ -23,7 +23,7 @@ export type MenuLink = NavLink & { index: string; note: string; sections: string
 export const MENU_LINKS: MenuLink[] = [
   { href: "/#about", label: "About us", index: "01", note: "The network for trusted trade.", sections: ["about"] },
   { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
-  { href: "/#mission", label: "Our mission", index: "03", note: "Counterparts aligned. Outcomes delivered.", sections: ["mission"] },
+  { href: "/#mission", label: "Our mission", index: "03", note: "Mission, vision and values.", sections: ["mission"] },
   { href: "/#commitment", label: "Our commitment", index: "04", note: "Every counterpart vetted. Every commitment kept.", sections: ["commitment"] },
   { href: "/#contact", label: "Contact us", index: "05", note: "Speak with Ventrion directly.", sections: ["contact"] },
 ];
@@ -86,7 +86,7 @@ export type Value = { name: string; line: string };
 export const VALUES: Value[] = [
   { name: "Transparency", line: "Clear, accurate information at every stage of an engagement." },
   { name: "Accountability", line: "Everything we facilitate carries our name." },
-  { name: "Privacy", line: "Client information is held in strict confidence and disclosed only with consent." },
+  { name: "Privacy", line: "Patron information is held in strict confidence and disclosed only with consent." },
 ];
 
 /** The line Ventrion's values come from: the burgundy band closing "Mission, Vision & Values". */
@@ -99,15 +99,8 @@ export const VALUES_STATEMENT = {
 /* ── What sets Ventrion apart: the burgundy band in "About us" ──────────── */
 
 export const EDGE = {
-  statement: "We look beyond the immediate deal, *exploring the possibilities with our clients.*",
-  body: "We bring together the insight, relationships and judgement that turn sound opportunities into exceptional results.",
-};
-
-/* ── Distance: closing "Our reach", beneath the markets ─────────────────── */
-
-export const DISTANCE = {
-  title: "Distance changes *nothing.*",
-  lead: "However far it reaches, it stays personal.",
+  statement: "We look beyond the deal. Where others see a transaction, *we see the opportunity.*",
+  body: "Exploring the possibilities with our associates.",
 };
 
 /* ── The commitments that put the values into practice ─────────────────── */
@@ -128,8 +121,10 @@ export const PRINCIPLES: Principle[] = [
   {
     id: "principals",
     title: "Our *Relationships*",
+    lead: "We welcome every new relationship, *provided it is one worth keeping.*",
     body: [
-      "We work with the principals themselves: the people who make the decisions, whether our client is procuring or distributing. Many of these relationships have grown over years of working together.",
+      "Where many hold back from someone they do not yet know, Ventrion does the opposite: we are glad to meet new people, so long as they are good people, and every patron is received as one of our own. Our circle runs deep across the fertiliser, metals, agricultural and agrochemical trades, and counts among it some of the most established names in each.",
+      "The good ones always stay. In our experience, they last a lifetime.",
     ],
     closing: "Accountability between people who expect to work together again.",
   },
@@ -138,7 +133,7 @@ export const PRINCIPLES: Principle[] = [
     title: "*Quality* Over Quantity",
     lead: "Quality runs through *everything we facilitate*: the people, the product and the process.",
     body: [
-      "The people we bring together are known to us and held to our standards. The product meets its specification. And every step of the process, from the first meeting to the final document, is handled with precision.",
+      "Everyone we bring to the table is known to us personally and held to our standards. Every product is delivered to its exact specification. And every step, from the first meeting to the final signature, is attended to with the same care and exactness.",
     ],
   },
 ];
@@ -149,8 +144,8 @@ export const DUE_DILIGENCE = {
   title: "Due *Diligence*",
   lead: "Applied to every party, *without exception.*",
   body: [
-    "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds. It is carried out on every engagement, in line with international compliance standards, and it is never waived.",
-    "It protects our clients, our counterparts and our name.",
+    "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds: verification of identity, corporate standing and beneficial ownership; screening against international sanctions and watch lists; and anti-money-laundering and counter-terrorist-financing review, in accordance with international compliance standards. It is mandatory, it is never waived, and any party that does not satisfy it in full is declined without further correspondence.",
+    "It protects every party involved, and the integrity of every engagement we facilitate.",
   ],
   standards: {
     title: "Substance over *speculation.*",

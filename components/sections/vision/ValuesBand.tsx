@@ -51,7 +51,7 @@ export function ValuesBand() {
           <p className="max-w-[22ch] text-balance font-serif text-[clamp(2rem,3.6vw,3.3rem)] font-medium leading-[1.06] text-paper">
             <Emphasis text={VALUES_STATEMENT.statement} className="text-[#f6dcb0]" />
           </p>
-          <p className="mt-4 max-w-[33rem] text-[16px] leading-[1.75] text-paper/85 sm:text-[17px]">{VALUES_STATEMENT.support}</p>
+          <p className="mt-4 max-w-[33rem] font-serif text-[1.2rem] italic leading-snug text-[#f6dcb0] sm:text-[1.4rem]">{VALUES_STATEMENT.support}</p>
         </div>
       </Reveal>
     </div>

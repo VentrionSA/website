@@ -6,7 +6,7 @@ import eagles from "@/assets/images/art/trust-eagles.jpg";
 /** Where the two eagles' talons meet in the artwork, as a share of its width and height. */
 const TALONS = { x: 49.1, y: 56.4 };
 /** The leader line from the talons down to the annotation. */
-const LEADER = "clamp(1.75rem,5vw,4rem)";
+const LEADER = "clamp(3.25rem,12vw,11rem)";
 
 /**
  * Contact us: the eagles, talons locked, spiralling down together. The picture sits on the

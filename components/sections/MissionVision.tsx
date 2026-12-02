@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { MISSION, VISION, type Statement } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
@@ -84,16 +83,13 @@ export function MissionVision() {
   );
 
   return (
-    <section ref={root} id="mission" aria-labelledby="mission-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
+    <section ref={root} id="mission" aria-label="Mission, vision and values" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
       <div className="shell relative">
         <Ornament />
         <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">
           <Eyebrow index="03" align="center">
             Mission, Vision &amp; Values
           </Eyebrow>
-          <SplitHeading id="mission-title" className="display-lg mt-8 max-w-[16ch] text-balance text-ivory">
-            Counterparts aligned. <em className="text-burgundy">Outcomes delivered.</em>
-          </SplitHeading>
         </div>
 
         <Gate />

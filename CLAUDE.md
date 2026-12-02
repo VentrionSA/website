@@ -23,7 +23,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   (client portal, keyed by SHA-256 fingerprint of the Client ID), `CONTROL_SECRET`.
   Edit them with the Vercel tools; never decrypt values unless asked.
 - Creating paid resources (databases, storage) in the Vercel account needs the owner's OK.
-- Public site copy: no commodity names; no "connect/introduce" (say "facilitate"); no
+- Public site copy: no commodity names (except the trades named in "Our Relationships", the owner's choice); say "patrons" or "associates" rather than "clients" wherever possible; no "connect/introduce" (say "facilitate"); no
   "call" (say "meeting"; phone buttons read "Arrange a meeting"); never "cannot" about
   Ventrion; no "as peers"; no "partner" next to due diligence; no logistics claims.
   The client portal title is "Track your investment" (the owner's choice).

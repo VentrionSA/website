@@ -10,7 +10,7 @@ import { BACKDROPS } from "@/lib/backdrops";
 
 /**
  * The closing statement, over pack ice breaking into clear blue water: the
- * relationship stays with Ventrion, and the world comes to the client. A deep green shade
+ * relationship stays with Ventrion, and the world comes to the patron. A deep green shade
  * gathers behind the words (at the foot on phones, at the left from 1024px) so they read
  * clearly, while the gold and the flags keep their colour on the other side.
  */
@@ -58,7 +58,7 @@ export function Closing() {
             id="closing-title"
             className="mt-8 max-w-[15ch] text-balance font-serif text-[clamp(2.6rem,5vw,4.9rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper"
           >
-            Our clients deal with Ventrion.{" "}
+            Our patrons deal with Ventrion.{" "}
             <span className="mt-2 block">
               We bring the world <em className="text-[#f6dcb0]">to them.</em>
             </span>

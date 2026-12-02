@@ -5,7 +5,6 @@
  */
 import hero from "@/assets/images/backdrops/hero-wake.jpg";
 import gulfSunset from "@/assets/images/backdrops/gulf-sunset.jpg";
-import jetBoarding from "@/assets/images/backdrops/jet-boarding.jpg";
 import coastBridge from "@/assets/images/backdrops/coast-bridge.jpg";
 import glassTowers from "@/assets/images/backdrops/glass-towers.jpg";
 import riverEvening from "@/assets/images/backdrops/river-evening.jpg";
@@ -18,8 +17,6 @@ export const BACKDROPS = {
   /** A Gulf city at sunset across the water, the sky alight above its towers (the roadside
    *  lamp post, barrier and a road sign taken out) */
   reach: gulfSunset,
-  /** Walking out to a private jet together ("Speak with Ventrion directly") */
-  contact: jetBoarding,
   /** Pack ice breaking into clear blue water ("We bring the world to them") */
   closing: iceWater,
   /** A wrought-iron gate in a brick gateway, above Mission and Vision */

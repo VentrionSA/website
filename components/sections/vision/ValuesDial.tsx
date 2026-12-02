@@ -14,18 +14,12 @@ import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
  * rings draw themselves in as the block arrives. Still for reduced motion.
  */
 
-/** Each value's ring, in the order of VALUES: radius, seconds per turn, and direction. Just inside
- *  each one runs a second, finer ring carrying that value's line, turning with it. */
+/** Each value's ring, in the order of VALUES: radius, seconds per turn, and direction. */
 const RINGS = [
   { r: 184, dur: 160, reverse: false },
   { r: 142, dur: 120, reverse: true },
   { r: 100, dur: 90, reverse: false },
 ];
-/** How far inside its value's ring the line ring sits, and the size of its lettering. */
-const LINE_INSET = 22;
-const LINE_FONT = 6.6;
-/** The line's lettering size on a ring of radius r: as large as LINE_FONT, smaller only where the words would run past once round. */
-const lineFont = (line: string, r: number) => Math.min(LINE_FONT, (2 * Math.PI * r * 0.9) / line.length / 0.95);
 /** Half the width of a ring's band, the size of its lettering, and the letter spacing. */
 const BAND = 11;
 const FONT = 9.5;
@@ -45,9 +39,6 @@ const TICKS = Array.from({ length: 120 }, (_, i) => {
   const r2 = long ? 208 : 204;
   return { x1: Math.cos(a) * r1, y1: Math.sin(a) * r1, x2: Math.cos(a) * r2, y2: Math.sin(a) * r2, long };
 });
-
-/** A circle drawn clockwise from its lowest point, so a line centred on it sits at the top with room either side. */
-const circleFromFoot = (r: number) => `M0,${r} A${r},${r} 0 1,1 0,${-r} A${r},${r} 0 1,1 0,${r}`;
 
 /** A circle drawn clockwise from its leftmost point, for lettering to follow. */
 const circlePath = (r: number) => `M${-r},0 A${r},${r} 0 1,1 ${r},0 A${r},${r} 0 1,1 ${-r},0`;
@@ -106,9 +97,6 @@ export function ValuesDial() {
             {RINGS.map((ring, i) => (
               <path key={ring.r} id={`values-dial-${i}`} d={circlePath(lettering(VALUES[i].name, ring.r).baseline)} />
             ))}
-            {RINGS.map((ring, i) => (
-              <path key={`l${ring.r}`} id={`values-line-${i}`} d={circleFromFoot(ring.r - LINE_INSET - lineFont(VALUES[i].line, ring.r - LINE_INSET) * 0.36)} />
-            ))}
           </defs>
 
           {/* the fixed bezel */}
@@ -118,11 +106,10 @@ export function ValuesDial() {
             ))}
           </g>
 
-          {/* the rings, each lettered with its value and, just inside, its line; each pair turning at its own pace */}
+          {/* the rings, each lettered with its value and turning at its own pace */}
           {RINGS.map((ring, i) => {
             const lit = i === active;
             const { word, times, dots } = lettering(VALUES[i].name, ring.r);
-            const lr = ring.r - LINE_INSET;
             return (
               <g
                 key={ring.r}
@@ -164,15 +151,6 @@ export function ValuesDial() {
                   {dots.map((d, k) => (
                     <circle key={k} cx={d.x} cy={d.y} r={1.6} />
                   ))}
-                </g>
-                {/* the line ring: the value's words, once round, in the blank ring beside it */}
-                <circle r={lr - BAND + 2} fill="none" stroke="#184335" strokeOpacity={0.1} strokeWidth={0.6} className="values-dial-path" />
-                <g className="values-dial-letters" fill={lit ? "#123b30" : "#184335"} fillOpacity={lit ? 0.92 : 0.5}>
-                  <text className="font-sans" fontSize={lineFont(VALUES[i].line, lr)} fontWeight={500} letterSpacing={0.5} textAnchor="middle">
-                    <textPath href={`#values-line-${i}`} startOffset="50%">
-                      {VALUES[i].line.replace(/\.$/, "")}
-                    </textPath>
-                  </text>
                 </g>
               </g>
             );

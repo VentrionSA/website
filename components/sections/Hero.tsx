@@ -53,7 +53,7 @@ export function Hero() {
                   alt=""
                   fill
                   priority={n === 0}
-                  quality={86}
+                  unoptimized
                   placeholder="blur"
                   sizes="100vw"
                   className={`object-cover ${s.position}`}
@@ -65,11 +65,11 @@ export function Hero() {
         {/* a faint green gradient from the left and the foot, so the words read over any picture */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.25)_0%,rgba(9,24,19,0.35)_45%,rgba(9,24,19,0.8)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.3)_0%,transparent_30%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.42)_0%,rgba(9,24,19,0.5)_40%,rgba(9,24,19,0.62)_70%,rgba(9,24,19,0.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.3)_0%,transparent_30%)]"
         />
 
         <div className="shell relative flex flex-1 flex-col justify-end pb-14 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw]">
-          <div data-hero-copy className="max-w-[44rem] text-paper lg:pl-[0.72vw]">
+          <div data-hero-copy className="max-w-[44rem] text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
               className="hero-fade flex items-center gap-4 font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#f6dcb0] md:text-[13px]"
               style={i(0)}
@@ -80,7 +80,7 @@ export function Hero() {
 
             <h1
               id="hero-title"
-              className="mt-6 font-serif text-[min(11vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.02em] text-paper lg:mt-8 lg:text-[min(5.4vw,10svh)]"
+              className="mt-5 whitespace-nowrap font-serif text-[min(9.1vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.02em] text-paper sm:mt-6 lg:mt-8 lg:text-[min(5.4vw,10svh)]"
             >
               <span className="line-mask">
                 <span className="hero-line" style={i(0)}>
@@ -98,23 +98,23 @@ export function Hero() {
               className="hero-fade mt-6 max-w-[36rem] font-text text-[16px] leading-[1.6] text-paper/90 md:text-[18px] lg:mt-8"
               style={i(2)}
             >
-              Ventrion is an independent trade facilitation house in Saudi Arabia. We create opportunities for our clients across the Middle
-              East, Central Asia and Asia. Every counterpart is qualified before they reach the table, so our clients deal only with parties
-              ready to do business.
+              Ventrion is an independent trade facilitation house in Saudi Arabia. We create opportunities for our patrons across Asia,
+              Central Asia and the Middle East. We bring together the insight, relationships and judgement that turn sound opportunities
+              into exceptional results.
             </p>
 
-            <div className="hero-fade mt-8 flex flex-wrap gap-3 lg:mt-10" style={i(3)}>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-3 bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
-              >
-                Arrange a meeting <span aria-hidden="true">&rarr;</span>
-              </a>
+            <div className="hero-fade mt-8 flex w-full max-w-[19rem] flex-col gap-3 lg:mt-10" style={i(3)}>
               <a
                 href="#about"
-                className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
+                className="inline-flex items-center justify-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
               >
                 About Ventrion
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-3 bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
+              >
+                Arrange a meeting <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>

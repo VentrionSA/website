@@ -2,15 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DISTANCE, MARKETS, REGIONS } from "@/lib/content";
+import { MARKETS, REGIONS } from "@/lib/content";
 import { useGraphicsTier, useInViewport, useNearViewport, usePrefersReducedMotion } from "@/lib/device";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import Image from "next/image";
-import { Drift } from "@/components/ui/Drift";
-import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
-import { MarketTicker } from "./network/MarketTicker";
 import { NetworkBand } from "./network/NetworkBand";
 import { LogoMark } from "@/components/brand/Logo";
 
@@ -97,31 +93,8 @@ export function Network() {
 
   return (
     <section id="reach" aria-labelledby="network-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6rem)]">
-      <MarketTicker />
-
-      {/* The opening of the section and the globe, over a Gulf city at sunset. The photograph
-          holds still in the viewport while the section passes over it (a sticky layer, so it is
-          never stretched), melts into the page at the top and bottom (a mask), and an ivory wash
-          keeps the words clear. */}
+      {/* The opening of the section and the globe */}
       <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)]">
-        <div aria-hidden="true" className="reach-sky pointer-events-none absolute inset-0 -z-10">
-          <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-            <Drift className="absolute inset-x-0 -top-[6%] bottom-0" distance={4} scale={1.03}>
-              <Image
-                src={shipInFog}
-                alt=""
-                fill
-                sizes="100vw"
-                quality={82}
-                placeholder="blur"
-                className="object-cover object-[28%_62%] md:object-[50%_60%]"
-                style={{ filter: "saturate(0.92)" }}
-              />
-            </Drift>
-            <div className="absolute inset-0 bg-ink/[0.66] md:bg-ink/[0.5]" />
-          </div>
-        </div>
-
         <div className="shell relative pt-[clamp(4.5rem,9vw,8rem)] max-sm:text-center">
           <Eyebrow index="02">Our reach</Eyebrow>
           <SplitHeading id="network-title" className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto">
@@ -185,13 +158,6 @@ export function Network() {
             </p>
           </div>
 
-          {/* beneath the globe's axis */}
-          <div className="shell mt-[clamp(2.5rem,5vw,4rem)] text-center">
-            <h3 className="display-xl mx-auto max-w-[16ch] text-balance text-ivory">
-              Distance changes <em className="text-burgundy">nothing.</em>
-            </h3>
-            <p className="mt-5 font-serif text-[clamp(1.25rem,2vw,1.8rem)] italic leading-snug text-ivory/80">{DISTANCE.lead}</p>
-          </div>
         </div>
       </div>
 
@@ -244,18 +210,18 @@ export function Network() {
       <NetworkBand />
 
       <div className="shell relative">
-        {/* how Ventrion works with its clients: a call-out under the Ventrion star */}
+        {/* how Ventrion works with its patrons: a call-out under the Ventrion star */}
         <Reveal className="mt-[clamp(3.5rem,7vw,6rem)]">
           <aside className="callout relative mx-auto max-w-[52rem] overflow-hidden border border-mark/15 bg-white/50 px-6 py-8 sm:px-12 sm:py-11">
             <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-burgundy" />
             <span aria-hidden="true" className="callout-glow pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(181,35,54,0.14),transparent)]" />
             <LogoMark className="callout-star h-9 w-auto text-mark" />
             <p className="mt-6 font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-[1.35] text-ivory">
-              We value our clients&rsquo; time as much as they do, and we stay direct with them at every stage of the relationship.
+              We hold our patrons&rsquo; time as dearly as our own. Every relationship is attended to personally, directly and with
+              discretion, from the first meeting to the last detail.
             </p>
             <p className="mt-4 text-[16px] leading-[1.8] text-mist sm:text-[17px]">
-              We work only with principals and with counterparts who meet our standards. Every counterpart is qualified before we bring
-              them to the table, so our clients meet only parties who are serious and ready to do business.
+              We work only with principals and with counterparts who meet our standards.
             </p>
             <div className="mt-7 border-t border-mark/15 pt-6">
               <p className="flex items-center gap-3 font-text text-[11.5px] font-medium uppercase tracking-[0.2em] text-burgundy">
