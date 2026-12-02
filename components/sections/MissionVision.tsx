@@ -21,9 +21,9 @@ const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,
 /** Above the mission: a party on the ridge before a high peak, the summit in reach. */
 function Summit() {
   return (
-    <figure className="relative">
+    <figure className="relative mx-auto max-w-[22rem] lg:mx-0">
       <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[8/9] overflow-hidden">
         <Drift className="absolute inset-x-0 -inset-y-[6%]" distance={6} scale={1.05}>
           <Image
             src={summit}
@@ -32,7 +32,7 @@ function Summit() {
             sizes="(min-width: 1024px) 30rem, 92vw"
             quality={86}
             placeholder="blur"
-            className="object-cover object-[50%_45%]"
+            className="object-cover object-[50%_40%]"
           />
         </Drift>
       </div>
