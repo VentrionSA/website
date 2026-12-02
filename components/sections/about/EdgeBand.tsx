@@ -2,70 +2,14 @@ import { EDGE } from "@/lib/content";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** A small seeded random, so the lines fall the same way on every visit. */
-function seeded(seed: number) {
-  let s = seed;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-}
-
-const W = 1600;
-const H = 640;
-/** Where the many lines meet: the middle of the band's right edge, past the words. */
-const FOCUS = { x: W, y: H / 2 };
-
-/** Many fine lines sweeping in from the left and drawing together on one point. */
-const LINES = (() => {
-  const rand = seeded(19);
-  return Array.from({ length: 22 }, (_, i) => {
-    const y = -60 + (i / 21) * (H + 120) + (rand() - 0.5) * 18;
-    const c1 = 320 + rand() * 260;
-    const c2 = 760 + rand() * 220;
-    return {
-      d: `M-40,${y.toFixed(1)} C${c1.toFixed(0)},${y.toFixed(1)} ${c2.toFixed(0)},${(FOCUS.y + (y - FOCUS.y) * 0.18).toFixed(1)} ${FOCUS.x},${FOCUS.y}`,
-      opacity: 0.06 + rand() * 0.1,
-      // a few of them brighten and fade in turn
-      pulse: i % 4 === 1,
-      delay: -(rand() * 7).toFixed(2),
-      speed: (5 + rand() * 3).toFixed(2),
-    };
-  });
-})();
-
 /**
- * What sets Ventrion apart, in the burgundy band of "About us": many fine lines drawing
- * together on one point (the many possibilities, brought to one opportunity), a few of
- * them brightening in turn, a warm glow that drifts, and a slow sheen across it all.
- * The statement in the display serif, its key words in champagne.
+ * What sets Ventrion apart, in the plain burgundy band of "About us": the statement in
+ * the display serif, its key words in champagne.
  */
 export function EdgeBand() {
   return (
     <div className="edge-band relative isolate mt-[clamp(4rem,8vw,7rem)] overflow-hidden bg-burgundy text-paper">
-      {/* depth: a deeper burgundy below, a warm glow that drifts above */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#7d1323_0%,#a01d30_38%,#b52336_62%,#c3324a_100%)]" />
-      <div aria-hidden="true" className="edge-glow absolute -right-[12%] -top-[40%] -z-10 h-[150%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(255,214,170,0.32),rgba(255,190,160,0.1)_55%,transparent)]" />
-
-      {/* the lines: stretched to the band at any size (their strokes stay hairline-thin) */}
-      <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 -z-10 h-full w-full opacity-45 sm:opacity-100">
-        <g fill="none" stroke="#f4f0e6" strokeLinecap="round">
-          {LINES.map((line, i) => (
-            <path
-              key={i}
-              d={line.d}
-              strokeOpacity={line.opacity}
-              strokeWidth={line.pulse ? 1.2 : 1}
-              vectorEffect="non-scaling-stroke"
-              className={line.pulse ? "edge-line" : undefined}
-              style={line.pulse ? { animationDuration: `${line.speed}s`, animationDelay: `${line.delay}s` } : undefined}
-            />
-          ))}
-        </g>
-      </svg>
-
-      {/* a slow sheen across the band */}
-      <div aria-hidden="true" className="edge-sheen pointer-events-none absolute inset-y-0 -left-1/3 -z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,236,214,0.12),transparent)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-burgundy" />
 
       <div className="shell py-[clamp(1.25rem,3vw,2.25rem)]">
         <Reveal stagger={0.12}>

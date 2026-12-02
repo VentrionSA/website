@@ -54,7 +54,6 @@ export function EaglesBand() {
       {/* the fact, in a slim green band */}
       <div className="relative isolate overflow-hidden bg-ivory text-paper">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,#0a241d_0%,#103429_42%,#174536_72%,#1d5141_100%)]" />
-        <div aria-hidden="true" className="band-glow absolute -left-[12%] top-1/2 -z-10 h-[170%] w-[72%] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(246,220,176,0.13),rgba(159,211,189,0.06)_55%,transparent)]" />
         <Reveal className="shell flex flex-col gap-3 py-[clamp(1.25rem,3vw,2.25rem)] lg:flex-row lg:items-center lg:gap-12">
           <p className="max-w-[34ch] text-balance font-serif text-[clamp(1.35rem,2.3vw,2.1rem)] leading-[1.22] text-paper">
             Eagles lock talons in flight and spiral earthward together, letting go only moments before they reach the ground.

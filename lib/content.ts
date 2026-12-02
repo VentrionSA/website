@@ -99,8 +99,8 @@ export const VALUES_STATEMENT = {
 /* ── What sets Ventrion apart: the burgundy band in "About us" ──────────── */
 
 export const EDGE = {
-  statement: "We look beyond the deal. Where others see a transaction, *we see the opportunity.*",
-  body: "Exploring the possibilities with our associates.",
+  statement: "Where others see a transaction, *we see the opportunity.*",
+  body: "We look beyond the immediate deal, exploring the possibilities with our associates.",
 };
 
 /* ── The commitments that put the values into practice ─────────────────── */
@@ -121,9 +121,9 @@ export const PRINCIPLES: Principle[] = [
   {
     id: "principals",
     title: "Our *Relationships*",
-    lead: "We welcome every new relationship, *provided it is one worth keeping.*",
+    lead: "Our circle runs deep across the fertiliser, metals, agricultural and agrochemical trades, and counts among it *some of the most established names in each.*",
     body: [
-      "Where many hold back from someone they do not yet know, Ventrion does the opposite: we are glad to meet new people, so long as they are good people, and every patron is received as one of our own. Our circle runs deep across the fertiliser, metals, agricultural and agrochemical trades, and counts among it some of the most established names in each.",
+      "We welcome every new relationship, provided it is one worth keeping.",
       "The good ones always stay. In our experience, they last a lifetime.",
     ],
     closing: "Accountability between people who expect to work together again.",
@@ -144,8 +144,8 @@ export const DUE_DILIGENCE = {
   title: "Due *Diligence*",
   lead: "Applied to every party, *without exception.*",
   body: [
-    "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds: verification of identity, corporate standing and beneficial ownership; screening against international sanctions and watch lists; and anti-money-laundering and counter-terrorist-financing review, in accordance with international compliance standards. It is mandatory, it is never waived, and any party that does not satisfy it in full is declined without further correspondence.",
-    "It protects every party involved, and the integrity of every engagement we facilitate.",
+    "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds. It is carried out on every engagement, in line with international compliance standards and Know Your Customer (KYC) requirements, and it is never waived.",
+    "It protects all parties involved.",
   ],
   standards: {
     title: "Substance over *speculation.*",

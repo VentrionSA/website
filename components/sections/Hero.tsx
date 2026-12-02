@@ -103,16 +103,16 @@ export function Hero() {
               into exceptional results.
             </p>
 
-            <div className="hero-fade mt-8 flex w-full max-w-[19rem] flex-col gap-3 lg:mt-10" style={i(3)}>
+            <div className="hero-fade mt-8 flex flex-wrap gap-3 lg:mt-10" style={i(3)}>
               <a
                 href="#about"
-                className="inline-flex items-center justify-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
+                className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
               >
                 About Ventrion
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-3 bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
+                className="inline-flex items-center gap-3 bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
               >
                 Arrange a meeting <span aria-hidden="true">&rarr;</span>
               </a>
