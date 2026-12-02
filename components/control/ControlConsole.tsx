@@ -172,16 +172,6 @@ export function ControlConsole({
       </header>
 
       <div className="mx-auto w-full max-w-[64rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
-        {defaults.passphrase || defaults.secret ? (
-          <p className="mb-5 flex gap-2.5 rounded-2xl border border-[#b52336]/30 bg-[#b52336]/[0.06] px-4 py-3 text-[13.5px] leading-relaxed text-[#7d1323]">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span>
-              {defaults.passphrase ? "This portal still signs in with the default passphrase, which is published with the site's code. " : ""}
-              {defaults.secret ? "Its sessions are still sealed with the default key. " : ""}
-              Change {defaults.passphrase && defaults.secret ? "both" : "it"} in Vercel (Settings → Environment Variables) before relying on it.
-            </span>
-          </p>
-        ) : null}
         {problem ? <p className="mb-5 rounded-2xl border border-[#b9852c]/35 bg-[#b9852c]/[0.08] px-4 py-3 text-[13.5px] text-[#6d4f19]">{problem}</p> : null}
 
         {/* at a glance */}
@@ -226,7 +216,7 @@ export function ControlConsole({
             onChange={(e) => setAdding(e.target.value)}
             placeholder={tab === "active" ? "Add a company" : tab === "prospective" ? "Add a person you have met" : "Add a name to keep in mind"}
             aria-label="Name"
-            className="h-12 w-full min-w-0 rounded-xl border border-[#123b30]/15 bg-white px-4 text-[15px] outline-none placeholder:text-[#123b30]/40 focus:border-[#123b30]/45"
+            className="h-12 w-full min-w-0 rounded-xl border border-[#123b30]/15 bg-white px-4 text-[16px] outline-none placeholder:text-[#123b30]/40 focus:border-[#123b30]/45"
           />
           <button type="submit" className="flex h-12 shrink-0 items-center gap-1.5 rounded-xl bg-[#123b30] px-4 text-[14px] font-medium text-white">
             <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Add
@@ -257,15 +247,6 @@ export function ControlConsole({
           ) : null}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-[#123b30]/10 pt-5 text-[12.5px] leading-relaxed text-[#123b30]/55 sm:flex-row sm:items-start sm:justify-between">
-          <p className="max-w-[40rem]">
-            Changes are saved on this device. Sharing them between devices, and updating the client portal straight from
-            here, needs shared storage, which is not connected yet.
-          </p>
-          <button type="button" onClick={reset} className="inline-flex shrink-0 items-center gap-1.5 self-start text-[#123b30]/70 underline-offset-4 hover:underline">
-            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" /> Reset this device
-          </button>
-        </div>
       </div>
 
       {reportingProfile ? (

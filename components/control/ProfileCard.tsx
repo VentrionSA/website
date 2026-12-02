@@ -60,7 +60,7 @@ const DILIGENCE: Record<Diligence, { label: string; icon: typeof Check; chip: st
 
 const label = "font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#123b30]/60";
 const input =
-  "w-full min-w-0 rounded-xl border border-[#123b30]/15 bg-white px-3 py-2.5 text-[15px] leading-snug text-[#123b30] outline-none transition-colors placeholder:text-[#123b30]/35 focus:border-[#123b30]/45";
+  "w-full min-w-0 rounded-xl border border-[#123b30]/15 bg-white px-3 py-2.5 text-[16px] leading-snug text-[#123b30] outline-none transition-colors placeholder:text-[#123b30]/35 focus:border-[#123b30]/45";
 
 function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
@@ -444,7 +444,7 @@ export function ProfileCard({
                   const tier = e.target.value as Tier;
                   set({ tier, stage: tier === "active" ? profile.stage ?? "Meeting" : profile.stage }, { text: `Moved to ${TIER_COPY[tier].label}.`, outcome: tier === "active" ? "positive" : "neutral" });
                 }}
-                className="h-10 rounded-xl border border-[#123b30]/15 bg-white px-2 text-[13.5px]"
+                className="h-10 rounded-xl border border-[#123b30]/15 bg-white px-2 text-[16px]"
               >
                 {TIERS.map((t) => (
                   <option key={t} value={t}>

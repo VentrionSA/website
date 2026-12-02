@@ -217,7 +217,7 @@ export function ControlLogin() {
                     value={operator}
                     onChange={(e) => setOperator(e.target.value)}
                     disabled={busy}
-                    className="h-12 w-full bg-transparent font-mono text-[15px] uppercase tracking-[0.18em] text-[#f4f0e6] outline-none placeholder:text-[#e9efe9]/25"
+                    className="h-12 w-full bg-transparent font-mono text-[16px] uppercase tracking-[0.18em] text-[#f4f0e6] outline-none placeholder:text-[#e9efe9]/25"
                     placeholder="•••"
                   />
                 </span>
@@ -234,7 +234,7 @@ export function ControlLogin() {
                     value={passphrase}
                     onChange={(e) => setPassphrase(e.target.value)}
                     disabled={busy}
-                    className="h-12 w-full bg-transparent font-mono text-[15px] tracking-[0.3em] text-[#f4f0e6] outline-none placeholder:text-[#e9efe9]/25"
+                    className="h-12 w-full bg-transparent font-mono text-[16px] tracking-[0.3em] text-[#f4f0e6] outline-none placeholder:text-[#e9efe9]/25"
                     placeholder="••••••••"
                   />
                 </span>

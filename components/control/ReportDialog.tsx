@@ -176,7 +176,7 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
               <select
                 value={channel}
                 onChange={(e) => setChannel(e.target.value)}
-                className="h-11 w-full min-w-0 rounded-xl border border-[#123b30]/20 bg-white px-3 text-[14px] sm:flex-1"
+                className="h-11 w-full min-w-0 rounded-xl border border-[#123b30]/20 bg-white px-3 text-[16px] sm:flex-1"
                 aria-label="Reported to"
               >
                 {CHANNELS.map((c) => (
