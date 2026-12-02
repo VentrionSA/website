@@ -14,12 +14,18 @@ import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
  * rings draw themselves in as the block arrives. Still for reduced motion.
  */
 
-/** Each value's ring, in the order of VALUES: radius, seconds per turn, and direction. */
+/** Each value's ring, in the order of VALUES: radius, seconds per turn, and direction. Just inside
+ *  each one runs a second, finer ring carrying that value's line, turning with it. */
 const RINGS = [
-  { r: 128, dur: 120, reverse: true },
-  { r: 171, dur: 160, reverse: false },
-  { r: 85, dur: 90, reverse: false },
+  { r: 184, dur: 160, reverse: false },
+  { r: 142, dur: 120, reverse: true },
+  { r: 100, dur: 90, reverse: false },
 ];
+/** How far inside its value's ring the line ring sits, and the size of its lettering. */
+const LINE_INSET = 22;
+const LINE_FONT = 6.6;
+/** The line's lettering size on a ring of radius r: as large as LINE_FONT, smaller only where the words would run past once round. */
+const lineFont = (line: string, r: number) => Math.min(LINE_FONT, (2 * Math.PI * r * 0.9) / line.length / 0.95);
 /** Half the width of a ring's band, the size of its lettering, and the letter spacing. */
 const BAND = 11;
 const FONT = 9.5;
@@ -28,17 +34,20 @@ const TRACK = 2.4;
 const ADVANCE = FONT * 0.8 + TRACK;
 /** Room left between one word and the next, for the dot. */
 const GAP = 22;
-const STAR = 78;
+const STAR = 64;
 const CYCLE_MS = 3800;
 
 /** The ticks of the fixed bezel outside the rings: every 3 degrees, longer every 30. */
 const TICKS = Array.from({ length: 120 }, (_, i) => {
   const a = (i * 3 * Math.PI) / 180;
   const long = i % 10 === 0;
-  const r1 = 190;
-  const r2 = long ? 198 : 194;
+  const r1 = 200;
+  const r2 = long ? 208 : 204;
   return { x1: Math.cos(a) * r1, y1: Math.sin(a) * r1, x2: Math.cos(a) * r2, y2: Math.sin(a) * r2, long };
 });
+
+/** A circle drawn clockwise from its lowest point, so a line centred on it sits at the top with room either side. */
+const circleFromFoot = (r: number) => `M0,${r} A${r},${r} 0 1,1 0,${-r} A${r},${r} 0 1,1 0,${r}`;
 
 /** A circle drawn clockwise from its leftmost point, for lettering to follow. */
 const circlePath = (r: number) => `M${-r},0 A${r},${r} 0 1,1 ${r},0 A${r},${r} 0 1,1 ${-r},0`;
@@ -89,12 +98,16 @@ export function ValuesDial() {
   };
 
   return (
-    <div ref={root} className={`values-dial mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${drawn ? "is-drawn" : ""}`}>
-      <div className="mx-auto w-full max-w-[22rem] sm:max-w-[27rem]">
-        <svg viewBox="-205 -205 410 410" className="block h-auto w-full overflow-visible" aria-hidden="true">
+    <div ref={root} className={`values-dial mt-10 ${drawn ? "is-drawn" : ""}`}>
+      <div className="mx-auto w-full max-w-[24rem] sm:max-w-[34rem] lg:max-w-[38rem]">
+        <svg viewBox="-215 -215 430 430" className="block h-auto w-full overflow-visible" role="img" aria-labelledby="values-dial-title">
+          <title id="values-dial-title">{VALUES.map((v) => `${v.name}: ${v.line}`).join(" ")}</title>
           <defs>
             {RINGS.map((ring, i) => (
               <path key={ring.r} id={`values-dial-${i}`} d={circlePath(lettering(VALUES[i].name, ring.r).baseline)} />
+            ))}
+            {RINGS.map((ring, i) => (
+              <path key={`l${ring.r}`} id={`values-line-${i}`} d={circleFromFoot(ring.r - LINE_INSET - lineFont(VALUES[i].line, ring.r - LINE_INSET) * 0.36)} />
             ))}
           </defs>
 
@@ -105,15 +118,18 @@ export function ValuesDial() {
             ))}
           </g>
 
-          {/* the rings, each lettered with its value and turning at its own pace */}
+          {/* the rings, each lettered with its value and, just inside, its line; each pair turning at its own pace */}
           {RINGS.map((ring, i) => {
             const lit = i === active;
             const { word, times, dots } = lettering(VALUES[i].name, ring.r);
+            const lr = ring.r - LINE_INSET;
             return (
               <g
                 key={ring.r}
                 className="values-dial-ring"
-                style={{ animationDuration: `${ring.dur}s`, animationDirection: ring.reverse ? "reverse" : "normal" }}
+                onMouseEnter={() => choose(i)}
+                onClick={() => choose(i)}
+                style={{ animationDuration: `${ring.dur}s`, animationDirection: ring.reverse ? "reverse" : "normal", cursor: "pointer" }}
               >
                 {/* the band, washed in burgundy when lit */}
                 <circle
@@ -149,53 +165,26 @@ export function ValuesDial() {
                     <circle key={k} cx={d.x} cy={d.y} r={1.6} />
                   ))}
                 </g>
+                {/* the line ring: the value's words, once round, in the blank ring beside it */}
+                <circle r={lr - BAND + 2} fill="none" stroke="#184335" strokeOpacity={0.1} strokeWidth={0.6} className="values-dial-path" />
+                <g className="values-dial-letters" fill={lit ? "#123b30" : "#184335"} fillOpacity={lit ? 0.92 : 0.5}>
+                  <text className="font-sans" fontSize={lineFont(VALUES[i].line, lr)} fontWeight={500} letterSpacing={0.5} textAnchor="middle">
+                    <textPath href={`#values-line-${i}`} startOffset="50%">
+                      {VALUES[i].line.replace(/\.$/, "")}
+                    </textPath>
+                  </text>
+                </g>
               </g>
             );
           })}
 
           {/* the Ventrion star at the centre */}
-          <circle r={58} fill="#e3e6dd" fillOpacity={0.5} stroke="#184335" strokeOpacity={0.14} strokeWidth={0.8} />
+          <circle r={46} fill="#e3e6dd" fillOpacity={0.5} stroke="#184335" strokeOpacity={0.14} strokeWidth={0.8} />
           <svg x={-STAR / 2} y={-STAR / 2} width={STAR} height={STAR} viewBox={MARK_VIEWBOX} overflow="visible">
             <path d={MARK_PATH} fill="#184335" fillRule="evenodd" />
           </svg>
         </svg>
       </div>
-
-      <ol className="grid gap-2">
-        {VALUES.map((value, i) => {
-          const lit = i === active;
-          return (
-            <li key={value.name}>
-              <button
-                type="button"
-                onMouseEnter={() => choose(i)}
-                onFocus={() => choose(i)}
-                onClick={() => choose(i)}
-                aria-pressed={lit}
-                className={`group flex w-full items-start gap-5 border-l-2 py-4 pl-5 text-left transition-[border-color,background-color] duration-500 ${
-                  lit ? "border-burgundy bg-[#efe9dc]/70" : "border-line hover:border-line-strong"
-                }`}
-              >
-                <span className={`pt-2 font-sans text-[12px] font-medium tracking-[0.2em] tabular-nums transition-colors duration-500 ${lit ? "text-burgundy" : "text-mist"}`}>
-                  0{i + 1}
-                </span>
-                <span>
-                  <span
-                    className={`block font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] leading-tight transition-[color,opacity] duration-500 ${
-                      lit ? "text-ivory" : "text-ivory/60"
-                    }`}
-                  >
-                    {lit ? <em className="text-burgundy">{value.name}</em> : value.name}
-                  </span>
-                  <span className={`mt-1 block text-[15px] leading-[1.65] transition-colors duration-500 ${lit ? "text-mist" : "text-mist/70"}`}>
-                    {value.line}
-                  </span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   );
 }

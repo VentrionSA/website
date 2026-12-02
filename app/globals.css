@@ -427,6 +427,12 @@
   }
 
   /* Hero: a slow push along the wake towards the ship, and back */
+  /* the bar over the hero photographs: its green lettering and lines turn to the page ivory */
+  .nav-on-photo {
+    --color-ivory: #f4f0e6;
+    --color-mark: #f4f0e6;
+  }
+
   .hero-drift {
     transform-origin: 84% 22%;
     animation: hero-drift 30s ease-in-out infinite alternate;

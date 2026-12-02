@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { MISSION, VISION, type Statement } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -10,29 +10,28 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
 import { Drift } from "@/components/ui/Drift";
-import summit from "@/assets/images/art/summit.jpg";
-import dinnerTable from "@/assets/images/art/dinner-table.jpg";
+import { BACKDROPS } from "@/lib/backdrops";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,2.35vw,2.3rem)] font-medium leading-[1.15] text-ivory";
 
-/** Above the mission: a party on the ridge before a high peak, the summit in reach. */
-function Summit() {
+/** Above mission and vision: a wrought-iron gate in a brick gateway, open onto the court beyond. */
+function Gate() {
   return (
-    <figure className="relative mx-auto max-w-[22rem] lg:mx-0">
+    <figure className="relative mt-14 lg:mt-20">
       <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
-      <div className="relative aspect-[8/9] overflow-hidden">
+      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/8]">
         <Drift className="absolute inset-x-0 -inset-y-[6%]" distance={6} scale={1.05}>
           <Image
-            src={summit}
-            alt="Four climbers in silhouette on a ridge, looking up at a snow-covered peak against a clear blue sky."
+            src={BACKDROPS.gate}
+            alt="An ornate wrought-iron gate set in a red-brick gateway, a white cupola and brick hall beyond under a blue sky."
             fill
-            sizes="(min-width: 1024px) 30rem, 92vw"
+            sizes="(min-width: 1280px) 76rem, 96vw"
             quality={86}
             placeholder="blur"
-            className="object-cover object-[50%_40%]"
+            className="object-cover object-[45%_40%]"
           />
         </Drift>
       </div>
@@ -40,33 +39,10 @@ function Summit() {
   );
 }
 
-/** Above the vision: principals in close conversation around a table, an evening meeting. */
-function Table() {
-  return (
-    <figure className="relative mx-auto max-w-[22rem] lg:mx-0">
-      <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
-      <div className="relative aspect-[8/9] overflow-hidden">
-        <Drift className="absolute inset-x-0 -inset-y-[6%]" distance={6} scale={1.05}>
-          <Image
-            src={dinnerTable}
-            alt="Business people in suits leaning in to talk around a restaurant table in the evening."
-            fill
-            sizes="(min-width: 1024px) 30rem, 92vw"
-            quality={86}
-            placeholder="blur"
-            className="object-cover object-[40%_55%]"
-          />
-        </Drift>
-      </div>
-    </figure>
-  );
-}
-
-function Panel({ label, drawing, content, className = "" }: { label: string; drawing: ReactNode; content: Statement; className?: string }) {
+function Panel({ label, content, className = "" }: { label: string; content: Statement; className?: string }) {
   return (
     <article className={`flex flex-col py-12 sm:py-14 lg:py-16 ${className}`}>
-      <div className="w-full max-w-[30rem]">{drawing}</div>
-      <Reveal stagger={0.1} className="mt-10 lg:mt-12">
+      <Reveal stagger={0.1}>
         <p data-reveal className={LABEL}>
           <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
           {label}
@@ -121,11 +97,12 @@ export function MissionVision() {
           </SplitHeading>
         </div>
 
-        <div className="mt-14 grid border-t border-line lg:mt-20 lg:grid-cols-2">
-          <Panel label="Our mission" drawing={<Summit />} content={MISSION} className="lg:pr-12 xl:pr-16" />
+        <Gate />
+
+        <div className="mt-12 grid border-t border-line lg:mt-16 lg:grid-cols-2">
+          <Panel label="Our mission" content={MISSION} className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
-            drawing={<Table />}
             content={VISION}
             className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"
           />

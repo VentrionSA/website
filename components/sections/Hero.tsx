@@ -1,20 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { BACKDROPS } from "@/lib/backdrops";
 import { HERO_REGIONS } from "@/lib/content";
+import { usePrefersReducedMotion } from "@/lib/device";
+
+const SLIDE_MS = 6500;
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /**
- * The opening view, built to Ventrion's hero design: the wake on ivory, the
- * words in Ventrion green on the misted side, and the regions set in a band
- * beneath the photograph.
+ * The opening view: photographs that cross-fade one into the next, a faint green gradient
+ * keeping the words legible over any of them, a headline and a short statement of what
+ * Ventrion is, two ways in, and the regions set in a band beneath.
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
+  const reduce = usePrefersReducedMotion();
+  const [slide, setSlide] = useState(0);
+  const slides = BACKDROPS.heroSlides;
+
+  useEffect(() => {
+    if (reduce) return;
+    const id = window.setInterval(() => setSlide((n) => (n + 1) % slides.length), SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [reduce, slides.length]);
 
   useGSAP(
     () => {
@@ -30,62 +42,96 @@ export function Hero() {
 
   return (
     <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100lvh] flex-col bg-ink lg:min-h-[100svh]">
-      {/* The wake */}
-      <div className="relative isolate flex min-h-[34rem] flex-1 flex-col overflow-hidden">
+      {/* The photographs, cross-fading */}
+      <div className="relative isolate flex min-h-[36rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
-          {/* a slow push along the wake, towards the ship: the picture is never quite still */}
-          <div className="hero-drift absolute inset-0">
-            <Image
-              src={BACKDROPS.hero}
-              alt=""
-              fill
-              priority
-              quality={88}
-              placeholder="blur"
-              sizes="(min-aspect-ratio: 195/100) 100vw, 180svh"
-              className="object-cover object-[74%_50%] md:object-[80%_50%] lg:object-right"
-            />
-          </div>
+          {slides.map((s, n) => (
+            <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
+              <div className="hero-drift absolute inset-0">
+                <Image
+                  src={s.src}
+                  alt=""
+                  fill
+                  priority={n === 0}
+                  quality={86}
+                  placeholder="blur"
+                  sizes="100vw"
+                  className={`object-cover ${s.position}`}
+                />
+              </div>
+            </div>
+          ))}
         </div>
-        <div aria-hidden="true" className="hero-veil absolute inset-0 -z-10" />
+        {/* a faint green gradient from the left and the foot, so the words read over any picture */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.25)_0%,rgba(9,24,19,0.35)_45%,rgba(9,24,19,0.8)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.3)_0%,transparent_30%)]"
+        />
 
-        <div className="shell relative flex flex-1 flex-col justify-start pb-16 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5.5vw] lg:pt-[5.5vw]">
-          <div data-hero-copy className="lg:pl-[0.72vw]">
+        <div className="shell relative flex flex-1 flex-col justify-end pb-14 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw]">
+          <div data-hero-copy className="max-w-[44rem] text-paper lg:pl-[0.72vw]">
             <p
-              className="hero-fade font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-ivory md:text-[13px] lg:text-[clamp(12px,1.027vw,18px)]"
+              className="hero-fade flex items-center gap-4 font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#f6dcb0] md:text-[13px]"
               style={i(0)}
             >
-              Ventrion
+              <span aria-hidden="true" className="h-px w-10 bg-[#f6dcb0]/70" />
+              Independent trade facilitation
             </p>
 
             <h1
               id="hero-title"
-              className="mt-6 font-serif text-[min(10.1vw,4.2rem)] font-semibold leading-[0.897] tracking-[-0.033em] text-ivory md:text-[3.8rem] lg:mt-[1.3vw] lg:text-[min(6.02vw,11.6svh)]"
+              className="mt-6 font-serif text-[min(11vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.02em] text-paper lg:mt-8 lg:text-[min(5.4vw,10svh)]"
             >
               <span className="line-mask">
-                {/* Fraunces at 400 sits with the weight of the Cormorant line below. Its optical size is held
-                    at the display cut: left automatic, phones get the wider text cut and the line wraps. */}
-                <span
-                  className="hero-line font-accent font-normal tracking-[-0.02em]"
-                  style={{ ...i(0), fontVariationSettings: '"opsz" 90' }}
-                >
+                <span className="hero-line" style={i(0)}>
                   Creating opportunities.
                 </span>
               </span>
-              {/* the second line in the site's accent: burgundy italic */}
               <span className="line-mask">
-                <span className="hero-line font-medium italic text-burgundy" style={i(1)}>
+                <span className="hero-line italic text-[#f6dcb0]" style={i(1)}>
                   In every direction.
                 </span>
               </span>
             </h1>
 
             <p
-              className="hero-fade mt-6 max-w-[34rem] font-text text-[17px] leading-[1.25] tracking-[0.02em] text-ivory md:text-[20px] lg:mt-[1.86vw] lg:max-w-none lg:text-[clamp(18px,1.741vw,31px)] lg:leading-[1.2]"
+              className="hero-fade mt-6 max-w-[36rem] font-text text-[16px] leading-[1.6] text-paper/90 md:text-[18px] lg:mt-8"
               style={i(2)}
             >
-              Independent trade facilitation.
+              Ventrion is an independent trade facilitation house in Saudi Arabia&rsquo;s Eastern Province. We act for principals across the
+              Middle East, Central Asia and Asia, qualifying every counterpart so our clients deal only with parties ready to do business.
             </p>
+
+            <div className="hero-fade mt-8 flex flex-wrap gap-3 lg:mt-10" style={i(3)}>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-3 bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
+              >
+                Arrange a meeting <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a
+                href="#about"
+                className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
+              >
+                About Ventrion
+              </a>
+            </div>
+          </div>
+
+          {/* which picture is showing */}
+          <div className="mt-10 flex gap-2 lg:absolute lg:bottom-8 lg:right-[max(1.5rem,4vw)] lg:mt-0">
+            {slides.map((_, n) => (
+              <button
+                key={n}
+                type="button"
+                aria-label={`Show picture ${n + 1}`}
+                aria-current={n === slide}
+                onClick={() => setSlide(n)}
+                className="group py-2"
+              >
+                <span className={`block h-[2px] w-8 transition-colors duration-500 ${n === slide ? "bg-paper" : "bg-paper/35 group-hover:bg-paper/60"}`} />
+              </button>
+            ))}
           </div>
         </div>
       </div>

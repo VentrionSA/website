@@ -36,7 +36,7 @@ export function Navigation() {
       <header
         className={`fixed inset-x-0 top-0 z-[60] border-b transition-[background-color,border-color,backdrop-filter] duration-700 ${
           solid ? "border-line bg-ink/80 backdrop-blur-xl" : "border-transparent bg-transparent"
-        }`}
+        } ${isHome && !scrolled && !open ? "nav-on-photo" : ""}`}
       >
         <div
           className={`shell flex items-center justify-between ${morph} ${

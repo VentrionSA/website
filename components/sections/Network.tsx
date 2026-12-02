@@ -257,6 +257,16 @@ export function Network() {
               We work only with principals and with counterparts who meet our standards. Every counterpart is qualified before we bring
               them to the table, so our clients meet only parties who are serious and ready to do business.
             </p>
+            <div className="mt-7 border-t border-mark/15 pt-6">
+              <p className="flex items-center gap-3 font-text text-[11.5px] font-medium uppercase tracking-[0.2em] text-burgundy">
+                <span aria-hidden="true" className="h-px w-8 bg-burgundy" />
+                How we work
+              </p>
+              <p className="mt-3 font-serif text-[clamp(1.15rem,1.8vw,1.4rem)] leading-[1.4] text-ivory">
+                Ventrion operates through <em className="text-burgundy">referral, selectivity, and long-term alignment.</em> Counterparts are scoped
+                against fit, jurisdiction and governance maturity.
+              </p>
+            </div>
           </aside>
         </Reveal>
 

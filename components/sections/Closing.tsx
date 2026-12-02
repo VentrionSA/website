@@ -9,7 +9,7 @@ import { Drift } from "@/components/ui/Drift";
 import { BACKDROPS } from "@/lib/backdrops";
 
 /**
- * The closing statement, over a gilded figure before the flags of many nations: the
+ * The closing statement, over pack ice breaking into clear blue water: the
  * relationship stays with Ventrion, and the world comes to the client. A deep green shade
  * gathers behind the words (at the foot on phones, at the left from 1024px) so they read
  * clearly, while the gold and the flags keep their colour on the other side.
@@ -43,7 +43,7 @@ export function Closing() {
             sizes="100vw"
             quality={84}
             placeholder="blur"
-            className="object-cover object-[57%_50%] lg:object-[50%_45%]"
+            className="object-cover object-[60%_50%] lg:object-[50%_50%]"
           />
         </Drift>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,24,19,0.25)_0%,rgba(9,24,19,0.45)_42%,rgba(9,24,19,0.88)_78%,rgba(9,24,19,0.94)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.92)_0%,rgba(9,24,19,0.82)_32%,rgba(9,24,19,0.38)_56%,rgba(9,24,19,0.08)_78%,rgba(9,24,19,0.04)_100%)]" />
