@@ -125,14 +125,13 @@ export const PRINCIPLES: Principle[] = [
     body: [
       "We welcome every new relationship, provided it is one worth keeping. In our experience, they last a lifetime.",
     ],
-    closing: "Accountability between people who expect to work together again.",
   },
   {
     id: "quality",
     title: "*Quality* Over Quantity",
-    lead: "Quality runs through *everything we facilitate*: the people, the product and the process.",
+    lead: "Quality runs through *everything we facilitate*: the product, the people and the process.",
     body: [
-      "Every product facilitated through Ventrion meets the procurer’s expectations. And the whole process is handled professionally.",
+      "Every product facilitated through Ventrion meets the procurer’s requirements and expectations. And the whole process is handled professionally.",
     ],
   },
 ];

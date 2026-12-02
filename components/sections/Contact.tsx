@@ -58,9 +58,6 @@ export function Contact() {
           <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-ivory">
             Speak with Ventrion <em className="text-burgundy">directly.</em>
           </SplitHeading>
-          <Reveal className="mt-6 max-w-[30rem]">
-            <p className="text-balance text-[17px] leading-relaxed text-mist">In confidence, from the first meeting.</p>
-          </Reveal>
 
           <Reveal className="mt-12 w-full max-w-[46rem] sm:mt-14" y={30}>
             <CallBar />

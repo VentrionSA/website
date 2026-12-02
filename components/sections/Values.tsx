@@ -79,20 +79,6 @@ export function Values() {
           ))}
           <DueDiligence />
         </ul>
-
-        {/* the line Ventrion works by, closing the section */}
-        <div className="shell pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4rem)]">
-          <div className="mx-auto flex max-w-[46rem] flex-col items-center text-center">
-            <p className="flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]">
-              <span aria-hidden="true" className="h-px w-10 bg-burgundy" />
-              How we see it
-              <span aria-hidden="true" className="h-px w-10 bg-burgundy" />
-            </p>
-            <p className="mt-6 text-balance font-serif text-[clamp(2rem,3.6vw,3.2rem)] font-medium leading-[1.08] text-ivory">
-              Wherever the deal goes, <em className="text-burgundy">we honour our commitments.</em>
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -190,7 +190,7 @@ export function Network() {
               </p>
               <p className="mt-3 font-serif text-[clamp(1.15rem,1.8vw,1.4rem)] leading-[1.4] text-ivory">
                 Ventrion operates through <em className="text-burgundy">referral, selectivity, and long-term alignment.</em> Counterparts are scoped
-                against fit, jurisdiction and industrial maturity.
+                against compatibility, jurisdiction and industrial maturity.
               </p>
             </div>
           </aside>
