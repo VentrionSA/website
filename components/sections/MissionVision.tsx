@@ -10,14 +10,35 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
 import { Drift } from "@/components/ui/Drift";
-import loneTree from "@/assets/images/principles/lone-tree.jpg";
+import summit from "@/assets/images/art/summit.jpg";
 import { Horizon } from "./vision/Horizon";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
-import { Compass, COURSE } from "./vision/Compass";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,2.35vw,2.3rem)] font-medium leading-[1.15] text-ivory";
+
+/** Above the mission: a party on the ridge before a high peak, the summit in reach. */
+function Summit() {
+  return (
+    <figure className="relative">
+      <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <Drift className="absolute inset-x-0 -inset-y-[6%]" distance={6} scale={1.05}>
+          <Image
+            src={summit}
+            alt="Four climbers in silhouette on a ridge, looking up at a snow-covered peak against a clear blue sky."
+            fill
+            sizes="(min-width: 1024px) 30rem, 92vw"
+            quality={86}
+            placeholder="blur"
+            className="object-cover object-[50%_45%]"
+          />
+        </Drift>
+      </div>
+    </figure>
+  );
+}
 
 function Panel({ label, drawing, content, className = "" }: { label: string; drawing: ReactNode; content: Statement; className?: string }) {
   return (
@@ -60,17 +81,6 @@ export function MissionVision() {
           { y: 30 },
           { y: 0, ease: "none", scrollTrigger: { trigger: "[data-vm-sun]", start: "top bottom", end: "top 40%", scrub: 0.8 } },
         );
-        gsap.fromTo(
-          "[data-vm-course]",
-          { rotation: COURSE - 58, svgOrigin: "150 104" },
-          {
-            rotation: COURSE,
-            svgOrigin: "150 104",
-            duration: 2.6,
-            ease: "elastic.out(1, 0.42)",
-            scrollTrigger: { trigger: "[data-vm-course]", start: "top 82%", toggleActions: "play none none none" },
-          },
-        );
       });
     },
     { scope: root },
@@ -78,14 +88,6 @@ export function MissionVision() {
 
   return (
     <section ref={root} id="mission" aria-labelledby="mission-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
-      {/* behind the heading: a lone tree in still water at dusk, the horizon clear behind it,
-          washed into the page and melting away above and below */}
-      <div aria-hidden="true" className="mission-sky pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(24rem,40vw,35rem)] overflow-hidden">
-        <Drift className="absolute inset-x-0 -inset-y-[8%]" distance={6} scale={1.05}>
-          <Image src={loneTree} alt="" fill sizes="100vw" quality={80} placeholder="blur" className="object-cover object-[16%_46%] md:object-[50%_46%]" />
-        </Drift>
-        <div className="absolute inset-0 bg-ink/[0.58] md:bg-transparent md:bg-[radial-gradient(46%_62%_at_50%_58%,color-mix(in_srgb,var(--color-ink)_82%,transparent)_0%,color-mix(in_srgb,var(--color-ink)_52%,transparent)_60%,color-mix(in_srgb,var(--color-ink)_28%,transparent)_100%)]" />
-      </div>
       <div className="shell relative">
         <Ornament />
         <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">
@@ -98,7 +100,7 @@ export function MissionVision() {
         </div>
 
         <div className="mt-14 grid border-t border-line lg:mt-20 lg:grid-cols-2">
-          <Panel label="Our mission" drawing={<Compass />} content={MISSION} className="lg:pr-12 xl:pr-16" />
+          <Panel label="Our mission" drawing={<Summit />} content={MISSION} className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
             drawing={<Horizon />}

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import loneTree from "@/assets/images/principles/lone-tree.jpg";
 import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
 import { Ornament } from "@/components/ui/Ornament";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
@@ -17,6 +19,14 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-ink" aria-labelledby="footer-heading">
+      {/* a lone tree in still water at dusk, washed into the page and fading in from above */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(180deg,transparent_0%,#000_38%)] [-webkit-mask-image:linear-gradient(180deg,transparent_0%,#000_38%)]"
+      >
+        <Image src={loneTree} alt="" fill sizes="100vw" quality={78} placeholder="blur" className="object-cover object-[22%_46%] md:object-[50%_46%]" />
+        <div className="absolute inset-0 bg-ink/[0.62]" />
+      </div>
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>

@@ -5,7 +5,7 @@
  */
 import hero from "@/assets/images/backdrops/hero-wake.jpg";
 import gulfSunset from "@/assets/images/backdrops/gulf-sunset.jpg";
-import cityCall from "@/assets/images/backdrops/city-call.jpg";
+import jetBoarding from "@/assets/images/backdrops/jet-boarding.jpg";
 import worldFlags from "@/assets/images/backdrops/world-flags.jpg";
 
 export const BACKDROPS = {
@@ -14,8 +14,8 @@ export const BACKDROPS = {
   /** A Gulf city at sunset across the water, the sky alight above its towers (the roadside
    *  lamp post, barrier and a road sign taken out) */
   reach: gulfSunset,
-  /** A call taken high above a city in the haze ("Speak with Ventrion directly") */
-  contact: cityCall,
+  /** Walking out to a private jet together ("Speak with Ventrion directly") */
+  contact: jetBoarding,
   /** A gilded figure before the flags of many nations ("We bring the world to them") */
   closing: worldFlags,
 };

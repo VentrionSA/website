@@ -1,3 +1,6 @@
+import Image from "next/image";
+import oculus from "@/assets/images/backdrops/sky-oculus.jpg";
+
 /**
  * The green band of "Our commitment": the line Ventrion works by, over a deep green that
  * deepens to one side and a slow spiral of fine lines turning on the other. A soft glow
@@ -24,6 +27,10 @@ export function CommitmentBand() {
     <div className="relative isolate overflow-hidden bg-ivory text-paper">
       {/* depth: deeper green to the left, a little lighter where the spiral turns */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,#0a241d_0%,#103429_42%,#174536_72%,#1d5141_100%)]" />
+      {/* a woven oculus open to the sky, its spiral under the green: the right of the band */}
+      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-full opacity-45 mix-blend-luminosity [mask-image:linear-gradient(90deg,transparent_0%,#000_55%)] [-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_55%)] lg:w-[62%]">
+        <Image src={oculus} alt="" fill sizes="(min-width: 1024px) 62vw, 100vw" quality={80} className="object-cover object-[50%_45%]" />
+      </div>
       <div aria-hidden="true" className="band-glow absolute -right-[8%] top-1/2 -z-10 h-[190%] w-[60%] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(159,211,189,0.2),rgba(246,220,176,0.06)_55%,transparent)]" />
 
       {/* the spiral, turning slowly */}
@@ -54,6 +61,7 @@ export function CommitmentBand() {
           Wherever the deal goes, <em className="text-[#f6dcb0]">we honour our commitments.</em>
         </p>
       </div>
+      <p className="absolute bottom-2 right-3 font-sans text-[9px] uppercase tracking-[0.18em] text-paper/35">Photograph: Chris Ruefli</p>
     </div>
   );
 }

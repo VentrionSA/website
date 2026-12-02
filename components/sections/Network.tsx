@@ -12,6 +12,7 @@ import { BACKDROPS } from "@/lib/backdrops";
 import { Drift } from "@/components/ui/Drift";
 import { Emphasis } from "@/components/ui/Emphasis";
 import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
+import spectrum from "@/assets/images/art/spectrum.jpg";
 import { MarketTicker } from "./network/MarketTicker";
 import { NetworkBand } from "./network/NetworkBand";
 
@@ -245,8 +246,9 @@ export function Network() {
         {/* Distance changes nothing: the ship on a calm sea, the full width of the section at the
             photograph's own proportions, the words set in the haze above the water */}
         <Reveal className="mt-14 border-t border-line pt-10 lg:mt-20">
-          <figure className="relative">
-            <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20 sm:-inset-3" />
+          {/* edge to edge on phones; within the frame from 640px up */}
+          <figure className="relative -mx-[clamp(1.25rem,4.6vw,5rem)] sm:mx-0">
+            <span aria-hidden="true" className="pointer-events-none absolute -inset-3 hidden border border-mark/20 sm:block" />
             <div className="relative aspect-[3/2] overflow-hidden">
               <Drift className="absolute inset-x-0 -inset-y-[5%]" distance={5} scale={1.04}>
                 <Image
@@ -260,22 +262,30 @@ export function Network() {
                 />
               </Drift>
               {/* a soft wash behind the words, in the haze */}
-              <div aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-[46%] bg-[linear-gradient(180deg,rgba(244,240,230,0.55),rgba(244,240,230,0.2)_60%,transparent)] sm:block" />
-              <figcaption className="absolute left-[6%] top-[9%] hidden max-w-[60%] sm:block">
-                <h3 className="font-serif text-[clamp(2.2rem,4.4vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.01em] text-ivory">
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[52%] bg-[linear-gradient(180deg,rgba(244,240,230,0.6),rgba(244,240,230,0.25)_60%,transparent)] sm:h-[46%]" />
+              <figcaption className="absolute inset-x-[5%] top-[7%] text-center sm:left-[6%] sm:right-auto sm:top-[9%] sm:max-w-[60%] sm:text-left">
+                <h3 className="font-serif text-[clamp(1.6rem,4.4vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.01em] text-ivory">
                   <Emphasis text={DISTANCE.title} />
                 </h3>
-                <p className="mt-3 font-serif text-[clamp(1.25rem,2vw,1.8rem)] italic leading-snug text-ivory/85">{DISTANCE.lead}</p>
+                <p className="mt-1.5 font-serif text-[clamp(1rem,2vw,1.8rem)] italic leading-snug text-ivory/85 sm:mt-3">{DISTANCE.lead}</p>
               </figcaption>
             </div>
           </figure>
-          {/* on phones, the words beneath the picture */}
-          <div className="mt-7 text-center sm:hidden">
-            <h3 className="font-serif text-[2.1rem] font-medium leading-[1.04] tracking-[-0.01em] text-ivory">
-              <Emphasis text={DISTANCE.title} />
-            </h3>
-            <p className="mt-3 font-serif text-[1.3rem] italic leading-snug text-ivory/85">{DISTANCE.lead}</p>
-          </div>
+        </Reveal>
+
+        {/* standing on its own: the spectrum of markets the network covers */}
+        <Reveal className="mt-[clamp(3.5rem,7vw,6rem)] flex justify-center">
+          <figure className="relative w-full max-w-[34rem]">
+            <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20 sm:-inset-3" />
+            <Image
+              src={spectrum}
+              alt="Ribbons of blue, green, red and yellow light flowing across a dark field, over the words: We’re covering the spectrum."
+              sizes="(min-width: 640px) 34rem, 92vw"
+              quality={86}
+              placeholder="blur"
+              className="block h-auto w-full"
+            />
+          </figure>
         </Reveal>
 
         <p className="mt-12 text-xs leading-relaxed text-mist/70">
