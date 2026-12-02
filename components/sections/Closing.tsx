@@ -58,7 +58,7 @@ export function Closing() {
             id="closing-title"
             className="mt-8 max-w-[15ch] text-balance font-serif text-[clamp(2.6rem,5vw,4.9rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper"
           >
-            Our patrons deal with Ventrion.{" "}
+            Our counterparties deal with Ventrion.{" "}
             <span className="mt-2 block">
               We bring the world <em className="text-[#f6dcb0]">to them.</em>
             </span>

@@ -123,8 +123,7 @@ export const PRINCIPLES: Principle[] = [
     title: "Our *Relationships*",
     lead: "Our circle runs deep across the fertiliser, metals, agricultural and agrochemical trades, and counts among it *some of the most established names in each.*",
     body: [
-      "We welcome every new relationship, provided it is one worth keeping.",
-      "The good ones always stay. In our experience, they last a lifetime.",
+      "We welcome every new relationship, provided it is one worth keeping. In our experience, they last a lifetime.",
     ],
     closing: "Accountability between people who expect to work together again.",
   },
@@ -133,7 +132,7 @@ export const PRINCIPLES: Principle[] = [
     title: "*Quality* Over Quantity",
     lead: "Quality runs through *everything we facilitate*: the people, the product and the process.",
     body: [
-      "Everyone we bring to the table is known to us personally and held to our standards. Every product is delivered to its exact specification. And every step, from the first meeting to the final signature, is attended to with the same care and exactness.",
+      "Every product facilitated through Ventrion meets the procurer’s expectations. And the whole process is handled professionally.",
     ],
   },
 ];
@@ -144,8 +143,7 @@ export const DUE_DILIGENCE = {
   title: "Due *Diligence*",
   lead: "Applied to every party, *without exception.*",
   body: [
-    "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds. It is carried out on every engagement, in line with international compliance standards and Know Your Customer (KYC) requirements, and it is never waived.",
-    "It protects all parties involved.",
+    "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds. It is carried out on every engagement, in line with international compliance standards and regulatory frameworks, and it is never waived.",
   ],
   standards: {
     title: "Substance over *speculation.*",

@@ -6,7 +6,6 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib/site";
 import { MarketClocks } from "./contact/MarketClocks";
-import { EaglesBand } from "./contact/EaglesBand";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
 function CallBar() {
@@ -122,8 +121,6 @@ export function Contact() {
         </div>
       </div>
 
-      {/* the eagles, and the fact behind them: the section's green band */}
-      <EaglesBand />
 
       {/* the clock wall: the time where our markets are, right now */}
       <div className="shell flex flex-col items-center">

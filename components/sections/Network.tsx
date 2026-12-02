@@ -1,22 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MARKETS, REGIONS } from "@/lib/content";
-import { useGraphicsTier, useInViewport, useNearViewport, usePrefersReducedMotion } from "@/lib/device";
+import { useInViewport, usePrefersReducedMotion } from "@/lib/device";
+import { NetworkMap } from "./network/NetworkMap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { NetworkBand } from "./network/NetworkBand";
 import { LogoMark } from "@/components/brand/Logo";
-
-const loadGlobe = () => import("@/components/three/GlobeCanvas");
-const GlobeCanvas = dynamic(loadGlobe, { ssr: false });
-// Only for devices without WebGL: loaded, with the country outlines, when it is needed.
-const FlatMap = dynamic(() => import("./network/FlatMap").then((m) => m.FlatMap), { ssr: false });
-
-/** The globe's stage: as large as the screen allows, the whole sphere always in view. */
-const STAGE = "w-[min(100%,calc(100svh-6.5rem),62rem)]";
 
 function CornerFrame() {
   const corner = "absolute h-5 w-5 border-mark/35";
@@ -31,36 +23,43 @@ function CornerFrame() {
 }
 
 export function Network() {
-  const globeBox = useRef<HTMLDivElement>(null);
-  const near = useNearViewport(globeBox, "900px 0px");
-  const inView = useInViewport(globeBox);
-  // Reduced-motion visitors still get the 3D globe, with ambient motion stilled.
-  const tier = useGraphicsTier({ allowReducedMotion: true });
+  const mapBox = useRef<HTMLDivElement>(null);
+  const inView = useInViewport(mapBox);
   const reduce = usePrefersReducedMotion();
+  // The map opens on the whole world, then closes in on the network once it is in view.
+  const [zoomed, setZoomed] = useState(false);
   const [active, setActive] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
-  const [listHover, setListHover] = useState<number | null>(null);
   const lastInteraction = useRef(0);
   const hoverRef = useRef<number | null>(null);
   // Highlighted in burgundy: anything hovered, otherwise the selection.
   const focus = hover ?? active;
-  // Faced by the globe: the selection, or a name hovered in the list. Hovering a
-  // marker on the globe itself only highlights it, so the globe never moves under the pointer.
-  const orient = listHover ?? active;
 
   useEffect(() => {
     hoverRef.current = hover;
   }, [hover]);
 
-  // Warm the 3D bundle shortly after load so the globe is ready before it is reached.
+  // A moment after the map is well in view, close in on the network.
   useEffect(() => {
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
-    const run = () => void loadGlobe();
-    if (w.requestIdleCallback) w.requestIdleCallback(run);
-    else window.setTimeout(run, 1500);
-  }, []);
+    const el = mapBox.current;
+    if (!el) return;
+    let timer = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        timer = window.setTimeout(() => setZoomed(true), reduce ? 0 : 900);
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [reduce]);
 
-  // Gently cycle through markets while the globe is on screen and idle.
+  // Gently cycle through markets while the map is on screen and idle.
   useEffect(() => {
     if (!inView || reduce) return;
     const id = window.setInterval(() => {
@@ -83,60 +82,27 @@ export function Network() {
   const hoverListItem = useCallback((index: number | null) => {
     lastInteraction.current = Date.now();
     setHover(index);
-    setListHover(index);
-  }, []);
-
-  // Dragging the globe hands it to the visitor: the tour stays paused for half a minute.
-  const interact = useCallback(() => {
-    lastInteraction.current = Date.now() + 18_000;
   }, []);
 
   return (
     <section id="reach" aria-labelledby="network-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6rem)]">
-      {/* The opening of the section and the globe */}
+      {/* The opening of the section and the map */}
       <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)]">
         <div className="shell relative pt-[clamp(4.5rem,9vw,8rem)] max-sm:text-center">
           <Eyebrow index="02">Our reach</Eyebrow>
           <SplitHeading id="network-title" className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto">
-            Direct access to <em className="text-burgundy">the principals who decide.</em>
+            Global growth. <em className="text-burgundy">Expanded possibilities.</em>
           </SplitHeading>
         </div>
 
-        {/* The globe, as large as the screen allows: edge to edge on phones */}
+        {/* The map, edge to edge: it opens on the whole world, then closes in on the network */}
         <div className="relative mt-[clamp(3rem,6vw,5rem)]">
-          <div ref={globeBox} className={`relative mx-auto aspect-square ${STAGE}`}>
+          <div ref={mapBox} className="relative h-[118vw] sm:h-[68vw] lg:h-[min(80svh,52vw)]">
             <CornerFrame />
-            {/* a soft shadow grounding the globe */}
-            {tier === "none" ? null : (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-[93%] h-[7%] w-[60%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(10,36,29,0.24),transparent)] blur-md"
-              />
-            )}
-            {tier === "none" ? (
-              <div className="absolute inset-0">
-                <FlatMap focusIndex={focus} onHover={hoverMarket} onSelect={select} />
-              </div>
-            ) : (
-              /* wider than the stage, so the orbits round the globe can reach beyond it; the globe
-                 is framed by the canvas height, so its size does not change */
-              <div className="absolute inset-y-0 -inset-x-[16%]">
-                {tier !== "pending" && near ? (
-                  <GlobeCanvas
-                    focusIndex={focus}
-                    orientIndex={orient}
-                    onHover={hoverMarket}
-                    onSelect={select}
-                    onInteract={interact}
-                    tier={tier}
-                    calm={reduce}
-                  />
-                ) : null}
-              </div>
-            )}
+            <NetworkMap focusIndex={focus} cameraIndex={active} zoomed={zoomed} onHover={hoverMarket} onSelect={select} calm={reduce} />
           </div>
 
-          <div className={`mx-auto mt-5 flex items-center justify-between gap-4 px-5 sm:px-0 ${STAGE}`}>
+          <div className={`mx-auto mt-5 flex items-center justify-between gap-4 px-5 sm:px-0 max-w-[62rem]`}>
             <p className="eyebrow flex items-center gap-3 text-[9.5px] text-mist sm:text-[10px]">
               <span aria-hidden="true" className="relative flex h-2 w-2">
                 {reduce ? null : <span className="absolute inset-0 animate-ping rounded-full bg-burgundy/50" />}
@@ -148,24 +114,18 @@ export function Network() {
               </span>
             </p>
             <p className="eyebrow text-right text-[9.5px] text-mist/80 sm:text-[10px]">
-              {tier === "none" ? (
-                "Select a market"
-              ) : (
-                <>
-                  Drag to rotate<span className="hidden sm:inline"> · Select a market</span>
-                </>
-              )}
+              Select a market
             </p>
           </div>
 
         </div>
       </div>
 
-      {/* the markets, by region, right under the globe */}
+      {/* the markets, by region, right under the map */}
       <div className="shell relative pb-[clamp(3.5rem,7vw,6rem)]">
         <div>
           <div>
-            {/* The markets, by region: hover, tab to or tap a name to bring it forward on the globe */}
+            {/* The markets, by region: hover, tab to or tap a name to bring it forward on the map */}
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
               {REGIONS.map((region) => (
                 <div key={region} className={region === "Middle East" ? "row-span-2 sm:row-span-1" : ""}>

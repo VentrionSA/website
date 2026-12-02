@@ -34,7 +34,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   globe, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
-- Globe: `components/three/GlobeCanvas.tsx` (the drawn cartographic globe with country outlines,
+- Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
   `app/api/portal/*` (incl. `expedite`). New IDs: `node scripts/client-id.mjs new "Name" [--ends 2611]`.
