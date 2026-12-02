@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/ui/Reveal";
 
 /**
- * The green band of "Our reach": "One meeting opens the whole network", over a deep green
+ * The green band of "Our reach": "One meeting with Ventrion. The entire network, unlocked.", over a deep green
  * with a wireframe globe on the right, routes running out from one point across it, and
  * light travelling along them, as on the globe above.
  */
@@ -68,8 +68,8 @@ export function NetworkBand() {
       <Reveal className="shell flex flex-col gap-5 py-[clamp(3rem,6vw,4.75rem)] lg:flex-row lg:items-center lg:gap-12">
         <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-[#f6dcb0] sm:text-[13px]">Wherever you are in it</p>
         <span aria-hidden="true" className="h-px w-12 shrink-0 bg-burgundy lg:h-16 lg:w-px" />
-        <p className="max-w-[18ch] text-balance font-serif text-[clamp(2.2rem,4.2vw,3.9rem)] font-medium leading-[1.04] text-paper">
-          One meeting opens <em className="text-[#f6dcb0]">the whole network.</em>
+        <p className="max-w-[20ch] text-balance font-serif text-[clamp(2.1rem,3.9vw,3.6rem)] font-medium leading-[1.04] text-paper">
+          One meeting with Ventrion. <em className="text-[#f6dcb0]">The entire network, unlocked.</em>
         </p>
       </Reveal>
     </div>
