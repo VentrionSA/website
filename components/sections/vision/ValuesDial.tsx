@@ -24,8 +24,10 @@ const RINGS = [
 const BAND = 11;
 const FONT = 9.5;
 const TRACK = 2.4;
-/** A rough advance per letter (Manrope capitals at this size, with the spacing). */
-const ADVANCE = FONT * 0.7 + TRACK;
+/** A generous advance per letter (Manrope capitals at this size, with the spacing), so a word never overruns its slot. */
+const ADVANCE = FONT * 0.8 + TRACK;
+/** Room left between one word and the next, for the dot. */
+const GAP = 22;
 const STAR = 78;
 const CYCLE_MS = 3800;
 
@@ -41,13 +43,22 @@ const TICKS = Array.from({ length: 120 }, (_, i) => {
 /** A circle drawn clockwise from its leftmost point, for lettering to follow. */
 const circlePath = (r: number) => `M${-r},0 A${r},${r} 0 1,1 ${r},0 A${r},${r} 0 1,1 ${-r},0`;
 
-/** The lettering for one ring: its value's name, repeated round the whole circle. */
+/**
+ * The lettering for one ring: its value's name, set whole in each of several equal slots
+ * round the circle (each centred in its slot, a dot between slots), so every word is
+ * complete and evenly spaced in any browser.
+ */
 function lettering(name: string, r: number) {
   const baseline = r - FONT * 0.36;
   const length = 2 * Math.PI * baseline;
-  const unit = `${name.toUpperCase()}  ·  `;
-  const times = Math.max(2, Math.floor(length / (unit.length * ADVANCE)));
-  return { baseline, length, text: unit.repeat(times) };
+  const word = name.toUpperCase();
+  const times = Math.max(1, Math.floor(length / (word.length * ADVANCE + GAP)));
+  // the path starts at the circle's leftmost point and runs clockwise
+  const dots = Array.from({ length: times }, (_, k) => {
+    const a = Math.PI + (k / times) * Math.PI * 2;
+    return { x: Math.cos(a) * r, y: Math.sin(a) * r };
+  });
+  return { baseline, word, times, dots };
 }
 
 export function ValuesDial() {
@@ -97,7 +108,7 @@ export function ValuesDial() {
           {/* the rings, each lettered with its value and turning at its own pace */}
           {RINGS.map((ring, i) => {
             const lit = i === active;
-            const { length, text } = lettering(VALUES[i].name, ring.r);
+            const { word, times, dots } = lettering(VALUES[i].name, ring.r);
             return (
               <g
                 key={ring.r}
@@ -126,18 +137,18 @@ export function ValuesDial() {
                     style={{ transitionDelay: `${i * 0.2 + k * 0.1}s, 0s, 0s, 0s` }}
                   />
                 ))}
-                <text
-                  className="values-dial-letters font-sans"
-                  fontSize={FONT}
-                  fontWeight={600}
-                  letterSpacing={TRACK}
-                  fill={lit ? "#b52336" : "#184335"}
-                  fillOpacity={lit ? 0.95 : 0.45}
-                >
-                  <textPath href={`#values-dial-${i}`} textLength={length} lengthAdjust="spacing">
-                    {text}
-                  </textPath>
-                </text>
+                <g className="values-dial-letters" fill={lit ? "#b52336" : "#184335"} fillOpacity={lit ? 0.95 : 0.45}>
+                  {Array.from({ length: times }, (_, k) => (
+                    <text key={k} className="font-sans" fontSize={FONT} fontWeight={600} letterSpacing={TRACK} textAnchor="middle">
+                      <textPath href={`#values-dial-${i}`} startOffset={`${((k + 0.5) / times) * 100}%`}>
+                        {word}
+                      </textPath>
+                    </text>
+                  ))}
+                  {dots.map((d, k) => (
+                    <circle key={k} cx={d.x} cy={d.y} r={1.6} />
+                  ))}
+                </g>
               </g>
             );
           })}

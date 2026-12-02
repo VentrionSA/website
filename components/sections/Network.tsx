@@ -242,29 +242,39 @@ export function Network() {
           </Reveal>
         </div>
 
-        {/* Distance changes nothing: the ship on a calm sea, and the promise beside it */}
-        <Reveal className="mt-14 grid items-center gap-6 border-t border-line pt-10 sm:grid-cols-[minmax(0,17rem)_1fr] sm:gap-10 lg:mt-20">
-          <div className="relative mx-auto w-full max-w-[17rem] sm:mx-0">
-            <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
+        {/* Distance changes nothing: the ship on a calm sea, the full width of the section at the
+            photograph's own proportions, the words set in the haze above the water */}
+        <Reveal className="mt-14 border-t border-line pt-10 lg:mt-20">
+          <figure className="relative">
+            <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20 sm:-inset-3" />
             <div className="relative aspect-[3/2] overflow-hidden">
-              <Drift className="absolute inset-x-0 -inset-y-[7%]" distance={6} scale={1.06}>
+              <Drift className="absolute inset-x-0 -inset-y-[5%]" distance={5} scale={1.04}>
                 <Image
                   src={shipInFog}
                   alt="A ship crossing a calm sea at dawn, a bank of fog on the horizon."
                   fill
-                  sizes="(min-width: 640px) 17rem, 100vw"
-                  quality={82}
+                  sizes="(min-width: 1440px) 1310px, 92vw"
+                  quality={84}
                   placeholder="blur"
-                  className="object-cover object-[24%_58%]"
+                  className="object-cover"
                 />
               </Drift>
+              {/* a soft wash behind the words, in the haze */}
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-[46%] bg-[linear-gradient(180deg,rgba(244,240,230,0.55),rgba(244,240,230,0.2)_60%,transparent)] sm:block" />
+              <figcaption className="absolute left-[6%] top-[9%] hidden max-w-[60%] sm:block">
+                <h3 className="font-serif text-[clamp(2.2rem,4.4vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.01em] text-ivory">
+                  <Emphasis text={DISTANCE.title} />
+                </h3>
+                <p className="mt-3 font-serif text-[clamp(1.25rem,2vw,1.8rem)] italic leading-snug text-ivory/85">{DISTANCE.lead}</p>
+              </figcaption>
             </div>
-          </div>
-          <div className="max-sm:text-center">
-            <h3 className="font-serif text-[clamp(2.1rem,3.4vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.01em] text-ivory">
+          </figure>
+          {/* on phones, the words beneath the picture */}
+          <div className="mt-7 text-center sm:hidden">
+            <h3 className="font-serif text-[2.1rem] font-medium leading-[1.04] tracking-[-0.01em] text-ivory">
               <Emphasis text={DISTANCE.title} />
             </h3>
-            <p className="mt-3 font-serif text-[1.3rem] italic leading-snug text-ivory/85 sm:text-[1.45rem]">{DISTANCE.lead}</p>
+            <p className="mt-3 font-serif text-[1.3rem] italic leading-snug text-ivory/85">{DISTANCE.lead}</p>
           </div>
         </Reveal>
 

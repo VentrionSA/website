@@ -1,7 +1,7 @@
 "use client";
 
-import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { Suspense, memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Canvas, useFrame, useLoader, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Line, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import type { Line2, LineSegments2 } from "three-stdlib";
@@ -57,17 +57,10 @@ type CountryData = { w: number; h: number; countries: { id: string | null; d: st
 
 const DEG = Math.PI / 180;
 
-/* Palette: a deep green sea; the land a shade lighter, in fine ivory dots; the network solid
-   in antique gold with champagne borders; a warm champagne atmosphere at the edge. Burgundy is
-   the pop: only the market in focus. */
-const OCEAN = "#0d3328";
-const LAND = "#15443a";
-const LAND_DOT = "rgba(238,230,210,0.8)";
-const BORDER = "rgba(238,230,210,0.16)";
-const NETWORK_FILL = "#b8955a";
-const NETWORK_BORDER = "rgba(252,240,214,0.9)";
-const ATMOSPHERE = "#f2d4a0";
-const SHEEN = "#fbe7c4";
+/* The Earth as photographed (NASA Blue Marble), a pale blue atmosphere at the edge, champagne
+   routes and pins. Burgundy is the pop: only the market in focus. */
+const ATMOSPHERE = "#9cc8ff";
+const SHEEN = "#eaf4ff";
 const BURGUNDY = "#b52336";
 const CHAMPAGNE = "#f6dcb0";
 const GOLD = "#e0c088";
@@ -112,54 +105,6 @@ function useMapTextures(tier: Tier) {
     const maskPixels = mctx.getImageData(0, 0, MW, MH).data;
     const landData = new Uint8Array(MW * MH);
     for (let i = 0, a = 3; i < landData.length; i++, a += 4) landData[i] = maskPixels[a];
-    const isLand = (lat: number, lon: number) => {
-      const x = Math.min(MW - 1, Math.floor(((lon + 180) / 360) * MW));
-      const y = Math.min(MH - 1, Math.floor(((90 - lat) / 180) * MH));
-      return landData[y * MW + x] > 127;
-    };
-
-    const mapCanvas = document.createElement("canvas");
-    mapCanvas.width = W;
-    mapCanvas.height = H;
-    const ctx = mapCanvas.getContext("2d")!;
-    ctx.fillStyle = OCEAN;
-    ctx.fillRect(0, 0, W, H);
-    ctx.lineJoin = "round";
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.fillStyle = LAND;
-    for (const { path } of paths) ctx.fill(path);
-
-    // The land in fine dots, spread evenly over the sphere: rows every STEP degrees of latitude,
-    // spaced along each row by STEP / cos(latitude), and each dot drawn wider by the same factor
-    // so that it reads round on the globe.
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    const STEP = tier === "high" ? 0.72 : 0.95;
-    const radius = (tier === "high" ? 0.2 : 0.24) * STEP * (W / 360);
-    ctx.beginPath();
-    for (let lat = 90 - STEP / 2; lat > -90; lat -= STEP) {
-      const c = Math.max(Math.cos(lat * DEG), 0.2);
-      const lonStep = STEP / c;
-      const y = ((90 - lat) / 180) * H;
-      for (let lon = -180 + lonStep / 2; lon < 180; lon += lonStep) {
-        if (!isLand(lat, lon)) continue;
-        const x = ((lon + 180) / 360) * W;
-        ctx.moveTo(x + radius / c, y);
-        ctx.ellipse(x, y, radius / c, radius, 0, 0, Math.PI * 2);
-      }
-    }
-    ctx.fillStyle = LAND_DOT;
-    ctx.fill();
-
-    // borders, then the network in gold; widths in map units (one unit is a texel of the sharpest texture)
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.lineWidth = 1.1;
-    ctx.strokeStyle = BORDER;
-    for (const { path } of paths) ctx.stroke(path);
-    ctx.fillStyle = NETWORK_FILL;
-    for (const { index, path } of paths) if (index >= 0) ctx.fill(path);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = NETWORK_BORDER;
-    for (const { index, path } of paths) if (index >= 0) ctx.stroke(path);
 
     // The ID mask: each market drawn on its own, and a texel counted as the market's
     // only where the market covers at least half of it.
@@ -184,9 +129,6 @@ function useMapTextures(tier: Tier) {
       for (let i = 0, a = 3; i < idData.length; i++, a += 4) if (alpha[a] >= 128) idData[i] = (index + 1) * ID_STEP;
     }
 
-    const map = new THREE.CanvasTexture(mapCanvas);
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy());
     const ids = new THREE.DataTexture(idData, iw, ih, THREE.RedFormat, THREE.UnsignedByteType);
     ids.colorSpace = THREE.NoColorSpace;
     ids.minFilter = THREE.NearestFilter;
@@ -204,15 +146,13 @@ function useMapTextures(tier: Tier) {
     land.unpackAlignment = 1;
     land.needsUpdate = true;
     // Upload now, while the globe is still off-screen, rather than on its first visible frame.
-    gl.initTexture(map);
     gl.initTexture(ids);
     gl.initTexture(land);
-    return { map, ids, idRect, land };
+    return { ids, idRect, land };
   }, [gl, tier]);
 
   useEffect(
     () => () => {
-      textures.map.dispose();
       textures.ids.dispose();
       textures.land.dispose();
     },
@@ -259,26 +199,34 @@ const bodyFragment = /* glsl */ `
     float inside = step(0.0, idUv.x) * step(idUv.x, 1.0) * step(0.0, idUv.y) * step(idUv.y, 1.0);
     float id = floor(texture2D(uIds, idUv).r * 255.0 / ${ID_STEP.toFixed(1)} + 0.5) - 1.0;
     float focus = inside * (1.0 - step(0.5, abs(id - uFocus)));
-    albedo = mix(albedo, uBurgundy, focus * uPulse);
+    albedo = mix(albedo, uBurgundy, focus * uPulse * 0.72);
     // light from the upper left: a soft terminator, the far side deep in shadow
     vec3 n = normalize(vN);
     vec3 v = normalize(vV);
     vec3 l = normalize(vec3(-0.6, 0.55, 0.62));
     float day = smoothstep(-0.4, 0.85, dot(n, l));
-    vec3 col = albedo * mix(0.4, 1.14, day);
+    vec3 col = albedo * mix(0.28, 1.18, day);
     // the sea catches the light: a faint, broad sheen on the lit side
     float h = max(dot(n, normalize(l + v)), 0.0);
-    col += uSheen * pow(h, 6.0) * 0.035 * sea;
+    col += uSheen * (pow(h, 60.0) * 0.35 + pow(h, 8.0) * 0.05) * sea * day;
     // a warm atmosphere along the edge, brightest on the side the light comes from
     float facing = max(dot(n, v), 0.0);
-    col = mix(col, uAtmosphere, pow(1.0 - facing, 4.2) * mix(0.12, 0.9, day));
+    col = mix(col, uAtmosphere, pow(1.0 - facing, 3.2) * mix(0.15, 0.75, day));
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }
 `;
 
 function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier; calm: boolean }) {
-  const { map, ids, idRect, land } = useMapTextures(tier);
+  const { ids, idRect, land } = useMapTextures(tier);
+  // NASA Blue Marble (public domain), with its clouds as a separate, slowly drifting layer
+  const [map, clouds] = useLoader(THREE.TextureLoader, [tier === "high" ? "/globe/earth-4k.webp" : "/globe/earth-2k.webp", "/globe/clouds.webp"]);
+  useMemo(() => {
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 8;
+    clouds.colorSpace = THREE.NoColorSpace;
+  }, [map, clouds]);
+  const cloudLayer = useRef<THREE.Mesh>(null);
 
   const { body, graticule } = useMemo(() => {
     const body = new THREE.ShaderMaterial({
@@ -331,7 +279,8 @@ function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier;
     body.uniforms.uFocus.value = focusIndex;
   }, [body, focusIndex]);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
+    if (cloudLayer.current && !calm) cloudLayer.current.rotation.y += delta * 0.006;
     body.uniforms.uPulse.value = calm ? 0.85 : 0.85 + 0.15 * Math.sin(clock.getElapsedTime() * 2.2);
   });
 
@@ -349,7 +298,10 @@ function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier;
       <mesh material={body}>
         <sphereGeometry args={[1, 128, 96]} />
       </mesh>
-      <primitive object={graticule} />
+      <mesh ref={cloudLayer} scale={1.006} raycast={() => null} renderOrder={1}>
+        <sphereGeometry args={[1, 96, 64]} />
+        <meshBasicMaterial color="#ffffff" alphaMap={clouds} transparent opacity={0.85} depthWrite={false} />
+      </mesh>
     </>
   );
 }
@@ -613,65 +565,6 @@ function Atmosphere() {
     <mesh material={material} scale={HALO} raycast={() => null}>
       <sphereGeometry args={[1, 96, 64]} />
     </mesh>
-  );
-}
-
-/* ── Orbits: two fine rings round the globe, a light travelling each ───── */
-
-/**
- * Each orbit: its radius, its tilt towards the viewer (about x: the front of the ring passes
- * low across the globe) and across the screen (about z), the seconds for one turn, and where
- * its light starts.
- */
-const ORBITS = [
-  { radius: 1.2, tiltX: -52, tiltZ: -10, period: 19, phase: 0.15 },
-  { radius: 1.31, tiltX: -66, tiltZ: 13, period: 27, phase: 0.62 },
-];
-
-function Orbits({ calm }: { calm: boolean }) {
-  const orbits = useMemo(
-    () =>
-      ORBITS.map((orbit) => {
-        const matrix = new THREE.Matrix4().makeRotationZ(orbit.tiltZ * DEG).multiply(new THREE.Matrix4().makeRotationX(orbit.tiltX * DEG));
-        const points = Array.from({ length: 181 }, (_, i) => {
-          const a = (i / 180) * Math.PI * 2;
-          return new THREE.Vector3(Math.cos(a) * orbit.radius, Math.sin(a) * orbit.radius, 0).applyMatrix4(matrix);
-        });
-        return { ...orbit, matrix, points };
-      }),
-    [],
-  );
-  const lights = useRef<(THREE.Mesh | null)[]>([]);
-
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime();
-    orbits.forEach((orbit, i) => {
-      const light = lights.current[i];
-      if (!light) return;
-      const a = (calm ? orbit.phase : t / orbit.period + orbit.phase) * Math.PI * 2;
-      light.position.set(Math.cos(a) * orbit.radius, Math.sin(a) * orbit.radius, 0).applyMatrix4(orbit.matrix);
-    });
-  });
-
-  return (
-    <group>
-      {orbits.map((orbit, i) => (
-        <group key={orbit.radius}>
-          <Line points={orbit.points} color={CHAMPAGNE} lineWidth={1} transparent opacity={i ? 0.3 : 0.45} depthWrite={false} raycast={() => null} />
-          <mesh
-            ref={(mesh) => {
-              lights.current[i] = mesh;
-            }}
-            geometry={DOT_GEOMETRY}
-            scale={0.017}
-            renderOrder={5}
-            raycast={() => null}
-          >
-            <meshBasicMaterial color={SHEEN} toneMapped={false} />
-          </mesh>
-        </group>
-      ))}
-    </group>
   );
 }
 
@@ -946,7 +839,9 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
           onFallback={() => setDpr(1)}
         />
         <Rig orientIndex={orientIndex} drag={drag}>
-          <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
+          <Suspense fallback={null}>
+            <GlobeBody focusIndex={focusIndex} tier={tier} calm={calm} />
+          </Suspense>
           <Routes focusIndex={focusIndex} calm={calm} />
           {MARKETS.map((market, i) => (
             <Marker
@@ -963,7 +858,6 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
           <HomeBase />
         </Rig>
         <Atmosphere />
-        <Orbits calm={calm} />
       </Canvas>
     </div>
   );
