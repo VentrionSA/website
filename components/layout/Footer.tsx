@@ -95,7 +95,7 @@ export function Footer() {
               ) : null}
               <li className="flex flex-col gap-1">
                 <span className={labelClass}>Client portal</span>
-                <PortalTrigger className={`${linkClass} self-start text-left`}>Track your progress</PortalTrigger>
+                <PortalTrigger className={`${linkClass} self-start text-left`}>Track your investment</PortalTrigger>
               </li>
             </ul>
           </div>

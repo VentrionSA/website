@@ -7,7 +7,8 @@ import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
 import { TIERS, TIER_COPY, blankProfile, priorityOf, type Profile, type Tier } from "@/lib/control/profiles";
 import { ProfileCard, type Change } from "./ProfileCard";
 import { ReportDialog } from "./ReportDialog";
-import { TZ, newId } from "./format";
+import { TZ, formatWhen, newId } from "./format";
+import type { Ping } from "@/lib/pings";
 
 /**
  * The Staff Portal. Three lists: Active (the serious ones), Prospective (people known
@@ -50,7 +51,9 @@ export function ControlConsole({
   operator,
   defaults,
   now: serverNow,
+  pings = [],
 }: {
+  pings?: Ping[];
   seed: Profile[];
   version: string;
   problem?: string;
@@ -173,6 +176,28 @@ export function ControlConsole({
 
       <div className="mx-auto w-full max-w-[64rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
         {problem ? <p className="mb-5 rounded-2xl border border-[#b9852c]/35 bg-[#b9852c]/[0.08] px-4 py-3 text-[13.5px] text-[#6d4f19]">{problem}</p> : null}
+
+        {/* follow-ups asked for from the client portal */}
+        {pings.length ? (
+          <section className="mb-5 rounded-2xl border border-[#b52336]/30 bg-white/80 p-4">
+            <h2 className="flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#b52336]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-[#b52336]/50" />
+                <span className="relative h-2 w-2 rounded-full bg-[#b52336]" />
+              </span>
+              Expedite requests
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {pings.slice(0, 8).map((p) => (
+                <li key={p.at + p.counterparty} className="text-[14px] leading-snug">
+                  <strong className="font-semibold">{p.client}</strong> asks to follow up <strong className="font-semibold">{p.counterparty}</strong> at {p.stage}
+                  {p.daysWaiting ? `, no movement for ${p.daysWaiting} days` : ""}.
+                  <span className="block text-[11.5px] text-[#123b30]/50">{formatWhen(p.at)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         {/* at a glance */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3">

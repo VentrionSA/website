@@ -198,7 +198,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-text text-[10.5px] uppercase tracking-[0.24em] text-mist">Client portal</span>
-                    <span className="mt-1 block whitespace-nowrap font-serif text-[1.3rem] leading-none max-[359px]:text-[1.12rem]">Track your progress</span>
+                    <span className="mt-1 block whitespace-nowrap font-serif text-[1.3rem] leading-none max-[359px]:text-[1.12rem]">Track your investment</span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 </button>

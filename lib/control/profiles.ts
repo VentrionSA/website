@@ -27,6 +27,9 @@ export const TIER_COPY: Record<Tier, { label: string; short: string; hint: strin
   },
 };
 
+/** The products a counterparty can seek; anything else is typed in. */
+export const PRODUCTS = ["Sulphur", "Urea"] as const;
+
 export type Outcome = "positive" | "neutral" | "negative";
 export type Diligence = "pending" | "passed" | "failed";
 
@@ -56,6 +59,10 @@ export type Profile = {
   trackedBy?: string;
   /** The client's own portal ID, masked: "VNR-••••-••••-2611". */
   portalId?: string;
+  /** What they seek, how much, and on what terms. */
+  product?: string;
+  quantity?: string;
+  term?: string;
   diligence: Diligence;
   /** Priority set by hand, in steps up (+) or down (−); each step is worth 10 points. */
   manual: number;

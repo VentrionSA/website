@@ -1,5 +1,5 @@
 /**
- * Client portal ("Track your progress") — shared by the browser and the API route.
+ * Client portal ("Track your investment") — shared by the browser and the API route.
  *
  * Security model
  * - A Client ID never leaves the visitor's device in readable form. The browser
@@ -70,8 +70,15 @@ export type PipelineEntry = {
   reason?: string;
   /** The stage expected next, when it is not simply the following one (a meeting can lead straight to an ICPO). */
   next?: DealStage;
+  /** What they seek, how much, and on what terms: "Sulphur", "50,000 MT", "12-month contract". */
+  product?: string;
+  quantity?: string;
+  term?: string;
   updated?: string;
 };
+
+/** After this many days without an update, the client can ask Ventrion to expedite. */
+export const EXPEDITE_AFTER_DAYS = 7;
 
 export type ClientRecord = {
   name?: string;

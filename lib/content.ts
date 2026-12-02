@@ -99,8 +99,8 @@ export const VALUES_STATEMENT = {
 /* ── What sets Ventrion apart: the burgundy band in "About us" ──────────── */
 
 export const EDGE = {
-  statement: "Where others see a transaction, *we see the opportunity.*",
-  body: "We look beyond the immediate deal, exploring the possibilities with our clients and bringing together the insight, relationships and judgement that turn sound opportunities into exceptional results.",
+  statement: "We look beyond the immediate deal, *exploring the possibilities with our clients.*",
+  body: "We bring together the insight, relationships and judgement that turn sound opportunities into exceptional results.",
 };
 
 /* ── Distance: closing "Our reach", beneath the markets ─────────────────── */

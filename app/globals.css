@@ -505,6 +505,10 @@
 
   /* Contact us: the ring round the eagles' talons breathes; round the plate, the dashes of
      the swirl flow on */
+  .eagles-melt {
+    -webkit-mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, #000 55%, transparent 100%);
+  }
   .eagles-mark {
     animation: eagles-mark 3.2s ease-in-out infinite;
   }

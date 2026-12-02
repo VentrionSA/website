@@ -11,7 +11,7 @@ import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
 import { Drift } from "@/components/ui/Drift";
 import summit from "@/assets/images/art/summit.jpg";
-import { Horizon } from "./vision/Horizon";
+import dinnerTable from "@/assets/images/art/dinner-table.jpg";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
 
@@ -33,6 +33,28 @@ function Summit() {
             quality={86}
             placeholder="blur"
             className="object-cover object-[50%_40%]"
+          />
+        </Drift>
+      </div>
+    </figure>
+  );
+}
+
+/** Above the vision: principals in close conversation around a table, an evening meeting. */
+function Table() {
+  return (
+    <figure className="relative mx-auto max-w-[22rem] lg:mx-0">
+      <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
+      <div className="relative aspect-[8/9] overflow-hidden">
+        <Drift className="absolute inset-x-0 -inset-y-[6%]" distance={6} scale={1.05}>
+          <Image
+            src={dinnerTable}
+            alt="Business people in suits leaning in to talk around a restaurant table in the evening."
+            fill
+            sizes="(min-width: 1024px) 30rem, 92vw"
+            quality={86}
+            placeholder="blur"
+            className="object-cover object-[40%_55%]"
           />
         </Drift>
       </div>
@@ -103,7 +125,7 @@ export function MissionVision() {
           <Panel label="Our mission" drawing={<Summit />} content={MISSION} className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
-            drawing={<Horizon />}
+            drawing={<Table />}
             content={VISION}
             className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"
           />

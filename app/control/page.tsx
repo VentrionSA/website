@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CONTROL_COOKIE, defaultsInUse, operatorId, verifySessionToken } from "@/lib/control/auth";
 import { loadRecords } from "@/lib/control/records";
+import { listPings } from "@/lib/pings";
 import { ControlLogin } from "@/components/control/ControlLogin";
 import { ControlConsole } from "@/components/control/ControlConsole";
 
@@ -22,6 +23,7 @@ export default async function ControlPage() {
   const token = (await cookies()).get(CONTROL_COOKIE)?.value;
   if (!verifySessionToken(token)) return <ControlLogin />;
   const records = loadRecords();
+  const pings = await listPings();
   return (
     <ControlConsole
       seed={records.profiles}
@@ -29,6 +31,7 @@ export default async function ControlPage() {
       problem={records.problem}
       operator={operatorId()}
       defaults={defaultsInUse()}
+      pings={pings}
       now={Date.now()}
     />
   );

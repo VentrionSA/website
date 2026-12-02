@@ -1,0 +1,43 @@
+# Ventrion website — project brief for Claude
+
+Single-page site for Ventrion (independent trade facilitation, Eastern Province, KSA), plus a
+client portal and an in-house Staff Portal. Next.js 16 (app router, Turbopack), React 19,
+TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the globe.
+
+## Working routine (every round)
+1. Edit, then `npm run build` (must pass).
+2. QA with Playwright screenshots, desktop 1440×900 and phone (iPhone 13); check
+   `document.documentElement.scrollWidth === innerWidth` (no sideways overflow on phones).
+   Playwright and Chromium are preinstalled: run scripts with `NODE_PATH=$(npm root -g)`;
+   never run `playwright install`. Restart the server with `pkill -f next-server` first.
+3. Commit (no model names in commits), push to the working branch given in the session.
+4. Vercel: the push builds a preview; promote it with a production redeploy
+   (team `team_NS8JU0bbtfE0LYO6ZpCwLend`, project `prj_SbVnSyM6Dr1Xf60dhslygDhoNou1`),
+   then confirm it is READY. Live: https://website-ventrion.vercel.app
+5. Report briefly in plain language, with screenshots.
+
+## Rules
+- The repository is PUBLIC. Never put client names, counterparties, IDs or deal data in
+  code, comments or commits. Real records live in Vercel environment variables:
+  `CONTROL_DATA` (Staff Portal profiles), `CLIENT_REGISTRY` / `CLIENT_REGISTRY_<NAME>`
+  (client portal, keyed by SHA-256 fingerprint of the Client ID), `CONTROL_SECRET`.
+  Edit them with the Vercel tools; never decrypt values unless asked.
+- Creating paid resources (databases, storage) in the Vercel account needs the owner's OK.
+- Public site copy: no commodity names; no "connect/introduce" (say "facilitate"); no
+  "call" (say "meeting"; phone buttons read "Arrange a meeting"); never "cannot" about
+  Ventrion; no "as peers"; no "partner" next to due diligence; no logistics claims.
+  The client portal title is "Track your investment" (the owner's choice).
+- Keep the repo's own formatting (long lines); do not run Prettier on files.
+- Palette: ink #f4f0e6 background, ivory #123b30 text, burgundy #b52336, mark #184335,
+  champagne #f6dcb0. Red bands #7d1323→#c3324a; green bands #0a241d→#1d5141.
+
+## Map of the code
+- Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
+  globe, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
+- Globe: `components/three/GlobeCanvas.tsx` (NASA Blue Marble texture in `public/globe`,
+  Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
+- Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
+  `app/api/portal/*` (incl. `expedite`). New IDs: `node scripts/client-id.mjs new "Name" [--ends 2611]`.
+- Staff Portal (`/control`): `components/control/*`, `lib/control/*`, `app/api/control/*`.
+  Edits are kept per device (localStorage). Documents and expedite requests use a private
+  Vercel Blob store (`BLOB_READ_WRITE_TOKEN`); without it those features say so.

@@ -54,7 +54,7 @@ export function CommitmentBand() {
         <circle r={3.2} fill="#f6dcb0" />
       </svg>
 
-      <div className="shell flex flex-col gap-5 py-[clamp(3rem,6vw,4.75rem)] lg:flex-row lg:items-center lg:gap-12">
+      <div className="shell flex flex-col gap-5 py-[clamp(1.25rem,3vw,2.25rem)] lg:flex-row lg:items-center lg:gap-12">
         <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-[#f6dcb0] sm:text-[13px]">How we see it</p>
         <span aria-hidden="true" className="h-px w-12 shrink-0 bg-burgundy lg:h-16 lg:w-px" />
         <p className="max-w-[22ch] text-balance font-serif text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-[1.06] text-paper">

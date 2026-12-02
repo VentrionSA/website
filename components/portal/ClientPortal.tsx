@@ -27,7 +27,7 @@ import { startScroll, stopScroll } from "@/lib/scroll";
 import { SellerPipeline } from "./SellerPipeline";
 
 /*
- * The client portal: "Track your progress".
+ * The client portal: "Track your investment".
  *
  * Every security marker shown here is real: the HTTPS check, the SHA-256
  * fingerprint computed on the visitor's device (the ID itself is never sent),
@@ -390,7 +390,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
             Session <span className="text-paper/70">{reference}</span>
           </p>
           <h2 id="portal-title" className="mt-3 font-serif text-[2.35rem] font-medium leading-[1.02] sm:text-[2.6rem]">
-            Track your <em>progress.</em>
+            Track your <em>investment.</em>
           </h2>
           <p id="portal-desc" className={`mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-paper/70 ${verified ? "sr-only" : ""}`}>
             Ventrion values transparency and time more than anything. To give you peace of mind, you can track your
@@ -450,7 +450,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
               {pipeline ? (
                 <>
                   <p className="mt-2 text-[14px] leading-relaxed text-paper/70">{record.status}</p>
-                  <SellerPipeline pipeline={pipeline} />
+                  <SellerPipeline pipeline={pipeline} fingerprint={fingerprint} />
                 </>
               ) : (
                 <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-paper/10 bg-paper/10 text-[13.5px]">

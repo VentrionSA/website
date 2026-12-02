@@ -8,11 +8,8 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import Image from "next/image";
-import { BACKDROPS } from "@/lib/backdrops";
 import { Drift } from "@/components/ui/Drift";
-import { Emphasis } from "@/components/ui/Emphasis";
 import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
-import spectrum from "@/assets/images/art/spectrum.jpg";
 import { MarketTicker } from "./network/MarketTicker";
 import { NetworkBand } from "./network/NetworkBand";
 import { LogoMark } from "@/components/brand/Logo";
@@ -111,13 +108,13 @@ export function Network() {
           <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
             <Drift className="absolute inset-x-0 -top-[6%] bottom-0" distance={4} scale={1.03}>
               <Image
-                src={BACKDROPS.reach}
+                src={shipInFog}
                 alt=""
                 fill
                 sizes="100vw"
                 quality={82}
                 placeholder="blur"
-                className="object-cover object-[46%_100%] md:object-[50%_100%]"
+                className="object-cover object-[28%_62%] md:object-[50%_60%]"
                 style={{ filter: "saturate(0.92)" }}
               />
             </Drift>
@@ -128,7 +125,7 @@ export function Network() {
         <div className="shell relative pt-[clamp(4.5rem,9vw,8rem)] max-sm:text-center">
           <Eyebrow index="02">Our reach</Eyebrow>
           <SplitHeading id="network-title" className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto">
-            Built on knowing <em className="text-burgundy">the right people.</em>
+            Direct access to <em className="text-burgundy">the principals who decide.</em>
           </SplitHeading>
         </div>
 
@@ -187,6 +184,14 @@ export function Network() {
               )}
             </p>
           </div>
+
+          {/* beneath the globe's axis */}
+          <div className="shell mt-[clamp(2.5rem,5vw,4rem)] text-center">
+            <h3 className="display-xl mx-auto max-w-[16ch] text-balance text-ivory">
+              Distance changes <em className="text-burgundy">nothing.</em>
+            </h3>
+            <p className="mt-5 font-serif text-[clamp(1.25rem,2vw,1.8rem)] italic leading-snug text-ivory/80">{DISTANCE.lead}</p>
+          </div>
         </div>
       </div>
 
@@ -239,36 +244,6 @@ export function Network() {
       <NetworkBand />
 
       <div className="shell relative">
-        {/* Distance changes nothing: the ship on a calm sea, the full width of the section at the
-            photograph's own proportions, the words set in the haze above the water */}
-        <Reveal className="mt-[clamp(3.5rem,7vw,6rem)]">
-          {/* edge to edge on phones; within the frame from 640px up */}
-          <figure className="relative -mx-[clamp(1.25rem,4.6vw,5rem)] sm:mx-0">
-            <span aria-hidden="true" className="pointer-events-none absolute -inset-3 hidden border border-mark/20 sm:block" />
-            <div className="relative aspect-[3/2] overflow-hidden">
-              <Drift className="absolute inset-x-0 -inset-y-[5%]" distance={5} scale={1.04}>
-                <Image
-                  src={shipInFog}
-                  alt="A ship crossing a calm sea at dawn, a bank of fog on the horizon."
-                  fill
-                  sizes="(min-width: 1440px) 1310px, 92vw"
-                  quality={84}
-                  placeholder="blur"
-                  className="object-cover"
-                />
-              </Drift>
-              {/* a soft wash behind the words, in the haze */}
-              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[52%] bg-[linear-gradient(180deg,rgba(244,240,230,0.6),rgba(244,240,230,0.25)_60%,transparent)] sm:h-[46%]" />
-              <figcaption className="absolute inset-x-[5%] top-[7%] text-center sm:left-[6%] sm:right-auto sm:top-[9%] sm:max-w-[60%] sm:text-left">
-                <h3 className="font-serif text-[clamp(1.6rem,4.4vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.01em] text-ivory">
-                  <Emphasis text={DISTANCE.title} />
-                </h3>
-                <p className="mt-1.5 font-serif text-[clamp(1rem,2vw,1.8rem)] italic leading-snug text-ivory/85 sm:mt-3">{DISTANCE.lead}</p>
-              </figcaption>
-            </div>
-          </figure>
-        </Reveal>
-
         {/* how Ventrion works with its clients: a call-out under the Ventrion star */}
         <Reveal className="mt-[clamp(3.5rem,7vw,6rem)]">
           <aside className="callout relative mx-auto max-w-[52rem] overflow-hidden border border-mark/15 bg-white/50 px-6 py-8 sm:px-12 sm:py-11">
@@ -285,19 +260,6 @@ export function Network() {
           </aside>
         </Reveal>
 
-        {/* standing on its own: the spectrum of markets the network covers */}
-        <Reveal className="mt-[clamp(3.5rem,7vw,6rem)] -mx-[clamp(1.25rem,4.6vw,5rem)]">
-          <figure className="relative w-full">
-            <Image
-              src={spectrum}
-              alt="Ribbons of blue, green, red and yellow light flowing across a dark field, over the words: We’re covering the spectrum."
-              sizes="100vw"
-              quality={86}
-              placeholder="blur"
-              className="block h-auto w-full"
-            />
-          </figure>
-        </Reveal>
 
       </div>
     </section>

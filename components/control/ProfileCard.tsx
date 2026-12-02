@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import {
   DEAL_STAGES,
+  PRODUCTS,
   TIERS,
   TIER_COPY,
   type Diligence,
@@ -28,6 +29,7 @@ import {
   type Tier,
 } from "@/lib/control/profiles";
 import { formatWhen } from "./format";
+import { Documents } from "./Documents";
 
 /**
  * One profile in the Staff Portal: folded, the essentials (priority, stage, due diligence,
@@ -158,6 +160,9 @@ export function ProfileCard({
             {profile.stage && profile.tier === "active" ? (
               <span className="rounded-full border border-[#123b30]/20 px-2 py-0.5 font-sans font-semibold tracking-[0.06em] text-[#123b30]">{profile.stage}</span>
             ) : null}
+            {profile.product || profile.quantity ? (
+              <span className="text-[#123b30]/70">{[profile.product, profile.quantity].filter(Boolean).join(" · ")}</span>
+            ) : null}
             <span className={`inline-flex items-center gap-1 ${dd.chip}`}>
               <DdIcon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               {profile.diligence === "passed" ? "DD passed" : profile.diligence === "failed" ? "DD failed" : "DD pending"}
@@ -203,6 +208,39 @@ export function ProfileCard({
               </div>
             </Section>
           ) : null}
+
+          <Section title="The deal">
+            <div className="grid gap-1.5 sm:grid-cols-3">
+              <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#123b30]/[0.05] p-1 text-[13px] font-medium sm:col-span-3">
+                {[...PRODUCTS, "Other"].map((p) => {
+                  const other = p === "Other";
+                  const on = other ? !!profile.product && !(PRODUCTS as readonly string[]).includes(profile.product) : profile.product === p;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => {
+                        const product = other ? (window.prompt("Which product?", on ? profile.product : "") ?? "").trim() : p;
+                        if (product && product !== profile.product) set({ product }, { text: `Product: ${product}.`, outcome: "neutral" });
+                      }}
+                      className={`rounded-lg px-2 py-2.5 ${on ? "bg-white text-[#123b30] shadow-sm" : "text-[#123b30]/55"}`}
+                    >
+                      {other && on ? profile.product : p}
+                    </button>
+                  );
+                })}
+              </div>
+              <TextField ariaLabel="Quantity" rows={1} value={profile.quantity ?? ""} placeholder="Quantity, e.g. 50,000 MT" onSave={(v) => set({ quantity: v || undefined }, v ? { text: `Quantity: ${v}.`, outcome: "neutral" } : undefined)} />
+              <div className="sm:col-span-2">
+                <TextField ariaLabel="Term" rows={1} value={profile.term ?? ""} placeholder="Term, e.g. 12-month contract" onSave={(v) => set({ term: v || undefined }, v ? { text: `Term: ${v}.`, outcome: "neutral" } : undefined)} />
+              </div>
+            </div>
+          </Section>
+
+          <Section title="Documents">
+            <Documents profileId={profile.id} />
+          </Section>
 
           <Section title="Current step">
             <TextField

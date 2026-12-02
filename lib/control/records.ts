@@ -31,6 +31,9 @@ const profileSchema = z.object({
   clientReason: z.string().max(400).optional(),
   trackedBy: z.string().max(120).optional(),
   portalId: z.string().max(40).optional(),
+  product: z.string().max(80).optional(),
+  quantity: z.string().max(80).optional(),
+  term: z.string().max(80).optional(),
   diligence: z.enum(["pending", "passed", "failed"]).default("pending"),
   manual: z.number().int().min(-5).max(5).default(0),
   events: z

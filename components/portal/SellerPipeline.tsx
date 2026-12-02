@@ -1,4 +1,7 @@
-import { DEAL_STAGES, type DealStage, type PipelineEntry, type PipelineTone } from "@/lib/client-portal";
+"use client";
+
+import { useState } from "react";
+import { DEAL_STAGES, EXPEDITE_AFTER_DAYS, type DealStage, type PipelineEntry, type PipelineTone } from "@/lib/client-portal";
 
 /**
  * The client portal for a client following several counterparties (a seller tracking
@@ -73,7 +76,52 @@ function Track({ entry }: { entry: PipelineEntry }) {
   );
 }
 
-function Counterparty({ entry }: { entry: PipelineEntry }) {
+function daysSince(value?: string) {
+  const t = value ? Date.parse(value) : NaN;
+  return Number.isFinite(t) ? Math.floor((Date.now() - t) / 86_400_000) : 0;
+}
+
+/** After a stretch with no movement, the client can ask Ventrion to follow the counterparty up. */
+function Expedite({ entry, fingerprint }: { entry: PipelineEntry; fingerprint: string }) {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "unavailable" | "error">("idle");
+  const days = daysSince(entry.updated);
+  if (days < EXPEDITE_AFTER_DAYS || entry.stage === "ICPO") return null;
+  const send = async () => {
+    setState("sending");
+    try {
+      const res = await fetch("/api/portal/expedite", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fingerprint, counterparty: entry.counterparty }),
+      });
+      const data = (await res.json()) as { status: string };
+      setState(data.status === "sent" ? "sent" : data.status === "unavailable" ? "unavailable" : "error");
+    } catch {
+      setState("error");
+    }
+  };
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-paper/10 pt-4">
+      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/50">No movement for {days} days</p>
+      {state === "sent" ? (
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8cc5a8]">Ventrion has been asked to follow up</p>
+      ) : state === "unavailable" || state === "error" ? (
+        <p className="text-[13px] text-paper/70">Could not send just now. Please contact Ventrion directly.</p>
+      ) : (
+        <button
+          type="button"
+          onClick={send}
+          disabled={state === "sending"}
+          className="ml-auto border border-[#f6dcb0]/50 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f6dcb0] transition-colors hover:bg-[#f6dcb0] hover:text-[#0b231c] disabled:opacity-50"
+        >
+          {state === "sending" ? "Sending…" : "Expedite"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Counterparty({ entry, fingerprint }: { entry: PipelineEntry; fingerprint: string }) {
   const tone = TONE[entry.tone ?? "waiting"];
   const stages = stagesFor(entry);
   const expected = entry.next ?? stages[stages.indexOf(entry.stage) + 1];
@@ -96,6 +144,19 @@ function Counterparty({ entry }: { entry: PipelineEntry }) {
         </span>
       </div>
 
+      {entry.product || entry.quantity || entry.term ? (
+        <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.12em]">
+          {[["Product", entry.product], ["Quantity", entry.quantity], ["Term", entry.term]].map(([k, v]) =>
+            v ? (
+              <div key={k} className="flex gap-1.5">
+                <dt className="text-paper/45">{k}</dt>
+                <dd className="text-paper/85">{v}</dd>
+              </div>
+            ) : null,
+          )}
+        </dl>
+      ) : null}
+
       <Track entry={entry} />
 
       {entry.detail ? <p className="mt-4 text-[14.5px] leading-relaxed text-paper/85">{entry.detail}</p> : null}
@@ -108,12 +169,13 @@ function Counterparty({ entry }: { entry: PipelineEntry }) {
           {entry.reason}
         </p>
       ) : null}
+      <Expedite entry={entry} fingerprint={fingerprint} />
       {entry.updated ? <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-paper/40">Updated {formatDate(entry.updated)}</p> : null}
     </li>
   );
 }
 
-export function SellerPipeline({ pipeline }: { pipeline: PipelineEntry[] }) {
+export function SellerPipeline({ pipeline, fingerprint }: { pipeline: PipelineEntry[]; fingerprint: string }) {
   const counts = DEAL_STAGES.map((stage) => ({ stage, count: pipeline.filter((p) => p.stage === stage).length }));
   const hasMeeting = counts[0].count > 0;
   const shown = hasMeeting ? counts : counts.slice(1);
@@ -137,7 +199,7 @@ export function SellerPipeline({ pipeline }: { pipeline: PipelineEntry[] }) {
 
       <ul className="mt-5 space-y-3">
         {pipeline.map((entry) => (
-          <Counterparty key={entry.counterparty} entry={entry} />
+          <Counterparty key={entry.counterparty} entry={entry} fingerprint={fingerprint} />
         ))}
       </ul>
     </div>
