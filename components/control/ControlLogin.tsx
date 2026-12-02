@@ -135,7 +135,7 @@ export function ControlLogin() {
       setStep(3, "active");
       await pause(420);
       setStep(3, "done");
-      setMessage({ tone: "ok", text: "Access granted. Opening Ventrion Control…" });
+      setMessage({ tone: "ok", text: "Access granted. Opening the Staff Portal…" });
       setPassphrase("");
       router.refresh();
       return;
@@ -174,7 +174,7 @@ export function ControlLogin() {
               <LogoMark className="h-10 w-auto text-[#f4f0e6]" />
               <div>
                 <LogoWordmark className="h-[13px] w-auto text-[#f4f0e6]" />
-                <p className="mt-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.34em] text-[#9fd3bd]">Control</p>
+                <p className="mt-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.34em] text-[#9fd3bd]">Staff Portal</p>
               </div>
               <span className="ml-auto flex items-center gap-1.5 rounded-full border border-[#9fd3bd]/25 bg-[#9fd3bd]/[0.07] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9fd3bd]">
                 <span className="relative flex h-1.5 w-1.5">

@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 /**
- * Ventrion Control (/control): sign-in for the in-house tracking portal. Server only.
+ * The Staff Portal (/control): sign-in for Ventrion's in-house portal. Server only.
  *
  * Deliberately simple, as asked: one operator, checked on the server, and a signed,
  * http-only session cookie. The browser never sends the passphrase itself, only its
@@ -23,9 +23,14 @@ const DEFAULT_OPERATOR = "KTK";
 const DEFAULT_PASSPHRASE_SHA256 = "c1c224b03cd9bc7b6a86d77f5dace40191766c485cd55dc48caf9ac873335d6f";
 const DEFAULT_SECRET = "ventrion-control-default-signing-key";
 
-const operatorId = () => (process.env.CONTROL_OPERATOR || DEFAULT_OPERATOR).trim().toUpperCase();
+export const operatorId = () => (process.env.CONTROL_OPERATOR || DEFAULT_OPERATOR).trim().toUpperCase();
 const passphraseDigest = () => (process.env.CONTROL_PASSPHRASE_SHA256 || DEFAULT_PASSPHRASE_SHA256).trim().toLowerCase();
 const secret = () => process.env.CONTROL_SECRET || DEFAULT_SECRET;
+
+/** Which of the published defaults are still in use: they are in this public repository, so neither protects anything. */
+export function defaultsInUse() {
+  return { passphrase: !process.env.CONTROL_PASSPHRASE_SHA256, secret: !process.env.CONTROL_SECRET };
+}
 
 function equal(a: string, b: string) {
   const x = Buffer.from(a);

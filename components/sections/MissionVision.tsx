@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, type ReactNode } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
-import { MISSION, VALUES, VISION, type Statement } from "@/lib/content";
+import { MISSION, VISION, type Statement } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,6 +12,8 @@ import { Ornament } from "@/components/ui/Ornament";
 import { Drift } from "@/components/ui/Drift";
 import loneTree from "@/assets/images/principles/lone-tree.jpg";
 import { Horizon } from "./vision/Horizon";
+import { ValuesDial } from "./vision/ValuesDial";
+import { ValuesBand } from "./vision/ValuesBand";
 import { Compass, COURSE } from "./vision/Compass";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
@@ -75,7 +77,7 @@ export function MissionVision() {
   );
 
   return (
-    <section ref={root} id="mission" aria-labelledby="mission-title" className="relative isolate overflow-clip bg-ink pb-[clamp(1rem,2vw,2rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
+    <section ref={root} id="mission" aria-labelledby="mission-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
       {/* behind the heading: a lone tree in still water at dusk, the horizon clear behind it,
           washed into the page and melting away above and below */}
       <div aria-hidden="true" className="mission-sky pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(24rem,40vw,35rem)] overflow-hidden">
@@ -91,7 +93,7 @@ export function MissionVision() {
             Mission, Vision &amp; Values
           </Eyebrow>
           <SplitHeading id="mission-title" className="display-lg mt-8 max-w-[16ch] text-balance text-ivory">
-            A steady course. <em className="text-burgundy">A clear horizon.</em>
+            Counterparts aligned. <em className="text-burgundy">Outcomes delivered.</em>
           </SplitHeading>
         </div>
 
@@ -104,7 +106,7 @@ export function MissionVision() {
             className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"
           />
 
-          {/* The values: the third panel, across both columns, the three side by side from 768px */}
+          {/* The values: the third panel, across both columns, in orbit round the Ventrion star */}
           <article className="border-t border-line py-12 sm:py-14 lg:col-span-2 lg:py-16">
             <Reveal stagger={0.1}>
               <p data-reveal className={LABEL}>
@@ -114,19 +116,14 @@ export function MissionVision() {
               <p data-reveal className={STATEMENT}>
                 <Emphasis text="Three things we hold to, *in everything we facilitate.*" />
               </p>
-              <ul className="mt-10 grid gap-y-8 border-t border-line pt-10 md:grid-cols-3 md:gap-x-0">
-                {VALUES.map((value, i) => (
-                  <li key={value.name} data-reveal className={`md:px-8 lg:px-12 ${i === 0 ? "md:pl-0 lg:pl-0" : "md:border-l md:border-line"}`}>
-                    <p className="font-sans text-[12px] font-medium tracking-[0.2em] text-burgundy tabular-nums">0{i + 1}</p>
-                    <p className="mt-2 font-serif text-[clamp(1.8rem,2.6vw,2.4rem)] leading-tight text-ivory">{value.name}</p>
-                    <p className="mt-1.5 text-[15px] leading-[1.65] text-mist">{value.line}</p>
-                  </li>
-                ))}
-              </ul>
             </Reveal>
+            <ValuesDial />
           </article>
         </div>
       </div>
+
+      {/* what Ventrion values above all: the section's burgundy band */}
+      <ValuesBand />
     </section>
   );
 }

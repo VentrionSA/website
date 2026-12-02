@@ -8,6 +8,7 @@ import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib
 import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { BACKDROPS } from "@/lib/backdrops";
 import { MarketClocks } from "./contact/MarketClocks";
+import { EaglesBand } from "./contact/EaglesBand";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
 function CallBar() {
@@ -51,79 +52,87 @@ export function Contact() {
   const mail = getMailtoHref();
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
-      {/* a call taken high above a city in the haze: the figure to the left, the words over the city */}
-      <SectionBackdrop src={BACKDROPS.contact} wash={0.42} side="both" saturate={0.85} objectClassName="object-[68%_50%] md:object-[50%_42%]" />
-      <div className="shell relative flex flex-col items-center text-center">
-        <Eyebrow index="06" align="center">
-          Contact us
-        </Eyebrow>
-        <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-ivory">
-          Speak with Ventrion <em className="text-burgundy">directly.</em>
-        </SplitHeading>
-        <Reveal className="mt-6 max-w-[30rem]">
-          <p className="text-balance text-[17px] leading-relaxed text-mist">In confidence, from the first meeting.</p>
-        </Reveal>
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)]">
+      {/* the photograph sits behind the heading, the call bar and the links only */}
+      <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
+        {/* a call taken high above a city in the haze: the figure to the left, the words over the city */}
+        <SectionBackdrop src={BACKDROPS.contact} wash={0.42} side="both" saturate={0.85} objectClassName="object-[68%_50%] md:object-[50%_42%]" />
+        <div className="shell relative flex flex-col items-center text-center">
+          <Eyebrow index="05" align="center">
+            Contact us
+          </Eyebrow>
+          <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-ivory">
+            Speak with Ventrion <em className="text-burgundy">directly.</em>
+          </SplitHeading>
+          <Reveal className="mt-6 max-w-[30rem]">
+            <p className="text-balance text-[17px] leading-relaxed text-mist">In confidence, from the first meeting.</p>
+          </Reveal>
 
-        <Reveal className="mt-12 w-full max-w-[46rem] sm:mt-14" y={30}>
-          <CallBar />
-        </Reveal>
+          <Reveal className="mt-12 w-full max-w-[46rem] sm:mt-14" y={30}>
+            <CallBar />
+          </Reveal>
 
-        <Reveal className="mt-9 flex w-full max-w-[60rem] justify-center border-t border-line pt-8" delay={0.1}>
-          {/* stacked on phones with the icons in one column; a single centred row from 768px up */}
-          <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-0">
-            <div className={linkClass}>
-              <span className={iconClass}>
-                <MapPin className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <span className="flex flex-col text-left">
-                <span className="eyebrow text-[9.5px] text-mist">Location</span>
-                <span className="mt-0.5">Kingdom of Saudi Arabia</span>
-              </span>
-            </div>
-            {mail ? (
-              <>
-                <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
-              <a href={mail} className={linkClass}>
+          <Reveal className="mt-9 flex w-full max-w-[60rem] justify-center border-t border-line pt-8" delay={0.1}>
+            {/* stacked on phones with the icons in one column; a single centred row from 768px up */}
+            <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-0">
+              <div className={linkClass}>
                 <span className={iconClass}>
-                  <Mail className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <span className="flex flex-col text-left">
-                  <span className="eyebrow text-[9.5px] text-mist">Email</span>
-                  <span className="mt-0.5">{siteConfig.email}</span>
+                  <span className="eyebrow text-[9.5px] text-mist">Location</span>
+                  <span className="mt-0.5">Eastern Province, KSA</span>
                 </span>
-              </a>
-              </>
-            ) : null}
-            {whatsapp ? (
-              <>
-                <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  <span className={iconClass}>
-                    <WhatsAppIcon className="h-4 w-4 text-mark" />
-                  </span>
-                  <span className="flex flex-col text-left">
-                    <span className="eyebrow text-[9.5px] text-mist">WhatsApp</span>
-                    <span className="mt-0.5">{siteConfig.whatsappNumber}</span>
-                  </span>
-                </a>
-              </>
-            ) : null}
-            <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
-            <PortalTrigger className={linkClass}>
-              <span className={iconClass}>
-                <KeyRound className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <span className="flex flex-col text-left">
-                <span className="eyebrow text-[9.5px] text-mist">Client portal</span>
-                <span className="mt-0.5">Track your progress</span>
-              </span>
-            </PortalTrigger>
-          </div>
-        </Reveal>
+              </div>
+              {mail ? (
+                <>
+                  <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
+                  <a href={mail} className={linkClass}>
+                    <span className={iconClass}>
+                      <Mail className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <span className="flex flex-col text-left">
+                      <span className="eyebrow text-[9.5px] text-mist">Email</span>
+                      <span className="mt-0.5">{siteConfig.email}</span>
+                    </span>
+                  </a>
+                </>
+              ) : null}
+              {whatsapp ? (
+                <>
+                  <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    <span className={iconClass}>
+                      <WhatsAppIcon className="h-4 w-4 text-mark" />
+                    </span>
+                    <span className="flex flex-col text-left">
+                      <span className="eyebrow text-[9.5px] text-mist">WhatsApp</span>
+                      <span className="mt-0.5">{siteConfig.whatsappNumber}</span>
+                    </span>
+                  </a>
+                </>
+              ) : null}
+              <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
+              <PortalTrigger className={linkClass}>
+                <span className={iconClass}>
+                  <KeyRound className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <span className="flex flex-col text-left">
+                  <span className="eyebrow text-[9.5px] text-mist">Client portal</span>
+                  <span className="mt-0.5">Track your progress</span>
+                </span>
+              </PortalTrigger>
+            </div>
+          </Reveal>
+        </div>
+      </div>
 
-        {/* the clock wall: the time where our markets are, right now */}
-        <Reveal className="mt-20 w-full max-w-[60rem] border-t border-line pt-12 sm:mt-24" delay={0.1}>
+      {/* the eagles, and the fact behind them: the section's green band */}
+      <EaglesBand />
+
+      {/* the clock wall: the time where our markets are, right now */}
+      <div className="shell flex flex-col items-center">
+        <Reveal className="mt-[clamp(3.5rem,7vw,5.5rem)] w-full max-w-[60rem]" delay={0.1}>
           <MarketClocks />
         </Reveal>
       </div>

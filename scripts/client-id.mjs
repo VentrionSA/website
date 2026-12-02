@@ -2,11 +2,13 @@
 /**
  * Client IDs for the client portal ("Track your engagements").
  *
- *   node scripts/client-id.mjs new "Client name"   issue a new random Client ID and its registry entry
- *   node scripts/client-id.mjs fingerprint <ID>    print the fingerprint of an existing ID
+ *   node scripts/client-id.mjs new "Client name"              issue a new random Client ID and its registry entry
+ *   node scripts/client-id.mjs new "Client name" --ends 2611  the same, with the ID ending in the given digits
+ *   node scripts/client-id.mjs fingerprint <ID>               print the fingerprint of an existing ID
  *
  * Give the Client ID to the client privately. Add the printed entry to the
- * CLIENT_REGISTRY environment variable in Vercel (Production), then redeploy.
+ * CLIENT_REGISTRY environment variable in Vercel (Production), or to a CLIENT_REGISTRY_<NAME>
+ * variable (merged with it), then redeploy.
  * The registry holds only fingerprints, never the IDs themselves.
  */
 import { createHash, randomInt } from "node:crypto";
@@ -16,15 +18,21 @@ const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I
 const normalize = (raw) => raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
 const fingerprint = (raw) => createHash("sha256").update(normalize(raw)).digest("hex");
 
-function newId() {
+function newId(ends) {
   const group = () => Array.from({ length: 4 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
-  return `VTR-${group()}-${group()}-${group()}`;
+  return `VNR-${group()}-${group()}-${ends ?? group()}`;
 }
 
-const [command, ...rest] = process.argv.slice(2);
+const [command, ...args] = process.argv.slice(2);
+const endsAt = args.indexOf("--ends");
+const ends = endsAt >= 0 ? normalize(args[endsAt + 1] ?? "") : undefined;
+const rest = endsAt >= 0 ? args.filter((_, i) => i !== endsAt && i !== endsAt + 1) : args;
 
-if (command === "new") {
-  const id = newId();
+if (command === "new" && ends !== undefined && ends.length !== 4) {
+  console.log("--ends takes four letters or digits, e.g. --ends 2611");
+  process.exitCode = 1;
+} else if (command === "new") {
+  const id = newId(ends);
   const name = rest.join(" ").trim() || "Client name";
   const today = new Date().toISOString().slice(0, 10);
   const entry = {
@@ -42,6 +50,6 @@ if (command === "new") {
 } else if (command === "fingerprint" && rest[0]) {
   console.log(fingerprint(rest.join(" ")));
 } else {
-  console.log('Usage:\n  node scripts/client-id.mjs new "Client name"\n  node scripts/client-id.mjs fingerprint <ID>');
+  console.log('Usage:\n  node scripts/client-id.mjs new "Client name" [--ends 2611]\n  node scripts/client-id.mjs fingerprint <ID>');
   process.exitCode = 1;
 }

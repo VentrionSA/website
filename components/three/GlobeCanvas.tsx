@@ -57,17 +57,21 @@ type CountryData = { w: number; h: number; countries: { id: string | null; d: st
 
 const DEG = Math.PI / 180;
 
-/* Cartographic palette: ivory sea, sage land (a tint of the #184335 mark), green-ink borders,
-   the network in a deeper Ventrion green. Burgundy is the pop: only the focused market. */
-const OCEAN = "#f4f0e6";
-const LAND = "#c9d1c5";
-const BORDER = "rgba(24,67,53,0.38)";
-const NETWORK_FILL = "#5b796c";
-const NETWORK_BORDER = "rgba(16,48,38,0.55)";
-const LIMB = "#c3c5b9";
+/* Palette: a deep green sea; the land a shade lighter, in fine ivory dots; the network solid
+   in antique gold with champagne borders; a warm champagne atmosphere at the edge. Burgundy is
+   the pop: only the market in focus. */
+const OCEAN = "#0d3328";
+const LAND = "#15443a";
+const LAND_DOT = "rgba(238,230,210,0.8)";
+const BORDER = "rgba(238,230,210,0.16)";
+const NETWORK_FILL = "#b8955a";
+const NETWORK_BORDER = "rgba(252,240,214,0.9)";
+const ATMOSPHERE = "#f2d4a0";
+const SHEEN = "#fbe7c4";
 const BURGUNDY = "#b52336";
-const GREEN = "#184335";
-const PIN = "#f4f0e6";
+const CHAMPAGNE = "#f6dcb0";
+const GOLD = "#e0c088";
+const PIN = "#fbf6ea";
 /** ID mask encoding: market i is stored as (i + 1) * ID_STEP. */
 const ID_STEP = 24;
 /** The network's corner of the world (degrees): the only part of the map the ID mask covers. */
@@ -95,27 +99,65 @@ function useMapTextures(tier: Tier) {
       path: new Path2D(c.d),
     }));
 
+    // The land mask: where there is land, at half the map's width. It places the dots, and the
+    // shader reads it to let only the sea catch the light.
+    const MW = W / 2;
+    const MH = MW / 2;
+    const maskCanvas = document.createElement("canvas");
+    maskCanvas.width = MW;
+    maskCanvas.height = MH;
+    const mctx = maskCanvas.getContext("2d", { willReadFrequently: true })!;
+    mctx.scale(MW / data.w, MW / data.w);
+    for (const { path } of paths) mctx.fill(path);
+    const maskPixels = mctx.getImageData(0, 0, MW, MH).data;
+    const landData = new Uint8Array(MW * MH);
+    for (let i = 0, a = 3; i < landData.length; i++, a += 4) landData[i] = maskPixels[a];
+    const isLand = (lat: number, lon: number) => {
+      const x = Math.min(MW - 1, Math.floor(((lon + 180) / 360) * MW));
+      const y = Math.min(MH - 1, Math.floor(((90 - lat) / 180) * MH));
+      return landData[y * MW + x] > 127;
+    };
+
     const mapCanvas = document.createElement("canvas");
     mapCanvas.width = W;
     mapCanvas.height = H;
     const ctx = mapCanvas.getContext("2d")!;
     ctx.fillStyle = OCEAN;
     ctx.fillRect(0, 0, W, H);
-    ctx.scale(scale, scale);
     ctx.lineJoin = "round";
-    for (const { index, path } of paths) {
-      ctx.fillStyle = LAND;
-      ctx.fill(path);
-      if (index >= 0) {
-        ctx.fillStyle = NETWORK_FILL;
-        ctx.fill(path);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.fillStyle = LAND;
+    for (const { path } of paths) ctx.fill(path);
+
+    // The land in fine dots, spread evenly over the sphere: rows every STEP degrees of latitude,
+    // spaced along each row by STEP / cos(latitude), and each dot drawn wider by the same factor
+    // so that it reads round on the globe.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const STEP = tier === "high" ? 0.72 : 0.95;
+    const radius = (tier === "high" ? 0.2 : 0.24) * STEP * (W / 360);
+    ctx.beginPath();
+    for (let lat = 90 - STEP / 2; lat > -90; lat -= STEP) {
+      const c = Math.max(Math.cos(lat * DEG), 0.2);
+      const lonStep = STEP / c;
+      const y = ((90 - lat) / 180) * H;
+      for (let lon = -180 + lonStep / 2; lon < 180; lon += lonStep) {
+        if (!isLand(lat, lon)) continue;
+        const x = ((lon + 180) / 360) * W;
+        ctx.moveTo(x + radius / c, y);
+        ctx.ellipse(x, y, radius / c, radius, 0, 0, Math.PI * 2);
       }
     }
-    // widths in map units: one unit is a texel of the sharpest texture
+    ctx.fillStyle = LAND_DOT;
+    ctx.fill();
+
+    // borders, then the network in gold; widths in map units (one unit is a texel of the sharpest texture)
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.lineWidth = 1.1;
     ctx.strokeStyle = BORDER;
     for (const { path } of paths) ctx.stroke(path);
-    ctx.lineWidth = 1.4;
+    ctx.fillStyle = NETWORK_FILL;
+    for (const { index, path } of paths) if (index >= 0) ctx.fill(path);
+    ctx.lineWidth = 1.5;
     ctx.strokeStyle = NETWORK_BORDER;
     for (const { index, path } of paths) if (index >= 0) ctx.stroke(path);
 
@@ -154,16 +196,25 @@ function useMapTextures(tier: Tier) {
     ids.needsUpdate = true;
     // where the mask sits on the map, in texture coordinates (v runs up from the south pole)
     const idRect = new THREE.Vector4(x0 / W, 1 - y0 / H, iw / W, ih / H);
+    const land = new THREE.DataTexture(landData, MW, MH, THREE.RedFormat, THREE.UnsignedByteType);
+    land.colorSpace = THREE.NoColorSpace;
+    land.minFilter = THREE.LinearFilter;
+    land.magFilter = THREE.LinearFilter;
+    land.generateMipmaps = false;
+    land.unpackAlignment = 1;
+    land.needsUpdate = true;
     // Upload now, while the globe is still off-screen, rather than on its first visible frame.
     gl.initTexture(map);
     gl.initTexture(ids);
-    return { map, ids, idRect };
+    gl.initTexture(land);
+    return { map, ids, idRect, land };
   }, [gl, tier]);
 
   useEffect(
     () => () => {
       textures.map.dispose();
       textures.ids.dispose();
+      textures.land.dispose();
     },
     [textures],
   );
@@ -171,7 +222,7 @@ function useMapTextures(tier: Tier) {
   return textures;
 }
 
-/* ── Globe body: the map on porcelain, with soft light ─────────────────── */
+/* ── Globe body: the map on a deep green sphere, lit from the upper left ── */
 
 const bodyVertex = /* glsl */ `
   varying vec2 vUv;
@@ -189,38 +240,45 @@ const bodyVertex = /* glsl */ `
 const bodyFragment = /* glsl */ `
   uniform sampler2D uMap;
   uniform sampler2D uIds;
+  uniform sampler2D uLand;
   uniform vec4 uIdRect;
   uniform float uFocus;
   uniform float uPulse;
   uniform vec3 uBurgundy;
-  uniform vec3 uLimb;
+  uniform vec3 uAtmosphere;
+  uniform vec3 uSheen;
   varying vec2 vUv;
   varying vec3 vN;
   varying vec3 vV;
   void main() {
     vec3 albedo = texture2D(uMap, vUv).rgb;
+    // the land mask is stored north at the top, as drawn
+    float sea = 1.0 - texture2D(uLand, vec2(vUv.x, 1.0 - vUv.y)).r;
     // the focused market deepens to full burgundy
     vec2 idUv = vec2((vUv.x - uIdRect.x) / uIdRect.z, (uIdRect.y - vUv.y) / uIdRect.w);
     float inside = step(0.0, idUv.x) * step(idUv.x, 1.0) * step(0.0, idUv.y) * step(idUv.y, 1.0);
     float id = floor(texture2D(uIds, idUv).r * 255.0 / ${ID_STEP.toFixed(1)} + 0.5) - 1.0;
     float focus = inside * (1.0 - step(0.5, abs(id - uFocus)));
     albedo = mix(albedo, uBurgundy, focus * uPulse);
-    // wrapped light: the soft, even fall-off of matte porcelain
+    // light from the upper left: a soft terminator, the far side deep in shadow
     vec3 n = normalize(vN);
     vec3 v = normalize(vV);
-    vec3 l = normalize(vec3(-0.55, 0.62, 0.58));
-    float wrap = dot(n, l) * 0.5 + 0.5;
-    vec3 col = albedo * mix(0.8, 1.03, smoothstep(0.1, 0.95, wrap));
+    vec3 l = normalize(vec3(-0.6, 0.55, 0.62));
+    float day = smoothstep(-0.4, 0.85, dot(n, l));
+    vec3 col = albedo * mix(0.4, 1.14, day);
+    // the sea catches the light: a faint, broad sheen on the lit side
+    float h = max(dot(n, normalize(l + v)), 0.0);
+    col += uSheen * pow(h, 6.0) * 0.035 * sea;
+    // a warm atmosphere along the edge, brightest on the side the light comes from
     float facing = max(dot(n, v), 0.0);
-    col = mix(col, uLimb, pow(1.0 - facing, 3.0) * 0.5);
-    col += pow(max(dot(n, normalize(l + v)), 0.0), 90.0) * 0.12;
+    col = mix(col, uAtmosphere, pow(1.0 - facing, 4.2) * mix(0.12, 0.9, day));
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }
 `;
 
 function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier; calm: boolean }) {
-  const { map, ids, idRect } = useMapTextures(tier);
+  const { map, ids, idRect, land } = useMapTextures(tier);
 
   const { body, graticule } = useMemo(() => {
     const body = new THREE.ShaderMaterial({
@@ -229,11 +287,13 @@ function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier;
       uniforms: {
         uMap: { value: null },
         uIds: { value: null },
+        uLand: { value: null },
         uIdRect: { value: new THREE.Vector4() },
         uFocus: { value: 0 },
         uPulse: { value: 0.85 },
         uBurgundy: { value: new THREE.Color(BURGUNDY) },
-        uLimb: { value: new THREE.Color(LIMB) },
+        uAtmosphere: { value: new THREE.Color(ATMOSPHERE) },
+        uSheen: { value: new THREE.Color(SHEEN) },
       },
     });
     // hairline graticule every 30°
@@ -256,15 +316,16 @@ function GlobeBody({ focusIndex, tier, calm }: { focusIndex: number; tier: Tier;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
-    const lineMat = new THREE.LineBasicMaterial({ color: GREEN, transparent: true, opacity: 0.12, depthWrite: false });
+    const lineMat = new THREE.LineBasicMaterial({ color: CHAMPAGNE, transparent: true, opacity: 0.11, depthWrite: false });
     return { body, graticule: new THREE.LineSegments(geo, lineMat) };
   }, []);
 
   useEffect(() => {
     body.uniforms.uMap.value = map;
     body.uniforms.uIds.value = ids;
+    body.uniforms.uLand.value = land;
     body.uniforms.uIdRect.value = idRect;
-  }, [body, map, ids, idRect]);
+  }, [body, map, ids, idRect, land]);
 
   useEffect(() => {
     body.uniforms.uFocus.value = focusIndex;
@@ -358,10 +419,10 @@ const Marker = memo(function Marker({
             <meshBasicMaterial color={PIN} toneMapped={false} depthWrite={false} transparent />
           </mesh>
           <mesh ref={rim} geometry={RIM_GEOMETRY} renderOrder={3}>
-            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
+            <meshBasicMaterial color={focused ? BURGUNDY : GOLD} toneMapped={false} depthWrite={false} transparent side={THREE.DoubleSide} />
           </mesh>
           <mesh ref={pulse} geometry={PULSE_GEOMETRY} renderOrder={3}>
-            <meshBasicMaterial color={focused ? BURGUNDY : GREEN} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+            <meshBasicMaterial color={focused ? BURGUNDY : CHAMPAGNE} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
           </mesh>
         </>
       )}
@@ -450,8 +511,8 @@ const DOT_GEOMETRY = new THREE.SphereGeometry(1, 12, 10);
 const ROUTE = { draw: 1.1, stagger: 0.08, travel: 2.6, rest: 1.2 };
 
 /**
- * One route from the market in focus: a fine line that draws itself out along the great
- * circle, then a burgundy light that keeps travelling it outwards.
+ * One route from the market in focus: a fine champagne line that draws itself out along the
+ * great circle, then a light that keeps travelling it outwards.
  */
 function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number; calm: boolean }) {
   const line = useRef<Line2 | LineSegments2>(null);
@@ -481,9 +542,9 @@ function Route({ points, order, calm }: { points: THREE.Vector3[]; order: number
 
   return (
     <>
-      <Line ref={line} points={points} color={GREEN} lineWidth={1.25} transparent opacity={0.5} depthWrite={false} />
+      <Line ref={line} points={points} color={CHAMPAGNE} lineWidth={1.25} transparent opacity={0.62} depthWrite={false} />
       <mesh ref={light} geometry={DOT_GEOMETRY} scale={0.0085} visible={false} renderOrder={4}>
-        <meshBasicMaterial color={BURGUNDY} toneMapped={false} />
+        <meshBasicMaterial color={SHEEN} toneMapped={false} />
       </mesh>
     </>
   );
@@ -500,6 +561,115 @@ function Routes({ focusIndex, calm }: { focusIndex: number; calm: boolean }) {
     <group key={focusIndex}>
       {routes.map((route, n) => (
         <Route key={route.i} points={route.points} order={n} calm={calm} />
+      ))}
+    </group>
+  );
+}
+
+/* ── Atmosphere: a warm halo just beyond the edge ─────────────────────── */
+
+/** The halo's radius (the globe's is 1), and how far round its back faces the glow reaches. */
+const HALO = 1.07;
+const HALO_EDGE = Math.sqrt(1 - 1 / (HALO * HALO));
+
+const haloVertex = /* glsl */ `
+  varying vec3 vN;
+  varying vec3 vV;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vN = normalize(normalMatrix * normal);
+    vV = normalize(-mv.xyz);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
+const haloFragment = /* glsl */ `
+  uniform vec3 uColor;
+  varying vec3 vN;
+  varying vec3 vV;
+  void main() {
+    // seen from inside: strongest at the globe's edge, gone at the halo's own
+    float t = clamp(-dot(normalize(vN), normalize(vV)) / ${HALO_EDGE.toFixed(4)}, 0.0, 1.0);
+    gl_FragColor = vec4(uColor, pow(t, 2.4) * 0.5);
+    #include <colorspace_fragment>
+  }
+`;
+
+function Atmosphere() {
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader: haloVertex,
+        fragmentShader: haloFragment,
+        uniforms: { uColor: { value: new THREE.Color(ATMOSPHERE) } },
+        side: THREE.BackSide,
+        transparent: true,
+        depthWrite: false,
+      }),
+    [],
+  );
+  useEffect(() => () => material.dispose(), [material]);
+  return (
+    <mesh material={material} scale={HALO} raycast={() => null}>
+      <sphereGeometry args={[1, 96, 64]} />
+    </mesh>
+  );
+}
+
+/* ── Orbits: two fine rings round the globe, a light travelling each ───── */
+
+/**
+ * Each orbit: its radius, its tilt towards the viewer (about x: the front of the ring passes
+ * low across the globe) and across the screen (about z), the seconds for one turn, and where
+ * its light starts.
+ */
+const ORBITS = [
+  { radius: 1.2, tiltX: -52, tiltZ: -10, period: 19, phase: 0.15 },
+  { radius: 1.31, tiltX: -66, tiltZ: 13, period: 27, phase: 0.62 },
+];
+
+function Orbits({ calm }: { calm: boolean }) {
+  const orbits = useMemo(
+    () =>
+      ORBITS.map((orbit) => {
+        const matrix = new THREE.Matrix4().makeRotationZ(orbit.tiltZ * DEG).multiply(new THREE.Matrix4().makeRotationX(orbit.tiltX * DEG));
+        const points = Array.from({ length: 181 }, (_, i) => {
+          const a = (i / 180) * Math.PI * 2;
+          return new THREE.Vector3(Math.cos(a) * orbit.radius, Math.sin(a) * orbit.radius, 0).applyMatrix4(matrix);
+        });
+        return { ...orbit, matrix, points };
+      }),
+    [],
+  );
+  const lights = useRef<(THREE.Mesh | null)[]>([]);
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    orbits.forEach((orbit, i) => {
+      const light = lights.current[i];
+      if (!light) return;
+      const a = (calm ? orbit.phase : t / orbit.period + orbit.phase) * Math.PI * 2;
+      light.position.set(Math.cos(a) * orbit.radius, Math.sin(a) * orbit.radius, 0).applyMatrix4(orbit.matrix);
+    });
+  });
+
+  return (
+    <group>
+      {orbits.map((orbit, i) => (
+        <group key={orbit.radius}>
+          <Line points={orbit.points} color={CHAMPAGNE} lineWidth={1} transparent opacity={i ? 0.3 : 0.45} depthWrite={false} raycast={() => null} />
+          <mesh
+            ref={(mesh) => {
+              lights.current[i] = mesh;
+            }}
+            geometry={DOT_GEOMETRY}
+            scale={0.017}
+            renderOrder={5}
+            raycast={() => null}
+          >
+            <meshBasicMaterial color={SHEEN} toneMapped={false} />
+          </mesh>
+        </group>
       ))}
     </group>
   );
@@ -792,6 +962,8 @@ export default function GlobeCanvas({ focusIndex, orientIndex, onHover, onSelect
           ))}
           <HomeBase />
         </Rig>
+        <Atmosphere />
+        <Orbits calm={calm} />
       </Canvas>
     </div>
   );

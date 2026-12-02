@@ -2,7 +2,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Introduction } from "@/components/sections/Introduction";
 import { Network } from "@/components/sections/Network";
 import { MissionVision } from "@/components/sections/MissionVision";
-import { WayWeWork } from "@/components/sections/principles/WayWeWork";
 import { Values } from "@/components/sections/Values";
 import { Closing } from "@/components/sections/Closing";
 import { Contact } from "@/components/sections/Contact";
@@ -19,7 +18,6 @@ export default function HomePage() {
       <Introduction />
       <Network />
       <MissionVision />
-      <WayWeWork />
       <Values />
       <Contact />
       <Closing />

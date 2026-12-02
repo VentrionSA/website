@@ -1,13 +1,13 @@
 import { z } from "zod";
-import { FINGERPRINT_PATTERN, type ClientRecord, type PortalResponse } from "@/lib/client-portal";
+import { DEAL_STAGES, FINGERPRINT_PATTERN, type ClientRecord, type PortalResponse } from "@/lib/client-portal";
 
 /**
  * POST /api/portal  { fingerprint }  — verifies a Client ID for the client portal.
  *
  * The browser sends only the SHA-256 fingerprint of the ID (see lib/client-portal.ts).
- * Records come from the server-side CLIENT_REGISTRY environment variable; with
- * no registry configured every lookup is answered "unverified". The route never
- * invents a record.
+ * Records come from the server-side CLIENT_REGISTRY environment variable, merged with
+ * any CLIENT_REGISTRY_<NAME> variables; with no registry configured every lookup is
+ * answered "unverified". The route never invents a record.
  */
 
 export const runtime = "nodejs";
@@ -19,8 +19,11 @@ const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 8 };
 
 const bodySchema = z.object({ fingerprint: z.string().regex(FINGERPRINT_PATTERN) });
 
+const stageSchema = z.enum(DEAL_STAGES);
+
 const recordSchema: z.ZodType<ClientRecord> = z.object({
   name: z.string().max(200).optional(),
+  role: z.string().max(60).optional(),
   status: z.string().min(1).max(120),
   stage: z.string().max(200).optional(),
   updated: z.string().max(40).optional(),
@@ -29,23 +32,48 @@ const recordSchema: z.ZodType<ClientRecord> = z.object({
     .array(z.object({ date: z.string().max(40).optional(), label: z.string().min(1).max(200), done: z.boolean().optional() }))
     .max(24)
     .optional(),
+  pipeline: z
+    .array(
+      z.object({
+        counterparty: z.string().min(1).max(120),
+        stage: stageSchema,
+        status: z.string().min(1).max(120),
+        tone: z.enum(["progress", "waiting", "todo"]).optional(),
+        detail: z.string().max(400).optional(),
+        reason: z.string().max(400).optional(),
+        next: stageSchema.optional(),
+        updated: z.string().max(40).optional(),
+      }),
+    )
+    .max(40)
+    .optional(),
 });
 
 const registrySchema = z.record(z.string().regex(FINGERPRINT_PATTERN), recordSchema);
 
 let cache: { source: string; registry: Map<string, ClientRecord> } | null = null;
 
+/** CLIENT_REGISTRY (or, without it, the older INVESTOR_REGISTRY), then every CLIENT_REGISTRY_<NAME>. */
+function registrySources(): [string, string][] {
+  const main = process.env.CLIENT_REGISTRY !== undefined ? "CLIENT_REGISTRY" : "INVESTOR_REGISTRY";
+  const extra = Object.keys(process.env)
+    .filter((key) => /^CLIENT_REGISTRY_[A-Z0-9_]+$/.test(key))
+    .sort();
+  return [main, ...extra].map((key) => [key, process.env[key] ?? ""] as [string, string]).filter(([, value]) => value.trim());
+}
+
 function loadRegistry(): Map<string, ClientRecord> {
-  const source = process.env.CLIENT_REGISTRY ?? process.env.INVESTOR_REGISTRY ?? "";
+  const sources = registrySources();
+  const source = JSON.stringify(sources);
   if (cache && cache.source === source) return cache.registry;
-  let registry = new Map<string, ClientRecord>();
-  if (source.trim()) {
+  const registry = new Map<string, ClientRecord>();
+  for (const [key, value] of sources) {
     try {
-      const parsed = registrySchema.safeParse(JSON.parse(source));
-      if (parsed.success) registry = new Map(Object.entries(parsed.data));
-      else console.error("CLIENT_REGISTRY is not in the expected format; no client can be verified until it is fixed.");
+      const parsed = registrySchema.safeParse(JSON.parse(value));
+      if (parsed.success) for (const [fingerprint, record] of Object.entries(parsed.data)) registry.set(fingerprint, record);
+      else console.error(`${key} is not in the expected format; its clients cannot be verified until it is fixed.`);
     } catch {
-      console.error("CLIENT_REGISTRY is not valid JSON; no client can be verified until it is fixed.");
+      console.error(`${key} is not valid JSON; its clients cannot be verified until it is fixed.`);
     }
   }
   cache = { source, registry };

@@ -7,6 +7,7 @@ import { Ornament } from "@/components/ui/Ornament";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { PhotoPrinciple } from "./principles/PhotoPrinciple";
+import { CommitmentBand } from "./principles/CommitmentBand";
 import columns from "@/assets/images/principles/columns.jpg";
 import wheatField from "@/assets/images/principles/wheat-field.jpg";
 import boardroom from "@/assets/images/principles/boardroom.jpg";
@@ -64,7 +65,7 @@ export function Values() {
         <div className="shell">
           <Ornament />
           <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">
-            <Eyebrow index="05" align="center">
+            <Eyebrow index="04" align="center">
               Our commitment
             </Eyebrow>
             <SplitHeading id="commitment-title" className="display-md mt-8 max-w-[22ch] text-balance text-ivory">
@@ -73,7 +74,12 @@ export function Values() {
           </div>
         </div>
 
-        <ul className="mt-[clamp(3.5rem,7vw,6rem)]">
+        {/* the line Ventrion works by: the section's green band */}
+        <div className="mt-[clamp(3rem,6vw,5rem)]">
+          <CommitmentBand />
+        </div>
+
+        <ul className="mt-[clamp(3rem,6vw,5rem)]">
           {PRINCIPLES.map((principle) => (
             <PhotoPrinciple key={principle.id} principle={principle} {...PHOTOS[principle.id]} />
           ))}

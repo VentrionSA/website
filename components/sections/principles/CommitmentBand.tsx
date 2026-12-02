@@ -1,8 +1,7 @@
 /**
- * The green band closing "Our ethos": the line Ventrion works by, over a deep green that
- * deepens to one side and a slow spiral of fine lines turning on the other, after the
- * eagles above it, spiralling down together, talons locked. A soft glow breathes at its
- * centre, where the arms meet.
+ * The green band of "Our commitment": the line Ventrion works by, over a deep green that
+ * deepens to one side and a slow spiral of fine lines turning on the other. A soft glow
+ * breathes at its centre, where the arms meet.
  */
 
 /** One arm of the spiral: r grows evenly with the angle (an Archimedean spiral). */

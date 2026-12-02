@@ -9,7 +9,6 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/#about", label: "About us" },
   { href: "/#reach", label: "Our reach" },
   { href: "/#mission", label: "Our mission" },
-  { href: "/#ethos", label: "Our ethos" },
   { href: "/#commitment", label: "Our commitment" },
   { href: "/#contact", label: "Contact us" },
 ];
@@ -24,10 +23,9 @@ export type MenuLink = NavLink & { index: string; note: string; sections: string
 export const MENU_LINKS: MenuLink[] = [
   { href: "/#about", label: "About us", index: "01", note: "The network for trusted trade.", sections: ["about"] },
   { href: "/#reach", label: "Our reach", index: "02", note: "Middle East · Central Asia · Asia", sections: ["reach"] },
-  { href: "/#mission", label: "Our mission", index: "03", note: "A steady course. A clear horizon.", sections: ["mission"] },
-  { href: "/#ethos", label: "Our ethos", index: "04", note: "The way we work.", sections: ["ethos"] },
-  { href: "/#commitment", label: "Our commitment", index: "05", note: "Every counterpart vetted. Every commitment kept.", sections: ["commitment"] },
-  { href: "/#contact", label: "Contact us", index: "06", note: "Speak with Ventrion directly.", sections: ["contact"] },
+  { href: "/#mission", label: "Our mission", index: "03", note: "Counterparts aligned. Outcomes delivered.", sections: ["mission"] },
+  { href: "/#commitment", label: "Our commitment", index: "04", note: "Every counterpart vetted. Every commitment kept.", sections: ["commitment"] },
+  { href: "/#contact", label: "Contact us", index: "05", note: "Speak with Ventrion directly.", sections: ["contact"] },
 ];
 
 /** The regions named in the band beneath the hero. */
@@ -86,24 +84,30 @@ export const VISION: Statement = {
 export type Value = { name: string; line: string };
 
 export const VALUES: Value[] = [
-  { name: "Transparency", line: "Clear expectations and straight answers, at every stage." },
+  { name: "Transparency", line: "Clear, accurate information at every stage of an engagement." },
   { name: "Accountability", line: "Everything we facilitate carries our name." },
-  { name: "Privacy", line: "What our clients share with us stays with us." },
+  { name: "Privacy", line: "Client information is held in strict confidence and disclosed only with consent." },
 ];
+
+/** The line Ventrion's values come from: the burgundy band closing "Mission, Vision & Values". */
+export const VALUES_STATEMENT = {
+  label: "What we value",
+  statement: "At Ventrion, we value *transparency and shared interest* above all else.",
+  support: "They guide every conversation, every commitment, and every relationship we build.",
+};
 
 /* ── What sets Ventrion apart: the burgundy band in "About us" ──────────── */
 
 export const EDGE = {
   statement: "Where others see a transaction, *we see the opportunity.*",
   body: "We look beyond the immediate deal, exploring the possibilities with our clients and bringing together the insight, relationships and judgement that turn sound opportunities into exceptional results.",
-  pillars: ["Insight", "Relationships", "Judgement"],
 };
 
-/* ── Distance: set above the globe in "Our reach" ──────────────────────── */
+/* ── Distance: closing "Our reach", beneath the markets ─────────────────── */
 
 export const DISTANCE = {
-  title: "Distance Changes *Nothing*",
-  lead: "However far an engagement reaches, *it stays personal.*",
+  title: "Distance changes *nothing.*",
+  lead: "However far it reaches, it stays personal.",
 };
 
 /* ── The commitments that put the values into practice ─────────────────── */
@@ -126,18 +130,16 @@ export const PRINCIPLES: Principle[] = [
     title: "Our *Relationships*",
     body: [
       "We work with the principals themselves: the people who make the decisions, whether our client is procuring or distributing. Many of these relationships have grown over years of working together.",
-      "This creates something no chain of intermediaries can match:",
     ],
-    closing: "accountability between people who expect to work together again.",
+    closing: "Accountability between people who expect to work together again.",
   },
   {
     id: "quality",
     title: "*Quality* Over Quantity",
-    lead: "Quality runs through *everything we facilitate*: the people, and the product.",
+    lead: "Quality runs through *everything we facilitate*: the people, the product and the process.",
     body: [
-      "A large network has little value if its people are unknown or unreliable, so every counterparty we work with has passed our due diligence. And it never stops at the network: the product behind every engagement is held to the highest standard of specification and quality, every time.",
+      "The people we bring together are known to us and held to our standards. The product meets its specification. And every step of the process, from the first meeting to the final document, is handled with precision.",
     ],
-    closing: "The best counterparts. The best product. Every time.",
   },
 ];
 

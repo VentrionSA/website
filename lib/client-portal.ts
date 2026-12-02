@@ -6,12 +6,15 @@
  *   normalises it (upper case, letters and digits only) and sends only its SHA-256
  *   fingerprint, over HTTPS.
  * - The server looks the fingerprint up in CLIENT_REGISTRY, a server-side
- *   environment variable (JSON, set in Vercel → Settings → Environment Variables).
- *   Client records are never stored in this repository or in the browser.
+ *   environment variable (JSON, set in Vercel → Settings → Environment Variables),
+ *   and in any further CLIENT_REGISTRY_<NAME> variables (e.g. CLIENT_REGISTRY_SELLERS),
+ *   which are merged with it. Client records are never stored in this repository or in
+ *   the browser.
  * - Lookups are rate limited and answered no faster than a fixed minimum time.
  *
  * Issue a new Client ID and its registry entry with:
- *   node scripts/client-id.mjs new "Client name"
+ *   node scripts/client-id.mjs new "Client name"            (VNR-XXXX-XXXX-XXXX)
+ *   node scripts/client-id.mjs new "Client name" --ends 2611  (VNR-XXXX-XXXX-2611)
  *
  * CLIENT_REGISTRY format (keys are fingerprints):
  *   {
@@ -24,25 +27,62 @@
  *       "timeline": [{ "date": "2026-11-02", "label": "Engagement opened", "done": true }]
  *     }
  *   }
+ *
+ * A seller (or buyer) following several counterparties has a pipeline instead of, or as
+ * well as, a timeline: each counterparty at its stage, what is happening, and why it is
+ * pending, for the client to see:
+ *       "role": "Seller",
+ *       "pipeline": [
+ *         { "counterparty": "Name", "stage": "LOI", "status": "Submitted · in review", "tone": "progress",
+ *           "detail": "LOI submitted.", "reason": "Why it is pending", "next": "SCO", "updated": "2026-12-02" }
+ *       ]
  */
 
 export const CLIENT_ID_MIN = 6;
 export const CLIENT_ID_MAX = 32;
 
-/** Upper case, letters and digits only: "vtr-7kq2 m9xd" and "VTR7KQ2M9XD" are the same ID. */
+/** Upper case, letters and digits only: "vnr-7kq2 m9xd" and "VNR7KQ2M9XD" are the same ID. */
 export function normalizeClientId(raw: string): string {
   return raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
 export type ClientTimelineStep = { date?: string; label: string; done?: boolean };
 
+/**
+ * The stages of a deal, in order: LOI, SCO, FCO, SPA, ICPO, with a meeting before them
+ * where there is one. A counterparty can move straight from any stage to any later one.
+ */
+export const DEAL_STAGES = ["Meeting", "LOI", "SCO", "FCO", "SPA", "ICPO"] as const;
+export type DealStage = (typeof DEAL_STAGES)[number];
+
+/** How a counterparty's current stage stands: moving, waiting on someone, or still to do. */
+export type PipelineTone = "progress" | "waiting" | "todo";
+
+export type PipelineEntry = {
+  counterparty: string;
+  stage: DealStage;
+  /** The state of the current stage, in a few words: "Submitted · in review". */
+  status: string;
+  tone?: PipelineTone;
+  /** What is happening now, in a sentence. */
+  detail?: string;
+  /** Why it is pending, for the client to see. */
+  reason?: string;
+  /** The stage expected next, when it is not simply the following one (a meeting can lead straight to an ICPO). */
+  next?: DealStage;
+  updated?: string;
+};
+
 export type ClientRecord = {
   name?: string;
+  /** "Seller", "Buyer": shown with the name. */
+  role?: string;
   status: string;
   stage?: string;
   updated?: string;
   note?: string;
   timeline?: ClientTimelineStep[];
+  pipeline?: PipelineEntry[];
 };
 
 export type PortalResponse =

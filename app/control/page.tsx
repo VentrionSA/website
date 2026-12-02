@@ -1,20 +1,35 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { CONTROL_COOKIE, verifySessionToken } from "@/lib/control/auth";
+import { CONTROL_COOKIE, defaultsInUse, operatorId, verifySessionToken } from "@/lib/control/auth";
+import { loadRecords } from "@/lib/control/records";
 import { ControlLogin } from "@/components/control/ControlLogin";
 import { ControlConsole } from "@/components/control/ControlConsole";
 
 export const metadata: Metadata = {
-  title: "Control",
-  description: "Ventrion in-house operations.",
+  title: "Staff Portal",
+  description: "Ventrion's in-house portal.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   alternates: { canonical: "/control" },
 };
 
 export const dynamic = "force-dynamic";
 
-/** ventrion.sa/control: the in-house tracking portal, separate from the client portal. */
+/**
+ * ventrion.sa/control: the Staff Portal, separate from the client portal. The records are
+ * read on the server and sent only once the session cookie has been verified.
+ */
 export default async function ControlPage() {
   const token = (await cookies()).get(CONTROL_COOKIE)?.value;
-  return verifySessionToken(token) ? <ControlConsole now={Date.now()} /> : <ControlLogin />;
+  if (!verifySessionToken(token)) return <ControlLogin />;
+  const records = loadRecords();
+  return (
+    <ControlConsole
+      seed={records.profiles}
+      version={records.version}
+      problem={records.problem}
+      operator={operatorId()}
+      defaults={defaultsInUse()}
+      now={Date.now()}
+    />
+  );
 }

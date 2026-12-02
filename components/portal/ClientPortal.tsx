@@ -24,6 +24,7 @@ import {
 } from "@/lib/client-portal";
 import { getCallAction, getMailtoHref, siteConfig } from "@/lib/site";
 import { startScroll, stopScroll } from "@/lib/scroll";
+import { SellerPipeline } from "./SellerPipeline";
 
 /*
  * The client portal: "Track your progress".
@@ -301,6 +302,8 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
 
   const verifySteps = ["Fingerprint sealed on this device", "Encrypted channel to Ventrion", "Registry lookup"];
   const scanning = handshake < 3 || busy;
+  const verified = phase === "verified" && record !== null;
+  const pipeline = verified && record?.pipeline?.length ? record.pipeline : null;
 
   return (
     <motion.div
@@ -320,7 +323,9 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="portal-title"
         aria-describedby="portal-desc"
-        className="relative max-h-[100svh] w-full overflow-y-auto overscroll-contain bg-[#0b231c] text-paper shadow-[0_40px_120px_-24px_rgba(0,0,0,0.65)] ring-1 ring-paper/10 sm:max-h-[calc(100svh-3rem)] sm:max-w-[35rem]"
+        className={`relative max-h-[100svh] w-full overflow-y-auto overscroll-contain bg-[#0b231c] text-paper shadow-[0_40px_120px_-24px_rgba(0,0,0,0.65)] ring-1 ring-paper/10 sm:max-h-[calc(100svh-3rem)] ${
+          pipeline ? "sm:max-w-[38rem]" : "sm:max-w-[35rem]"
+        }`}
         initial={{ opacity: 0, y: 28, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 18, transition: { duration: 0.25 } }}
@@ -387,13 +392,16 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
           <h2 id="portal-title" className="mt-3 font-serif text-[2.35rem] font-medium leading-[1.02] sm:text-[2.6rem]">
             Track your <em>progress.</em>
           </h2>
-          <p id="portal-desc" className="mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-paper/70">
+          <p id="portal-desc" className={`mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-paper/70 ${verified ? "sr-only" : ""}`}>
             Ventrion values transparency and time more than anything. To give you peace of mind, you can track your
             trade whenever you want, wherever you are.
           </p>
 
-          {/* Session checks */}
-          <ul className="mt-6 space-y-2.5 border-y border-paper/10 py-4 font-mono text-[11px] tracking-[0.04em]" aria-label="Session security">
+          {/* Session checks (folded away once the client is verified) */}
+          <ul
+            className={`mt-6 space-y-2.5 border-y border-paper/10 py-4 font-mono text-[11px] tracking-[0.04em] ${verified ? "hidden" : ""}`}
+            aria-label="Session security"
+          >
             {checks.map((check, i) => {
               const shown = handshake > i;
               const Icon = check.icon;
@@ -429,25 +437,37 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
               </button>
             </div>
           ) : phase === "verified" && record ? (
-            <div className="mt-7" role="status">
+            <div className="mt-6" role="status">
               <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em]" style={{ color: MINT }}>
-                <ShieldCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Verified
+                <ShieldCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Verified · secure session
               </p>
-              {record.name ? <p className="mt-2 font-serif text-[1.9rem] leading-tight">{record.name}</p> : null}
-              <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-paper/10 bg-paper/10 text-[13.5px]">
-                {[
-                  ["Status", record.status],
-                  ["Last update", record.updated],
-                  ["Stage", record.stage],
-                ]
-                  .filter(([, v]) => v)
-                  .map(([k, v], i, all) => (
-                    <div key={k} className={`bg-[#0b231c] p-4 ${i === all.length - 1 && all.length % 2 ? "col-span-2" : ""}`}>
-                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-paper/45">{k}</dt>
-                      <dd className="mt-1.5 text-paper">{v}</dd>
-                    </div>
-                  ))}
-              </dl>
+              {record.name ? (
+                <p className="mt-2 flex flex-wrap items-baseline gap-x-3 font-serif text-[1.9rem] leading-tight">
+                  {record.name}
+                  {record.role ? <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/50">{record.role}</span> : null}
+                </p>
+              ) : null}
+              {pipeline ? (
+                <>
+                  <p className="mt-2 text-[14px] leading-relaxed text-paper/70">{record.status}</p>
+                  <SellerPipeline pipeline={pipeline} />
+                </>
+              ) : (
+                <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-paper/10 bg-paper/10 text-[13.5px]">
+                  {[
+                    ["Status", record.status],
+                    ["Last update", record.updated],
+                    ["Stage", record.stage],
+                  ]
+                    .filter(([, v]) => v)
+                    .map(([k, v], i, all) => (
+                      <div key={k} className={`bg-[#0b231c] p-4 ${i === all.length - 1 && all.length % 2 ? "col-span-2" : ""}`}>
+                        <dt className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-paper/45">{k}</dt>
+                        <dd className="mt-1.5 text-paper">{v}</dd>
+                      </div>
+                    ))}
+                </dl>
+              )}
               {record.note ? <p className="mt-5 text-[14px] leading-relaxed text-paper/75">{record.note}</p> : null}
               {record.timeline?.length ? (
                 <ol className="mt-6 space-y-0 border-l border-paper/15 pl-5">
@@ -503,7 +523,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
                   autoCorrect="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  placeholder="VTR-XXXX-XXXX-XXXX"
+                  placeholder="VNR-XXXX-XXXX-XXXX"
                   aria-describedby="client-id-fingerprint client-id-note"
                   className="h-14 w-full min-w-0 bg-transparent font-mono text-[16px] uppercase tracking-[0.16em] text-paper outline-none placeholder:text-paper/25 sm:text-[17px]"
                 />

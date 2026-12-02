@@ -13,6 +13,7 @@ import { Drift } from "@/components/ui/Drift";
 import { Emphasis } from "@/components/ui/Emphasis";
 import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
 import { MarketTicker } from "./network/MarketTicker";
+import { NetworkBand } from "./network/NetworkBand";
 
 const loadGlobe = () => import("@/components/three/GlobeCanvas");
 const GlobeCanvas = dynamic(loadGlobe, { ssr: false });
@@ -99,11 +100,11 @@ export function Network() {
     <section id="reach" aria-labelledby="network-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6rem)]">
       <MarketTicker />
 
-      {/* The opening of the section, Distance Changes Nothing and the globe, all over a Gulf city at
-          sunset. The photograph holds still in the viewport while the section passes over it
-          (a sticky layer, so it is never stretched), melts into the page at the top and bottom
-          (a mask), and an ivory wash keeps the words clear. */}
-      <div className="relative isolate pb-[clamp(5rem,10vw,9rem)]">
+      {/* The opening of the section and the globe, over a Gulf city at sunset. The photograph
+          holds still in the viewport while the section passes over it (a sticky layer, so it is
+          never stretched), melts into the page at the top and bottom (a mask), and an ivory wash
+          keeps the words clear. */}
+      <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)]">
         <div aria-hidden="true" className="reach-sky pointer-events-none absolute inset-0 -z-10">
           <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
             <Drift className="absolute inset-x-0 -top-[6%] bottom-0" distance={4} scale={1.03}>
@@ -124,70 +125,43 @@ export function Network() {
 
         <div className="shell relative pt-[clamp(4.5rem,9vw,8rem)] max-sm:text-center">
           <Eyebrow index="02">Our reach</Eyebrow>
-          <Reveal className="mt-10">
-            <p className="display-sm max-w-[30ch] text-balance text-mist max-sm:mx-auto">
-              <em className="text-ivory">International reach</em> is not created by having thousands of names in a directory.
-            </p>
-          </Reveal>
-          <SplitHeading id="network-title" className="display-xl mt-6 max-w-[16ch] text-balance text-ivory max-sm:mx-auto">
-            It is created by knowing <em className="text-burgundy">the right people.</em>
+          <SplitHeading id="network-title" className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto">
+            Built on knowing <em className="text-burgundy">the right people.</em>
           </SplitHeading>
-        </div>
-
-        {/* Distance Changes Nothing: the ship on a calm sea, and the promise beside it */}
-        <div className="shell relative mt-[clamp(3.5rem,7vw,6rem)] grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="soft-frame relative aspect-[16/10] overflow-hidden max-lg:-mx-[clamp(1.25rem,4.6vw,5rem)] lg:col-span-7">
-            <Drift className="absolute inset-x-0 -inset-y-[7%]" distance={6} scale={1.06}>
-              <Image
-                src={shipInFog}
-                alt="A ship crossing a calm sea at dawn, a bank of fog on the horizon."
-                fill
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                quality={82}
-                placeholder="blur"
-                className="object-cover object-[24%_58%]"
-              />
-            </Drift>
-          </div>
-          <Reveal stagger={0.1} className="max-sm:text-center lg:col-span-5">
-            <h3
-              data-reveal
-              className="text-balance font-serif text-[clamp(2.6rem,4.6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.01em] text-ivory"
-            >
-              <Emphasis text={DISTANCE.title} />
-            </h3>
-            <p data-reveal className="mt-6 max-w-[24ch] font-serif text-[1.45rem] leading-snug text-ivory/90 max-sm:mx-auto sm:text-[1.6rem]">
-              <Emphasis text={DISTANCE.lead} className="text-ivory" />
-            </p>
-          </Reveal>
         </div>
 
         {/* The globe, as large as the screen allows: edge to edge on phones */}
         <div className="relative mt-[clamp(3rem,6vw,5rem)]">
           <div ref={globeBox} className={`relative mx-auto aspect-square ${STAGE}`}>
             <CornerFrame />
-            {/* soft shadow grounding the porcelain globe */}
+            {/* a soft shadow grounding the globe */}
             {tier === "none" ? null : (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-[93%] h-[7%] w-[60%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(24,67,53,0.16),transparent)] blur-md"
+                className="pointer-events-none absolute left-1/2 top-[93%] h-[7%] w-[60%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(10,36,29,0.24),transparent)] blur-md"
               />
             )}
-            <div className="absolute inset-0">
-              {tier === "none" ? (
+            {tier === "none" ? (
+              <div className="absolute inset-0">
                 <FlatMap focusIndex={focus} onHover={hoverMarket} onSelect={select} />
-              ) : tier !== "pending" && near ? (
-                <GlobeCanvas
-                  focusIndex={focus}
-                  orientIndex={orient}
-                  onHover={hoverMarket}
-                  onSelect={select}
-                  onInteract={interact}
-                  tier={tier}
-                  calm={reduce}
-                />
-              ) : null}
-            </div>
+              </div>
+            ) : (
+              /* wider than the stage, so the orbits round the globe can reach beyond it; the globe
+                 is framed by the canvas height, so its size does not change */
+              <div className="absolute inset-y-0 -inset-x-[16%]">
+                {tier !== "pending" && near ? (
+                  <GlobeCanvas
+                    focusIndex={focus}
+                    orientIndex={orient}
+                    onHover={hoverMarket}
+                    onSelect={select}
+                    onInteract={interact}
+                    tier={tier}
+                    calm={reduce}
+                  />
+                ) : null}
+              </div>
+            )}
           </div>
 
           <div className={`mx-auto mt-5 flex items-center justify-between gap-4 px-5 sm:px-0 ${STAGE}`}>
@@ -214,18 +188,11 @@ export function Network() {
         </div>
       </div>
 
-      {/* the promise at the heart of the network, set large beneath the globe */}
-      <div className="shell relative mt-[clamp(0.5rem,2vw,2rem)] text-center">
-        <Reveal>
-          <p className="eyebrow text-[11px] text-mist sm:text-[12px]">Wherever you are in it</p>
-          <p className="mx-auto mt-5 max-w-[18ch] text-balance font-serif text-[clamp(2.6rem,6.4vw,5.6rem)] font-medium leading-[1] tracking-[-0.015em] text-ivory">
-            One meeting opens <em className="text-burgundy">the whole network.</em>
-          </p>
-        </Reveal>
-      </div>
+      {/* the promise at the heart of the network: the section's green band */}
+      <NetworkBand />
 
       <div className="shell relative">
-        <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-[clamp(3.5rem,7vw,6rem)] grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             {/* The markets, by region: hover, tab to or tap a name to bring it forward on the globe */}
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
@@ -274,6 +241,32 @@ export function Network() {
             </p>
           </Reveal>
         </div>
+
+        {/* Distance changes nothing: the ship on a calm sea, and the promise beside it */}
+        <Reveal className="mt-14 grid items-center gap-6 border-t border-line pt-10 sm:grid-cols-[minmax(0,17rem)_1fr] sm:gap-10 lg:mt-20">
+          <div className="relative mx-auto w-full max-w-[17rem] sm:mx-0">
+            <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
+            <div className="relative aspect-[3/2] overflow-hidden">
+              <Drift className="absolute inset-x-0 -inset-y-[7%]" distance={6} scale={1.06}>
+                <Image
+                  src={shipInFog}
+                  alt="A ship crossing a calm sea at dawn, a bank of fog on the horizon."
+                  fill
+                  sizes="(min-width: 640px) 17rem, 100vw"
+                  quality={82}
+                  placeholder="blur"
+                  className="object-cover object-[24%_58%]"
+                />
+              </Drift>
+            </div>
+          </div>
+          <div className="max-sm:text-center">
+            <h3 className="font-serif text-[clamp(2.1rem,3.4vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.01em] text-ivory">
+              <Emphasis text={DISTANCE.title} />
+            </h3>
+            <p className="mt-3 font-serif text-[1.3rem] italic leading-snug text-ivory/85 sm:text-[1.45rem]">{DISTANCE.lead}</p>
+          </div>
+        </Reveal>
 
         <p className="mt-12 text-xs leading-relaxed text-mist/70">
           Highlighted markets reflect the reach of our network. They do not indicate office locations.

@@ -38,8 +38,7 @@ const LINES = (() => {
  * What sets Ventrion apart, in the burgundy band of "About us": many fine lines drawing
  * together on one point (the many possibilities, brought to one opportunity), a few of
  * them brightening in turn, a warm glow that drifts, and a slow sheen across it all.
- * The statement in the display serif, its key words in champagne, and the three things
- * Ventrion brings set beside it.
+ * The statement in the display serif, its key words in champagne.
  */
 export function EdgeBand() {
   return (
@@ -68,28 +67,14 @@ export function EdgeBand() {
       {/* a slow sheen across the band */}
       <div aria-hidden="true" className="edge-sheen pointer-events-none absolute inset-y-0 -left-1/3 -z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,236,214,0.12),transparent)]" />
 
-      <div className="shell grid gap-10 py-[clamp(3.5rem,7vw,6rem)] lg:grid-cols-12 lg:items-center lg:gap-8">
-        <Reveal stagger={0.12} className="lg:col-span-8">
+      <div className="shell py-[clamp(3.5rem,7vw,6rem)]">
+        <Reveal stagger={0.12}>
           <p data-reveal className="max-w-[18ch] text-balance font-serif text-[clamp(2.3rem,4.6vw,4.4rem)] font-medium leading-[1.04] tracking-[-0.01em] text-paper">
             <Emphasis text={EDGE.statement} className="text-[#f6dcb0]" />
           </p>
           <p data-reveal className="mt-6 max-w-[38rem] text-[16px] leading-[1.8] text-paper/85 sm:text-[17px]">
             {EDGE.body}
           </p>
-        </Reveal>
-
-        {/* the three things Ventrion brings */}
-        <Reveal as="ul" stagger={0.12} className="grid grid-cols-3 border-t border-paper/25 lg:col-span-3 lg:col-start-10 lg:grid-cols-1 lg:border-l lg:border-t-0">
-          {EDGE.pillars.map((pillar, i) => (
-            <li
-              key={pillar}
-              data-reveal
-              className={`flex flex-col gap-2 pt-5 lg:flex-row lg:items-center lg:gap-4 lg:py-5 lg:pl-7 ${i > 0 ? "border-l border-paper/25 pl-3 sm:pl-5 lg:border-l-0 lg:border-t" : ""}`}
-            >
-              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#f6dcb0] tabular-nums">0{i + 1}</span>
-              <span className="font-serif text-[1.08rem] italic leading-none text-paper min-[400px]:text-[1.2rem] sm:text-[1.6rem] lg:text-[1.85rem]">{pillar}</span>
-            </li>
-          ))}
         </Reveal>
       </div>
     </div>
