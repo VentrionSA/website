@@ -10,7 +10,7 @@ import coastBridge from "@/assets/images/backdrops/coast-bridge.jpg";
 import glassTowers from "@/assets/images/backdrops/glass-towers.jpg";
 import riverEvening from "@/assets/images/backdrops/river-evening.jpg";
 import iceWater from "@/assets/images/backdrops/ice-water.jpg";
-import ironGate from "@/assets/images/backdrops/iron-gate.jpg";
+import ironGate from "@/assets/images/backdrops/iron-gate.webp";
 
 export const BACKDROPS = {
   /** A ship's wake on misted green water, running to the top right */

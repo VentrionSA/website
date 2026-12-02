@@ -9,7 +9,6 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
-import { Drift } from "@/components/ui/Drift";
 import { BACKDROPS } from "@/lib/backdrops";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
@@ -20,20 +19,20 @@ const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,
 /** Above mission and vision: a wrought-iron gate in a brick gateway, open onto the court beyond. */
 function Gate() {
   return (
-    <figure className="relative mt-14 lg:mt-20">
+    <figure className="relative mx-auto mt-14 max-w-[36rem] lg:mt-20">
       <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/8]">
-        <Drift className="absolute inset-x-0 -inset-y-[6%]" distance={6} scale={1.05}>
+      <div className="relative aspect-[968/683] overflow-hidden">
+        <div className="absolute inset-0">
           <Image
             src={BACKDROPS.gate}
             alt="An ornate wrought-iron gate set in a red-brick gateway, a white cupola and brick hall beyond under a blue sky."
             fill
-            sizes="(min-width: 1280px) 76rem, 96vw"
-            quality={86}
+            sizes="(min-width: 640px) 36rem, 92vw"
+            unoptimized
             placeholder="blur"
-            className="object-cover object-[45%_40%]"
+            className="object-cover"
           />
-        </Drift>
+        </div>
       </div>
     </figure>
   );
