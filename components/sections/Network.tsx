@@ -15,6 +15,7 @@ import shipInFog from "@/assets/images/principles/ship-in-fog.jpg";
 import spectrum from "@/assets/images/art/spectrum.jpg";
 import { MarketTicker } from "./network/MarketTicker";
 import { NetworkBand } from "./network/NetworkBand";
+import { LogoMark } from "@/components/brand/Logo";
 
 const loadGlobe = () => import("@/components/three/GlobeCanvas");
 const GlobeCanvas = dynamic(loadGlobe, { ssr: false });
@@ -189,12 +190,10 @@ export function Network() {
         </div>
       </div>
 
-      {/* the promise at the heart of the network: the section's green band */}
-      <NetworkBand />
-
-      <div className="shell relative">
-        <div className="mt-[clamp(3.5rem,7vw,6rem)] grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
+      {/* the markets, by region, right under the globe */}
+      <div className="shell relative pb-[clamp(3.5rem,7vw,6rem)]">
+        <div>
+          <div>
             {/* The markets, by region: hover, tab to or tap a name to bring it forward on the globe */}
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
               {REGIONS.map((region) => (
@@ -233,19 +232,16 @@ export function Network() {
             </div>
           </div>
 
-          <Reveal className="lg:col-span-4 lg:col-start-9">
-            <p className="text-[16px] leading-[1.8] text-mist">
-              We value our clients&rsquo; time as much as they do, and we stay direct with them at every stage of the
-              relationship. We work with principals, and only with counterparts who meet our standards. Every counterpart
-              is qualified before we bring them to the table, so our clients meet only parties who are serious and ready
-              to do business.
-            </p>
-          </Reveal>
         </div>
+      </div>
 
+      {/* the promise at the heart of the network: the section's green band */}
+      <NetworkBand />
+
+      <div className="shell relative">
         {/* Distance changes nothing: the ship on a calm sea, the full width of the section at the
             photograph's own proportions, the words set in the haze above the water */}
-        <Reveal className="mt-14 border-t border-line pt-10 lg:mt-20">
+        <Reveal className="mt-[clamp(3.5rem,7vw,6rem)]">
           {/* edge to edge on phones; within the frame from 640px up */}
           <figure className="relative -mx-[clamp(1.25rem,4.6vw,5rem)] sm:mx-0">
             <span aria-hidden="true" className="pointer-events-none absolute -inset-3 hidden border border-mark/20 sm:block" />
@@ -271,6 +267,22 @@ export function Network() {
               </figcaption>
             </div>
           </figure>
+        </Reveal>
+
+        {/* how Ventrion works with its clients: a call-out under the Ventrion star */}
+        <Reveal className="mt-[clamp(3.5rem,7vw,6rem)]">
+          <aside className="callout relative mx-auto max-w-[52rem] overflow-hidden border border-mark/15 bg-white/50 px-6 py-8 sm:px-12 sm:py-11">
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-burgundy" />
+            <span aria-hidden="true" className="callout-glow pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(181,35,54,0.14),transparent)]" />
+            <LogoMark className="callout-star h-9 w-auto text-mark" />
+            <p className="mt-6 font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-[1.35] text-ivory">
+              We value our clients&rsquo; time as much as they do, and we stay direct with them at every stage of the relationship.
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.8] text-mist sm:text-[17px]">
+              We work only with principals and with counterparts who meet our standards. Every counterpart is qualified before we bring
+              them to the table, so our clients meet only parties who are serious and ready to do business.
+            </p>
+          </aside>
         </Reveal>
 
         {/* standing on its own: the spectrum of markets the network covers */}

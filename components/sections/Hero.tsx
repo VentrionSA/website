@@ -29,7 +29,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col bg-ink">
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100lvh] flex-col bg-ink lg:min-h-[100svh]">
       {/* The wake */}
       <div className="relative isolate flex min-h-[34rem] flex-1 flex-col overflow-hidden">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">

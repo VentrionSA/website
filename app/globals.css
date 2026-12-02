@@ -676,6 +676,20 @@
   }
 }
 
+.callout-glow {
+  animation: band-glow 9s ease-in-out infinite alternate;
+}
+.callout-star {
+  animation: callout-star 5s ease-in-out infinite;
+}
+@keyframes callout-star {
+  0%, 100% { opacity: 0.75; transform: rotate(0deg) scale(1); }
+  50% { opacity: 1; transform: rotate(45deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .callout-glow, .callout-star { animation: none; }
+}
+
 @keyframes eagles-swirl {
   to {
     stroke-dashoffset: -100;

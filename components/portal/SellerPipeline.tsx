@@ -100,12 +100,13 @@ function Counterparty({ entry }: { entry: PipelineEntry }) {
 
       {entry.detail ? <p className="mt-4 text-[14.5px] leading-relaxed text-paper/85">{entry.detail}</p> : null}
       {entry.reason ? (
-        <div className="mt-3 border-l-2 border-[#f6dcb0]/60 pl-3">
-          <p className="font-mono text-[9.5px] uppercase tracking-[0.2em]" style={{ color: CHAMPAGNE }}>
-            Why it is pending
-          </p>
-          <p className="mt-1 text-[14.5px] leading-relaxed text-paper">{entry.reason}</p>
-        </div>
+        <p className="mt-3 flex items-start gap-3 text-[14.5px] leading-relaxed text-paper">
+          <span aria-hidden="true" className="relative mt-[0.45em] flex h-2 w-2 shrink-0">
+            <span className="absolute inset-0 animate-ping rounded-full bg-[#f6dcb0]/60 [animation-duration:2.6s]" />
+            <span className="relative h-2 w-2 rounded-full bg-[#f6dcb0]" />
+          </span>
+          {entry.reason}
+        </p>
       ) : null}
       {entry.updated ? <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-paper/40">Updated {formatDate(entry.updated)}</p> : null}
     </li>
