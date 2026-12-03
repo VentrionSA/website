@@ -826,8 +826,12 @@ export function KeyCourier({ g, armed }: { g: CourierGeometry; armed: boolean })
         </div>
       </div>
 
-      {/* Ventrion's gate: the disc the tank rolls out of, its flares, and the star */}
-      <span data-flow-rings className={`${centred} block rounded-full bg-[#0b1226] ring-1 ring-[#f6dcb0]/55`} style={{ ...at(g.cx, g.cy), width: px(2 * g.r0), aspectRatio: "1" }} />
+      {/* Ventrion's gate: the disc the tank rolls out of, its flares, and the star. Each piece the
+          intro animates sits inside a wrapper that does the centring, so the intro (which writes its
+          own transform) never moves it off centre. */}
+      <span className={`${centred} block`} style={{ ...at(g.cx, g.cy), width: px(2 * g.r0), aspectRatio: "1" }}>
+        <span data-flow-rings className="block h-full w-full rounded-full bg-[#0b1226] ring-1 ring-[#f6dcb0]/55" />
+      </span>
       {(["flareRed", "flareGold"] as const).map((k) => (
         <span
           key={k}
@@ -848,20 +852,20 @@ export function KeyCourier({ g, armed }: { g: CourierGeometry; armed: boolean })
           style={{ ...at(g.cx, g.cy), width: px(2 * g.r0), aspectRatio: "1", opacity: 0 }}
         />
       ))}
-      <div data-flow-star className={centred} style={{ ...at(g.cx, g.cy), width: px(d.star), aspectRatio: "759 / 767" }}>
-        <div ref={set("star")} className="h-full w-full">
-          <svg viewBox={MARK_VIEWBOX} className="block h-full w-full" overflow="visible">
-            <path d={MARK_PATH} fill="#f4f0e6" fillRule="evenodd" />
-          </svg>
+      <div className={centred} style={{ ...at(g.cx, g.cy), width: px(d.star), aspectRatio: "759 / 767" }}>
+        <div data-flow-star className="h-full w-full">
+          <div ref={set("star")} className="h-full w-full">
+            <svg viewBox={MARK_VIEWBOX} className="block h-full w-full" overflow="visible">
+              <path d={MARK_PATH} fill="#f4f0e6" fillRule="evenodd" />
+            </svg>
+          </div>
         </div>
       </div>
 
       {/* the counterpart's lock, in front of the key: its red core and keyhole, then the bloom when the key turns */}
-      <span
-        data-flow-node
-        className={`${centred} block rounded-full bg-[#e0384d] ring-[2px] ring-[#f4f0e6]`}
-        style={{ ...at(g.node, g.cy), width: px(2 * g.nodeR), aspectRatio: "1" }}
-      />
+      <span className={`${centred} block`} style={{ ...at(g.node, g.cy), width: px(2 * g.nodeR), aspectRatio: "1" }}>
+        <span data-flow-node className="block h-full w-full rounded-full bg-[#e0384d] ring-[2px] ring-[#f4f0e6]" />
+      </span>
       <span ref={set("nodeShock")} className={`${centred} block rounded-full border border-[#f6dcb0]`} style={{ ...at(g.node, g.cy), width: px(4 * g.nodeR), aspectRatio: "1", opacity: 0 }} />
       <span
         ref={set("nodeGold")}

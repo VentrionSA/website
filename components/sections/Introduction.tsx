@@ -97,7 +97,7 @@ function Selection() {
       mm.add(MOTION_QUERIES.motion, () => {
         el.classList.remove("is-flowing");
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top 78%", toggleActions: "play none none none" },
+          scrollTrigger: { trigger: el.querySelector(".flow-tilt") ?? el, start: "top 80%", toggleActions: "play none none none" },
           onComplete: () => {
             el.classList.add("is-flowing");
             setArmed(true);
@@ -125,7 +125,7 @@ function Selection() {
   return (
     <div
       ref={root}
-      className="flow-stage relative mx-auto mt-[clamp(3.5rem,7vw,6rem)] w-full max-w-6xl overflow-hidden px-3 pb-6 pt-8 shadow-[0_50px_120px_-40px_rgba(6,8,24,0.7)] sm:px-8 sm:pb-10 sm:pt-12"
+      className="flow-stage relative mt-[clamp(3.5rem,7vw,6rem)] flex min-h-[min(56.25vw,100svh)] w-screen max-w-none items-center overflow-hidden py-10 sm:py-14"
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty("--tx", String((e.clientX - r.left) / r.width - 0.5));
@@ -136,96 +136,99 @@ function Selection() {
         e.currentTarget.style.setProperty("--ty", "0");
       }}
     >
-      {/* the silk, held back just enough: a light veil over it, a little deeper where the drawing sits, so the lines stay clear */}
-      <div aria-hidden="true" className="flow-silk absolute -inset-[4%] -z-10">
-        <Image src={silkWave} alt="" fill sizes="(min-width: 1152px) 72rem, 100vw" quality={84} placeholder="blur" className="object-cover" />
+      {/* the silk, edge to edge at its own 16:9 proportions (taller only where the drawing needs it, on
+          phones), held back just enough: a light veil over it, a little deeper where the drawing sits */}
+      <div aria-hidden="true" className="flow-silk absolute -inset-[2%] -z-10">
+        <Image src={silkWave} alt="" fill sizes="100vw" quality={86} placeholder="blur" className="object-cover" />
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#060816]/[0.36]" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_45%,rgba(6,8,22,0.38),transparent_75%)]" />
       {/* a soft shade behind the labels only, so they stay crisp over the brighter silk */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_62%,rgba(6,8,22,0.42)_100%)]" />
-      <div className="flow-tilt relative">
-        <svg viewBox={`0 0 ${l.w} ${l.h}`} className="block h-auto w-full overflow-visible" aria-hidden="true">
-          {/* the market: many lines, converging on Ventrion */}
-          <g fill="none" strokeLinecap="round">
-            {lines.map((line, i) => (
-              <path
-                key={`l${i}`}
-                data-flow-line
-                d={line.d}
-                pathLength={1}
-                strokeDasharray="1"
-                stroke={line.red ? "#ff7a8a" : "#f4f0e6"}
-                strokeOpacity={line.red ? 0.75 : line.opacity + 0.12}
-                strokeWidth={l.stroke}
-              />
-            ))}
-            {lines.map((line, i) =>
-              line.red ? (
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-8">
+        <div className="flow-tilt relative">
+          <svg viewBox={`0 0 ${l.w} ${l.h}`} className="block h-auto w-full overflow-visible" aria-hidden="true">
+            {/* the market: many lines, converging on Ventrion */}
+            <g fill="none" strokeLinecap="round">
+              {lines.map((line, i) => (
                 <path
-                  key={`p${i}`}
+                  key={`l${i}`}
+                  data-flow-line
                   d={line.d}
                   pathLength={1}
-                  className="flow-pulse"
-                  stroke="#ffd7a8"
-                  strokeOpacity={1}
-                  strokeWidth={l.stroke * 1.4}
-                  style={{ animationDuration: `${line.speed}s`, animationDelay: `${line.delay}s` }}
+                  strokeDasharray="1"
+                  stroke={line.red ? "#ff7a8a" : "#f4f0e6"}
+                  strokeOpacity={line.red ? 0.75 : line.opacity + 0.12}
+                  strokeWidth={l.stroke}
                 />
-              ) : null,
-            )}
-          </g>
+              ))}
+              {lines.map((line, i) =>
+                line.red ? (
+                  <path
+                    key={`p${i}`}
+                    d={line.d}
+                    pathLength={1}
+                    className="flow-pulse"
+                    stroke="#ffd7a8"
+                    strokeOpacity={1}
+                    strokeWidth={l.stroke * 1.4}
+                    style={{ animationDuration: `${line.speed}s`, animationDelay: `${line.delay}s` }}
+                  />
+                ) : null,
+              )}
+            </g>
 
-          {/* around the star: two fine rings, the outer one turning slowly */}
-          <g data-flow-rings>
-            <circle
-              cx={cx}
-              cy={cy}
-              r={l.rings[1]}
+            {/* around the star: two fine rings, the outer one turning slowly */}
+            <g data-flow-rings>
+              <circle
+                cx={cx}
+                cy={cy}
+                r={l.rings[1]}
+                fill="none"
+                stroke="#f6dcb0"
+                strokeOpacity={0.5}
+                strokeWidth={l.stroke}
+                strokeDasharray={compact ? "2 7" : "2 9"}
+                className="flow-ring"
+              />
+            </g>
+
+            {/* one line out: direct, to the right counterpart */}
+            <path
+              data-flow-out
+              d={`M${cx + l.rings[0]},${cy} L${l.node},${cy}`}
+              pathLength={1}
+              strokeDasharray="1"
+              stroke="#ff5a6e"
+              strokeWidth={l.stroke * 2}
+              strokeLinecap="round"
               fill="none"
-              stroke="#f6dcb0"
-              strokeOpacity={0.5}
-              strokeWidth={l.stroke}
-              strokeDasharray={compact ? "2 7" : "2 9"}
-              className="flow-ring"
             />
-          </g>
+            <g data-flow-node>
+              <circle cx={l.node} cy={cy} r={compact ? 16 : 18} fill="none" stroke="#ff7a8a" strokeOpacity={0.6} strokeWidth={l.stroke} className="flow-node-ring" />
+              <circle cx={l.node} cy={cy} r={compact ? 8 : 9} fill="#e0384d" stroke="#f4f0e6" strokeWidth={l.stroke * 2} />
+            </g>
+          </svg>
 
-          {/* one line out: direct, to the right counterpart */}
-          <path
-            data-flow-out
-            d={`M${cx + l.rings[0]},${cy} L${l.node},${cy}`}
-            pathLength={1}
-            strokeDasharray="1"
-            stroke="#ff5a6e"
-            strokeWidth={l.stroke * 2}
-            strokeLinecap="round"
-            fill="none"
-          />
-          <g data-flow-node>
-            <circle cx={l.node} cy={cy} r={compact ? 16 : 18} fill="none" stroke="#ff7a8a" strokeOpacity={0.6} strokeWidth={l.stroke} className="flow-node-ring" />
-            <circle cx={l.node} cy={cy} r={compact ? 8 : 9} fill="#e0384d" stroke="#f4f0e6" strokeWidth={l.stroke * 2} />
-          </g>
-        </svg>
+          {/* the courier: Ventrion's key, carried out to the counterpart and home again; with the
+              star and its disc above it, so the tank rolls out of Ventrion's gate */}
+          <KeyCourier g={courier} armed={armed} />
+        </div>
 
-        {/* the courier: Ventrion's key, carried out to the counterpart and home again; with the
-            star and its disc above it, so the tank rolls out of Ventrion's gate */}
-        <KeyCourier g={courier} armed={armed} />
-      </div>
-
-      {/* what the drawing says */}
-      <div className="relative mt-6 grid grid-cols-3 gap-3 sm:mt-8">
-        <p data-flow-label className="text-left">
-          <span className="block font-serif text-[1.05rem] italic leading-tight text-paper sm:text-[1.45rem]">Many names</span>
-          <span className="eyebrow mt-2 block text-[8.5px] text-paper/65 sm:text-[10px]">A crowded market</span>
-        </p>
-        <p data-flow-label className="text-center">
-          <span className="block font-serif text-[1.05rem] italic leading-tight text-paper sm:text-[1.45rem]">Ventrion</span>
-          <span className="eyebrow mt-2 block text-[8.5px] text-paper/65 sm:text-[10px]">Qualifies, then facilitates</span>
-        </p>
-        <p data-flow-label className="text-right">
-          <span className="block font-serif text-[1.05rem] italic leading-tight text-[#ffb3bd] sm:text-[1.45rem]">The trade-ready counterpart</span>
-        </p>
+        {/* what the drawing says */}
+        <div className="relative mt-6 grid grid-cols-3 gap-3 sm:mt-8">
+          <p data-flow-label className="text-left">
+            <span className="block font-serif text-[1.05rem] italic leading-tight text-paper sm:text-[1.45rem]">Many names</span>
+            <span className="eyebrow mt-2 block text-[8.5px] text-paper/65 sm:text-[10px]">A crowded market</span>
+          </p>
+          <p data-flow-label className="text-center">
+            <span className="block font-serif text-[1.05rem] italic leading-tight text-paper sm:text-[1.45rem]">Ventrion</span>
+            <span className="eyebrow mt-2 block text-[8.5px] text-paper/65 sm:text-[10px]">Qualifies, then facilitates</span>
+          </p>
+          <p data-flow-label className="text-right">
+            <span className="block font-serif text-[1.05rem] italic leading-tight text-[#ffb3bd] sm:text-[1.45rem]">The trade-ready counterpart</span>
+          </p>
+        </div>
       </div>
     </div>
   );
