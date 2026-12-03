@@ -5,11 +5,10 @@ import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
 import { EdgeBand } from "./about/EdgeBand";
 import Image from "next/image";
 import silkWave from "@/assets/images/backdrops/silk-wave.jpg";
-import keyTank from "@/assets/images/art/key-tank.webp";
+import { KeyCourier, type CourierGeometry } from "./about/KeyCourier";
 
 /* ── The selection: many names in, the right counterpart out ─────────── */
 
@@ -83,6 +82,12 @@ function Selection() {
   const lines = useMemo(() => flowLines(l), [l]);
   const cx = l.w / 2;
   const cy = l.h / 2;
+  // the courier sets off once the drawing has drawn itself
+  const [armed, setArmed] = useState(false);
+  const courier = useMemo<CourierGeometry>(
+    () => ({ w: l.w, h: l.h, cx: l.w / 2, cy: l.h / 2, r0: l.rings[0], node: l.node, nodeR: compact ? 8 : 9, compact }),
+    [l, compact],
+  );
 
   useGSAP(
     () => {
@@ -93,7 +98,10 @@ function Selection() {
         el.classList.remove("is-flowing");
         const tl = gsap.timeline({
           scrollTrigger: { trigger: el, start: "top 78%", toggleActions: "play none none none" },
-          onComplete: () => el.classList.add("is-flowing"),
+          onComplete: () => {
+            el.classList.add("is-flowing");
+            setArmed(true);
+          },
         });
         tl.fromTo(
           "[data-flow-line]",
@@ -108,6 +116,7 @@ function Selection() {
       });
       mm.add(MOTION_QUERIES.reduce, () => {
         el.classList.remove("is-flowing");
+        setArmed(true);
       });
     },
     { scope: root, dependencies: [compact], revertOnUpdate: true },
@@ -167,7 +176,6 @@ function Selection() {
 
           {/* around the star: two fine rings, the outer one turning slowly */}
           <g data-flow-rings>
-            <circle cx={cx} cy={cy} r={l.rings[0]} fill="#0b1226" fillOpacity={0.85} stroke="#f6dcb0" strokeOpacity={0.55} strokeWidth={l.stroke} />
             <circle
               cx={cx}
               cy={cy}
@@ -179,21 +187,6 @@ function Selection() {
               strokeDasharray={compact ? "2 7" : "2 9"}
               className="flow-ring"
             />
-          </g>
-
-          {/* the Ventrion star, exactly as the logo: upright, its tips just inside the inner ring,
-              its centre on the ring's centre */}
-          <g data-flow-star>
-            <svg
-              x={cx - (l.rings[0] * 0.86 * 759) / 767}
-              y={cy - l.rings[0] * 0.86}
-              width={(l.rings[0] * 1.72 * 759) / 767}
-              height={l.rings[0] * 1.72}
-              viewBox={MARK_VIEWBOX}
-              overflow="visible"
-            >
-              <path d={MARK_PATH} fill="#f4f0e6" fillRule="evenodd" />
-            </svg>
           </g>
 
           {/* one line out: direct, to the right counterpart */}
@@ -213,24 +206,9 @@ function Selection() {
           </g>
         </svg>
 
-        {/* the key, carried by Ventrion's tank: out along the line to the counterpart, and back */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute"
-          style={{
-            left: `${((cx + l.rings[0] + (compact ? 58 : 70)) / l.w) * 100}%`,
-            width: `${((l.node - (compact ? 74 : 86) - (cx + l.rings[0] + (compact ? 58 : 70))) / l.w) * 100}%`,
-            top: `${(cy / l.h) * 100}%`,
-          }}
-        >
-          <div className="tank-run absolute top-0">
-            <div className="tank-body -translate-x-1/2 -translate-y-[88%]">
-              <span className="tank-shadow absolute bottom-[-6%] left-1/2 h-[14%] w-[90%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.65),transparent)]" />
-              <span className="tank-glow absolute inset-[-30%] rounded-full bg-[radial-gradient(closest-side,rgba(255,215,168,0.28),transparent_70%)]" />
-              <Image src={keyTank} alt="" className="tank-img relative block h-auto w-[clamp(46px,7.5vw,92px)]" sizes="92px" />
-            </div>
-          </div>
-        </div>
+        {/* the courier: Ventrion's key, carried out to the counterpart and home again; with the
+            star and its disc above it, so the tank rolls out of Ventrion's gate */}
+        <KeyCourier g={courier} armed={armed} />
       </div>
 
       {/* what the drawing says */}

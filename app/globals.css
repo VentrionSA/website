@@ -315,39 +315,21 @@
     animation: float-bob 9s ease-in-out infinite alternate;
   }
 
-  /* Introduction diagram on the silk: a slow drift of the silk, a slight 3D lean to the pointer,
-     and the key tank shuttling between Ventrion and the counterpart (on every device) */
+  /* Introduction diagram on the silk: a slow drift of the silk and a slight 3D lean to the
+     pointer (the key courier itself is driven from KeyCourier.tsx) */
   .flow-stage {
     --tx: 0;
     --ty: 0;
     isolation: isolate;
-    perspective: 1400px;
   }
   .flow-silk {
     animation: silk-drift 24s ease-in-out infinite alternate;
     transform: translate3d(calc(var(--tx) * -18px), calc(var(--ty) * -12px), 0);
   }
   .flow-tilt {
-    transform: rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 5deg));
-    transform-style: preserve-3d;
+    transform: perspective(1400px) rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 5deg));
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .tank-run {
-    animation: tank-run 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  }
-  .tank-body {
-    position: relative;
-    animation: tank-face 9s steps(1) infinite;
-  }
-  .tank-img {
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(255, 215, 168, 0.25));
-    transform: perspective(500px) rotateX(14deg);
-    animation: tank-bob 0.42s ease-in-out infinite alternate;
-  }
-  .tank-glow {
-    animation: node-pulse 2.4s ease-out infinite;
-  }
-
   /* Introduction diagram: once the lines have drawn, light keeps moving through them */
   .flow-pulse {
     stroke-dasharray: 0.05 0.95;
@@ -796,36 +778,6 @@
   to {
     scale: 1.08;
     rotate: 1.5deg;
-  }
-}
-@keyframes tank-run {
-  0%,
-  6% {
-    left: 0%;
-  }
-  44%,
-  56% {
-    left: 100%;
-  }
-  94%,
-  100% {
-    left: 0%;
-  }
-}
-@keyframes tank-face {
-  0% {
-    scale: 1 1;
-  }
-  50% {
-    scale: -1 1;
-  }
-}
-@keyframes tank-bob {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -1.5px;
   }
 }
 @keyframes flow-spin {

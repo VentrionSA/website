@@ -33,7 +33,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
-  globe, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
+  map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
+- About us diagram: `components/sections/about/KeyCourier.tsx` (the key tank's journey; Web Animations
+  on transform/opacity only, so it runs on the compositor; freeze it for QA by pausing
+  `document.getAnimations()` whose id starts with `courier-` and setting `currentTime`).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
