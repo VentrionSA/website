@@ -29,6 +29,8 @@ export function Network() {
   // The map opens on the whole world, then closes in on the network once it is in view.
   const [zoomed, setZoomed] = useState(false);
   const [active, setActive] = useState(0);
+  // the market the visitor last chose (the tour never moves the map; a choice out of view does)
+  const [pick, setPick] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
   const lastInteraction = useRef(0);
   const hoverRef = useRef<number | null>(null);
@@ -72,6 +74,12 @@ export function Network() {
   const select = useCallback((index: number) => {
     lastInteraction.current = Date.now();
     setActive(index);
+    setPick(index);
+  }, []);
+
+  // Dragging, pinching or zooming the map hands it to the visitor: the tour waits half a minute.
+  const interact = useCallback(() => {
+    lastInteraction.current = Date.now() + 18_000;
   }, []);
 
   const hoverMarket = useCallback((index: number | null) => {
@@ -90,8 +98,12 @@ export function Network() {
       <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)]">
         <div className="shell relative pt-[clamp(4.5rem,9vw,8rem)] max-sm:text-center">
           <Eyebrow index="02">Our reach</Eyebrow>
-          <SplitHeading id="network-title" className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto">
-            Global growth. <em className="text-burgundy">Expanded possibilities.</em>
+          <SplitHeading
+            id="network-title"
+            className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto max-sm:max-w-none max-sm:text-[clamp(1.6rem,8.3vw,2.6rem)] max-sm:leading-[1.02]"
+          >
+            {/* on phones each phrase keeps to one line: two lines in all */}
+            <span className="max-sm:whitespace-nowrap">Global growth.</span> <em className="text-burgundy max-sm:whitespace-nowrap">Expanded possibilities.</em>
           </SplitHeading>
         </div>
 
@@ -99,7 +111,7 @@ export function Network() {
         <div className="relative mt-[clamp(3rem,6vw,5rem)]">
           <div ref={mapBox} className="relative h-[118vw] sm:h-[68vw] lg:h-[min(80svh,52vw)]">
             <CornerFrame />
-            <NetworkMap focusIndex={focus} cameraIndex={active} zoomed={zoomed} onHover={hoverMarket} onSelect={select} calm={reduce} />
+            <NetworkMap focusIndex={focus} cameraIndex={pick} zoomed={zoomed} onHover={hoverMarket} onSelect={select} onInteract={interact} calm={reduce} />
           </div>
 
           <div className={`mx-auto mt-5 flex items-center justify-between gap-4 px-5 sm:px-0 max-w-[62rem]`}>
@@ -114,7 +126,8 @@ export function Network() {
               </span>
             </p>
             <p className="eyebrow text-right text-[9.5px] text-mist/80 sm:text-[10px]">
-              Drag to explore<span className="hidden sm:inline"> · Select a market</span>
+              <span className="sm:hidden">Drag · Pinch to zoom</span>
+              <span className="hidden sm:inline">Drag to explore · Pinch or + / − to zoom</span>
             </p>
           </div>
 

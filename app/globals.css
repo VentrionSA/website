@@ -315,6 +315,67 @@
     animation: float-bob 9s ease-in-out infinite alternate;
   }
 
+  /* The map: arcs draw out from the market in focus, its name rises in, and behind it all
+     the sea is alive: warm light drifting, a slow sheen, a long swell running east */
+  .map-arc {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: map-arc-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .map-label {
+    animation: map-label-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .map-glow {
+    position: absolute;
+    border-radius: 9999px;
+    will-change: transform;
+  }
+  .map-glow-a {
+    left: 46%;
+    top: -12%;
+    width: 58%;
+    height: 85%;
+    background: radial-gradient(closest-side, rgba(246, 220, 176, 0.62), rgba(246, 220, 176, 0.18) 55%, transparent);
+    animation: map-drift-a 23s ease-in-out infinite alternate;
+  }
+  .map-glow-b {
+    left: 0%;
+    top: 28%;
+    width: 52%;
+    height: 80%;
+    background: radial-gradient(closest-side, rgba(140, 197, 168, 0.34), rgba(140, 197, 168, 0.1) 55%, transparent);
+    animation: map-drift-b 29s ease-in-out infinite alternate;
+  }
+  .map-glow-c {
+    left: 28%;
+    top: 18%;
+    width: 36%;
+    height: 58%;
+    background: radial-gradient(closest-side, rgba(181, 35, 54, 0.08), transparent);
+    animation: map-drift-c 19s ease-in-out infinite alternate;
+  }
+  .map-swell {
+    animation: map-swell 80s linear infinite;
+    will-change: transform;
+  }
+  .map-sheen {
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.4) 50%, transparent 80%);
+    animation: map-sheen 16s ease-in-out infinite;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-arc {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+    .map-label,
+    .map-glow,
+    .map-swell,
+    .map-sheen {
+      animation: none;
+    }
+  }
+
   /* Introduction diagram on the silk: a slow drift of the silk and a slight 3D lean to the
      pointer (the key courier itself is driven from KeyCourier.tsx) */
   .flow-stage {
@@ -771,6 +832,50 @@
   }
 }
 
+@keyframes map-arc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes map-label-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes map-drift-a {
+  to {
+    transform: translate3d(-14%, 12%, 0) scale(1.18);
+  }
+}
+@keyframes map-drift-b {
+  to {
+    transform: translate3d(16%, -10%, 0) scale(1.12);
+  }
+}
+@keyframes map-drift-c {
+  to {
+    transform: translate3d(22%, 14%, 0) scale(1.25);
+  }
+}
+@keyframes map-swell {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes map-sheen {
+  0%,
+  35% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(400%, 0, 0);
+  }
+}
 @keyframes silk-drift {
   from {
     scale: 1;

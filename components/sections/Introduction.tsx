@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { EdgeBand } from "./about/EdgeBand";
 import Image from "next/image";
 import silkWave from "@/assets/images/backdrops/silk-wave.jpg";
-import { KeyCourier, type CourierGeometry } from "./about/KeyCourier";
+import { ShipCourier, laneExit, type CourierGeometry } from "./about/ShipCourier";
 
 /* ── The selection: many names in, the right counterpart out ─────────── */
 
@@ -50,7 +50,8 @@ function flowLines(l: Layout) {
       d: `M${x0.toFixed(1)},${y.toFixed(1)} C${l.c1},${y.toFixed(1)} ${l.c2},${(cy + (y - cy) * pull).toFixed(1)} ${cx},${cy}`,
       opacity: 0.16 + rand() * 0.3,
       // one strand in five is burgundy, and a light runs along it toward the centre
-      red: i % 5 === 2,
+      // three strands in red, spread across the market
+      red: [0.2, 0.5, 0.8].some((f) => i === Math.round((l.lines - 1) * f)),
       delay: -(rand() * 4).toFixed(2),
       speed: (3.2 + rand() * 2.4).toFixed(2),
     };
@@ -85,7 +86,12 @@ function Selection() {
   // the courier sets off once the drawing has drawn itself
   const [armed, setArmed] = useState(false);
   const courier = useMemo<CourierGeometry>(
-    () => ({ w: l.w, h: l.h, cx: l.w / 2, cy: l.h / 2, r0: l.rings[0], node: l.node, nodeR: compact ? 8 : 9, compact }),
+    () => {
+      // three lanes out of the star, a little apart: one ship and one counterpart on each
+      const gap = l.rings[0] * (compact ? 0.9 : 0.95);
+      const lanes = [l.h / 2 - gap, l.h / 2, l.h / 2 + gap];
+      return { w: l.w, h: l.h, cx: l.w / 2, cy: l.h / 2, r0: l.rings[0], node: l.node, nodeR: compact ? 8 : 9, lanes, compact };
+    },
     [l, compact],
   );
 
@@ -193,26 +199,30 @@ function Selection() {
               />
             </g>
 
-            {/* one line out: direct, to the right counterpart */}
-            <path
-              data-flow-out
-              d={`M${cx + l.rings[0]},${cy} L${l.node},${cy}`}
-              pathLength={1}
-              strokeDasharray="1"
-              stroke="#ff5a6e"
-              strokeWidth={l.stroke * 2}
-              strokeLinecap="round"
-              fill="none"
-            />
-            <g data-flow-node>
-              <circle cx={l.node} cy={cy} r={compact ? 16 : 18} fill="none" stroke="#ff7a8a" strokeOpacity={0.6} strokeWidth={l.stroke} className="flow-node-ring" />
-              <circle cx={l.node} cy={cy} r={compact ? 8 : 9} fill="#e0384d" stroke="#f4f0e6" strokeWidth={l.stroke * 2} />
-            </g>
+            {/* three lanes out: direct, each to a trade-ready counterpart */}
+            {courier.lanes.map((y) => (
+              <g key={y}>
+                <path
+                  data-flow-out
+                  d={`M${laneExit(courier, y)},${y} L${l.node},${y}`}
+                  pathLength={1}
+                  strokeDasharray="1"
+                  stroke="#ff5a6e"
+                  strokeWidth={l.stroke * 2}
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <g data-flow-node>
+                  <circle cx={l.node} cy={y} r={compact ? 16 : 18} fill="none" stroke="#ff7a8a" strokeOpacity={0.6} strokeWidth={l.stroke} className="flow-node-ring" />
+                  <circle cx={l.node} cy={y} r={compact ? 8 : 9} fill="#e0384d" stroke="#f4f0e6" strokeWidth={l.stroke * 2} />
+                </g>
+              </g>
+            ))}
           </svg>
 
-          {/* the courier: Ventrion's key, carried out to the counterpart and home again; with the
-              star and its disc above it, so the tank rolls out of Ventrion's gate */}
-          <KeyCourier g={courier} armed={armed} />
+          {/* the fleet: Ventrion's key, carried by ship to each counterpart and home again; with the
+              star and its disc above the ships, so they sail out of Ventrion's gate */}
+          <ShipCourier g={courier} armed={armed} />
         </div>
 
         {/* what the drawing says */}
@@ -226,7 +236,7 @@ function Selection() {
             <span className="eyebrow mt-2 block text-[8.5px] text-paper/65 sm:text-[10px]">Qualifies, then facilitates</span>
           </p>
           <p data-flow-label className="text-right">
-            <span className="block font-serif text-[1.05rem] italic leading-tight text-[#ffb3bd] sm:text-[1.45rem]">The trade-ready counterpart</span>
+            <span className="block font-serif text-[1.05rem] italic leading-tight text-[#ffb3bd] sm:text-[1.45rem]">The trade-ready counterparts</span>
           </p>
         </div>
       </div>
@@ -252,7 +262,7 @@ export function Introduction() {
 
         <Selection />
         <p className="sr-only">
-          Many names in a crowded market; Ventrion qualifies, then facilitates; the trade-ready counterpart.
+          Many names in a crowded market; Ventrion qualifies, then facilitates; the trade-ready counterparts.
         </p>
       </div>
 

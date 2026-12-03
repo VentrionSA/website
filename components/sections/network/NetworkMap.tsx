@@ -81,13 +81,46 @@ function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
   return `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${mx.toFixed(1)},${(my - dist * 0.28).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
 }
 
+/** The order the markets' tap areas are stacked in (the smallest last, so on top), and their margins in pixels. */
+const HIT_ORDER = ["kazakhstan", "china", "india", "indonesia", "saudi-arabia", "azerbaijan", "united-arab-emirates", "qatar", "bahrain"];
+const HIT_MARGIN: Record<string, number> = { azerbaijan: 18, "united-arab-emirates": 16, qatar: 20, bahrain: 26 };
+
+/** Life behind the map: warm light drifting over the sea, a slow sheen, and a long swell running east. */
+function MapAtmosphere() {
+  const swell = useMemo(
+    () =>
+      Array.from({ length: 14 }, (_, j) => {
+        const y = 24 + j * 42;
+        const amp = 5 + (j % 3) * 2.5;
+        const phase = j * 37;
+        const pts: string[] = [];
+        for (let x = 0; x <= 2000; x += 25) pts.push(`${x},${(y + Math.sin(((x + phase) / 250) * Math.PI * 2) * amp).toFixed(1)}`);
+        return `M${pts.join("L")}`;
+      }).join(""),
+    [],
+  );
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="map-glow map-glow-a" />
+      <div className="map-glow map-glow-b" />
+      <div className="map-glow map-glow-c" />
+      <div className="map-swell absolute inset-y-0 left-0 w-[200%]">
+        <svg viewBox="0 0 2000 600" preserveAspectRatio="none" className="h-full w-full">
+          <path d={swell} fill="none" stroke="#184335" strokeOpacity={0.075} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
+      <div className="map-sheen absolute inset-y-0 -left-1/2 w-1/2" />
+    </div>
+  );
+}
+
 /** The countries and the graticule: drawn once, never re-rendered as the focus moves. */
 const Countries = memo(function Countries({
   onHover,
   onSelect,
 }: {
   onHover: (index: number | null) => void;
-  onSelect: (index: number) => void;
+  onSelect: (index: number, x: number, y: number) => void;
 }) {
   const { graticule, outline } = useMemo(() => {
     const { latMin, latMax } = MAP_PROJECTION;
@@ -116,7 +149,7 @@ const Countries = memo(function Countries({
       <path d={graticule} fill="none" stroke="rgb(24 67 53 / 0.07)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       <path d={outline} fill="none" stroke="rgb(24 67 53 / 0.16)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       <path d={LAND_PATH} fill="#d9ddd2" stroke="#f4f0e6" strokeWidth={0.8} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      {MARKETS.map((market, i) => (
+      {MARKETS.map((market) => (
         <path
           key={market.id}
           d={NETWORK_PATHS[market.id]}
@@ -125,12 +158,30 @@ const Countries = memo(function Countries({
           strokeWidth={0.8}
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
-          className="cursor-pointer transition-[fill] duration-500 hover:fill-[#4a6a5d]"
-          onMouseEnter={() => onHover(i)}
-          onMouseLeave={() => onHover(null)}
-          onClick={() => onSelect(i)}
         />
       ))}
+      {/* every market's landmass answers a tap or a click, with a margin round it (wider for the
+          small ones) so Bahrain or Qatar are as easy to select as China; the smallest sit on top */}
+      {HIT_ORDER.map((id) => {
+        const i = MARKETS.findIndex((m) => m.id === id);
+        if (i < 0) return null;
+        return (
+          <path
+            key={`hit-${id}`}
+            d={NETWORK_PATHS[id]}
+            fill="transparent"
+            stroke="transparent"
+            strokeWidth={HIT_MARGIN[id] ?? 8}
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            pointerEvents="all"
+            className="cursor-pointer"
+            onMouseEnter={() => onHover(i)}
+            onMouseLeave={() => onHover(null)}
+            onClick={(e) => onSelect(i, e.clientX, e.clientY)}
+          />
+        );
+      })}
     </>
   );
 });
@@ -155,15 +206,18 @@ export function NetworkMap({
   zoomed,
   onHover,
   onSelect,
+  onInteract,
   calm = false,
 }: {
   /** Highlighted in burgundy (hover or selection). */
   focusIndex: number;
-  /** The market the camera frames when zoomed (the selection; hovering never moves the map). */
+  /** The market the visitor last chose: if it is out of view, the map glides to it (the tour never moves the map). */
   cameraIndex: number;
   zoomed: boolean;
   onHover: (index: number | null) => void;
   onSelect: (index: number) => void;
+  /** Called whenever the visitor drags, pinches or zooms, so the tour can wait. */
+  onInteract?: () => void;
   calm?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -173,7 +227,7 @@ export function NetworkMap({
   const labelEl = useRef<HTMLDivElement>(null);
   const camera = useRef<Camera | null>(null);
   const size = useRef({ w: 0, h: 0 });
-  const view = useRef({ zoomed, cameraIndex, focusIndex });
+  const view = useRef({ zoomed, focusIndex });
   const tween = useRef<gsap.core.Tween | null>(null);
   const [ready, setReady] = useState(false);
   const [dot, setDot] = useState(14);
@@ -207,8 +261,7 @@ export function NetworkMap({
   }, []);
 
   const target = useCallback((w: number, h: number) => {
-    const { zoomed: z, cameraIndex: c } = view.current;
-    void c;
+    const { zoomed: z } = view.current;
     return z ? networkCamera(w, h) : worldCamera(w, h);
   }, []);
 
@@ -238,86 +291,287 @@ export function NetworkMap({
     apply();
   }, [focusIndex, apply]);
 
-  // Glide to the new view when the zoom or the selected market changes.
+  /** Glides the camera to a new view: scale on a logarithmic curve so zooming feels even. */
+  const glide = useCallback(
+    (from: Camera, to: Camera, duration: number, ease = "power3.inOut") => {
+      tween.current?.kill();
+      if (calm) {
+        camera.current = to;
+        apply();
+        return;
+      }
+      const ls0 = Math.log(from.s);
+      const ls1 = Math.log(to.s);
+      const state = { t: 0 };
+      tween.current = gsap.to(state, {
+        t: 1,
+        duration,
+        ease,
+        onUpdate: () => {
+          const t = state.t;
+          camera.current = { cx: from.cx + (to.cx - from.cx) * t, cy: from.cy + (to.cy - from.cy) * t, s: Math.exp(ls0 + (ls1 - ls0) * t) };
+          apply();
+        },
+      });
+    },
+    [apply, calm],
+  );
+
+  // Open on the world, then close in on the network.
   useEffect(() => {
     view.current.zoomed = zoomed;
-    view.current.cameraIndex = cameraIndex;
     const from = camera.current;
     const { w, h } = size.current;
     if (!from || !w || !h) return;
     const to = target(w, h);
-    tween.current?.kill();
-    if (calm) {
-      camera.current = to;
-      apply();
-      return;
-    }
-    // Zoom on a logarithmic scale so it feels even; glide the centre alongside.
-    const ls0 = Math.log(from.s);
-    const ls1 = Math.log(to.s);
-    const zooming = Math.abs(ls1 - ls0) > 0.4;
-    const state = { t: 0 };
-    tween.current = gsap.to(state, {
-      t: 1,
-      duration: zooming ? 2.6 : 1.7,
-      ease: zooming ? "power2.inOut" : "power3.inOut",
-      onUpdate: () => {
-        const t = state.t;
-        camera.current = {
-          cx: from.cx + (to.cx - from.cx) * t,
-          cy: from.cy + (to.cy - from.cy) * t,
-          s: Math.exp(ls0 + (ls1 - ls0) * t),
-        };
-        apply();
-      },
-    });
-  }, [zoomed, cameraIndex, calm, apply, target]);
+    glide(from, to, Math.abs(Math.log(to.s) - Math.log(from.s)) > 0.4 ? 2.6 : 1.7, "power2.inOut");
+  }, [zoomed, glide, target]);
 
   useEffect(() => () => void tween.current?.kill(), []);
 
-  // Drag to pan, with a finger or a mouse. On touch screens a vertical swipe still scrolls the page.
-  const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
+  /* ── The visitor's own hand: drag, pinch, trackpad pinch, and the zoom buttons ─────── */
+
+  /** Keeps a camera on the map: its scale between the whole world and a close look, its centre over the world. */
+  const contain = useCallback((cam: Camera): Camera => {
+    const { w, h } = size.current;
+    const min = worldCamera(w, h).s;
+    const max = networkCamera(w, h).s * 10;
+    const s = Math.min(max, Math.max(min, cam.s));
+    const vw = w / s;
+    const vh = h / s;
+    return {
+      s,
+      cx: clamp(cam.cx, Math.min(vw / 2, MW / 2), Math.max(MW - vw / 2, MW / 2)),
+      cy: clamp(cam.cy, Math.min(vh / 2, MH / 2), Math.max(MH - vh / 2, MH / 2)),
+    };
+  }, []);
+
+  /** Zooms by a factor about a point in the box, keeping the place under that point still. */
+  const zoomAt = useCallback(
+    (cam: Camera, factor: number, x: number, y: number): Camera => {
+      const { w, h } = size.current;
+      const next = contain({ ...cam, s: cam.s * factor });
+      const mx = cam.cx + (x - w / 2) / cam.s;
+      const my = cam.cy + (y - h / 2) / cam.s;
+      return contain({ s: next.s, cx: mx - (x - w / 2) / next.s, cy: my - (y - h / 2) / next.s });
+    },
+    [contain],
+  );
+
+  const interact = useCallback(() => onInteract?.(), [onInteract]);
+
+  const zoomBy = (factor: number) => {
+    const from = camera.current;
+    const { w, h } = size.current;
+    if (!from || !w) return;
+    interact();
+    glide(from, zoomAt(from, factor, w / 2, h / 2), 0.6, "power2.out");
+  };
+
+  // When the visitor chooses a market that is out of view, glide to it, keeping the zoom.
+  const firstPick = useRef(true);
+  useEffect(() => {
+    if (firstPick.current) {
+      firstPick.current = false;
+      return;
+    }
+    const cam = camera.current;
+    const { w, h } = size.current;
+    if (!cam || !w) return;
+    const p = POINTS[cameraIndex];
+    const sx = (p.x - cam.cx) * cam.s + w / 2;
+    const sy = (p.y - cam.cy) * cam.s + h / 2;
+    const m = Math.min(w, h) * 0.12;
+    if (sx > m && sx < w - m && sy > m && sy < h - m) return;
+    glide(cam, contain({ ...cam, cx: p.x, cy: p.y }), 1.3);
+  }, [cameraIndex, contain, glide]);
+
+  // One finger or the mouse pans (on touch screens a vertical swipe still scrolls the page);
+  // two fingers pinch to zoom and pan together.
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<
+    | { mode: "none" }
+    | { mode: "drag"; id: number; x: number; y: number; moved: boolean; touch: boolean }
+    | { mode: "pinch"; d0: number; mx: number; my: number; cam: Camera }
+  >({ mode: "none" });
+  const swallowClick = useRef(false);
+
+  const local = (x: number, y: number) => {
+    const r = box.current!.getBoundingClientRect();
+    return { x: x - r.left, y: y - r.top };
+  };
+  const pinchState = () => {
+    const [a, b] = [...pointers.current.values()];
+    const p = local((a.x + b.x) / 2, (a.y + b.y) / 2);
+    return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: p.x, my: p.y };
+  };
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 1) {
+      swallowClick.current = false;
+      gesture.current = { mode: "drag", id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, touch: e.pointerType === "touch" };
+    } else if (pointers.current.size === 2 && camera.current) {
+      tween.current?.kill();
+      const { d, mx, my } = pinchState();
+      gesture.current = { mode: "pinch", d0: d, mx, my, cam: camera.current };
+      swallowClick.current = true;
+      for (const id of pointers.current.keys()) {
+        try {
+          (e.currentTarget as HTMLElement).setPointerCapture(id);
+        } catch {
+          /* the pointer has already gone */
+        }
+      }
+      interact();
+    }
   };
+
   const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current;
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = gesture.current;
     const cam = camera.current;
-    if (!d || d.id !== e.pointerId || !cam) return;
-    const dx = e.clientX - d.x;
-    const dy = e.pointerType === "touch" ? 0 : e.clientY - d.y;
-    if (!d.moved && Math.hypot(dx, dy) < 5) return;
-    if (!d.moved) {
-      d.moved = true;
+    if (!cam) return;
+    if (g.mode === "pinch" && pointers.current.size >= 2) {
+      const { d, mx, my } = pinchState();
+      const { w, h } = size.current;
+      const zoomed = zoomAt(g.cam, d / g.d0, g.mx, g.my);
+      // and carry the map with the fingers' midpoint
+      camera.current = contain({ ...zoomed, cx: zoomed.cx - (mx - g.mx) / zoomed.s, cy: zoomed.cy - (my - g.my) / zoomed.s });
+      void w;
+      void h;
+      apply();
+      return;
+    }
+    if (g.mode !== "drag" || g.id !== e.pointerId) return;
+    const dx = e.clientX - g.x;
+    const dy = g.touch ? 0 : e.clientY - g.y;
+    if (!g.moved && Math.hypot(dx, dy) < 5) return;
+    if (!g.moved) {
+      g.moved = true;
+      swallowClick.current = true;
       tween.current?.kill();
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      interact();
     }
-    d.x = e.clientX;
-    d.y = e.clientY;
-    const { w, h } = size.current;
-    const vw = w / cam.s;
-    const vh = h / cam.s;
-    camera.current = {
-      s: cam.s,
-      cx: clamp(cam.cx - dx / cam.s, Math.min(vw / 2, MW / 2), Math.max(MW - vw / 2, MW / 2)),
-      cy: clamp(cam.cy - dy / cam.s, Math.min(vh / 2, MH / 2), Math.max(MH - vh / 2, MH / 2)),
-    };
+    g.x = e.clientX;
+    g.y = e.clientY;
+    camera.current = contain({ ...cam, cx: cam.cx - dx / cam.s, cy: cam.cy - dy / cam.s });
     apply();
   };
+
   const onPointerUp = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (d && d.moved) {
-      // swallow the click that ends a drag
-      const stop = (ev: Event) => {
-        ev.stopPropagation();
-        ev.preventDefault();
-      };
-      window.addEventListener("click", stop, { capture: true, once: true });
-      window.setTimeout(() => window.removeEventListener("click", stop, { capture: true }), 0);
-    }
-    if (d?.id === e.pointerId) drag.current = null;
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size === 0) gesture.current = { mode: "none" };
+    else if (gesture.current.mode === "pinch") gesture.current = { mode: "none" };
   };
+
+  // A tap or click that ended a drag or a pinch does not also select a country.
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (!swallowClick.current) return;
+    swallowClick.current = false;
+    e.stopPropagation();
+    e.preventDefault();
+  };
+
+  // Pinching on a trackpad (the browser sends it as a wheel with Ctrl), and Safari's own pinch.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey || !camera.current) return;
+      e.preventDefault();
+      e.stopPropagation();
+      tween.current?.kill();
+      const p = local(e.clientX, e.clientY);
+      camera.current = zoomAt(camera.current, Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.012), p.x, p.y);
+      apply();
+      interact();
+    };
+    type GestureEvt = Event & { scale: number; clientX: number; clientY: number };
+    let start: { cam: Camera; x: number; y: number } | null = null;
+    const gStart = (e: Event) => {
+      e.preventDefault();
+      const ge = e as GestureEvt;
+      if (!camera.current) return;
+      tween.current?.kill();
+      const p = local(ge.clientX, ge.clientY);
+      start = { cam: camera.current, x: p.x, y: p.y };
+    };
+    const gChange = (e: Event) => {
+      e.preventDefault();
+      // pointer events already handle the pinch where the browser sends them for both fingers
+      if (!start || gesture.current.mode === "pinch") return;
+      camera.current = zoomAt(start.cam, (e as GestureEvt).scale, start.x, start.y);
+      apply();
+      interact();
+    };
+    const gEnd = (e: Event) => {
+      e.preventDefault();
+      start = null;
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    el.addEventListener("gesturestart", gStart);
+    el.addEventListener("gesturechange", gChange);
+    el.addEventListener("gestureend", gEnd);
+    return () => {
+      el.removeEventListener("wheel", wheel);
+      el.removeEventListener("gesturestart", gStart);
+      el.removeEventListener("gesturechange", gChange);
+      el.removeEventListener("gestureend", gEnd);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [apply, interact, zoomAt]);
+
+  // While the map glides after a click, the country passing under a resting pointer does not take the highlight.
+  const hoverQuiet = useRef(0);
+  const hover = useCallback(
+    (i: number | null) => {
+      if (i !== null && Date.now() < hoverQuiet.current) return;
+      onHover(i);
+    },
+    [onHover],
+  );
+
+  /**
+   * A tap or click on a market (its land or its dot) chooses the dot nearest the finger, so the
+   * Gulf's small neighbours are told apart; where several dots crowd round the finger, the map
+   * also closes in on that spot so they separate.
+   */
+  const pick = useCallback(
+    (i: number, clientX: number, clientY: number) => {
+      const cam = camera.current;
+      const { w, h } = size.current;
+      if (!cam || !w || !box.current) {
+        onSelect(i);
+        return;
+      }
+      const r = box.current.getBoundingClientRect();
+      const x = clientX - r.left;
+      const y = clientY - r.top;
+      const near = POINTS.map((p, n) => ({ n, d: Math.hypot((p.x - cam.cx) * cam.s + w / 2 - x, (p.y - cam.cy) * cam.s + h / 2 - y) }))
+        .filter((c) => c.d < 26)
+        .sort((a, b) => a.d - b.d);
+      onSelect(near.length ? near[0].n : i);
+      if (near.length >= 2) {
+        hoverQuiet.current = Date.now() + 1300;
+        onHover(null);
+        const crowd = Math.min(...near.slice(1).map((c) => Math.hypot(
+          (POINTS[c.n].x - POINTS[near[0].n].x) * cam.s,
+          (POINTS[c.n].y - POINTS[near[0].n].y) * cam.s,
+        )));
+        // enough to put about 40px between the nearest dots, centred on the crowd
+        const factor = Math.min(4, Math.max(1.6, 40 / Math.max(crowd, 1)));
+        const mx = near.reduce((sum, c) => sum + POINTS[c.n].x, 0) / near.length;
+        const my = near.reduce((sum, c) => sum + POINTS[c.n].y, 0) / near.length;
+        interact();
+        glide(cam, contain({ s: cam.s * factor, cx: mx, cy: my }), 0.9, "power2.inOut");
+      }
+    },
+    [contain, glide, interact, onHover, onSelect],
+  );
 
   const arcs = useMemo(
     () =>
@@ -335,12 +589,14 @@ export function NetworkMap({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onClickCapture={onClickCapture}
     >
       {/* Both map layers share one edge fade */}
       <div
         className="absolute inset-0"
         style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
       >
+        <MapAtmosphere />
         <svg
           ref={landSvg}
           viewBox={`0 0 ${MW} ${MH}`}
@@ -349,7 +605,7 @@ export function NetworkMap({
           role="img"
           aria-label="World map of Ventrion's network, across the Middle East, Central Asia and Asia."
         >
-          <Countries onHover={onHover} onSelect={onSelect} />
+          <Countries onHover={hover} onSelect={pick} />
         </svg>
 
         {/* The market in focus, in burgundy, and the arcs drawn from it to the rest of the network */}
@@ -360,14 +616,19 @@ export function NetworkMap({
           className="pointer-events-none absolute inset-0 h-full w-full"
           aria-hidden="true"
         >
-          <path
-            d={NETWORK_PATHS[focusMarket.id]}
-            fill="#b52336"
-            stroke="#f4f0e6"
-            strokeWidth={0.8}
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-          />
+          {/* every market has its burgundy layer; the one in focus fades in as the last fades out */}
+          {MARKETS.map((market, i) => (
+            <path
+              key={market.id}
+              d={NETWORK_PATHS[market.id]}
+              fill="#b52336"
+              stroke="#f4f0e6"
+              strokeWidth={0.8}
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+              style={{ opacity: i === focusIndex ? 1 : 0, transition: calm ? undefined : "opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)" }}
+            />
+          ))}
           <g key={focusIndex} fill="none">
             {arcs.map(({ i, d }, n) => (
               <g key={i}>
@@ -404,7 +665,7 @@ export function NetworkMap({
       </div>
 
       {/* Markers and the focused market's name, in HTML so they keep their size at every zoom */}
-      <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+      <div className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
         {MARKETS.map((market, i) => {
           const focused = i === focusIndex;
           return (
@@ -417,10 +678,10 @@ export function NetworkMap({
               tabIndex={-1}
               aria-label={market.name}
               aria-pressed={focused}
-              onMouseEnter={() => onHover(i)}
-              onMouseLeave={() => onHover(null)}
-              onClick={() => onSelect(i)}
-              className="absolute left-0 top-0 -ml-3 -mt-3 flex h-6 w-6 items-center justify-center will-change-transform"
+              onMouseEnter={() => hover(i)}
+              onMouseLeave={() => hover(null)}
+              onClick={(e) => pick(i, e.clientX, e.clientY)}
+              className="pointer-events-auto absolute left-0 top-0 -ml-3 -mt-3 flex h-6 w-6 items-center justify-center will-change-transform"
               style={{ zIndex: focused ? 3 : 2 }}
             >
               {focused ? (
@@ -451,6 +712,27 @@ export function NetworkMap({
             <span className="rounded-sm bg-ink/80 px-1.5 py-0.5 backdrop-blur-[2px]">{focusMarket.name}</span>
           </p>
         </div>
+      </div>
+
+      {/* zoom, for a mouse (fingers pinch, trackpads pinch) */}
+      <div className="absolute right-3 top-3 z-[6] flex flex-col overflow-hidden rounded-sm border border-mark/20 bg-ink/85 shadow-[0_6px_18px_-8px_rgba(18,59,48,0.35)] backdrop-blur-[2px] sm:right-5 sm:top-5">
+        {(
+          [
+            ["Zoom in", 1.6, "+"],
+            ["Zoom out", 1 / 1.6, "\u2212"],
+          ] as const
+        ).map(([label, f, glyph], n) => (
+          <button
+            key={label}
+            type="button"
+            aria-label={label}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => zoomBy(f)}
+            className={`flex h-9 w-9 items-center justify-center font-sans text-[18px] leading-none text-ivory transition-colors hover:bg-mark/10 ${n ? "border-t border-mark/15" : ""}`}
+          >
+            {glyph}
+          </button>
+        ))}
       </div>
     </div>
   );
