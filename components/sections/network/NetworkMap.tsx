@@ -60,6 +60,19 @@ function marketCamera(w: number, h: number, index: number): Camera {
   };
 }
 
+/** The whole network at once: Saudi Arabia's west coast on the left edge, Indonesia's east on the right. */
+const NET = (() => {
+  const xs = [project(24, 34.5).x, project(-5, 141.5).x];
+  const ys = [project(56, 90).y, project(-11, 120).y];
+  return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+})();
+function networkCamera(w: number, h: number): Camera {
+  const dx = NET.x1 - NET.x0;
+  const dy = NET.y1 - NET.y0;
+  const s = Math.min(w / (dx * 1.04), h / (dy * 1.12));
+  return { cx: (NET.x0 + NET.x1) / 2, cy: (NET.y0 + NET.y1) / 2, s };
+}
+
 /** A gentle arc between two markets, bowed to the north like a flight path. */
 function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
   const mx = (a.x + b.x) / 2;
@@ -195,7 +208,8 @@ export function NetworkMap({
 
   const target = useCallback((w: number, h: number) => {
     const { zoomed: z, cameraIndex: c } = view.current;
-    return z ? marketCamera(w, h, c) : worldCamera(w, h);
+    void c;
+    return z ? networkCamera(w, h) : worldCamera(w, h);
   }, []);
 
   // Measure the box; on every resize, snap to the current view.
@@ -261,6 +275,50 @@ export function NetworkMap({
 
   useEffect(() => () => void tween.current?.kill(), []);
 
+  // Drag to pan, with a finger or a mouse. On touch screens a vertical swipe still scrolls the page.
+  const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    const cam = camera.current;
+    if (!d || d.id !== e.pointerId || !cam) return;
+    const dx = e.clientX - d.x;
+    const dy = e.pointerType === "touch" ? 0 : e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) < 5) return;
+    if (!d.moved) {
+      d.moved = true;
+      tween.current?.kill();
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    }
+    d.x = e.clientX;
+    d.y = e.clientY;
+    const { w, h } = size.current;
+    const vw = w / cam.s;
+    const vh = h / cam.s;
+    camera.current = {
+      s: cam.s,
+      cx: clamp(cam.cx - dx / cam.s, Math.min(vw / 2, MW / 2), Math.max(MW - vw / 2, MW / 2)),
+      cy: clamp(cam.cy - dy / cam.s, Math.min(vh / 2, MH / 2), Math.max(MH - vh / 2, MH / 2)),
+    };
+    apply();
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (d && d.moved) {
+      // swallow the click that ends a drag
+      const stop = (ev: Event) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+      };
+      window.addEventListener("click", stop, { capture: true, once: true });
+      window.setTimeout(() => window.removeEventListener("click", stop, { capture: true }), 0);
+    }
+    if (d?.id === e.pointerId) drag.current = null;
+  };
+
   const arcs = useMemo(
     () =>
       POINTS.map((p, i) => (i === focusIndex ? null : { i, d: arcPath(focusPoint, p) })).filter(
@@ -270,7 +328,14 @@ export function NetworkMap({
   );
 
   return (
-    <div ref={box} className="absolute inset-0 overflow-hidden">
+    <div
+      ref={box}
+      className="absolute inset-0 cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+    >
       {/* Both map layers share one edge fade */}
       <div
         className="absolute inset-0"

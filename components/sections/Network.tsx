@@ -114,7 +114,7 @@ export function Network() {
               </span>
             </p>
             <p className="eyebrow text-right text-[9.5px] text-mist/80 sm:text-[10px]">
-              Select a market
+              Drag to explore<span className="hidden sm:inline"> · Select a market</span>
             </p>
           </div>
 
