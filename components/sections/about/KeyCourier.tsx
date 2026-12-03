@@ -222,9 +222,12 @@ function createAnimations(g: CourierGeometry, els: Els): Animation[] {
   const nodeEdge = g.node - g.nodeR;
   const len = nodeEdge - ringEdge;
   const x1 = ringEdge + rear + 4;
-  const x2 = nodeEdge - front - 1;
-  const x3 = ringEdge + 2 + front;
+  // the key never leaves its mount: the tank itself drives the last stretch so the key's tip
+  // enters the lock (and, at home, Ventrion's star)
   const INS = 6;
+  const insert = (INS / 100) * T;
+  const x2 = nodeEdge - front - 1 + insert;
+  const x3 = ringEdge + 2 + front - insert;
   const px = (u: number) => (u / g.w) * 100;
   const py = (u: number) => (u / g.h) * 100;
 
@@ -239,11 +242,11 @@ function createAnimations(g: CourierGeometry, els: Els): Animation[] {
   // where the key's bow (its hole) is when the light passes in and out of it; the key's
   // axis rides the line, so the light travels along the key itself
   const holeIn = {
-    x: x2 - T / 2 + (HOLE.x / TW) * T + (INS / 100) * T,
+    x: x2 - T / 2 + (HOLE.x / TW) * T,
     y: g.cy + ((HOLE.y - AXIS) / TH) * Th,
   };
   const holeOut = {
-    x: x3 - T / 2 + ((TW - HOLE.x) / TW) * T - (INS / 100) * T,
+    x: x3 - T / 2 + ((TW - HOLE.x) / TW) * T,
     y: g.cy + ((HOLE.y - AXIS) / TH) * Th,
   };
 
@@ -360,7 +363,7 @@ function createAnimations(g: CourierGeometry, els: Els): Animation[] {
     ),
   );
 
-  /* the key: in, turn, out; and again at home */
+  /* the key: it stays mounted and turns in place, once in the counterpart's lock and once at home */
   play(
     "key",
     [
@@ -376,7 +379,7 @@ function createAnimations(g: CourierGeometry, els: Els): Animation[] {
       [B[10] + 200, [INS, 720], E_INOUT],
       [B[11], [0, 720]],
     ],
-    (v) => ({ transform: `translate3d(${v[0]}%,0,0) perspective(420px) rotateX(${v[1]}deg)` }),
+    (v) => ({ transform: `perspective(420px) rotateX(${v[1]}deg)` }),
   );
   play(
     "cradle",
