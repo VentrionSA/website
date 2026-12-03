@@ -6,8 +6,6 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { EdgeBand } from "./about/EdgeBand";
-import Image from "next/image";
-import silkWave from "@/assets/images/backdrops/silk-wave.jpg";
 import { ShipCourier, laneExit, type CourierGeometry } from "./about/ShipCourier";
 
 /* ── The selection: many names in, the right counterpart out ─────────── */
@@ -142,15 +140,8 @@ function Selection() {
         e.currentTarget.style.setProperty("--ty", "0");
       }}
     >
-      {/* the silk, edge to edge at its own 16:9 proportions (taller only where the drawing needs it, on
-          phones), held back just enough: a light veil over it, a little deeper where the drawing sits */}
-      <div aria-hidden="true" className="flow-silk absolute -inset-[2%] -z-10">
-        <Image src={silkWave} alt="" fill sizes="100vw" quality={86} placeholder="blur" className="object-cover" />
-      </div>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#060816]/[0.36]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_45%,rgba(6,8,22,0.38),transparent_75%)]" />
-      {/* a soft shade behind the labels only, so they stay crisp over the brighter silk */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_62%,rgba(6,8,22,0.42)_100%)]" />
+      {/* a plain deep ground for now (the silk is set aside) */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#0b1024,#060816)]" />
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-8">
         <div className="flow-tilt relative">
           <svg viewBox={`0 0 ${l.w} ${l.h}`} className="block h-auto w-full overflow-visible" aria-hidden="true">

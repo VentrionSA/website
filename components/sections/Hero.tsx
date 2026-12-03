@@ -69,7 +69,7 @@ export function Hero() {
         />
 
         <div className="shell relative flex flex-1 flex-col justify-end pb-14 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw]">
-          <div data-hero-copy className="max-w-[44rem] text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
+          <div data-hero-copy className="max-w-[44rem] lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
               className="hero-fade flex items-center gap-4 font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#f6dcb0] md:text-[13px]"
               style={i(0)}
