@@ -140,8 +140,6 @@ function Selection() {
         e.currentTarget.style.setProperty("--ty", "0");
       }}
     >
-      {/* a plain deep ground for now (the silk is set aside) */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#0b1024,#060816)]" />
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-8">
         <div className="flow-tilt relative">
           <svg viewBox={`0 0 ${l.w} ${l.h}`} className="block h-auto w-full overflow-visible" aria-hidden="true">
@@ -154,8 +152,8 @@ function Selection() {
                   d={line.d}
                   pathLength={1}
                   strokeDasharray="1"
-                  stroke={line.red ? "#ff7a8a" : "#f4f0e6"}
-                  strokeOpacity={line.red ? 0.75 : line.opacity + 0.12}
+                  stroke={line.red ? "#b52336" : "#184335"}
+                  strokeOpacity={line.red ? 0.7 : line.opacity}
                   strokeWidth={l.stroke}
                 />
               ))}
@@ -166,7 +164,7 @@ function Selection() {
                     d={line.d}
                     pathLength={1}
                     className="flow-pulse"
-                    stroke="#ffd7a8"
+                    stroke="#b52336"
                     strokeOpacity={1}
                     strokeWidth={l.stroke * 1.4}
                     style={{ animationDuration: `${line.speed}s`, animationDelay: `${line.delay}s` }}
@@ -182,8 +180,8 @@ function Selection() {
                 cy={cy}
                 r={l.rings[1]}
                 fill="none"
-                stroke="#f6dcb0"
-                strokeOpacity={0.5}
+                stroke="#184335"
+                strokeOpacity={0.3}
                 strokeWidth={l.stroke}
                 strokeDasharray={compact ? "2 7" : "2 9"}
                 className="flow-ring"
@@ -198,14 +196,14 @@ function Selection() {
                   d={`M${laneExit(courier, y)},${y} L${l.node},${y}`}
                   pathLength={1}
                   strokeDasharray="1"
-                  stroke="#ff5a6e"
+                  stroke="#b52336"
                   strokeWidth={l.stroke * 2}
                   strokeLinecap="round"
                   fill="none"
                 />
                 <g data-flow-node>
-                  <circle cx={l.node} cy={y} r={compact ? 16 : 18} fill="none" stroke="#ff7a8a" strokeOpacity={0.6} strokeWidth={l.stroke} className="flow-node-ring" />
-                  <circle cx={l.node} cy={y} r={compact ? 8 : 9} fill="#e0384d" stroke="#f4f0e6" strokeWidth={l.stroke * 2} />
+                  <circle cx={l.node} cy={y} r={compact ? 16 : 18} fill="none" stroke="#b52336" strokeOpacity={0.35} strokeWidth={l.stroke} className="flow-node-ring" />
+                  <circle cx={l.node} cy={y} r={compact ? 8 : 9} fill="#b52336" stroke="#f4f0e6" strokeWidth={l.stroke * 2} />
                 </g>
               </g>
             ))}
@@ -219,15 +217,15 @@ function Selection() {
         {/* what the drawing says */}
         <div className="relative mt-6 grid grid-cols-3 gap-3 sm:mt-8">
           <p data-flow-label className="text-left">
-            <span className="block font-serif text-[1.05rem] italic leading-tight text-paper sm:text-[1.45rem]">Many names</span>
-            <span className="eyebrow mt-2 block text-[8.5px] text-paper/65 sm:text-[10px]">A crowded market</span>
+            <span className="block font-serif text-[1.05rem] italic leading-tight text-ivory sm:text-[1.45rem]">Many names</span>
+            <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">A crowded market</span>
           </p>
           <p data-flow-label className="text-center">
-            <span className="block font-serif text-[1.05rem] italic leading-tight text-paper sm:text-[1.45rem]">Ventrion</span>
-            <span className="eyebrow mt-2 block text-[8.5px] text-paper/65 sm:text-[10px]">Qualifies, then facilitates</span>
+            <span className="block font-serif text-[1.05rem] italic leading-tight text-ivory sm:text-[1.45rem]">Ventrion</span>
+            <span className="eyebrow mt-2 block text-[8.5px] text-mist sm:text-[10px]">Qualifies, then facilitates</span>
           </p>
           <p data-flow-label className="text-right">
-            <span className="block font-serif text-[1.05rem] italic leading-tight text-[#ffb3bd] sm:text-[1.45rem]">The trade-ready counterparts</span>
+            <span className="block font-serif text-[1.05rem] italic leading-tight text-burgundy sm:text-[1.45rem]">The trade-ready counterparts</span>
           </p>
         </div>
       </div>

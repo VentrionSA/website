@@ -767,7 +767,7 @@ export function ShipCourier({ g, armed }: { g: CourierGeometry; armed: boolean }
           intro animates sits inside a wrapper that does the centring, so the intro (which writes its
           own transform) never moves it off centre. */}
       <span className={`${centred} block`} style={{ ...at(g.cx, g.cy), width: px(2 * g.r0), aspectRatio: "1" }}>
-        <span data-flow-rings className="block h-full w-full rounded-full bg-[#0b1226] ring-1 ring-[#f6dcb0]/55" />
+        <span data-flow-rings className="block h-full w-full rounded-full bg-[#f4f0e6] ring-1 ring-[#184335]/30" />
       </span>
       {(["flareRed", "flareGold"] as const).map((f) => (
         <span
@@ -794,7 +794,7 @@ export function ShipCourier({ g, armed }: { g: CourierGeometry; armed: boolean }
         <div data-flow-star className="h-full w-full">
           <div ref={set("star")} className="h-full w-full">
             <svg viewBox={MARK_VIEWBOX} className="block h-full w-full" overflow="visible">
-              <path d={MARK_PATH} fill="#f4f0e6" fillRule="evenodd" />
+              <path d={MARK_PATH} fill="#184335" fillRule="evenodd" />
             </svg>
           </div>
         </div>
@@ -804,7 +804,7 @@ export function ShipCourier({ g, armed }: { g: CourierGeometry; armed: boolean }
       {g.lanes.map((Y, i) => (
         <div key={`lock${i}`}>
           <span className={`${centred} block`} style={{ ...at(g.node, Y), width: px(2 * g.nodeR), aspectRatio: "1" }}>
-            <span data-flow-node className="block h-full w-full rounded-full bg-[#e0384d] ring-[2px] ring-[#f4f0e6]" />
+            <span data-flow-node className="block h-full w-full rounded-full bg-[#b52336] ring-[2px] ring-[#f4f0e6]" />
           </span>
           <span ref={set(`nodeShock${i}`)} className={`${centred} block rounded-full border border-[#f6dcb0]`} style={{ ...at(g.node, Y), width: px(4 * g.nodeR), aspectRatio: "1", opacity: 0 }} />
           <span
