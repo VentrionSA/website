@@ -30,6 +30,18 @@ const recordSchema: z.ZodType<ClientRecord> = z.object({
         quantity: z.string().max(80).optional(),
         term: z.string().max(80).optional(),
         updated: z.string().max(40).optional(),
+        ref: z.string().max(40).optional(),
+        eta: z.string().max(40).optional(),
+        company: z.string().max(160).optional(),
+        country: z.string().max(80).optional(),
+        sector: z.string().max(80).optional(),
+        website: z.string().max(120).optional(),
+        registration: z.string().max(80).optional(),
+        about: z.string().max(400).optional(),
+        side: z.string().max(40).optional(),
+        contact: z.object({ name: z.string().min(1).max(120), title: z.string().max(120).optional() }).optional(),
+        verified: z.boolean().optional(),
+        events: z.array(z.object({ date: z.string().max(40).optional(), label: z.string().min(1).max(200) })).max(40).optional(),
       }),
     )
     .max(40)

@@ -86,7 +86,7 @@ export type Value = { name: string; line: string };
 export const VALUES: Value[] = [
   { name: "Transparency", line: "Clear, accurate information at every stage of an engagement." },
   { name: "Accountability", line: "Everything we facilitate carries our name." },
-  { name: "Privacy", line: "Patron information is held in strict confidence and disclosed only with consent." },
+  { name: "Privacy", line: "Offtaker and distributor information is held in strict confidence and disclosed only with consent." },
 ];
 
 /** The line Ventrion's values come from: the burgundy band closing "Mission, Vision & Values". */

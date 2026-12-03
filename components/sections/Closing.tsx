@@ -10,7 +10,7 @@ import { BACKDROPS } from "@/lib/backdrops";
 
 /**
  * The closing statement, over pack ice breaking into clear blue water: the
- * relationship stays with Ventrion, and the world comes to the patron. A deep green shade
+ * relationship stays with Ventrion, and the world comes to the counterparty. A deep green shade
  * gathers behind the words (at the foot on phones, at the left from 1024px) so they read
  * clearly, while the gold and the flags keep their colour on the other side.
  */

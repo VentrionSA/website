@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Fingerprint, KeyRound, Lock, LockKeyhole, ShieldCheck, X } from "lucide-react";
-import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
+import { LogoWordmark } from "@/components/brand/Logo";
 
 /** SHA-256 of a string, as lowercase hex (Web Crypto). */
 async function sha256(text: string) {
@@ -171,7 +171,8 @@ export function ControlLogin() {
 
           <div className="px-7 pb-7 pt-8 sm:px-9">
             <div className="flex items-center gap-3.5">
-              <LogoMark className="h-10 w-auto text-[#f4f0e6]" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/ventrion-admin-180.png" alt="" width={48} height={48} className="h-12 w-12" />
               <div>
                 <LogoWordmark className="h-[13px] w-auto text-[#f4f0e6]" />
                 <p className="mt-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.34em] text-[#9fd3bd]">Staff Portal</p>

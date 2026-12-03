@@ -34,7 +34,11 @@
  *       "role": "Seller",
  *       "pipeline": [
  *         { "counterparty": "Name", "stage": "LOI", "status": "Submitted · in review", "tone": "progress",
- *           "detail": "LOI submitted.", "reason": "Why it is pending", "next": "SCO", "updated": "2026-12-02" }
+ *           "detail": "LOI submitted.", "reason": "Why it is pending", "next": "SCO", "updated": "2026-12-02",
+ *           "ref": "VNR-2611-04", "eta": "2026-12-10", "company": "Legal name", "country": "Country",
+ *           "sector": "Sector", "website": "example.com", "registration": "CR 0000000", "about": "One line",
+ *           "side": "Buyer", "contact": { "name": "Name", "title": "Title" }, "verified": true,
+ *           "events": [{ "date": "2026-12-02", "label": "LOI submitted" }] }
  *       ]
  */
 
@@ -75,6 +79,24 @@ export type PipelineEntry = {
   quantity?: string;
   term?: string;
   updated?: string;
+  /** The trade's reference, shown like a tracking number: "VNR-2611-04". */
+  ref?: string;
+  /** Expected date of the next stage. */
+  eta?: string;
+  /** The counterparty's file: legal name, country, sector, website, registration, an outline, and which side it is on. */
+  company?: string;
+  country?: string;
+  sector?: string;
+  website?: string;
+  registration?: string;
+  about?: string;
+  side?: string;
+  /** The person Ventrion deals with there. */
+  contact?: { name: string; title?: string };
+  /** Due diligence passed. */
+  verified?: boolean;
+  /** Every movement, newest shown first. */
+  events?: { date?: string; label: string }[];
 };
 
 /** After this many days without an update, the client can ask Ventrion to expedite. */

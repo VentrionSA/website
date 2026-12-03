@@ -393,8 +393,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
             Track your <em>investment.</em>
           </h2>
           <p id="portal-desc" className={`mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-paper/70 ${verified ? "sr-only" : ""}`}>
-            Ventrion values transparency and time more than anything. To give you peace of mind, you can track your
-            trade whenever you want, wherever you are.
+            Every trade, live: stage, counterparty, next move.
           </p>
 
           {/* Session checks (folded away once the client is verified) */}
@@ -449,7 +448,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
               ) : null}
               {pipeline ? (
                 <>
-                  <p className="mt-2 text-[14px] leading-relaxed text-paper/70">{record.status}</p>
+                  <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-paper/55">{pipeline.length} trade{pipeline.length === 1 ? "" : "s"} tracked · {record.status}</p>
                   <SellerPipeline pipeline={pipeline} fingerprint={fingerprint} />
                 </>
               ) : (
@@ -548,9 +547,9 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
               <div aria-live="polite">
                 {phase === "unverified" ? (
                   <div className="mt-5 border border-[#e3a3ab]/35 bg-burgundy/15 p-4 text-[13.5px] leading-relaxed">
-                    <p className="text-paper">We could not verify this Client ID.</p>
+                    <p className="text-paper">ID not recognised.</p>
                     <p className="mt-1 text-paper/65">
-                      Check the ID and try again. If it is still not recognised, please speak with Ventrion.
+                      Check it and retry, or contact Ventrion.
                     </p>
                     <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-text text-[14px]">
                       <a href={call.href} className="underline decoration-paper/30 underline-offset-4 hover:decoration-paper">
@@ -586,7 +585,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
                   ) : (
                     <Lock className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   )}
-                  {busy ? "Verifying…" : "Verify securely"}
+                  {busy ? "Verifying…" : "Track"}
                 </span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -594,8 +593,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
           )}
 
           <p id="client-id-note" className="mt-6 text-[11.5px] leading-relaxed text-paper/45">
-            Your Client ID is turned into a one-way fingerprint on this device before anything is sent; the ID itself
-            never leaves your device and is not stored. Client IDs are issued privately by Ventrion.
+            Your ID is hashed on this device. It is never sent or stored.
           </p>
         </div>
 

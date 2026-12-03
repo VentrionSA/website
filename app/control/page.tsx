@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: "Ventrion's in-house portal.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   alternates: { canonical: "/control" },
+  icons: { icon: "/brand/ventrion-admin-512.png", apple: "/brand/ventrion-admin-180.png" },
 };
 
 export const dynamic = "force-dynamic";

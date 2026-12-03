@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Loader2, LogOut, Plus, RotateCcw } from "lucide-react";
-import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
+import { LogoWordmark } from "@/components/brand/Logo";
 import { TIERS, TIER_COPY, blankProfile, priorityOf, type Profile, type Tier } from "@/lib/control/profiles";
 import { ProfileCard, type Change } from "./ProfileCard";
 import { ReportDialog } from "./ReportDialog";
@@ -153,7 +153,8 @@ export function ControlConsole({
     <main id="main" className="min-h-[100svh] overflow-x-hidden bg-[#f4f0e6] text-[#123b30]">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0d241d] text-[#f4f0e6]">
         <div className="mx-auto flex h-14 max-w-[64rem] items-center gap-3 px-4 sm:h-16 sm:px-6">
-          <LogoMark className="h-7 w-auto shrink-0" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/ventrion-admin-180.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
           <div className="min-w-0">
             <LogoWordmark className="h-[11px] w-auto" />
             <p className="mt-1 font-sans text-[9.5px] font-semibold uppercase tracking-[0.3em] text-[#9fd3bd]">Staff Portal</p>

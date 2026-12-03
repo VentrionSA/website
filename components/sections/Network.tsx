@@ -170,14 +170,14 @@ export function Network() {
       <NetworkBand />
 
       <div className="shell relative">
-        {/* how Ventrion works with its patrons: a call-out under the Ventrion star */}
+        {/* how Ventrion works with its principal traders: a call-out under the Ventrion star */}
         <Reveal className="mt-[clamp(3.5rem,7vw,6rem)]">
           <aside className="callout relative mx-auto max-w-[52rem] overflow-hidden border border-mark/15 bg-white/50 px-6 py-8 sm:px-12 sm:py-11">
             <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-burgundy" />
             <span aria-hidden="true" className="callout-glow pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(181,35,54,0.14),transparent)]" />
             <LogoMark className="callout-star h-9 w-auto text-mark" />
             <p className="mt-6 font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-[1.35] text-ivory">
-              We hold our patrons&rsquo; time as dearly as our own. Every relationship is attended to personally, directly and with
+              We hold our principal traders&rsquo; time as dearly as our own. Every relationship is attended to personally, directly and with
               discretion, from the first meeting to the last detail.
             </p>
             <p className="mt-4 text-[16px] leading-[1.8] text-mist sm:text-[17px]">
