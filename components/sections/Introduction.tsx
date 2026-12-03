@@ -136,12 +136,14 @@ function Selection() {
         e.currentTarget.style.setProperty("--ty", "0");
       }}
     >
-      {/* the silk, held well back: a deep veil over it, darkest where the drawing sits, so the lines stay clear */}
+      {/* the silk, held back just enough: a light veil over it, a little deeper where the drawing sits, so the lines stay clear */}
       <div aria-hidden="true" className="flow-silk absolute -inset-[4%] -z-10">
         <Image src={silkWave} alt="" fill sizes="(min-width: 1152px) 72rem, 100vw" quality={84} placeholder="blur" className="object-cover" />
       </div>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#060816]/[0.62]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_45%,rgba(6,8,22,0.55),transparent_75%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#060816]/[0.36]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_45%,rgba(6,8,22,0.38),transparent_75%)]" />
+      {/* a soft shade behind the labels only, so they stay crisp over the brighter silk */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_62%,rgba(6,8,22,0.42)_100%)]" />
       <div className="flow-tilt relative">
         <svg viewBox={`0 0 ${l.w} ${l.h}`} className="block h-auto w-full overflow-visible" aria-hidden="true">
           {/* the market: many lines, converging on Ventrion */}
