@@ -47,7 +47,7 @@ export const CLIENT_ID_MAX = 32;
 
 /** Upper case, letters and digits only: "vntr-7kq2 m9xd" and "VNTR7KQ2M9XD" are the same ID. */
 export function normalizeClientId(raw: string): string {
-  return raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return raw.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^VNTR/, "VNR");
 }
 
 export type ClientTimelineStep = { date?: string; label: string; done?: boolean };
