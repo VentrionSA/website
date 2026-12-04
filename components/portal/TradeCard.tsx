@@ -455,7 +455,7 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
 
         <div className="mt-3.5 flex items-start gap-3.5">
           <div className="relative">
-            <OrgMark name={entry.counterparty} logo={logo} size={46} />
+            <OrgMark name={entry.counterparty} logo={logo} logoBg={entry.logoBg} size={46} />
             {staff ? (
               <>
                 <button

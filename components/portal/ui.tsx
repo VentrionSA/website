@@ -112,11 +112,11 @@ function initials(name: string) {
   return (words[0]?.[0] ?? "·").toUpperCase();
 }
 
-export function OrgMark({ name, logo, size = 44, className = "" }: { name: string; logo?: string; size?: number; className?: string }) {
+export function OrgMark({ name, logo, logoBg, size = 44, className = "" }: { name: string; logo?: string; logoBg?: string; size?: number; className?: string }) {
   if (logo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={logo} alt={`${name} logo`} width={size} height={size} className={`shrink-0 rounded-full object-cover ring-1 ring-pfg/15 ${className}`} style={{ width: size, height: size }} />
+      <img src={logo} alt={`${name} logo`} width={size} height={size} className={`shrink-0 rounded-full object-contain ring-1 ring-pfg/15 ${className}`} style={{ width: size, height: size, backgroundColor: logoBg ?? "#ffffff", padding: 2 }} />
     );
   }
   return (

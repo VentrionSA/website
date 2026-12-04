@@ -363,7 +363,7 @@ export function NetworkMap({
     glide(from, zoomAt(from, factor, w / 2, h / 2), 0.6, "power2.out");
   };
 
-  // When the visitor chooses a market that is out of view, glide to it, keeping the zoom.
+  // When the visitor chooses a market, glide to it at market zoom so the country fills the view.
   const firstPick = useRef(true);
   useEffect(() => {
     if (firstPick.current) {
@@ -373,13 +373,8 @@ export function NetworkMap({
     const cam = camera.current;
     const { w, h } = size.current;
     if (!cam || !w) return;
-    const p = POINTS[cameraIndex];
-    const sx = (p.x - cam.cx) * cam.s + w / 2;
-    const sy = (p.y - cam.cy) * cam.s + h / 2;
-    const m = Math.min(w, h) * 0.12;
-    if (sx > m && sx < w - m && sy > m && sy < h - m) return;
-    glide(cam, contain({ ...cam, cx: p.x, cy: p.y }), 1.3);
-  }, [cameraIndex, contain, glide]);
+    glide(cam, marketCamera(w, h, cameraIndex), 1.3);
+  }, [cameraIndex, glide]);
 
   // One finger or the mouse pans (on touch screens a vertical swipe still scrolls the page);
   // two fingers pinch to zoom and pan together.

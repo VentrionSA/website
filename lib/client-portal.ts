@@ -105,6 +105,8 @@ export type PipelineEntry = {
   side?: string;
   /** A logo (data URI or https URL); a monogram stands in until there is one. */
   logo?: string;
+  /** Background colour of the logo circle, e.g. "#ffffff" or "#006b3c". Defaults to transparent. */
+  logoBg?: string;
   /** What they are procuring; each product opens its specification when it has one. */
   products?: Product[];
   /** Older records: a single product name. */
