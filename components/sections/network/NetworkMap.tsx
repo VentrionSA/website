@@ -85,34 +85,18 @@ function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
 const HIT_ORDER = ["kazakhstan", "china", "india", "indonesia", "saudi-arabia", "azerbaijan", "united-arab-emirates", "qatar", "bahrain"];
 const HIT_MARGIN: Record<string, number> = { azerbaijan: 18, "united-arab-emirates": 16, qatar: 20, bahrain: 26 };
 
-/** Life behind the map: warm light drifting over the sea, a slow sheen, and a long swell running east. */
-function MapAtmosphere() {
-  const swell = useMemo(
-    () =>
-      Array.from({ length: 14 }, (_, j) => {
-        const y = 24 + j * 42;
-        const amp = 5 + (j % 3) * 2.5;
-        const phase = j * 37;
-        const pts: string[] = [];
-        for (let x = 0; x <= 2000; x += 25) pts.push(`${x},${(y + Math.sin(((x + phase) / 250) * Math.PI * 2) * amp).toFixed(1)}`);
-        return `M${pts.join("L")}`;
-      }).join(""),
-    [],
-  );
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="map-glow map-glow-a" />
-      <div className="map-glow map-glow-b" />
-      <div className="map-glow map-glow-c" />
-      <div className="map-swell absolute inset-y-0 left-0 w-[200%]">
-        <svg viewBox="0 0 2000 600" preserveAspectRatio="none" className="h-full w-full">
-          <path d={swell} fill="none" stroke="#184335" strokeOpacity={0.075} strokeWidth={1} vectorEffect="non-scaling-stroke" />
-        </svg>
-      </div>
-      <div className="map-sheen absolute inset-y-0 -left-1/2 w-1/2" />
-    </div>
-  );
-}
+/** The oceans and the larger seas, named quietly on the water. */
+const WATERS = [
+  { name: "Atlantic Ocean", lat: 18, lon: -38, ocean: true },
+  { name: "Pacific Ocean", lat: 12, lon: 160, ocean: true },
+  { name: "Indian Ocean", lat: -18, lon: 78, ocean: true },
+  { name: "Arctic Ocean", lat: 79, lon: 100, ocean: true },
+  { name: "Southern Ocean", lat: -58, lon: 60, ocean: true },
+  { name: "Arabian Sea", lat: 14, lon: 63, ocean: false },
+  { name: "Bay of Bengal", lat: 9.5, lon: 90.5, ocean: false },
+  { name: "South China Sea", lat: 13, lon: 114, ocean: false },
+  { name: "Mediterranean Sea", lat: 34.5, lon: 18, ocean: false },
+].map((w) => ({ ...w, ...project(w.lat, w.lon) }));
 
 /** The countries and the graticule: drawn once, never re-rendered as the focus moves. */
 const Countries = memo(function Countries({
@@ -225,6 +209,7 @@ export function NetworkMap({
   const focusSvg = useRef<SVGSVGElement>(null);
   const markerEls = useRef<(HTMLButtonElement | null)[]>([]);
   const labelEl = useRef<HTMLDivElement>(null);
+  const waterEls = useRef<(HTMLSpanElement | null)[]>([]);
   const camera = useRef<Camera | null>(null);
   const size = useRef({ w: 0, h: 0 });
   const view = useRef({ zoomed, focusIndex });
@@ -249,6 +234,10 @@ export function NetworkMap({
     focusSvg.current?.setAttribute("viewBox", viewBox);
     POINTS.forEach((p, i) => {
       const el = markerEls.current[i];
+      if (el) el.style.transform = `translate3d(${((p.x - vx) * cam.s).toFixed(1)}px,${((p.y - vy) * cam.s).toFixed(1)}px,0)`;
+    });
+    WATERS.forEach((p, i) => {
+      const el = waterEls.current[i];
       if (el) el.style.transform = `translate3d(${((p.x - vx) * cam.s).toFixed(1)}px,${((p.y - vy) * cam.s).toFixed(1)}px,0)`;
     });
     const label = labelEl.current;
@@ -596,7 +585,6 @@ export function NetworkMap({
         className="absolute inset-0"
         style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
       >
-        <MapAtmosphere />
         <svg
           ref={landSvg}
           viewBox={`0 0 ${MW} ${MH}`}
@@ -662,6 +650,28 @@ export function NetworkMap({
             ))}
           </g>
         </svg>
+
+        {/* the oceans and seas, named quietly, faded at the edges with the map */}
+        <div className="pointer-events-none absolute inset-0">
+          {WATERS.map((w, i) => (
+            <span
+              key={w.name}
+              ref={(el) => {
+                waterEls.current[i] = el;
+              }}
+              aria-hidden="true"
+              className="absolute left-0 top-0 will-change-transform"
+            >
+              <span
+                className={`block -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-serif italic text-mark/40 ${
+                  w.ocean ? "text-[12px] tracking-[0.32em] uppercase sm:text-[13px]" : "text-[11px] tracking-[0.12em] sm:text-[12.5px]"
+                }`}
+              >
+                {w.name}
+              </span>
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Markers and the focused market's name, in HTML so they keep their size at every zoom */}
