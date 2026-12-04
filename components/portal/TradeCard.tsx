@@ -430,6 +430,7 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
   const overlay = useOverlay();
   const [docs, setDocs] = useState<PortalDocument[]>(entry.documents ?? []);
   const [logo, setLogo] = useState(entry.logo);
+  const [showReason, setShowReason] = useState(false);
   const logoInput = useRef<HTMLInputElement>(null);
   const tone = TONE[entry.tone ?? "waiting"];
   const stages = railStages(entry.stage);
@@ -509,10 +510,18 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
             <p className="mt-1 text-[14px] leading-relaxed text-pfg">{entry.action}</p>
           </div>
         ) : null}
-        {entry.reason || entry.detail ? (
+        {entry.detail || entry.reason ? (
           <div className="mt-4 border-l-2 border-pgold bg-pgold/[0.07] px-3.5 py-2.5">
             {entry.detail ? <p className="text-[14px] leading-relaxed text-pfg">{entry.detail}</p> : null}
-            {entry.reason ? <p className={`text-[13.5px] leading-relaxed text-pgold ${entry.detail ? "mt-1" : ""}`}>{entry.reason}</p> : null}
+            {entry.reason ? (
+              showReason ? (
+                <p className={`text-[13.5px] leading-relaxed text-pgold ${entry.detail ? "mt-1" : ""}`}>{entry.reason}</p>
+              ) : (
+                <button type="button" onClick={() => setShowReason(true)} className={`font-mono text-[10px] uppercase tracking-[0.16em] text-pgold/60 hover:text-pgold ${entry.detail ? "mt-2 block" : ""}`}>
+                  Show details ↓
+                </button>
+              )
+            ) : null}
           </div>
         ) : null}
       </div>

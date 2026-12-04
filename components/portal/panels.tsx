@@ -41,7 +41,7 @@ export function SpecSheetPanel({ spec, entry, onClose }: { spec: SpecSheet; entr
                       <th
                         key={column + i}
                         scope="col"
-                        className={`px-3 py-2.5 font-mono text-[9.5px] font-normal uppercase tracking-[0.16em] ${i === highlight ? "bg-pgold/15 text-pgold" : "text-pfg/55"}`}
+                        className={`px-3 py-2.5 text-center font-mono text-[9.5px] font-normal uppercase tracking-[0.16em] ${i === highlight ? "bg-pgold/15 text-pgold" : "text-pfg/55"}`}
                       >
                         {column}
                       </th>
