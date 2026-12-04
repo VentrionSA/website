@@ -51,6 +51,7 @@ export const MARKETS: Market[] = [
   { id: "bahrain", name: "Bahrain", region: "Middle East", lat: 26.07, lon: 50.55 },
   { id: "qatar", name: "Qatar", region: "Middle East", lat: 25.3, lon: 51.2 },
   { id: "united-arab-emirates", name: "United Arab Emirates", region: "Middle East", lat: 24.4, lon: 54.4 },
+  { id: "jordan", name: "Jordan", region: "Middle East", lat: 31.0, lon: 36.5 },
   { id: "kazakhstan", name: "Kazakhstan", region: "Central Asia & Caspian", lat: 48.0, lon: 67.5 },
   { id: "azerbaijan", name: "Azerbaijan", region: "Central Asia & Caspian", lat: 40.3, lon: 47.7 },
   { id: "china", name: "China", region: "Asia", lat: 34.5, lon: 104.0 },

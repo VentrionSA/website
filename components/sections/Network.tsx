@@ -177,6 +177,9 @@ export function Network() {
             </div>
           </div>
 
+          <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.18em] text-mist/60">
+            Highlighted markets reflect the reach of our network. They do not indicate office locations.
+          </p>
         </div>
       </div>
 

@@ -24,6 +24,7 @@ const OUT = `${ROOT}lib/geo/countries.json`;
 const NETWORK = {
   682: "saudi-arabia",
   784: "united-arab-emirates",
+  400: "jordan",
   634: "qatar",
   "048": "bahrain",
   398: "kazakhstan",
