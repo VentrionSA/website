@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import {
   DOC_STAGES,
-  EXPEDITE_AFTER_DAYS,
   railStages,
   type DealStage,
   type DocStage,
@@ -27,7 +26,7 @@ import {
   type Product,
 } from "@/lib/client-portal";
 import { MeetingPanel, SpecSheetPanel } from "./panels";
-import { OrgMark, Place, daysSince, formatDate, useOverlay } from "./ui";
+import { OrgMark, Place, formatDate, useOverlay } from "./ui";
 
 /**
  * One trade, followed like a shipment: its reference and standing, the counterparty (with
@@ -388,43 +387,6 @@ function CounterpartyFile({ entry, staff }: { entry: PipelineEntry; staff?: Staf
   );
 }
 
-function Expedite({ entry, fingerprint, days }: { entry: PipelineEntry; fingerprint: string; days: number | null }) {
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  if (days === null || days < EXPEDITE_AFTER_DAYS || entry.stage === "ICPO" || entry.completed) return null;
-  const send = async () => {
-    setState("sending");
-    try {
-      const res = await fetch("/api/portal/expedite", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fingerprint, ref: entry.ref }),
-      });
-      const data = (await res.json()) as { status: string };
-      setState(data.status === "sent" ? "sent" : "error");
-    } catch {
-      setState("error");
-    }
-  };
-  return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-pfg/10 px-4 py-3 sm:px-5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pgold">Idle {days} days</p>
-      {state === "sent" ? (
-        <p className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-pmint">Expedite requested</p>
-      ) : state === "error" ? (
-        <p className="ml-auto text-[13px] text-pfg/70">Not sent. Contact Ventrion directly.</p>
-      ) : (
-        <button
-          type="button"
-          onClick={send}
-          disabled={state === "sending"}
-          className="ml-auto border border-pgold/50 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-pgold transition-colors hover:bg-pgold hover:text-pbg disabled:opacity-50"
-        >
-          {state === "sending" ? "Sending…" : "Expedite"}
-        </button>
-      )}
-    </div>
-  );
-}
 
 export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: PipelineEntry; fingerprint?: string; staff?: StaffTools; clientKey?: string }) {
   const overlay = useOverlay();
@@ -435,7 +397,6 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
   const tone = TONE[entry.tone ?? "waiting"];
   const stages = railStages(entry.stage);
   const expected = entry.next ?? stages[stages.indexOf(entry.stage) + 1];
-  const days = daysSince(entry.updated);
   const events = [...(entry.events ?? [])].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   const name = entry.company ?? entry.counterparty;
   // the current stage's document is in: the rail runs half-way on
@@ -572,13 +533,6 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
         </div>
       ) : null}
 
-      {fingerprint ? <Expedite entry={entry} fingerprint={fingerprint} days={days} /> : null}
-      {entry.updated ? (
-        <p className="border-t border-pfg/10 px-4 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-pfg/40 sm:px-5">
-          Last update {formatDate(entry.updated)}
-          {days !== null ? ` · ${days === 0 ? "today" : `${days}d ago`}` : ""}
-        </p>
-      ) : null}
     </li>
   );
 }
