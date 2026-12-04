@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Portal overlay layout: centred card only when there is room vertically (≥600 px),
+   so landscape iPhones (~390–430 px tall) stay full-screen. */
+@custom-variant tall-screen (@media (min-width: 768px) and (min-height: 600px));
+
 /* ──────────────────────────────────────────────────────────────
    Ventrion design tokens
    ────────────────────────────────────────────────────────────── */

@@ -23,10 +23,10 @@ export function Welcome({ record, onEnter }: { record: ClientRecord; onEnter: ()
   ];
 
   return (
-    <div className="fixed inset-0 z-[99] flex items-stretch justify-center bg-pbg text-pfg sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title} data-lenis-prevent>
+    <div className="fixed inset-0 z-[99] flex items-stretch justify-center bg-pbg text-pfg tall-screen:items-center tall-screen:p-4" role="dialog" aria-modal="true" aria-label={title} data-lenis-prevent>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_0%,rgba(246,220,176,0.16),transparent_70%)]" />
       <motion.div
-        className="relative flex h-full w-full flex-col overflow-y-auto px-7 pb-8 pt-10 sm:h-auto sm:max-h-[calc(100svh-2rem)] sm:max-w-[40rem] sm:px-10 sm:pt-12"
+        className="relative flex h-full w-full flex-col overflow-y-auto px-7 pb-8 pt-10 tall-screen:h-auto tall-screen:max-h-[calc(100svh-2rem)] tall-screen:max-w-[40rem] tall-screen:px-10 tall-screen:pt-12"
         initial="hidden"
         animate="shown"
         variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.16, delayChildren: 0.15 } } }}
@@ -63,7 +63,7 @@ export function Welcome({ record, onEnter }: { record: ClientRecord; onEnter: ()
           type="button"
           onClick={onEnter}
           variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}
-          className="group mt-10 flex w-full items-center justify-between gap-4 bg-burgundy px-6 py-4 font-text text-[17px] text-paper transition-colors hover:bg-burgundy-deep sm:w-auto sm:min-w-[19rem]"
+          className="group mt-10 flex w-full items-center justify-between gap-4 bg-burgundy px-6 py-4 font-text text-[17px] text-paper transition-colors hover:bg-burgundy-deep tall-screen:w-auto tall-screen:min-w-[19rem]"
           autoFocus
         >
           Enter your dashboard

@@ -296,7 +296,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
 
   return (
     <motion.div
-      className={`fixed inset-0 z-[96] flex items-stretch justify-center bg-[#04110c]/72 backdrop-blur-md md:items-center md:p-6 ${themeClass(theme)}`}
+      className={`fixed inset-0 z-[96] flex items-stretch justify-center bg-[#04110c]/72 backdrop-blur-md tall-screen:items-center tall-screen:p-6 ${themeClass(theme)}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.3 } }}
@@ -313,8 +313,8 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
           aria-modal="true"
           aria-labelledby="portal-title"
           aria-describedby="portal-desc"
-          className={`relative h-[100dvh] max-h-[100dvh] w-full overflow-y-auto overscroll-contain bg-pbg text-pfg shadow-[0_40px_120px_-24px_rgba(0,0,0,0.65)] ring-1 ring-pfg/10 transition-colors duration-500 md:h-auto md:max-h-[calc(100svh-3rem)] ${
-            session ? "md:max-w-[40rem]" : "md:max-w-[35rem]"
+          className={`relative h-[100dvh] max-h-[100dvh] w-full overflow-y-auto overscroll-contain bg-pbg text-pfg shadow-[0_40px_120px_-24px_rgba(0,0,0,0.65)] ring-1 ring-pfg/10 transition-colors duration-500 tall-screen:h-auto tall-screen:max-h-[calc(100svh-3rem)] ${
+            session ? "tall-screen:max-w-[40rem]" : "tall-screen:max-w-[35rem]"
           }`}
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
