@@ -13,7 +13,7 @@
  */
 import { createHash, randomInt } from "node:crypto";
 
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I
+const ALPHABET = "0123456789"; // IDs are digits only: VNR-1234-5678-2611 (VNR is prefilled in the portal)
 
 const normalize = (raw) => raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
 const fingerprint = (raw) => createHash("sha256").update(normalize(raw)).digest("hex");
@@ -25,11 +25,11 @@ function newId(ends) {
 
 const [command, ...args] = process.argv.slice(2);
 const endsAt = args.indexOf("--ends");
-const ends = endsAt >= 0 ? normalize(args[endsAt + 1] ?? "") : undefined;
+const ends = endsAt >= 0 ? (args[endsAt + 1] ?? "").replace(/\D/g, "") : undefined;
 const rest = endsAt >= 0 ? args.filter((_, i) => i !== endsAt && i !== endsAt + 1) : args;
 
 if (command === "new" && ends !== undefined && ends.length !== 4) {
-  console.log("--ends takes four letters or digits, e.g. --ends 2611");
+  console.log("--ends takes four digits, e.g. --ends 2611");
   process.exitCode = 1;
 } else if (command === "new") {
   const id = newId(ends);

@@ -308,7 +308,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[96] flex items-end justify-center bg-[#04110c]/72 backdrop-blur-md sm:items-center sm:p-6"
+      className="fixed inset-0 z-[96] flex items-stretch justify-center bg-[#04110c]/72 backdrop-blur-md sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.3 } }}
@@ -324,7 +324,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="portal-title"
         aria-describedby="portal-desc"
-        className={`relative max-h-[100svh] w-full overflow-y-auto overscroll-contain bg-[#0b231c] text-paper shadow-[0_40px_120px_-24px_rgba(0,0,0,0.65)] ring-1 ring-paper/10 sm:max-h-[calc(100svh-3rem)] ${
+        className={`relative h-[100dvh] max-h-[100dvh] w-full overflow-y-auto sm:h-auto overscroll-contain bg-[#0b231c] text-paper shadow-[0_40px_120px_-24px_rgba(0,0,0,0.65)] ring-1 ring-paper/10 sm:max-h-[calc(100svh-3rem)] ${
           pipeline ? "sm:max-w-[38rem]" : "sm:max-w-[35rem]"
         }`}
         initial={{ opacity: 0, y: 28, scale: 0.985 }}
@@ -515,7 +515,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
                   ref={input}
                   id="client-id"
                   name="client-id"
-                  value={value}
+                  value={value.match(/.{1,4}/g)?.join("-") ?? ""}
                   onChange={(event) => {
                     touch();
                     setValue(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^VNR/, "").slice(0, CLIENT_ID_MAX - 3));
@@ -526,7 +526,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
                   autoCorrect="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  placeholder="XXXXXXXXXXXX"
+                  placeholder="0000-0000-0000"
                   aria-describedby="client-id-fingerprint client-id-note"
                   className="h-14 w-full min-w-0 bg-transparent font-mono text-[16px] uppercase tracking-[0.16em] text-paper outline-none placeholder:text-paper/25 sm:text-[17px]"
                 />

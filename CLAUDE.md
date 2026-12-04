@@ -40,7 +40,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
-  `app/api/portal/*` (incl. `expedite`). New IDs: `node scripts/client-id.mjs new "Name" [--ends 2611]`.
+  `app/api/portal/*` (incl. `expedite`). New IDs (digits only, e.g. VNR-1234-5678-2611; VNR prefilled, dashes automatic in the portal): `node scripts/client-id.mjs new "Name" [--ends 2611]`.
 - Staff Portal (`/control`): `components/control/*`, `lib/control/*`, `app/api/control/*`.
   Edits are kept per device (localStorage). Documents and expedite requests use a private
   Vercel Blob store (`BLOB_READ_WRITE_TOKEN`); without it those features say so.
