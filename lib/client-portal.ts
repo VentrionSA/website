@@ -13,8 +13,8 @@
  * - Lookups are rate limited and answered no faster than a fixed minimum time.
  *
  * Issue a new Client ID and its registry entry with:
- *   node scripts/client-id.mjs new "Client name"            (VNR-XXXX-XXXX-XXXX)
- *   node scripts/client-id.mjs new "Client name" --ends 2611  (VNR-XXXX-XXXX-2611)
+ *   node scripts/client-id.mjs new "Client name"            (VNTR-XXXX-XXXX-XXXX)
+ *   node scripts/client-id.mjs new "Client name" --ends 2611  (VNTR-XXXX-XXXX-2611)
  *
  * CLIENT_REGISTRY format (keys are fingerprints):
  *   {
@@ -35,7 +35,7 @@
  *       "pipeline": [
  *         { "counterparty": "Name", "stage": "LOI", "status": "Submitted · in review", "tone": "progress",
  *           "detail": "LOI submitted.", "reason": "Why it is pending", "next": "SCO", "updated": "2026-12-02",
- *           "ref": "VNR-2611-04", "eta": "2026-12-10", "company": "Legal name", "country": "Country",
+ *           "ref": "VNTR-2611-04", "eta": "2026-12-10", "company": "Legal name", "country": "Country",
  *           "sector": "Sector", "website": "example.com", "registration": "CR 0000000", "about": "One line",
  *           "side": "Buyer", "contact": { "name": "Name", "title": "Title" }, "verified": true,
  *           "events": [{ "date": "2026-12-02", "label": "LOI submitted" }] }
@@ -45,7 +45,7 @@
 export const CLIENT_ID_MIN = 6;
 export const CLIENT_ID_MAX = 32;
 
-/** Upper case, letters and digits only: "vnr-7kq2 m9xd" and "VNR7KQ2M9XD" are the same ID. */
+/** Upper case, letters and digits only: "vntr-7kq2 m9xd" and "VNTR7KQ2M9XD" are the same ID. */
 export function normalizeClientId(raw: string): string {
   return raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
@@ -90,7 +90,7 @@ export type Product = { name: string; spec?: SpecSheet };
 export type PortalDocument = { stage: DocStage; title?: string; date?: string; source?: string; href?: string; available?: boolean };
 
 export type PipelineEntry = {
-  /** The trade's reference: VNR-101, VNR-102 ... */
+  /** The trade's reference: VNTR-101, VNTR-102 ... */
   ref?: string;
   counterparty: string;
   /** Full legal name, shown as the card's title when given. */

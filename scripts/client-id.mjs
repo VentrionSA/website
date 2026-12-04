@@ -13,14 +13,14 @@
  */
 import { createHash, randomInt } from "node:crypto";
 
-const ALPHABET = "0123456789"; // IDs are digits only: VNR-1234-5678-2611 (VNR is prefilled in the portal)
+const ALPHABET = "0123456789"; // IDs are digits only: VNTR-1234-5678-2611 (VNTR is prefilled in the portal)
 
 const normalize = (raw) => raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
 const fingerprint = (raw) => createHash("sha256").update(normalize(raw)).digest("hex");
 
 function newId(ends) {
   const group = () => Array.from({ length: 4 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
-  return `VNR-${group()}-${group()}-${ends ?? group()}`;
+  return `VNTR-${group()}-${group()}-${ends ?? group()}`;
 }
 
 const [command, ...args] = process.argv.slice(2);

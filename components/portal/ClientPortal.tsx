@@ -138,8 +138,8 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
   const [step, setStep] = useState(0);
   const [retryAfter, setRetryAfter] = useState(0);
 
-  // "VNR" is fixed in front of the field; the visitor types only the rest, with no dashes
-  const normalized = normalizeClientId(`VNR${value}`);
+  // "VNTR" is fixed in front of the field; the visitor types only the rest, with no dashes
+  const normalized = normalizeClientId(`VNTR${value}`);
   const busy = phase === "verifying" || phase === "restoring";
   const ready = value.length >= 4 && normalized.length >= CLIENT_ID_MIN && !busy && hashing;
   const call = getCallAction();
@@ -418,7 +418,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                       <div className="mt-2 flex items-center gap-3 border border-pfg/20 bg-pfg/[0.04] px-4 transition-colors focus-within:border-pmint/80">
                         <KeyRound className="h-4 w-4 shrink-0 text-pfg/45" strokeWidth={1.5} aria-hidden="true" />
                         <span className="shrink-0 font-mono text-[16px] tracking-[0.16em] text-pfg/60 sm:text-[17px]" aria-hidden="true">
-                          VNR
+                          VNTR
                         </span>
                         <input
                           ref={input}
@@ -426,7 +426,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                           name="client-id"
                           value={value.match(/.{1,4}/g)?.join("-") ?? ""}
                           onChange={(event) => {
-                            setValue(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^VNR/, "").slice(0, CLIENT_ID_MAX - 3));
+                            setValue(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^VNTR/, "").slice(0, CLIENT_ID_MAX - 4));
                             if (phase !== "idle" && phase !== "verifying") setPhase("idle");
                           }}
                           disabled={busy}
