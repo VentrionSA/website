@@ -114,9 +114,10 @@ function initials(name: string) {
 
 export function OrgMark({ name, logo, logoBg, size = 44, className = "" }: { name: string; logo?: string; logoBg?: string; size?: number; className?: string }) {
   if (logo) {
+    const src = logo.trimStart().startsWith("<") ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(logo)}` : logo;
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={logo} alt={`${name} logo`} width={size} height={size} className={`shrink-0 rounded-full object-contain ring-1 ring-pfg/15 ${className}`} style={{ width: size, height: size, backgroundColor: logoBg ?? "#ffffff", padding: 2 }} />
+      <img src={src} alt={`${name} logo`} width={size} height={size} className={`shrink-0 rounded-full object-contain ring-1 ring-pfg/15 ${className}`} style={{ width: size, height: size, backgroundColor: logoBg ?? "#ffffff", padding: 2 }} />
     );
   }
   return (
