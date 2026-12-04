@@ -99,6 +99,7 @@ export const VALUES_STATEMENT = {
 /* ── What sets Ventrion apart: the burgundy band in "About us" ──────────── */
 
 export const EDGE = {
+  label: "What sets us apart",
   statement: "Where others see a transaction, *we see the opportunity.*",
   body: "We look beyond the immediate deal, exploring the possibilities with our associates.",
 };

@@ -124,9 +124,6 @@ function ShipArt() {
       ))}
       {TOP_TIER.map((fill, n) => (fill ? <Container key={`t${n}`} x={148 + n * 42} y={115} fill={fill} /> : null))}
 
-      {/* the key's mount on the foredeck */}
-      <path d={PEDESTAL} fill="url(#sc-hull)" stroke="#0b0b0e" strokeWidth={3} strokeLinejoin="round" />
-
       {/* the hull: light metal, a champagne boot stripe, Ventrion red below the waterline, the star on the bow */}
       <path d={HULL} fill="url(#sc-hull)" />
       <g clipPath="url(#sc-hull-clip)">
@@ -723,7 +720,7 @@ export function ShipCourier({ g, armed }: { g: CourierGeometry; armed: boolean }
                         <ShipArt />
                         <div
                           ref={set(k("key"))}
-                          className="absolute"
+                          className="absolute hidden"
                           style={{
                             left: `${(KEYBOX.x / SW) * 100}%`,
                             top: `${(KEYBOX.y / SH) * 100}%`,

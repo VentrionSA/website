@@ -38,6 +38,24 @@
   --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
 
   --breakpoint-3xl: 1920px;
+
+  /* The portals (client and staff): dark by default; .portal-light turns them light */
+  --color-pbg: #0b231c;
+  --color-pfg: #f4f0e6;
+  --color-pcard: rgb(255 255 255 / 0.035);
+  --color-pmint: #8cc5a8;
+  --color-pgold: #f6dcb0;
+  --color-pred: #f2a0ab;
+}
+
+.portal-light {
+  --color-pbg: #f4f0e6;
+  --color-pfg: #123b30;
+  --color-pcard: rgb(255 255 255 / 0.72);
+  --color-pmint: #24604a;
+  --color-pgold: #8a6320;
+  --color-pred: #b52336;
+  color-scheme: light;
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -361,6 +379,13 @@
   .is-flowing .flow-pulse {
     opacity: 1;
     animation-play-state: running;
+  }
+  .flow-key {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .is-flowing .flow-key {
+    opacity: 1;
   }
   .flow-ring {
     transform-box: fill-box;
@@ -956,6 +981,18 @@
   }
 }
 
+@keyframes search-flash {
+  0%,
+  60% {
+    box-shadow: 0 0 0 2px #b52336, 0 0 0 8px rgb(181 35 54 / 0.18);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.search-flash {
+  animation: search-flash 2.4s ease-out;
+}
 @keyframes portal-scan {
   from {
     transform: translateX(-100%);

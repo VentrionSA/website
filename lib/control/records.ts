@@ -31,6 +31,7 @@ const profileSchema = z.object({
   clientReason: z.string().max(400).optional(),
   trackedBy: z.string().max(120).optional(),
   portalId: z.string().max(40).optional(),
+  ref: z.string().max(40).optional(),
   product: z.string().max(80).optional(),
   quantity: z.string().max(80).optional(),
   term: z.string().max(80).optional(),

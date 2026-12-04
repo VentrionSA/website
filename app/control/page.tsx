@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CONTROL_COOKIE, defaultsInUse, operatorId, verifySessionToken } from "@/lib/control/auth";
 import { loadRecords } from "@/lib/control/records";
-import { listPings } from "@/lib/pings";
+import { listLogins, listNotices, staffViews, welcomedAt } from "@/lib/portal-server";
+import { storeAvailable } from "@/lib/store";
 import { ControlLogin } from "@/components/control/ControlLogin";
 import { ControlConsole } from "@/components/control/ControlConsole";
 
@@ -17,14 +18,28 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 /**
- * ventrion.sa/control: the Staff Portal, separate from the client portal. The records are
- * read on the server and sent only once the session cookie has been verified.
+ * ventrion.sa/control: the Staff Portal, separate from the client portal. The records, the
+ * clients' dashboards, their requests and the login history are read on the server and sent
+ * only once the session cookie has been verified.
  */
 export default async function ControlPage() {
   const token = (await cookies()).get(CONTROL_COOKIE)?.value;
   if (!verifySessionToken(token)) return <ControlLogin />;
   const records = loadRecords();
-  const pings = await listPings();
+  const safely = async <T,>(work: () => Promise<T>, fallback: T) => {
+    try {
+      return await work();
+    } catch (error) {
+      console.error("Staff Portal: could not load part of the page", error);
+      return fallback;
+    }
+  };
+  const [clients, notices, logins, welcomed] = await Promise.all([
+    safely(staffViews, []),
+    safely(() => listNotices(), []),
+    safely(() => listLogins(), []),
+    safely(welcomedAt, {} as Record<string, string>),
+  ]);
   return (
     <ControlConsole
       seed={records.profiles}
@@ -32,8 +47,12 @@ export default async function ControlPage() {
       problem={records.problem}
       operator={operatorId()}
       defaults={defaultsInUse()}
-      pings={pings}
       now={Date.now()}
+      clients={clients}
+      notices={notices}
+      logins={logins}
+      welcomed={welcomed}
+      storeReady={storeAvailable()}
     />
   );
 }

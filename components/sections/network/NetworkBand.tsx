@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { BandArt } from "@/components/ui/BandArt";
 
 /**
  * The green band of "Our reach": "One meeting with Ventrion. The entire network, unlocked.", over a deep green
@@ -10,6 +11,7 @@ export function NetworkBand() {
   return (
     <div className="relative isolate overflow-hidden bg-ivory text-paper">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,#0a241d_0%,#103429_44%,#174536_74%,#1d5141_100%)]" />
+      <BandArt kind="trade" />
 
       <Reveal className="shell flex flex-col gap-5 py-[clamp(1.25rem,3vw,2.25rem)] lg:flex-row lg:items-center lg:gap-12">
         <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-[#f6dcb0] sm:text-[13px]">How we see it</p>

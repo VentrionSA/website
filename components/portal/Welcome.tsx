@@ -1,0 +1,76 @@
+"use client";
+
+import { motion } from "motion/react";
+import { ArrowRight } from "lucide-react";
+import type { ClientRecord } from "@/lib/client-portal";
+import { LogoMark } from "@/components/brand/Logo";
+import { OrgMark, useEscape } from "./ui";
+
+/**
+ * The welcome a client sees the first time they sign in, and only then. Their own words come
+ * from their record (`welcome`); without them, a general welcome stands in.
+ */
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function Welcome({ record, onEnter }: { record: ClientRecord; onEnter: () => void }) {
+  useEscape(onEnter);
+  const name = record.name ?? "";
+  const title = record.welcome?.title ?? (name ? `Welcome, ${name}.` : "Welcome.");
+  const paragraphs = record.welcome?.paragraphs ?? [
+    "It is a privilege to welcome you.",
+    "Every trade we facilitate on your behalf now lives here: each counterparty, each stage and each document, the moment it moves.",
+    "You have our discretion in everything, our diligence without exception, and our full attention.",
+  ];
+
+  return (
+    <div className="fixed inset-0 z-[99] flex items-stretch justify-center bg-pbg text-pfg sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title} data-lenis-prevent>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_0%,rgba(246,220,176,0.16),transparent_70%)]" />
+      <motion.div
+        className="relative flex w-full flex-col overflow-y-auto px-7 pb-10 pt-12 sm:max-w-[40rem] sm:px-10 sm:pt-14"
+        initial="hidden"
+        animate="shown"
+        variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.16, delayChildren: 0.15 } } }}
+      >
+        <motion.div variants={{ hidden: { opacity: 0, scale: 0.85 }, shown: { opacity: 1, scale: 1, transition: { duration: 1.1, ease: EASE } } }} className="flex items-center gap-4">
+          {record.logo ? <OrgMark name={name} logo={record.logo} size={58} /> : null}
+          <LogoMark className="h-11 w-auto text-pgold" />
+        </motion.div>
+        <motion.p variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } } }} className="mt-8 font-mono text-[10px] uppercase tracking-[0.3em] text-pgold">
+          A private welcome
+        </motion.p>
+        <motion.h2
+          variants={{ hidden: { opacity: 0, y: 16 }, shown: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } } }}
+          className="mt-3 font-serif text-[2.6rem] font-medium leading-[1] sm:text-[3.3rem]"
+        >
+          {title}
+        </motion.h2>
+        <div className="mt-7 space-y-4">
+          {paragraphs.map((p, i) => (
+            <motion.p
+              key={i}
+              variants={{ hidden: { opacity: 0, y: 12 }, shown: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } } }}
+              className={i === 0 ? "font-serif text-[1.45rem] italic leading-snug text-pfg sm:text-[1.6rem]" : "text-[15.5px] leading-[1.75] text-pfg/80"}
+            >
+              {p}
+            </motion.p>
+          ))}
+        </div>
+        <motion.div variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.9 } } }} className="mt-8 flex items-center gap-3">
+          <span className="h-px w-10 bg-pgold/70" />
+          <span className="font-serif text-[1.2rem] italic text-pfg/85">Ventrion</span>
+        </motion.div>
+        <motion.button
+          type="button"
+          onClick={onEnter}
+          variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}
+          className="group mt-10 flex w-full items-center justify-between gap-4 bg-burgundy px-6 py-4 font-text text-[17px] text-paper transition-colors hover:bg-burgundy-deep sm:w-auto sm:min-w-[19rem]"
+          autoFocus
+        >
+          Enter your dashboard
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
+        </motion.button>
+      </motion.div>
+    </div>
+  );
+}

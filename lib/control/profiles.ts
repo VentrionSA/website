@@ -49,7 +49,7 @@ export type Profile = {
   known: Contact[];
   /** Who brought the connection, and whether from inside or outside the organisation. */
   introducedBy: { name: string; side: "inside" | "outside" | "unknown" };
-  /** Where the deal stands: Meeting, then LOI, SCO, FCO, SPA, ICPO. Any stage can follow any earlier one. */
+  /** Where the deal stands: Prospective, Meeting, then LOI, SCO, FCO, SPA, ICPO. Any stage can follow any earlier one. */
   stage?: DealStage;
   currentStep: string;
   nextStep: string;
@@ -59,6 +59,8 @@ export type Profile = {
   trackedBy?: string;
   /** The client's own portal ID, masked: "VNR-••••-••••-2611". */
   portalId?: string;
+  /** The trade this profile is in the client portal (VNR-101 ...), so the two are shown together. */
+  ref?: string;
   /** What they seek, how much, and on what terms. */
   product?: string;
   quantity?: string;
@@ -75,7 +77,7 @@ export type Profile = {
 export type Priority = { score: number; level: "High" | "Medium" | "Low"; factors: { label: string; points: number }[] };
 
 /** Where a profile starts, by its stage (or, before there is one, by its tier). */
-const STAGE_BASE: Record<DealStage, number> = { Meeting: 36, LOI: 44, SCO: 54, FCO: 64, SPA: 74, ICPO: 84 };
+const STAGE_BASE: Record<DealStage, number> = { Prospective: 30, Meeting: 36, LOI: 44, SCO: 54, FCO: 64, SPA: 74, ICPO: 84 };
 const TIER_BASE: Record<Tier, number> = { active: 40, prospective: 22, radar: 8 };
 
 /**

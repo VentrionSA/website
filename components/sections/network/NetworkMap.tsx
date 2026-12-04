@@ -96,17 +96,13 @@ function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
 const HIT_ORDER = ["kazakhstan", "china", "india", "indonesia", "saudi-arabia", "azerbaijan", "united-arab-emirates", "qatar", "bahrain"];
 const HIT_MARGIN: Record<string, number> = { azerbaijan: 18, "united-arab-emirates": 16, qatar: 20, bahrain: 26 };
 
-/** The oceans and the larger seas, named quietly on the water. */
+/** The oceans, named quietly on the water. */
 const WATERS = [
   { name: "Atlantic Ocean", lat: 18, lon: -38, ocean: true },
   { name: "Pacific Ocean", lat: 12, lon: 160, ocean: true },
   { name: "Indian Ocean", lat: -18, lon: 78, ocean: true },
   { name: "Arctic Ocean", lat: 79, lon: 100, ocean: true },
   { name: "Southern Ocean", lat: -58, lon: 60, ocean: true },
-  { name: "Arabian Sea", lat: 14, lon: 63, ocean: false },
-  { name: "Bay of Bengal", lat: 9.5, lon: 90.5, ocean: false },
-  { name: "South China Sea", lat: 13, lon: 114, ocean: false },
-  { name: "Mediterranean Sea", lat: 34.5, lon: 18, ocean: false },
 ].map((w) => ({ ...w, ...project(w.lat, w.lon) }));
 
 /** The countries and the graticule: drawn once, never re-rendered as the focus moves. */
@@ -685,7 +681,7 @@ export function NetworkMap({
             >
               <span
                 className={`block -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-serif italic text-mark/40 ${
-                  w.ocean ? "text-[12px] tracking-[0.32em] uppercase sm:text-[13px]" : "text-[11px] tracking-[0.12em] sm:text-[12.5px]"
+                  w.ocean ? "text-[8.5px] tracking-[0.24em] uppercase sm:text-[13px] sm:tracking-[0.32em]" : "text-[11px] tracking-[0.12em] sm:text-[12.5px]"
                 }`}
               >
                 {w.name}

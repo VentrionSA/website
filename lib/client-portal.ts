@@ -53,50 +53,84 @@ export function normalizeClientId(raw: string): string {
 export type ClientTimelineStep = { date?: string; label: string; done?: boolean };
 
 /**
- * The stages of a deal, in order: LOI, SCO, FCO, SPA, ICPO, with a meeting before them
- * where there is one. A counterparty can move straight from any stage to any later one.
+ * The stages of a deal, in order. "Prospective" comes first: enquiries and preliminary
+ * discussions, before a meeting is fixed. A counterparty can move straight from any
+ * stage to any later one.
  */
-export const DEAL_STAGES = ["Meeting", "LOI", "SCO", "FCO", "SPA", "ICPO"] as const;
+export const DEAL_STAGES = ["Prospective", "Meeting", "LOI", "SCO", "FCO", "SPA", "ICPO"] as const;
 export type DealStage = (typeof DEAL_STAGES)[number];
 
-/** How a counterparty's current stage stands: moving, waiting on someone, or still to do. */
-export type PipelineTone = "progress" | "waiting" | "todo";
+/** The stages that carry a document, each with a slot in "Supporting documents". */
+export const DOC_STAGES = ["LOI", "SCO", "FCO", "SPA", "ICPO"] as const;
+export type DocStage = (typeof DOC_STAGES)[number];
+
+/** How a counterparty's current stage stands. */
+export type PipelineTone = "progress" | "waiting" | "todo" | "prospective" | "done";
+
+/**
+ * A product specification, set out in Ventrion's own structure (never the sender's
+ * branding): a table of parameters, the commercial terms, and notes. The table has as
+ * many value columns as the specification needs; `highlight` marks the one that matters.
+ */
+export type SpecSheet = {
+  product: string;
+  description?: string;
+  table?: { columns: string[]; rows: { parameter: string; values: string[] }[]; highlight?: number; caption?: string };
+  terms?: { label: string; value: string }[];
+  notes?: string[];
+  source?: string;
+};
+
+export type Product = { name: string; spec?: SpecSheet };
+
+/**
+ * A supporting document for one stage. `source` (a link to import it from) is read on the
+ * server only and never sent to the browser; `href` is the signed link the server adds.
+ */
+export type PortalDocument = { stage: DocStage; title?: string; date?: string; source?: string; href?: string; available?: boolean };
 
 export type PipelineEntry = {
+  /** The trade's reference: VNR-101, VNR-102 ... */
+  ref?: string;
   counterparty: string;
+  /** Full legal name, shown as the card's title when given. */
+  company?: string;
+  /** ISO 3166-1 alpha-2 country code: the flag and the country name. */
+  country?: string;
+  city?: string;
+  address?: string;
+  website?: string;
+  registration?: string;
+  about?: string;
+  side?: string;
+  /** A logo (data URI or https URL); a monogram stands in until there is one. */
+  logo?: string;
+  /** What they are procuring; each product opens its specification when it has one. */
+  products?: Product[];
+  /** Older records: a single product name. */
+  product?: string;
+  quantity?: string;
+  term?: string;
   stage: DealStage;
-  /** The state of the current stage, in a few words: "Submitted · in review". */
+  /** The state of the current stage, in a few words. */
   status: string;
   tone?: PipelineTone;
   /** What is happening now, in a sentence. */
   detail?: string;
   /** Why it is pending, for the client to see. */
   reason?: string;
-  /** The stage expected next, when it is not simply the following one (a meeting can lead straight to an ICPO). */
+  /** Something needed to move it on: counted as "action needed". */
+  action?: string;
+  /** The stage expected next, when it is not simply the following one. */
   next?: DealStage;
-  /** What they seek, how much, and on what terms: "Sulphur", "50,000 MT", "12-month contract". */
-  product?: string;
-  quantity?: string;
-  term?: string;
-  updated?: string;
-  /** The trade's reference, shown like a tracking number: "VNR-2611-04". */
-  ref?: string;
-  /** Expected date of the next stage. */
   eta?: string;
-  /** The counterparty's file: legal name, country, sector, website, registration, an outline, and which side it is on. */
-  company?: string;
-  country?: string;
-  sector?: string;
-  website?: string;
-  registration?: string;
-  about?: string;
-  side?: string;
-  /** The person Ventrion deals with there. */
+  completed?: boolean;
+  /** The person at the counterparty the client deals with (their name and title). */
   contact?: { name: string; title?: string };
-  /** Due diligence passed. */
   verified?: boolean;
-  /** Every movement, newest shown first. */
+  documents?: PortalDocument[];
   events?: { date?: string; label: string }[];
+  updated?: string;
 };
 
 /** After this many days without an update, the client can ask Ventrion to expedite. */
@@ -104,8 +138,16 @@ export const EXPEDITE_AFTER_DAYS = 7;
 
 export type ClientRecord = {
   name?: string;
-  /** "Seller", "Buyer": shown with the name. */
   role?: string;
+  /** Where they are based (ISO code), for the flag; left out, no flag is shown. */
+  country?: string;
+  city?: string;
+  /** Their logo (data URI or https URL); a monogram stands in until there is one. */
+  logo?: string;
+  /** The line Ventrion writes to them, shown on their dashboard as a quote. */
+  quote?: string;
+  /** The welcome shown the first time they sign in: a title and paragraphs. */
+  welcome?: { title?: string; paragraphs: string[] };
   status: string;
   stage?: string;
   updated?: string;
@@ -115,10 +157,23 @@ export type ClientRecord = {
 };
 
 export type PortalResponse =
-  | { status: "verified"; record: ClientRecord }
+  | { status: "verified"; record: ClientRecord; firstVisit?: boolean }
   | { status: "unverified" }
   | { status: "limited"; retryAfter: number }
   | { status: "invalid" };
+
+/** The trades in progress, those needing action, and those completed. */
+export function tradeSummary(pipeline: PipelineEntry[]) {
+  const completed = pipeline.filter((p) => p.completed || p.tone === "done").length;
+  const open = pipeline.filter((p) => !(p.completed || p.tone === "done"));
+  return { inProgress: open.length, actionNeeded: open.filter((p) => p.action || p.tone === "todo").length, completed };
+}
+
+/** The stages a trade's rail shows: from where it stands (or LOI, if later) to ICPO. */
+export function railStages(stage: DealStage): DealStage[] {
+  const from = Math.min(DEAL_STAGES.indexOf(stage), DEAL_STAGES.indexOf("LOI"));
+  return DEAL_STAGES.slice(Math.max(0, from));
+}
 
 export const FINGERPRINT_PATTERN = /^[a-f0-9]{64}$/;
 

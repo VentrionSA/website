@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { FINGERPRINT_PATTERN, type PortalResponse } from "@/lib/client-portal";
 import { findClient } from "@/lib/client-registry";
+import { clientKey, clientView, isFirstVisit, markWelcomed, recordLogin, visitOrigin } from "@/lib/portal-server";
+import { storeAvailable } from "@/lib/store";
 
 /**
  * POST /api/portal  { fingerprint }  — verifies a Client ID for the client portal.
@@ -9,6 +11,10 @@ import { findClient } from "@/lib/client-registry";
  * Records come from the server-side CLIENT_REGISTRY environment variable, merged with
  * any CLIENT_REGISTRY_<NAME> variables; with no registry configured every lookup is
  * answered "unverified". The route never invents a record.
+ *
+ * A verified sign-in is recorded for the Staff Portal's login history, the first one is
+ * marked (the client is welcomed once), and the record is returned with signed links to
+ * its supporting documents. `resume: true` is a tab that was already signed in, reloaded.
  */
 
 export const runtime = "nodejs";
@@ -18,7 +24,7 @@ const MAX_BODY_BYTES = 1_000;
 const MIN_RESPONSE_MS = 900; // uniform timing; also slows guessing
 const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 8 };
 
-const bodySchema = z.object({ fingerprint: z.string().regex(FINGERPRINT_PATTERN) });
+const bodySchema = z.object({ fingerprint: z.string().regex(FINGERPRINT_PATTERN), resume: z.boolean().optional() });
 
 // Best-effort per-instance rate limiting (serverless instances are short-lived).
 const hits = new Map<string, number[]>();
@@ -63,7 +69,22 @@ export async function POST(request: Request) {
 
   const record = findClient(parsed.data.fingerprint);
   if (!record) return respond({ status: "unverified" }, 200, started);
-  return respond({ status: "verified", record }, 200, started);
+
+  const key = clientKey(parsed.data.fingerprint);
+  let firstVisit = false;
+  if (storeAvailable()) {
+    try {
+      const origin = visitOrigin(request);
+      firstVisit = !parsed.data.resume && (await isFirstVisit(key));
+      await Promise.all([
+        firstVisit ? markWelcomed(key) : null,
+        recordLogin({ key, kind: parsed.data.resume ? "return" : "sign-in", ...origin }),
+      ]);
+    } catch (error) {
+      console.error("Could not record a sign-in", error);
+    }
+  }
+  return respond({ status: "verified", record: await clientView(record, key), firstVisit }, 200, started);
 }
 
 export function GET() {

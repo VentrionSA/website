@@ -60,11 +60,11 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
     }
   };
 
-  const link = "inline-flex items-center gap-1.5 rounded-full border border-[#123b30]/20 bg-white px-3 py-1.5 text-[13px] font-medium text-[#123b30] transition-colors hover:border-[#123b30]/50";
+  const link = "inline-flex items-center gap-1.5 rounded-full border border-pfg/20 bg-pfg/[0.04] px-3 py-1.5 text-[13px] font-medium text-pfg transition-colors hover:border-pfg/50";
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#04110c]/60 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[90] flex items-end justify-center bg-[#04110c]/60 backdrop-blur-sm sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -75,29 +75,29 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
         role="dialog"
         aria-modal="true"
         aria-labelledby="report-title"
-        className="max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[22px] bg-[#f7f4ec] text-[#123b30] shadow-2xl outline-none sm:max-w-[34rem] sm:rounded-[22px]"
+        className="max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[22px] bg-pbg text-pfg shadow-2xl outline-none sm:max-w-[34rem] sm:rounded-[22px]"
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#123b30]/10 bg-[#f7f4ec]/95 px-5 pb-4 pt-5 backdrop-blur sm:px-6">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-pfg/10 bg-pbg/95 px-5 pb-4 pt-5 backdrop-blur sm:px-6">
           <div className="min-w-0">
-            <p className="flex items-center gap-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#b52336]">
+            <p className="flex items-center gap-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.18em] text-pred">
               <ShieldAlert className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> Report to the authorities
             </p>
             <h2 id="report-title" className="mt-1.5 break-words font-serif text-[1.7rem] leading-tight">
               {profile.name}
             </h2>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-[#123b30]/5">
+          <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-pfg/5">
             <X className="h-5 w-5" strokeWidth={1.5} />
           </button>
         </div>
 
         <div className="space-y-5 px-5 pb-6 pt-5 sm:px-6">
-          <p className="rounded-2xl bg-[#b52336] px-4 py-3 text-[14px] leading-relaxed text-white">
+          <p className="rounded-2xl bg-[#b52336] px-4 py-3 text-[14px] leading-relaxed text-paper">
             In an emergency, call <a href="tel:911" className="font-semibold underline underline-offset-2">911</a> (Riyadh, Makkah, Madinah and the
             Eastern Province) or <a href="tel:999" className="font-semibold underline underline-offset-2">999</a>.
           </p>
 
-          <p className="flex gap-2.5 rounded-2xl border border-[#b9852c]/35 bg-[#b9852c]/[0.08] px-4 py-3 text-[13.5px] leading-relaxed text-[#6d4f19]">
+          <p className="flex gap-2.5 rounded-2xl border border-[#b9852c]/35 bg-[#b9852c]/[0.08] px-4 py-3 text-[13.5px] leading-relaxed text-pgold">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span>
               Do not let the person or company know that a report is being made, do not investigate further yourself,
@@ -107,7 +107,7 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
 
           <section>
             <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em]">Crimes, threats, wanted persons</h3>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#123b30]/80">
+            <p className="mt-1.5 text-[14px] leading-relaxed text-pfg/80">
               Report to the police. A person wanted under an INTERPOL notice is also reported to the police: INTERPOL
               works through each country&rsquo;s police.
             </p>
@@ -129,7 +129,7 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
 
           <section>
             <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em]">Corruption or bribery</h3>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#123b30]/80">Nazaha, the Oversight and Anti-Corruption Authority.</p>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-pfg/80">Nazaha, the Oversight and Anti-Corruption Authority.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <a href="tel:980" className={link}>
                 <Phone className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" /> 980
@@ -145,30 +145,30 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
 
           <section>
             <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em]">Suspected money laundering</h3>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#123b30]/80">
+            <p className="mt-1.5 text-[14px] leading-relaxed text-pfg/80">
               Goes to the Saudi Financial Intelligence Unit (SAFIU). Ask your bank&rsquo;s compliance officer, or the
               police, how to file it.
             </p>
           </section>
 
-          <section className="rounded-2xl border border-[#123b30]/12 bg-white/70 p-4">
+          <section className="rounded-2xl border border-pfg/12 bg-pcard p-4">
             <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em]">The facts, to hand over</h3>
-            <pre className="mt-3 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-[#123b30]/[0.04] p-3 font-mono text-[11.5px] leading-relaxed text-[#123b30]/85">
+            <pre className="mt-3 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-pfg/[0.04] p-3 font-mono text-[11.5px] leading-relaxed text-pfg/85">
               {summary}
             </pre>
             <button
               type="button"
               onClick={copy}
-              className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#123b30]/20 px-4 py-2 text-[13.5px] font-medium transition-colors hover:border-[#123b30]/50"
+              className="mt-3 inline-flex items-center gap-2 rounded-full border border-pfg/20 px-4 py-2 text-[13.5px] font-medium transition-colors hover:border-pfg/50"
             >
-              {copied ? <Check className="h-4 w-4 text-[#2f7a5b]" strokeWidth={2} aria-hidden="true" /> : <Copy className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
+              {copied ? <Check className="h-4 w-4 text-pmint" strokeWidth={2} aria-hidden="true" /> : <Copy className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
               {copied ? "Copied" : "Copy the summary"}
             </button>
           </section>
 
-          <section className="rounded-2xl border border-[#b52336]/25 bg-[#b52336]/[0.04] p-4">
-            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8f1b2c]">Once the report is made</h3>
-            <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#123b30]/75">
+          <section className="rounded-2xl border border-pred/25 bg-[#b52336]/[0.04] p-4">
+            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-pred">Once the report is made</h3>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-pfg/75">
               Record it here: the profile is flagged, the report goes into its events log, and its priority drops to the
               bottom.
             </p>
@@ -176,7 +176,7 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
               <select
                 value={channel}
                 onChange={(e) => setChannel(e.target.value)}
-                className="h-11 w-full min-w-0 rounded-xl border border-[#123b30]/20 bg-white px-3 text-[16px] sm:flex-1"
+                className="h-11 w-full min-w-0 rounded-xl border border-pfg/20 bg-pfg/[0.04] px-3 text-[16px] sm:flex-1"
                 aria-label="Reported to"
               >
                 {CHANNELS.map((c) => (
@@ -186,14 +186,14 @@ export function ReportDialog({ profile, onClose, onRecord }: { profile: Profile;
               <button
                 type="button"
                 onClick={() => onRecord(channel)}
-                className="h-11 shrink-0 rounded-xl bg-[#b52336] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#8f1b2c]"
+                className="h-11 shrink-0 rounded-xl bg-[#b52336] px-5 text-[14px] font-medium text-paper transition-colors hover:bg-[#8f1b2c]"
               >
                 Record the report
               </button>
             </div>
           </section>
 
-          <p className="text-[12px] leading-relaxed text-[#123b30]/55">
+          <p className="text-[12px] leading-relaxed text-pfg/55">
             The portal does not contact anyone itself: reports are made through the channels above.
           </p>
         </div>

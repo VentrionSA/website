@@ -173,6 +173,21 @@ function Selection() {
               )}
             </g>
 
+            {/* Ventrion's key, carried along each red strand into the star */}
+            {lines.map((line, i) =>
+              line.red ? (
+                <g key={`k${i}`} className="flow-key">
+                  <g transform={`scale(${compact ? 1.4 : 1.7})`}>
+                    <g transform="translate(-9,-4)" fill="none" stroke="#b52336" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx={4} cy={4} r={3.2} fill="#f4f0e6" />
+                      <path d="M7.2 4 H18 M14 4 V7 M16.5 4 V6.2" />
+                    </g>
+                  </g>
+                  <animateMotion dur={`${(Number(line.speed) * 1.8).toFixed(2)}s`} begin={`${line.delay}s`} repeatCount="indefinite" rotate="auto" path={line.d} />
+                </g>
+              ) : null,
+            )}
+
             {/* around the star: two fine rings, the outer one turning slowly */}
             <g data-flow-rings>
               <circle
@@ -209,7 +224,7 @@ function Selection() {
             ))}
           </svg>
 
-          {/* the fleet: Ventrion's key, carried by ship to each counterpart and home again; with the
+          {/* the fleet: Ventrion's ships, out to each counterpart and home again; with the
               star and its disc above the ships, so they sail out of Ventrion's gate */}
           <ShipCourier g={courier} armed={armed} />
         </div>
