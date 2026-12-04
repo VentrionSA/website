@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
  */
 export function EdgeBand() {
   return (
-    <div className="edge-band relative isolate mt-[clamp(4rem,8vw,7rem)] overflow-hidden bg-burgundy text-paper">
+    <div className="edge-band relative isolate mt-10 sm:mt-[clamp(4rem,8vw,7rem)] overflow-hidden bg-burgundy text-paper">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-burgundy" />
 
       <div className="shell py-[clamp(1.25rem,3vw,2.25rem)]">

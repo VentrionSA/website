@@ -4,6 +4,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { gsap } from "@/lib/gsap";
 import { MARKETS } from "@/lib/content";
 import { LAND_PATH, MAP_PROJECTION, MAP_SIZE, NETWORK_PATHS } from "@/lib/geo/network-map";
+import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
 
 const { width: MW, height: MH } = MAP_SIZE;
 
@@ -42,9 +43,17 @@ type Camera = { cx: number; cy: number; s: number };
 const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
 
 /** The whole world, fitted to the box. */
+/** The whole sphere, pole to pole (the land itself stops short of the poles). */
+const SPHERE = { top: project(90, 0).y, bottom: project(-90, 0).y };
+
+/** The whole world, the complete oval of the globe fitted to the box with a little room. */
 function worldCamera(w: number, h: number): Camera {
-  return { cx: MW / 2, cy: MH / 2, s: Math.min(w / MW, h / MH) };
+  const sh = (SPHERE.bottom - SPHERE.top) * 1.08;
+  return { cx: MW / 2, cy: (SPHERE.top + SPHERE.bottom) / 2, s: Math.min(w / (MW * 1.04), h / sh) };
 }
+
+/** The Ventrion star, centred on Saudi Arabia's landmass. */
+const EMBLEM = { ...project(23.6, 45.1), size: 200 };
 
 /** Close in on a market: about 112 degrees of longitude across a desktop, 60 across a phone. */
 function marketCamera(w: number, h: number, index: number): Camera {
@@ -107,14 +116,13 @@ const Countries = memo(function Countries({
   onSelect: (index: number, x: number, y: number) => void;
 }) {
   const { graticule, outline } = useMemo(() => {
-    const { latMin, latMax } = MAP_PROJECTION;
     const meridian = (lon: number) => {
       const pts: string[] = [];
-      for (let lat = latMin; lat <= latMax; lat += 2) {
+      for (let lat = -90; lat <= 90; lat += 2) {
         const p = project(lat, lon);
         pts.push(`${p.x.toFixed(0)},${p.y.toFixed(0)}`);
       }
-      const end = project(latMax, lon);
+      const end = project(90, lon);
       pts.push(`${end.x.toFixed(0)},${end.y.toFixed(0)}`);
       return `M${pts.join("L")}`;
     };
@@ -331,7 +339,7 @@ export function NetworkMap({
     return {
       s,
       cx: clamp(cam.cx, Math.min(vw / 2, MW / 2), Math.max(MW - vw / 2, MW / 2)),
-      cy: clamp(cam.cy, Math.min(vh / 2, MH / 2), Math.max(MH - vh / 2, MH / 2)),
+      cy: clamp(cam.cy, Math.min(SPHERE.top + vh / 2, (SPHERE.top + SPHERE.bottom) / 2), Math.max(SPHERE.bottom - vh / 2, (SPHERE.top + SPHERE.bottom) / 2)),
     };
   }, []);
 
@@ -649,6 +657,17 @@ export function NetworkMap({
               </g>
             ))}
           </g>
+          {/* the Ventrion star at the heart of Saudi Arabia, drawn as a vector so it stays sharp at every zoom */}
+          <svg
+            x={EMBLEM.x - EMBLEM.size / 2}
+            y={EMBLEM.y - (EMBLEM.size * 767) / 759 / 2}
+            width={EMBLEM.size}
+            height={(EMBLEM.size * 767) / 759}
+            viewBox={MARK_VIEWBOX}
+            overflow="visible"
+          >
+            <path d={MARK_PATH} fill="#f4f0e6" fillRule="evenodd" />
+          </svg>
         </svg>
 
         {/* the oceans and seas, named quietly, faded at the edges with the map */}
@@ -694,7 +713,10 @@ export function NetworkMap({
               className="pointer-events-auto absolute left-0 top-0 -ml-3 -mt-3 flex h-6 w-6 items-center justify-center will-change-transform"
               style={{ zIndex: focused ? 3 : 2 }}
             >
-              {focused ? (
+              {market.id === "saudi-arabia" ? (
+                // Saudi Arabia carries the Ventrion star instead of a dot; a ring breathes round it when it is in focus
+                focused && !calm ? <span aria-hidden="true" className="absolute -inset-2 animate-ping rounded-full border border-burgundy/50 [animation-duration:2.2s]" /> : null
+              ) : focused ? (
                 <>
                   {calm ? null : (
                     <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border border-burgundy/60 [animation-duration:2.2s]" />

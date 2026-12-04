@@ -129,7 +129,7 @@ function Selection() {
   return (
     <div
       ref={root}
-      className="flow-stage relative mt-2 flex min-h-[min(56.25vw,100svh)] w-screen max-w-none items-center overflow-hidden pb-12 pt-4 sm:mt-[clamp(3.5rem,7vw,6rem)] sm:py-14"
+      className="flow-stage relative mt-2 flex min-h-[min(56.25vw,100svh)] w-screen max-w-none items-center overflow-hidden pb-2 pt-4 sm:mt-[clamp(3.5rem,7vw,6rem)] sm:py-14"
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty("--tx", String((e.clientX - r.left) / r.width - 0.5));
