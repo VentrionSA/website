@@ -145,9 +145,10 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
   const [retryAfter, setRetryAfter] = useState(0);
   const [remaining, setRemaining] = useState(SESSION_SECONDS);
 
-  const normalized = normalizeClientId(value);
+  // "VNR" is fixed in front of the field; the visitor types only the rest, with no dashes
+  const normalized = normalizeClientId(`VNR${value}`);
   const busy = phase === "verifying";
-  const ready = normalized.length >= CLIENT_ID_MIN && !busy && hashing;
+  const ready = value.length >= 4 && normalized.length >= CLIENT_ID_MIN && !busy && hashing;
   const call = getCallAction();
   const mail = getMailtoHref();
 
@@ -197,7 +198,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
 
   // Live fingerprint of what is typed, computed on this device.
   useEffect(() => {
-    if (!normalized) {
+    if (!value) {
       setFingerprint("");
       return;
     }
@@ -507,6 +508,9 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
               </label>
               <div className="mt-2 flex items-center gap-3 border border-paper/20 bg-black/20 px-4 transition-colors focus-within:border-[#8cc5a8]/80">
                 <KeyRound className="h-4 w-4 shrink-0 text-paper/45" strokeWidth={1.5} aria-hidden="true" />
+                <span className="shrink-0 font-mono text-[16px] tracking-[0.16em] text-paper/60 sm:text-[17px]" aria-hidden="true">
+                  VNR
+                </span>
                 <input
                   ref={input}
                   id="client-id"
@@ -514,7 +518,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
                   value={value}
                   onChange={(event) => {
                     touch();
-                    setValue(event.target.value.toUpperCase().replace(/[^A-Z0-9 -]/g, "").slice(0, CLIENT_ID_MAX + 8));
+                    setValue(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^VNR/, "").slice(0, CLIENT_ID_MAX - 3));
                     if (phase !== "idle" && phase !== "verifying") setPhase("idle");
                   }}
                   disabled={busy}
@@ -522,7 +526,7 @@ function PortalDialog({ onClose }: { onClose: () => void }) {
                   autoCorrect="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  placeholder="VNR-XXXX-XXXX-XXXX"
+                  placeholder="XXXXXXXXXXXX"
                   aria-describedby="client-id-fingerprint client-id-note"
                   className="h-14 w-full min-w-0 bg-transparent font-mono text-[16px] uppercase tracking-[0.16em] text-paper outline-none placeholder:text-paper/25 sm:text-[17px]"
                 />
