@@ -61,7 +61,7 @@ export function Dashboard({
       </motion.figure>
 
       {/* how it all stands */}
-      <div className="mt-5 flex gap-5">
+      <div className="mt-5 flex justify-center gap-5">
         <div className="flex flex-col items-center gap-1.5">
           <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pfg/25 font-sans text-[1.15rem] font-semibold text-pfg [font-variant-numeric:lining-nums]">{summary.inProgress}</span>
           <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-pfg/60">In progress</span>
