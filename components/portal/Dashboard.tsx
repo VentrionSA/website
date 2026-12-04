@@ -42,7 +42,7 @@ export function Dashboard({
         <OrgMark name={name} logo={record.logo} size={62} />
         <div className="min-w-0">
           {greeting ? <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pmint">{greeting}</p> : null}
-          <h2 className="mt-1 font-serif text-[2rem] leading-[1.02] text-pfg sm:text-[2.4rem]">{name}</h2>
+          <h2 className="mt-1 font-sans text-[1.75rem] font-semibold leading-[1.05] text-pfg sm:text-[2.1rem]">{name}</h2>
           {record.country ? <Place code={record.country} city={record.city} className="mt-1.5 text-[13.5px] text-pfg/70" /> : null}
         </div>
       </div>
@@ -54,18 +54,27 @@ export function Dashboard({
         transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         className="relative mt-5 border-l-2 border-pgold/70 py-1 pl-4"
       >
-        <blockquote className="font-serif text-[1.22rem] italic leading-snug text-pfg/90 sm:text-[1.35rem]">&ldquo;{quote}&rdquo;</blockquote>
+        <blockquote className="font-text text-[1.1rem] italic leading-snug text-pfg/90 sm:text-[1.2rem]">&ldquo;{quote}&rdquo;</blockquote>
         <figcaption className="mt-2 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-pfg/50">
           <LogoMark className="h-3.5 w-auto text-pfg/60" /> Ventrion
         </figcaption>
       </motion.figure>
 
       {/* how it all stands */}
-      <p className="mt-6 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.16em] text-pfg/65">
-        <span className="text-pfg">{plural(summary.inProgress, "in progress", "in progress")}.</span>{" "}
-        <span className={summary.actionNeeded ? "text-pred" : ""}>{plural(summary.actionNeeded, "action needed", "actions needed")}.</span>{" "}
-        <span>{plural(summary.completed, "trade completed", "trades completed")}.</span>
-      </p>
+      <div className="mt-5 flex gap-5">
+        <div className="flex flex-col items-center gap-1.5">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pfg/25 font-sans text-[1.15rem] font-semibold text-pfg [font-variant-numeric:lining-nums]">{summary.inProgress}</span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-pfg/60">In progress</span>
+        </div>
+        <div className="flex flex-col items-center gap-1.5">
+          <span className={`flex h-10 w-10 items-center justify-center rounded-full font-sans text-[1.15rem] font-semibold [font-variant-numeric:lining-nums] ${summary.actionNeeded ? "border border-pred/50 text-pred" : "border border-pfg/25 text-pfg/45"}`}>{summary.actionNeeded}</span>
+          <span className={`font-mono text-[9px] uppercase tracking-[0.14em] ${summary.actionNeeded ? "text-pred" : "text-pfg/60"}`}>Action needed</span>
+        </div>
+        <div className="flex flex-col items-center gap-1.5">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pfg/25 font-sans text-[1.15rem] font-semibold text-pfg/45 [font-variant-numeric:lining-nums]">{summary.completed}</span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-pfg/60">Completed</span>
+        </div>
+      </div>
 
       <div
         className="mt-4 grid gap-px overflow-hidden border border-pfg/10 bg-pfg/10"
@@ -75,7 +84,7 @@ export function Dashboard({
       >
         {shown.map(({ stage, count }) => (
           <div key={stage} role="listitem" className={`bg-pbg px-0.5 py-2.5 text-center ${count ? "" : "opacity-45"}`}>
-            <p className="font-serif text-[1.5rem] leading-none text-pfg [font-variant-numeric:lining-nums]">{count}</p>
+            <p className="font-sans text-[1.5rem] font-semibold leading-none text-pfg [font-variant-numeric:lining-nums]">{count}</p>
             <p className="mt-1 truncate font-mono text-[8.5px] tracking-[0.1em] text-pfg/70 sm:text-[9.5px] sm:tracking-[0.14em]">
               {stage === "Prospective" ? "Prosp." : stage}
             </p>

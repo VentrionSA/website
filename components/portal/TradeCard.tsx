@@ -3,11 +3,9 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
-  BadgeCheck,
   ChevronDown,
   FileText,
   Globe2,
-  Hourglass,
   Landmark,
   Loader2,
   MapPin,
@@ -126,6 +124,39 @@ function Fact({ label, value }: { label: string; value?: string }) {
   );
 }
 
+/** Product fact cell: shows product names, each with a spec sheet button if available. */
+function ProductFact({ entry }: { entry: PipelineEntry }) {
+  const overlay = useOverlay();
+  const products: Product[] = entry.products?.length ? entry.products : entry.product ? [{ name: entry.product }] : [];
+  if (!products.length) return null;
+  const verb = entry.side === "Seller" ? "Supplying" : "Procuring";
+  return (
+    <div className="min-w-0 bg-pbg px-3 py-2.5">
+      <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">{verb}</dt>
+      <dd className="mt-1 flex flex-wrap items-center gap-1">
+        {products.map((product, i) => (
+          <span key={product.name} className="inline-flex items-center gap-0.5">
+            {i > 0 ? <span className="mr-0.5 text-[12px] text-pfg/40">&amp;</span> : null}
+            {product.spec ? (
+              <button
+                type="button"
+                onClick={() => overlay.open(<SpecSheetPanel spec={product.spec!} entry={entry} onClose={overlay.close} />)}
+                className="inline-flex items-center gap-1 text-[14px] text-pfg underline decoration-pfg/30 underline-offset-2 hover:decoration-pfg"
+                aria-label={`${product.name}: open the specification`}
+              >
+                {product.name}
+                <FileText className="h-3 w-3 text-pfg/50" strokeWidth={1.6} aria-hidden="true" />
+              </button>
+            ) : (
+              <span className="text-[14px] text-pfg">{product.name}</span>
+            )}
+          </span>
+        ))}
+      </dd>
+    </div>
+  );
+}
+
 /** "Procuring Sulphur & Urea": each product with a specification opens it. */
 function Procuring({ entry }: { entry: PipelineEntry }) {
   const overlay = useOverlay();
@@ -172,6 +203,7 @@ function Documents({
   onChange: (docs: PortalDocument[]) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState<DocStage | null>(null);
   const [target, setTarget] = useState<DocStage | null>(null);
   const ref = entry.ref ?? "";
@@ -190,9 +222,19 @@ function Documents({
   };
 
   return (
-    <div className="border-t border-pfg/10 px-4 py-4 sm:px-5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-pfg/60">Supporting documents</p>
-      <ul className="mt-3 grid grid-cols-5 gap-1.5 sm:gap-2">
+    <div className="border-t border-pfg/10">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-pfg/60 transition-colors hover:text-pfg sm:px-5"
+      >
+        Supporting documents
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
+      </button>
+      {open ? (
+      <div className="px-4 pb-4 sm:px-5">
+      <ul className="grid grid-cols-5 gap-1.5 sm:gap-2">
         {DOC_STAGES.map((stage) => {
           const doc = docs.find((d) => d.stage === stage && d.available);
           const label = (
@@ -256,13 +298,15 @@ function Documents({
         })}
       </ul>
       {staff ? <input ref={input} type="file" className="hidden" accept="application/pdf,image/*,.doc,.docx" onChange={(e) => void upload(e.target.files?.[0]).finally(() => (e.target.value = ""))} /> : null}
+      </div>
+      ) : null}
     </div>
   );
 }
 
 /** The counterparty's file: the company, where it is, who the client deals with there. */
 function CounterpartyFile({ entry, staff }: { entry: PipelineEntry; staff?: StaffTools }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const c = entry.contact;
   const known = staff?.known?.filter((k) => k.name) ?? [];
   return (
@@ -278,7 +322,7 @@ function CounterpartyFile({ entry, staff }: { entry: PipelineEntry; staff?: Staf
       </button>
       {open ? (
         <div className="px-4 pb-4 sm:px-5">
-          <p className="font-serif text-[1.25rem] leading-snug text-pfg">{entry.company ?? entry.counterparty}</p>
+          <p className="font-sans text-[1.25rem] leading-snug text-pfg">{entry.company ?? entry.counterparty}</p>
           {entry.about ? <p className="mt-2 text-[13.5px] leading-relaxed text-pfg/75">{entry.about}</p> : null}
           <dl className="mt-3 grid gap-px overflow-hidden border border-pfg/10 bg-pfg/10 sm:grid-cols-2">
             {entry.address || entry.country ? (
@@ -318,13 +362,6 @@ function CounterpartyFile({ entry, staff }: { entry: PipelineEntry; staff?: Staf
                 <dd className="mt-1 text-[14px] text-pfg">{entry.registration}</dd>
               </div>
             ) : null}
-            <div className="bg-pbg px-3 py-2.5">
-              <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">Due diligence</dt>
-              <dd className={`mt-1 flex items-center gap-1.5 text-[14px] ${entry.verified ? "text-pmint" : "text-pgold"}`}>
-                {entry.verified ? <BadgeCheck className="h-4 w-4" strokeWidth={1.5} /> : <Hourglass className="h-4 w-4" strokeWidth={1.5} />}
-                {entry.verified ? "Passed" : "In progress"}
-              </dd>
-            </div>
           </dl>
           {staff ? (
             <div className="mt-3 border border-dashed border-pgold/40 bg-pgold/[0.05] px-3 py-2.5">
@@ -446,8 +483,7 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
             ) : null}
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-serif text-[1.45rem] leading-[1.12] text-pfg sm:text-[1.7rem]">{name}</h3>
-            <Procuring entry={entry} />
+            <h3 className="font-sans text-[1.45rem] leading-[1.12] text-pfg sm:text-[1.7rem]">{name}</h3>
             {entry.country ? <Place code={entry.country} className="mt-2 text-[13.5px] text-pfg/75" /> : null}
           </div>
         </div>
@@ -460,7 +496,8 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
 
         <Rail stage={entry.stage} half={half} />
 
-        <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-pfg/10 bg-pfg/10 sm:grid-cols-3">
+        <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-pfg/10 bg-pfg/10">
+          <ProductFact entry={entry} />
           <Fact label="Quantity" value={entry.quantity} />
           <Fact label="Term" value={entry.term} />
           <Fact label={entry.eta ? "Next · expected" : "Next"} value={entry.completed ? "Complete" : expected ? (entry.eta ? `${expected} · ${formatDate(entry.eta)}` : expected) : "Complete"} />

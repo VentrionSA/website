@@ -123,7 +123,7 @@ export function OrgMark({ name, logo, size = 44, className = "" }: { name: strin
     <span
       aria-hidden="true"
       title="Logo to follow"
-      className={`relative flex shrink-0 items-center justify-center rounded-full border border-pfg/20 bg-pfg/[0.06] font-serif text-pfg/75 ${className}`}
+      className={`relative flex shrink-0 items-center justify-center rounded-full border border-pfg/20 bg-pfg/[0.06] font-sans font-semibold text-pfg/75 ${className}`}
       style={{ width: size, height: size, fontSize: size * 0.4 }}
     >
       <span className="absolute inset-[3px] rounded-full border border-dashed border-pfg/15" />

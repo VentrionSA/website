@@ -379,7 +379,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pfg/45">
                   Session <span className="text-pfg/70">{reference}</span>
                 </p>
-                <h2 id="portal-title" className="mt-3 font-serif text-[2.35rem] font-medium leading-[1.02] sm:text-[2.6rem]">
+                <h2 id="portal-title" className="mt-3 font-sans text-[2rem] font-semibold leading-[1.05] sm:text-[2.3rem]">
                   Track your <em>investment.</em>
                 </h2>
                 <p id="portal-desc" className="mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-pfg/70">

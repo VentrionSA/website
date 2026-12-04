@@ -16,7 +16,7 @@ export function SpecSheetPanel({ spec, entry, onClose }: { spec: SpecSheet; entr
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pfg/50">
             Specification{entry.ref ? <span className="text-pfg/75"> · {entry.ref}</span> : null}
           </p>
-          <h3 className="mt-2 font-serif text-[1.9rem] leading-[1.05] sm:text-[2.2rem]">{spec.product}</h3>
+          <h3 className="mt-2 font-sans text-[1.7rem] font-semibold leading-[1.05] sm:text-[2rem]">{spec.product}</h3>
           <p className="mt-1.5 text-[13.5px] text-pfg/65">{entry.company ?? entry.counterparty}</p>
         </div>
         <button type="button" onClick={onClose} aria-label="Close the specification" className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center text-pfg/60 hover:text-pfg">
@@ -139,7 +139,7 @@ export function MeetingPanel({ entry, fingerprint, onClose }: { entry: PipelineE
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-pmint/50 text-pmint">
               <Check className="h-6 w-6" strokeWidth={1.75} />
             </span>
-            <h3 className="mt-5 font-serif text-[1.9rem] leading-tight">Request received.</h3>
+            <h3 className="mt-5 font-sans text-[1.7rem] font-semibold leading-tight">Request received.</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-pfg/75">
               Thank you. Ventrion has your request and will be in touch shortly to arrange your meeting with {short}.
             </p>
@@ -149,7 +149,7 @@ export function MeetingPanel({ entry, fingerprint, onClose }: { entry: PipelineE
           </div>
         ) : state === "error" ? (
           <div className="mt-4" role="alert">
-            <h3 className="font-serif text-[1.7rem] leading-tight">Not sent.</h3>
+            <h3 className="font-sans text-[1.5rem] font-semibold leading-tight">Not sent.</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-pfg/75">Your request could not be sent just now. Please try again shortly, or contact Ventrion directly.</p>
             <div className="mt-7 flex gap-3">
               <button type="button" onClick={onClose} className="flex-1 border border-pfg/25 px-5 py-3.5 font-text text-[15.5px] hover:border-pfg/60">
@@ -165,7 +165,7 @@ export function MeetingPanel({ entry, fingerprint, onClose }: { entry: PipelineE
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-pfg/25 text-pfg/80">
               <CalendarCheck className="h-6 w-6" strokeWidth={1.5} />
             </span>
-            <h3 className="mt-5 font-serif text-[1.9rem] leading-[1.1]">Do you wish to meet with {name}?</h3>
+            <h3 className="mt-5 font-sans text-[1.7rem] font-semibold leading-[1.1]">Do you wish to meet with {name}?</h3>
             <p className="mt-3 text-[14.5px] leading-relaxed text-pfg/70">Confirm, and Ventrion will arrange it with you.</p>
             <div className="mt-7 flex gap-3">
               <button
