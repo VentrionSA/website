@@ -100,10 +100,11 @@ export function Network() {
           <Eyebrow index="02">Our reach</Eyebrow>
           <SplitHeading
             id="network-title"
-            className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto max-sm:max-w-none max-sm:text-[clamp(1.6rem,8.3vw,2.6rem)] max-sm:leading-[1.02]"
+            className="display-xl mt-8 max-w-[14ch] text-balance text-ivory max-sm:mx-auto max-sm:max-w-none max-sm:text-[11.2vw] max-sm:leading-[1.02]"
           >
-            {/* on phones each phrase keeps to one line: two lines in all */}
-            <span className="max-sm:whitespace-nowrap">Global growth.</span> <em className="text-burgundy max-sm:whitespace-nowrap">Expanded possibilities.</em>
+            {/* on phones: the first phrase set left, the second right, the two overlapping in the middle to fill the width */}
+            <span className="max-sm:block max-sm:whitespace-nowrap max-sm:text-left">Global growth.</span>{" "}
+            <em className="text-burgundy max-sm:block max-sm:whitespace-nowrap max-sm:text-right">Expanded possibilities.</em>
           </SplitHeading>
         </div>
 

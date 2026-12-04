@@ -48,12 +48,14 @@ const SPHERE = { top: project(90, 0).y, bottom: project(-90, 0).y };
 
 /** The whole world, the complete oval of the globe fitted to the box with a little room. */
 function worldCamera(w: number, h: number): Camera {
-  const sh = (SPHERE.bottom - SPHERE.top) * 1.08;
-  return { cx: MW / 2, cy: (SPHERE.top + SPHERE.bottom) / 2, s: Math.min(w / (MW * 1.04), h / sh) };
+  // the globe fills the box from pole to pole (no blank band above or below it); on a narrow screen
+  // its sides run past the edges, a drag away
+  const sh = (SPHERE.bottom - SPHERE.top) * 1.02;
+  return { cx: MW / 2, cy: (SPHERE.top + SPHERE.bottom) / 2, s: Math.max(w / (MW * 1.02), h / sh) };
 }
 
 /** The Ventrion star, centred on Saudi Arabia's landmass. */
-const EMBLEM = { ...project(23.6, 45.1), size: 200 };
+const EMBLEM = { ...project(23.6, 45.1), size: 320 };
 
 /** Close in on a market: about 112 degrees of longitude across a desktop, 60 across a phone. */
 function marketCamera(w: number, h: number, index: number): Camera {
