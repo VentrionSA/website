@@ -59,7 +59,7 @@ export function clientByKey(key: string) {
 }
 
 /** A trade's reference: its own, or one made from its position. */
-export const refOf = (entry: PipelineEntry, index: number) => entry.ref || `TRADE-${index + 1}`;
+export const refOf = (entry: PipelineEntry, index: number) => (entry.ref || `TRADE-${index + 1}`).replace(/^VNR-/, "VNTR-");
 
 /* ── where a visit comes from ────────────────────────────────────────────────── */
 
