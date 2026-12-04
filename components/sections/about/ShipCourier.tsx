@@ -216,7 +216,7 @@ function frames(points: Point[], D: number, map: (v: number[]) => Keyframe): Key
 
 type Els = Record<string, HTMLElement | null>;
 
-const shipWidth = (compact: boolean) => (compact ? 96 : 148);
+const shipWidth = (compact: boolean) => (compact ? 114 : 148);
 
 function createAnimations(g: CourierGeometry, els: Els): Animation[] {
   const { B, D, run, oMax } = beats(g.compact, g.lanes.length);

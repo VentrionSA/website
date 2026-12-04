@@ -24,7 +24,7 @@ type Layout = {
 };
 
 const WIDE: Layout = { w: 1200, h: 460, lines: 28, node: 1090, c1: 270, c2: 440, rings: [62, 98], stroke: 1.15 };
-const COMPACT: Layout = { w: 640, h: 440, lines: 20, node: 590, c1: 130, c2: 220, rings: [50, 80], stroke: 1.6 };
+const COMPACT: Layout = { w: 640, h: 520, lines: 20, node: 596, c1: 130, c2: 220, rings: [62, 98], stroke: 1.6 };
 
 /** A small seeded random, so the lines fall the same way on every visit. */
 function seeded(seed: number) {
@@ -129,7 +129,7 @@ function Selection() {
   return (
     <div
       ref={root}
-      className="flow-stage relative mt-[clamp(3.5rem,7vw,6rem)] flex min-h-[min(56.25vw,100svh)] w-screen max-w-none items-center overflow-hidden py-10 sm:py-14"
+      className="flow-stage relative mt-2 flex min-h-[min(56.25vw,100svh)] w-screen max-w-none items-center overflow-hidden pb-12 pt-4 sm:mt-[clamp(3.5rem,7vw,6rem)] sm:py-14"
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty("--tx", String((e.clientX - r.left) / r.width - 0.5));
