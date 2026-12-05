@@ -47,25 +47,29 @@ function usePreloaderGone() {
 }
 
 /**
- * A picture shown whole: never cropped, on any screen. It sits inside the frame at its own shape
- * (low on phones, under the words; centred on wide screens), and the rest of the frame is the same
- * picture, softly blurred and drifting, so there are no bars.
+ * How the pictures sit. On phones (below 768 px) each fills the screen, framed by its slide's
+ * `position`, and slowly drifts, as it always has. From 768 px up each is shown whole, never
+ * cropped: at its own shape inside the frame (low in portrait, centred in landscape), with the
+ * rest of the frame the same picture softly blurred, so there are no bars.
  */
+const WIDE = "md:object-contain md:object-bottom md:landscape:object-center";
+/** A phone held upright asks for a picture as wide as the screen is tall times its own shape. */
+const SIZES = "(max-width: 767px) and (orientation: portrait) 200vh, 100vw";
+
 function Backdrop({ image }: { image: StaticImageData }) {
   return (
-    <>
+    <div className="absolute inset-0 hidden md:block">
       <div className="hero-drift absolute -inset-[6%] bg-cover bg-center blur-2xl brightness-[0.78]" style={{ backgroundImage: `url(${image.blurDataURL})` }} />
       <div className="absolute inset-0 bg-[#0b1d17]/25" />
-    </>
+    </div>
   );
 }
-
-const WHOLE = "object-contain object-bottom landscape:object-center";
 
 /**
  * A film slide: its poster (the film's first frame) shows at once; the film itself is fetched
  * only when its slide is showing or next, plays only while showing, and fades in over the
- * poster once it is actually playing, so the change is invisible.
+ * poster once it is actually playing, so the change is invisible. Phones held upright get the
+ * portrait cut where there is one, which is the very slice of the wide film the poster shows there.
  */
 function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slide: HeroVideoSlide; active: boolean; upcoming: boolean; allowed: boolean; paused: boolean; priority: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -74,7 +78,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
 
   useEffect(() => {
     if (!allowed || src || !(active || upcoming)) return;
-    setSrc(slide.film);
+    setSrc(slide.portrait && window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches ? slide.portrait : slide.film);
   }, [allowed, src, active, upcoming, slide]);
 
   useEffect(() => {
@@ -101,21 +105,23 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
   return (
     <>
       <Backdrop image={slide.poster} />
-      <Image src={slide.poster} alt="" fill priority={priority} sizes="100vw" quality={85} className={WHOLE} />
-      {src ? (
-        <video
-          ref={ref}
-          src={src}
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          disableRemotePlayback
-          onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${WHOLE}`}
-        />
-      ) : null}
+      <div className="hero-drift-phone absolute inset-0">
+        <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${slide.position} ${WIDE}`} />
+        {src ? (
+          <video
+            ref={ref}
+            src={src}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
+            onPlaying={() => setPlaying(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${src === slide.portrait ? "object-center" : slide.position} ${WIDE}`}
+          />
+        ) : null}
+      </div>
     </>
   );
 }
@@ -197,7 +203,9 @@ export function Hero() {
               ) : (
                 <>
                   <Backdrop image={s.src} />
-                  <Image src={s.src} alt="" fill priority={n === 0} sizes="100vw" quality={85} className={WHOLE} />
+                  <div className="hero-drift-phone absolute inset-0">
+                    <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${s.position} ${WIDE}`} />
+                  </div>
                 </>
               )}
             </div>
@@ -206,7 +214,7 @@ export function Hero() {
         {/* a faint green gradient from the left and the foot, so the words read over any picture */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.72)_0%,rgba(9,24,19,0.55)_36%,rgba(9,24,19,0.12)_62%,rgba(9,24,19,0.18)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.74)_0%,rgba(9,24,19,0.6)_32%,rgba(9,24,19,0.42)_56%,rgba(9,24,19,0.2)_78%,rgba(9,24,19,0.36)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
         />
 
         <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">

@@ -521,8 +521,17 @@
     animation: hero-drift 30s ease-in-out infinite alternate;
     will-change: transform;
   }
+  /* the same slow drift for the hero's pictures on phones, where they fill the screen */
+  @media (max-width: 767px) {
+    .hero-drift-phone {
+      transform-origin: 84% 22%;
+      animation: hero-drift 30s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hero-drift {
+    .hero-drift,
+    .hero-drift-phone {
       animation: none;
     }
   }
