@@ -34,9 +34,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
-- About us diagram: `components/sections/about/ShipCourier.tsx` (three cargo ships carrying the key; Web Animations
-  on transform/opacity only, so it runs on the compositor; freeze it for QA by pausing
-  `document.getAnimations()` whose id starts with `courier-` and setting `currentTime`).
+- About us diagram: `components/sections/about/RadialBloom.tsx` + `bloom-engine.ts` (a crowded market, a closing
+  ring that qualifies it, the counterparty world blooming out from the star; a seeded layout per breakpoint, scaled
+  to the stage). The 6.6 s opening is one render(t) on gsap.ticker, started at "top 65%"; the living loop after it
+  is Web Animations with ids starting `bloom-`. Freeze it for QA with `window.__aboutSeek(ms)` (0–6600 the opening,
+  beyond it the loop).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,

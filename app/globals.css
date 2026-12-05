@@ -378,56 +378,19 @@
     }
   }
 
-  /* Introduction diagram on the silk: a slow drift of the silk and a slight 3D lean to the
-     pointer (the key courier itself is driven from KeyCourier.tsx) */
-  .flow-stage {
-    --tx: 0;
-    --ty: 0;
-    isolation: isolate;
+  /* About us, the radial bloom (RadialBloom.tsx): it dissolves into the page above and below */
+  .bloom-stage {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
   }
-  .flow-silk {
-    animation: silk-drift 24s ease-in-out infinite alternate;
-    transform: translate3d(calc(var(--tx) * -18px), calc(var(--ty) * -12px), 0);
-  }
-  .flow-tilt {
-    transform: perspective(1400px) rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 5deg));
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  /* Introduction diagram: once the lines have drawn, light keeps moving through them */
-  .flow-pulse {
-    stroke-dasharray: 0.05 0.95;
-    stroke-dashoffset: 0.05;
-    opacity: 0;
-    transition: opacity 1.2s ease;
-    animation: flow-pulse 4s linear infinite;
-    animation-play-state: paused;
-  }
-  .is-flowing .flow-pulse {
-    opacity: 1;
-    animation-play-state: running;
-  }
-  .flow-key {
-    opacity: 0;
-    transition: opacity 1.2s ease;
-  }
-  .is-flowing .flow-key {
-    opacity: 1;
-  }
-  .flow-ring {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: flow-spin 70s linear infinite;
-  }
+
+  /* The compass's pulsing ring */
   .flow-node-ring {
     transform-box: fill-box;
     transform-origin: center;
     animation: node-pulse 2.4s ease-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .flow-pulse {
-      display: none;
-    }
-    .flow-ring,
     .flow-node-ring {
       animation: none;
     }
@@ -824,15 +787,6 @@
   }
 }
 
-@keyframes flow-pulse {
-  from {
-    stroke-dashoffset: 0.05;
-  }
-  to {
-    stroke-dashoffset: -0.95;
-  }
-}
-
 @keyframes edge-glow {
   from {
     transform: translate(0, 0) scale(1);
@@ -925,15 +879,6 @@
   to {
     opacity: 1;
     translate: 0 0;
-  }
-}
-@keyframes silk-drift {
-  from {
-    scale: 1;
-  }
-  to {
-    scale: 1.08;
-    rotate: 1.5deg;
   }
 }
 @keyframes flow-spin {
