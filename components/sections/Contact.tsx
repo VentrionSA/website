@@ -6,7 +6,9 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib/site";
 import { MarketClocks } from "./contact/MarketClocks";
-import { CroppedCorners, SignatureSeam } from "@/components/brand/Emblem";
+import { SignatureSeam } from "@/components/brand/Emblem";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
+import { BACKDROPS } from "@/lib/backdrops";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
 function CallBar() {
@@ -51,8 +53,10 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)]">
-      <div className="relative isolate pt-[clamp(2.5rem,5vw,4.5rem)]">
-        <CroppedCorners className="text-mark/[0.13]" />
+      {/* the photograph sits behind the heading, the call bar and the links */}
+      <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
+        {/* the Treasury at Petra, washed in the page's ivory so every word stays clear over the stone */}
+        <SectionBackdrop src={BACKDROPS.contact} wash={0.5} side="center" objectClassName="object-[50%_45%]" />
         <div className="shell relative flex flex-col items-center text-center">
           <Eyebrow index="05" align="center">
             Contact us
@@ -125,7 +129,7 @@ export function Contact() {
 
       {/* the clock wall: the time where our markets are, right now */}
       <div className="shell flex flex-col items-center">
-        <Reveal className="mt-[clamp(3.5rem,7vw,5.5rem)] w-full max-w-[60rem]" delay={0.1}>
+        <Reveal className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full max-w-[60rem]" delay={0.1}>
           <MarketClocks />
         </Reveal>
       </div>

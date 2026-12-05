@@ -3,6 +3,7 @@
 import type { StaticImageData } from "next/image";
 import { DUE_DILIGENCE, PRINCIPLES, type PrincipleId } from "@/lib/content";
 import { Emphasis } from "@/components/ui/Emphasis";
+import { Callout } from "@/components/ui/Callout";
 import { Ornament } from "@/components/ui/Ornament";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
@@ -43,11 +44,13 @@ function DueDiligence() {
       alt="Two people in conversation by the windows of a boardroom at dusk, the sea beyond the glass."
       overlap={false}
     >
-      <div data-reveal className="mt-9 max-w-[34rem] border-l-2 border-burgundy pl-6">
-        <p className="font-serif text-[1.5rem] font-medium leading-tight text-ivory sm:text-[1.7rem]">
-          <Emphasis text={DUE_DILIGENCE.standards.title} />
-        </p>
-        <p className="mt-3 text-[15px] leading-[1.75] text-mist">{DUE_DILIGENCE.standards.body}</p>
+      <div data-reveal className="mt-10 max-w-[36rem]">
+        <Callout id="spine-standards" as="div">
+          <p className="mt-6 font-serif text-[clamp(1.5rem,2.2vw,1.8rem)] font-medium leading-tight text-ivory">
+            <Emphasis text={DUE_DILIGENCE.standards.title} />
+          </p>
+          <p className="mt-3 text-[16px] leading-[1.8] text-mist">{DUE_DILIGENCE.standards.body}</p>
+        </Callout>
       </div>
     </PhotoPrinciple>
   );

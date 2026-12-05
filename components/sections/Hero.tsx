@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Pause, Play } from "lucide-react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
@@ -10,8 +10,6 @@ import { HERO_REGIONS } from "@/lib/content";
 /** How long a slide's cross-fade takes; an outgoing film plays on through it. */
 const FADE_MS = 1600;
 
-/** A cover picture is as wide as the box is tall times its own shape, so in portrait ask for more. */
-const COVER_SIZES = "(orientation: portrait) 200vh, 100vw";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -49,10 +47,25 @@ function usePreloaderGone() {
 }
 
 /**
+ * A picture shown whole: never cropped, on any screen. It sits inside the frame at its own shape
+ * (low on phones, under the words; centred on wide screens), and the rest of the frame is the same
+ * picture, softly blurred and drifting, so there are no bars.
+ */
+function Backdrop({ image }: { image: StaticImageData }) {
+  return (
+    <>
+      <div className="hero-drift absolute -inset-[6%] bg-cover bg-center blur-2xl brightness-[0.78]" style={{ backgroundImage: `url(${image.blurDataURL})` }} />
+      <div className="absolute inset-0 bg-[#0b1d17]/25" />
+    </>
+  );
+}
+
+const WHOLE = "object-contain object-bottom landscape:object-center";
+
+/**
  * A film slide: its poster (the film's first frame) shows at once; the film itself is fetched
  * only when its slide is showing or next, plays only while showing, and fades in over the
- * poster once it is actually playing, so the change is invisible. Phones held upright get the
- * portrait cut, which is the very slice of the wide film that the poster shows there.
+ * poster once it is actually playing, so the change is invisible.
  */
 function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slide: HeroVideoSlide; active: boolean; upcoming: boolean; allowed: boolean; paused: boolean; priority: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -61,7 +74,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
 
   useEffect(() => {
     if (!allowed || src || !(active || upcoming)) return;
-    setSrc(window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches ? slide.portrait : slide.large);
+    setSrc(slide.film);
   }, [allowed, src, active, upcoming, slide]);
 
   useEffect(() => {
@@ -87,7 +100,8 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
 
   return (
     <>
-      <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes={COVER_SIZES} quality={85} className={`object-cover ${slide.position}`} />
+      <Backdrop image={slide.poster} />
+      <Image src={slide.poster} alt="" fill priority={priority} sizes="100vw" quality={85} className={WHOLE} />
       {src ? (
         <video
           ref={ref}
@@ -99,7 +113,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
           disablePictureInPicture
           disableRemotePlayback
           onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${src === slide.portrait ? "object-center" : slide.position}`}
+          className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${WHOLE}`}
         />
       ) : null}
     </>
@@ -178,35 +192,36 @@ export function Hero() {
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
           {slides.map((s, n) => (
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
-              <div className="hero-drift absolute inset-0">
-                {!mounted(n) ? null : s.kind === "video" ? (
-                  <HeroFilm slide={s} active={n === slide} upcoming={n === next} allowed={filmsAllowed} paused={paused || held || !preloaderGone} priority={n === 0} />
-                ) : (
-                  <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes={COVER_SIZES} quality={85} className={`object-cover ${s.position}`} />
-                )}
-              </div>
+              {!mounted(n) ? null : s.kind === "video" ? (
+                <HeroFilm slide={s} active={n === slide} upcoming={n === next} allowed={filmsAllowed} paused={paused || held || !preloaderGone} priority={n === 0} />
+              ) : (
+                <>
+                  <Backdrop image={s.src} />
+                  <Image src={s.src} alt="" fill priority={n === 0} sizes="100vw" quality={85} className={WHOLE} />
+                </>
+              )}
             </div>
           ))}
         </div>
         {/* a faint green gradient from the left and the foot, so the words read over any picture */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.42)_0%,rgba(9,24,19,0.5)_40%,rgba(9,24,19,0.62)_70%,rgba(9,24,19,0.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.72)_0%,rgba(9,24,19,0.55)_36%,rgba(9,24,19,0.12)_62%,rgba(9,24,19,0.18)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
         />
 
-        <div className="shell relative flex flex-1 flex-col justify-end pb-14 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-[#f6dcb0]">
-          <div data-hero-copy className="max-w-[44rem] lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
+        <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">
+          <div data-hero-copy className="flex max-w-[44rem] flex-col lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
-              className="hero-fade flex items-center gap-4 whitespace-nowrap font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#f6dcb0] max-sm:gap-3 max-sm:tracking-[0.15em] md:text-[13px]"
+              className="hero-fade order-2 mt-6 flex items-center gap-3 whitespace-nowrap font-text text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-paper/80 sm:text-[10.5px] lg:order-none lg:mt-0 lg:gap-4 lg:text-[11.5px]"
               style={i(0)}
             >
-              <span aria-hidden="true" className="h-px w-10 bg-[#f6dcb0]/70 max-sm:w-6 max-[359px]:hidden" />
+              <span aria-hidden="true" className="h-px w-6 bg-paper/50 lg:w-10" />
               Independent trade facilitation
             </p>
 
             <h1
               id="hero-title"
-              className="mt-5 whitespace-nowrap font-serif text-[min(9.1vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.02em] text-paper sm:mt-6 lg:mt-8 lg:text-[min(5.4vw,10svh)]"
+              className="order-1 whitespace-nowrap font-serif text-[min(9.1vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.02em] text-paper lg:order-none lg:mt-7 lg:text-[min(5.4vw,10svh)]"
             >
               <span className="line-mask">
                 <span className="hero-line" style={i(0)}>
@@ -214,22 +229,22 @@ export function Hero() {
                 </span>
               </span>
               <span className="line-mask">
-                <span className="hero-line italic text-[#f6dcb0]" style={i(1)}>
+                <span className="hero-line italic" style={i(1)}>
                   In every direction.
                 </span>
               </span>
             </h1>
 
-            <div className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-10" style={i(2)}>
+            <div className="hero-fade order-3 mt-7 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap lg:order-none lg:mt-10" style={i(2)}>
               <a
                 href="#about"
-                className="inline-flex items-center justify-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10 sm:justify-start"
+                className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
               >
                 About Ventrion
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-3 border border-transparent bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a] sm:justify-start"
+                className="inline-flex items-center gap-3 border border-transparent bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
               >
                 Arrange a meeting <span aria-hidden="true">&rarr;</span>
               </a>
@@ -237,7 +252,7 @@ export function Hero() {
           </div>
 
           {/* which slide is showing: its bar fills while it shows, and turns the slide when full */}
-          <div className="-mx-1 mt-7 flex gap-1 lg:absolute lg:bottom-5 lg:right-[max(1.5rem,4vw)] lg:mx-0 lg:mt-0">
+          <div className="-mx-1 mt-auto flex gap-1 pt-6 lg:absolute lg:pt-0 lg:bottom-5 lg:right-[max(1.5rem,4vw)] lg:mx-0 lg:mt-0">
             {slides.map((s, n) => (
               <button
                 key={n}

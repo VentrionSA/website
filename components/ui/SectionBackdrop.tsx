@@ -25,8 +25,8 @@ export function SectionBackdrop({
   position?: string;
   /** 0–1: base cream wash across the whole photo. */
   wash?: number;
-  /** Which side carries the text and gets the stronger overlay ("none" for no side overlay). */
-  side?: "left" | "right" | "both" | "none";
+  /** Which side carries the text and gets the stronger overlay ("center" for centred words, "none" for no side overlay). */
+  side?: "left" | "right" | "both" | "center" | "none";
   /** Colour saturation of the photo (1 = original). */
   saturate?: number;
   /** Fade the photo into the page colour at the section's edges (true = both). */
@@ -63,6 +63,8 @@ export function SectionBackdrop({
       ? ""
       : side === "both"
       ? "bg-[radial-gradient(70%_80%_at_50%_50%,transparent_0%,var(--color-ink)_100%)] opacity-70"
+      : side === "center"
+      ? "bg-[radial-gradient(58%_62%_at_50%_44%,color-mix(in_srgb,var(--color-ink)_62%,transparent)_0%,color-mix(in_srgb,var(--color-ink)_30%,transparent)_58%,transparent_100%)]"
       : side === "left"
         ? "bg-gradient-to-r from-ink via-ink/75 to-ink/10"
         : "bg-gradient-to-l from-ink via-ink/75 to-ink/10";

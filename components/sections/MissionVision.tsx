@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useId, useRef, useState} from "react";
+import { useRef, type ReactNode } from "react";
 import missionExcavator from "@/assets/images/industries/mining-excavator.webp";
 import visionShip from "@/assets/images/principles/ship-in-fog.jpg";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
@@ -12,6 +12,8 @@ import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
+import { Compass, COURSE } from "./vision/Compass";
+import { Horizon } from "./vision/Horizon";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,2.35vw,2.3rem)] font-medium leading-[1.15] text-ivory";
@@ -38,11 +40,12 @@ function FramedPhoto({ photo }: { photo: Photo }) {
   );
 }
 
-/** A statement and its photograph; side by side, the two panels' photographs share a baseline. */
-function Panel({ label, content, photo, className = "" }: { label: string; content: Statement; photo?: Photo; className?: string }) {
+/** A statement under its drawing, with its photograph below; side by side, the two panels' photographs share a baseline. */
+function Panel({ label, drawing, content, photo, className = "" }: { label: string; drawing: ReactNode; content: Statement; photo?: Photo; className?: string }) {
   return (
     <article className={`flex flex-col py-12 sm:py-14 lg:py-16 ${className}`}>
-      <Reveal stagger={0.1} className="flex flex-1 flex-col">
+      <div className="w-full max-w-[30rem]">{drawing}</div>
+      <Reveal stagger={0.1} className="mt-10 flex flex-1 flex-col lg:mt-12">
         <h3 data-reveal className={LABEL}>
           <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
           {label}
@@ -67,8 +70,8 @@ function Panel({ label, content, photo, className = "" }: { label: string; conte
 
 /**
  * The opening of "Mission, Vision & Values": the mission over a compass with its course
- * laid, then the vision over a horizon with the sun rising (the values follow, in
- * Values.tsx). The drawings stay alive (the course holds with a faint sway, the sea moves
+ * laid, then the vision over a horizon with the sun rising, each with its photograph below
+ * (the values follow). The drawings stay alive (the course holds with a faint sway, the sea moves
  * and the ship rides it), and as they scroll into view the course swings in and settles
  * and the sun climbs.
  */
@@ -83,6 +86,17 @@ export function MissionVision() {
           "[data-vm-sun]",
           { y: 30 },
           { y: 0, ease: "none", scrollTrigger: { trigger: "[data-vm-sun]", start: "top bottom", end: "top 40%", scrub: 0.8 } },
+        );
+        gsap.fromTo(
+          "[data-vm-course]",
+          { rotation: COURSE - 58, svgOrigin: "150 104" },
+          {
+            rotation: COURSE,
+            svgOrigin: "150 104",
+            duration: 2.6,
+            ease: "elastic.out(1, 0.42)",
+            scrollTrigger: { trigger: "[data-vm-course]", start: "top 82%", toggleActions: "play none none none" },
+          },
         );
       });
     },
@@ -101,9 +115,10 @@ export function MissionVision() {
 
 
         <div className="mt-12 grid border-t border-line lg:mt-16 lg:grid-cols-2">
-          <Panel label="Our mission" content={MISSION} photo={PHOTOS.mission} className="lg:pr-12 xl:pr-16" />
+          <Panel label="Our mission" drawing={<Compass />} content={MISSION} photo={PHOTOS.mission} className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
+            drawing={<Horizon />}
             content={VISION}
             photo={PHOTOS.vision}
             className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"

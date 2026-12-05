@@ -1,4 +1,4 @@
-import { SPINE_PERIOD, SPINE_STAR_PATHS } from "@/components/brand/spine-paths";
+import { SPINE_BAND, SPINE_PERIOD, SPINE_STAR_PATHS } from "@/components/brand/spine-paths";
 
 /**
  * The Ventrion emblem drawn as nested outlines (the brand's "selected design elements"): one
@@ -81,5 +81,42 @@ export function SignatureSeam({ className = "" }: { className?: string }) {
       <span className="h-14 w-px bg-mark/40" />
       <span className="mt-1 h-6 w-[2px] bg-burgundy" />
     </div>
+  );
+}
+
+/**
+ * The Ventrion spine as a vertical rule: the star chain running the full height of its box, in
+ * the current colour. `id` must be unique on the page (it names the star the chain repeats).
+ */
+export function SpineStrip({ id, className = "" }: { id: string; className?: string }) {
+  const count = 80;
+  return (
+    <span aria-hidden="true" className={`pointer-events-none absolute inset-y-0 block overflow-hidden ${className}`}>
+      <svg viewBox={`${-SPINE_BAND / 2} 0 ${SPINE_BAND} ${count * SPINE_PERIOD}`} className="block h-auto w-full" fill="none" stroke="currentColor" strokeWidth={1.1} strokeLinejoin="round">
+        <defs>
+          <symbol id={id} overflow="visible">
+            {SPINE_STAR_PATHS.map((d) => (
+              <path key={d.slice(0, 24)} d={d} />
+            ))}
+          </symbol>
+        </defs>
+        {Array.from({ length: count }, (_, n) => (
+          <use key={n} href={`#${id}`} y={n * SPINE_PERIOD} />
+        ))}
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * The one decoration on the red and green bands: the Ventrion symbol in outline, large and faint,
+ * set into the right-hand edge (further out on phones, so it never sits under the words). It
+ * draws itself as the band scrolls into view.
+ */
+export function BandEmblem({ className = "text-paper/[0.17] max-sm:text-paper/[0.11]" }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={`pointer-events-none absolute right-[-1%] top-1/2 -z-10 block aspect-[26/26.45] h-[165%] -translate-y-1/2 max-lg:right-[-12%] max-sm:right-[-30%] max-sm:h-[125%] ${className}`}>
+      <EmblemOutline reveal className="h-full w-full" strokeWidth={0.22} />
+    </span>
   );
 }

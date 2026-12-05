@@ -60,7 +60,7 @@ export function Closing() {
           >
             Our counterparties deal with Ventrion.{" "}
             <span className="mt-2 block">
-              We bring the world <em className="text-[#f6dcb0]">to them.</em>
+              We bring the world <em className="text-paper">to them.</em>
             </span>
           </SplitHeading>
         </div>
