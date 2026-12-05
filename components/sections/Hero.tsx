@@ -10,6 +10,9 @@ import { usePrefersReducedMotion } from "@/lib/device";
 /** How long a slide's cross-fade takes; an outgoing film plays on through it. */
 const FADE_MS = 1600;
 
+/** A cover picture is as wide as the box is tall times its own shape, so in portrait ask for more. */
+const COVER_SIZES = "(orientation: portrait) 200vh, 100vw";
+
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /** Films only where they will be welcome: not with reduced motion, data saving or a 2G link. */
@@ -22,10 +25,30 @@ function useFilmsAllowed(reduce: boolean) {
   return allowed;
 }
 
+/** True once the homepage preloader has lifted (at once where there is none). */
+function usePreloaderGone() {
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    if (!document.getElementById("preloader")) {
+      setGone(true);
+      return;
+    }
+    const watch = new MutationObserver(() => {
+      if (document.getElementById("preloader")) return;
+      setGone(true);
+      watch.disconnect();
+    });
+    watch.observe(document.body, { childList: true, subtree: true });
+    return () => watch.disconnect();
+  }, []);
+  return gone;
+}
+
 /**
  * A film slide: its poster (the film's first frame) shows at once; the film itself is fetched
  * only when its slide is showing or next, plays only while showing, and fades in over the
- * poster once it is actually playing, so the change is invisible.
+ * poster once it is actually playing, so the change is invisible. Phones held upright get the
+ * portrait cut, which is the very slice of the wide film that the poster shows there.
  */
 function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slide: HeroVideoSlide; active: boolean; upcoming: boolean; allowed: boolean; paused: boolean; priority: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -34,7 +57,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
 
   useEffect(() => {
     if (!allowed || src || !(active || upcoming)) return;
-    setSrc(window.matchMedia("(max-width: 767px)").matches ? slide.small : slide.large);
+    setSrc(window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches ? slide.portrait : slide.large);
   }, [allowed, src, active, upcoming, slide]);
 
   useEffect(() => {
@@ -54,7 +77,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
 
   return (
     <>
-      <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes="100vw" quality={85} className={`object-cover ${slide.position}`} />
+      <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes={COVER_SIZES} quality={85} className={`object-cover ${slide.position}`} />
       {src ? (
         <video
           ref={ref}
@@ -66,7 +89,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
           disablePictureInPicture
           disableRemotePlayback
           onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${slide.position}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${src === slide.portrait ? "object-center" : slide.position}`}
         />
       ) : null}
     </>
@@ -83,6 +106,8 @@ export function Hero() {
   const root = useRef<HTMLElement>(null);
   const reduce = usePrefersReducedMotion();
   const filmsAllowed = useFilmsAllowed(reduce);
+  // the opening film buffers behind the preloader but waits for it to lift before it rolls
+  const preloaderGone = usePreloaderGone();
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const slides = BACKDROPS.heroSlides;
@@ -126,9 +151,9 @@ export function Hero() {
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
               <div className="hero-drift absolute inset-0">
                 {s.kind === "video" ? (
-                  <HeroFilm slide={s} active={n === slide} upcoming={n === next} allowed={filmsAllowed} paused={paused} priority={n === 0} />
+                  <HeroFilm slide={s} active={n === slide} upcoming={n === next} allowed={filmsAllowed} paused={paused || !preloaderGone} priority={n === 0} />
                 ) : (
-                  <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes="100vw" quality={85} className={`object-cover ${s.position}`} />
+                  <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes={COVER_SIZES} quality={85} className={`object-cover ${s.position}`} />
                 )}
               </div>
             </div>
