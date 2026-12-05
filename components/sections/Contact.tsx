@@ -20,7 +20,7 @@ function CallBar() {
     >
       <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-paper/10" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full border border-paper/10" />
-      <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-paper/45 sm:h-16 sm:w-16">
+      <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-paper/45 max-[379px]:hidden sm:h-16 sm:w-16">
         <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border border-paper/30 [animation-duration:2.4s]" />
         <Phone className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} aria-hidden="true" />
       </span>
@@ -62,9 +62,10 @@ export function Contact() {
             Speak with Ventrion <em className="text-burgundy">directly.</em>
           </SplitHeading>
 
-          <Reveal className="mt-10 w-full max-w-[46rem] overflow-hidden sm:mt-12" y={20}>
-            <figure className="relative aspect-[16/7] w-full overflow-hidden">
-              <Image src={CONTACT_IMAGE} alt="" fill sizes="(min-width: 640px) 46rem, 92vw" className="object-cover object-center" unoptimized />
+          {/* the photograph at its own wide shape, as the head of the call bar beneath it */}
+          <Reveal className="mt-10 w-full max-w-[46rem] sm:mt-12" y={20}>
+            <figure className="relative aspect-[25/6] w-full overflow-hidden bg-[#0b1d2a]">
+              <Image src={CONTACT_IMAGE} alt="An envelope outlined in amber light over streams of digital data." fill sizes="(min-width: 640px) 46rem, 92vw" quality={85} className="object-cover" />
             </figure>
           </Reveal>
 

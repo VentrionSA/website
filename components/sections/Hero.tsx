@@ -168,10 +168,10 @@ export function Hero() {
         <div className="shell relative flex flex-1 flex-col justify-end pb-14 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw]">
           <div data-hero-copy className="max-w-[44rem] lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
-              className="hero-fade flex items-center gap-4 font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#f6dcb0] md:text-[13px]"
+              className="hero-fade flex items-center gap-4 whitespace-nowrap font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#f6dcb0] max-sm:gap-3 max-sm:tracking-[0.15em] md:text-[13px]"
               style={i(0)}
             >
-              <span aria-hidden="true" className="h-px w-10 bg-[#f6dcb0]/70" />
+              <span aria-hidden="true" className="h-px w-10 bg-[#f6dcb0]/70 max-sm:w-6 max-[359px]:hidden" />
               Independent trade facilitation
             </p>
 
@@ -191,16 +191,16 @@ export function Hero() {
               </span>
             </h1>
 
-            <div className="hero-fade mt-8 flex flex-wrap gap-3 lg:mt-10" style={i(2)}>
+            <div className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-10" style={i(2)}>
               <a
                 href="#about"
-                className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
+                className="inline-flex items-center justify-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10 sm:justify-start"
               >
                 About Ventrion
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-3 bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
+                className="inline-flex items-center justify-center gap-3 border border-transparent bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a] sm:justify-start"
               >
                 Arrange a meeting <span aria-hidden="true">&rarr;</span>
               </a>

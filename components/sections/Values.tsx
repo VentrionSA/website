@@ -14,8 +14,8 @@ const QUALITY_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/s
 
 /**
  * The photographs behind the commitments, graded to the page's ivory: marble columns at
- * the head of a flight of steps, a doorway open between them (our relationships); ripe
- * wheat with the nearest ears in focus and the field soft behind them (quality); and two
+ * the head of a flight of steps, a doorway open between them (our relationships); gold
+ * chess pieces, the king and queen in focus (quality, from Ventrion's media host); and two
  * people in conversation in a boardroom at dusk, the sea beyond the glass (due diligence).
  */
 const PHOTOS: Record<PrincipleId, { image: StaticImageData | string; side: "left" | "right"; position: string; alt: string }> = {
@@ -29,7 +29,7 @@ const PHOTOS: Record<PrincipleId, { image: StaticImageData | string; side: "left
     image: QUALITY_IMAGE,
     side: "right",
     position: "50% 50%",
-    alt: "Strategic advisory — quality and governance.",
+    alt: "Gold chess pieces on a gold and ivory board, the king and queen in focus.",
   },
 };
 
