@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import terminalNight from "@/assets/images/backdrops/bloom-terminal-night.jpg";
 import { useEffect, useRef, useState } from "react";
 import { gsap, MOTION_QUERIES, ScrollTrigger } from "@/lib/gsap";
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
@@ -163,7 +165,13 @@ export function RadialBloom() {
   }, [bp]);
 
   return (
-    <div className="relative">
+    <div className="relative isolate">
+      {/* behind the diagram only: a bulk terminal lit at night, washed in the page's ivory and faded
+          into the page above and below, so every mark of the diagram reads over it */}
+      <div aria-hidden="true" className="bloom-backdrop pointer-events-none absolute inset-x-0 -bottom-6 top-0 -z-10 overflow-hidden">
+        <Image src={terminalNight} alt="" fill sizes="100vw" quality={80} placeholder="blur" className="object-cover object-[50%_60%]" />
+        <div className="absolute inset-0 bg-ink/[0.74]" />
+      </div>
       <div
         ref={stage}
         aria-hidden="true"
