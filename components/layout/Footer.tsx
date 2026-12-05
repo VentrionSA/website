@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import footerPlant from "@/assets/images/industries/footer-plant.jpg";
 import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
 import { Ornament } from "@/components/ui/Ornament";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
@@ -16,19 +18,20 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-ink" aria-labelledby="footer-heading">
+    <footer className="relative isolate overflow-hidden bg-ink" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
       {/* The floating star: its centre sits exactly on the right edge, so half of it lies beyond
           the page and half reaches in. The outer box places it; the star itself floats. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 text-mark/[0.06]"
-      >
-        <LogoMark className="float-mark h-[70vw] w-auto max-h-[620px] lg:h-[30vw]" />
-      </div>
-      <div className="shell relative pb-10 pt-6 lg:pt-10">
+      {/* the plant under a blue sky, behind everything; the words sit on a frosted ivory panel */}
+      <Image src={footerPlant} alt="" fill sizes="100vw" quality={100} placeholder="blur" className="-z-10 object-cover object-[60%_40%]" />
+      <div className="shell relative pb-[clamp(1.5rem,4vw,3rem)] pt-[clamp(9rem,22vw,18rem)]">
+        <div className="relative overflow-hidden bg-ink/90 px-6 pb-10 pt-6 shadow-[0_30px_80px_-30px_rgba(9,24,19,0.55)] ring-1 ring-white/40 backdrop-blur-md sm:px-10 lg:px-14 lg:pt-10">
+        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 text-mark/[0.06]">
+          <LogoMark className="float-mark h-[70vw] w-auto max-h-[620px] lg:h-[30vw]" />
+        </div>
+        <div className="relative">
         <Ornament className="mb-14 lg:mb-20" />
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
@@ -117,6 +120,8 @@ export function Footer() {
               </a>
             </li>
           </ul>
+        </div>
+        </div>
         </div>
       </div>
     </footer>
