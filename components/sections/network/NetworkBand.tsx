@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { BandArt } from "@/components/ui/BandArt";
-import { EmblemPattern } from "@/components/brand/Emblem";
+import { CroppedCorners } from "@/components/brand/Emblem";
 
 /**
  * The green band of "Our reach": "One meeting with Ventrion. The entire network, unlocked.", over a deep green
@@ -12,7 +12,7 @@ export function NetworkBand() {
   return (
     <div className="relative isolate overflow-hidden bg-ivory text-paper">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,#0a241d_0%,#103429_44%,#174536_74%,#1d5141_100%)]" />
-      <EmblemPattern className="text-paper/[0.07]" size={110} />
+      <CroppedCorners variant="original" className="text-paper/[0.22]" size="w-[clamp(16rem,30vw,26rem)]" />
       <BandArt kind="trade" />
 
       <Reveal className="shell flex flex-col gap-5 py-[clamp(1.25rem,3vw,2.25rem)] lg:flex-row lg:items-center lg:gap-12">

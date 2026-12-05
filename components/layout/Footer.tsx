@@ -27,7 +27,7 @@ export function Footer() {
       {/* the plant under a blue sky, behind everything; the words sit on a frosted ivory panel */}
       <Image src={footerPlant} alt="" fill sizes="100vw" quality={100} placeholder="blur" className="-z-10 object-cover object-[60%_40%]" />
       <div className="shell relative pb-[clamp(1.5rem,4vw,3rem)] pt-[clamp(12rem,22vw,18rem)]">
-        <div className="relative overflow-hidden bg-ink/[0.78] px-6 pb-10 pt-6 sm:bg-ink/90 shadow-[0_30px_80px_-30px_rgba(9,24,19,0.55)] ring-1 ring-white/40 backdrop-blur-md sm:px-10 lg:px-14 lg:pt-10">
+        <div className="relative overflow-hidden bg-ink/[0.64] px-6 pb-10 pt-6 sm:bg-ink/[0.72] shadow-[0_30px_80px_-30px_rgba(9,24,19,0.55)] ring-1 ring-white/40 backdrop-blur-[6px] sm:px-10 lg:px-14 lg:pt-10">
         <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 text-mark/[0.06]">
           <LogoMark className="float-mark h-[70vw] w-auto max-h-[620px] lg:h-[30vw]" />
         </div>

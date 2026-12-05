@@ -73,7 +73,7 @@ export function Values() {
           </div>
         </div>
 
-        <ul className="mt-[clamp(3rem,6vw,5rem)] xl:space-y-[clamp(3rem,6vw,6rem)]">
+        <ul className="mt-[clamp(3rem,6vw,5rem)]">
           {PRINCIPLES.map((principle) => (
             <PhotoPrinciple key={principle.id} principle={principle} {...PHOTOS[principle.id]} />
           ))}

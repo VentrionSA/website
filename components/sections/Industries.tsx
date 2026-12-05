@@ -2,7 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import plant from "@/assets/images/industries/footer-plant.jpg";
+import refinery from "@/assets/images/industries/chemical-refinery.jpg";
 import { CroppedCorners } from "@/components/brand/Emblem";
 import sulfur from "@/assets/images/industries/mineral-sulfur.webp";
 import warehouse from "@/assets/images/industries/fertilizer-warehouse.webp";
@@ -13,22 +13,24 @@ const INDUSTRIES: { name: string; image: StaticImageData; alt: string; position:
 ];
 
 /**
- * "Our industries": a chemical plant shown whole (never cropped), then the industries, each name on a shaded glass panel over its photograph.
+ * "Our industries": the heading set in a refinery photograph on a shaded panel, then the industries, each name on a shaded glass panel over its photograph.
  * Images are served at full quality.
  */
 export function Industries() {
   return (
     <section id="industries" aria-labelledby="industries-title" className="relative isolate overflow-clip bg-ink py-[clamp(3.5rem,7vw,6rem)]">
       <CroppedCorners className="text-mark/[0.12]" />
-      <div className="shell flex flex-col items-center text-center">
-        <Eyebrow align="center">Our industries</Eyebrow>
-        <SplitHeading id="industries-title" className="display-md mt-8 max-w-[20ch] text-balance text-ivory">
-          Where we <em className="text-burgundy">create opportunities.</em>
-        </SplitHeading>
-      </div>
-
-      <Reveal className="mt-[clamp(2.5rem,5vw,4rem)]" y={24}>
-        <Image src={plant} alt="A chemical plant under a clear blue sky, its process towers rising beyond the pipe racks." sizes="100vw" quality={100} placeholder="blur" className="h-auto w-full" />
+      <Reveal className="relative isolate" y={24}>
+        <Image src={refinery} alt="A refinery under a blue sky, its towers and pipe racks in the sun." sizes="100vw" quality={100} placeholder="blur" className="h-auto min-h-[24rem] w-full object-cover sm:min-h-0" />
+        {/* the heading in the picture, on a shaded glass panel so it reads over the sky */}
+        <div className="absolute inset-0 flex items-center justify-center p-5">
+          <div className="bg-[#0b231c]/55 px-8 py-7 text-center backdrop-blur-[3px] sm:px-12 sm:py-9">
+            <Eyebrow align="center" className="!text-[#f6dcb0]">Our industries</Eyebrow>
+            <SplitHeading id="industries-title" className="display-md mt-6 max-w-[20ch] text-balance text-paper">
+              Where we <em className="text-[#f6dcb0]">create opportunities.</em>
+            </SplitHeading>
+          </div>
+        </div>
       </Reveal>
 
       <div className="shell mt-[clamp(2rem,4vw,3rem)]">

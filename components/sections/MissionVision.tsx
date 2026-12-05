@@ -3,14 +3,13 @@
 import Image, { type StaticImageData } from "next/image";
 import { useId, useRef, useState} from "react";
 import missionExcavator from "@/assets/images/industries/mining-excavator.webp";
-import visionRefinery from "@/assets/images/industries/chemical-refinery.jpg";
+import visionShip from "@/assets/images/principles/ship-in-fog.jpg";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { MISSION, VISION, type Statement } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
-import { QuietSeal } from "@/components/brand/Emblem";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
 
@@ -22,7 +21,7 @@ type Photo = { src: StaticImageData; alt: string };
 /** Ventrion's photographs for mission and vision. */
 const PHOTOS: Record<"mission" | "vision", Photo> = {
   mission: { src: missionExcavator, alt: "An excavator breaking rock on the terraced face of a quarry." },
-  vision: { src: visionRefinery, alt: "A refinery under a blue sky, its towers and pipe racks in the sun." },
+  vision: { src: visionShip, alt: "A cargo ship sailing out through low cloud on a calm sea." },
 };
 
 const PHOTO_SIZES = "(min-width: 1024px) 26rem, 92vw";
@@ -39,51 +38,29 @@ function FramedPhoto({ photo }: { photo: Photo }) {
   );
 }
 
-/**
- * Mission and vision fold away behind their names: each name is a large card-button (a
- * burgundy disc with a plus that turns to a minus), and opening it reveals the statement,
- * the support line and the photograph.
- */
-function Panel({ label, content, photo, className = "" }: { label: string; content: Statement; photo: Photo; className?: string }) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
+/** A statement and its photograph; side by side, the two panels' photographs share a baseline. */
+function Panel({ label, content, photo, className = "" }: { label: string; content: Statement; photo?: Photo; className?: string }) {
   return (
-    <article className={`py-6 sm:py-8 ${className}`}>
-      <Reveal>
-        <h3>
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={id}
-            onClick={() => setOpen((o) => !o)}
-            className={`group flex w-full items-center justify-between gap-6 border px-6 py-6 text-left transition-colors duration-500 sm:px-8 sm:py-7 ${
-              open ? "border-burgundy/40 bg-white/60" : "border-mark/20 bg-white/30 hover:border-burgundy/40 hover:bg-white/60"
-            }`}
-          >
-            <span>
-              <span className="block font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-mist">{open ? "Tap to close" : "Tap to read"}</span>
-              <span className="mt-2 block font-serif text-[clamp(2rem,3.4vw,2.9rem)] font-medium leading-none text-ivory">{label}</span>
-            </span>
-            <span aria-hidden="true" className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors duration-500 sm:h-14 sm:w-14 ${open ? "bg-burgundy" : "bg-burgundy/90 group-hover:bg-burgundy"}`}>
-              <span className="absolute h-[1.5px] w-5 bg-paper" />
-              <span className={`absolute h-5 w-[1.5px] bg-paper transition-transform duration-500 ${open ? "scale-y-0" : ""}`} />
-            </span>
-          </button>
+    <article className={`flex flex-col py-12 sm:py-14 lg:py-16 ${className}`}>
+      <Reveal stagger={0.1} className="flex flex-1 flex-col">
+        <h3 data-reveal className={LABEL}>
+          <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
+          {label}
         </h3>
-      </Reveal>
-      <div id={id} className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-        <div className="overflow-hidden" inert={!open}>
-          <div className="px-2 pb-4 pt-8">
-            <p className={STATEMENT.replace("mt-6 ", "")}>
-              <Emphasis text={content.statement} />
-            </p>
-            {content.support ? <p className="mt-6 max-w-[32rem] text-[16px] leading-[1.75] text-mist">{content.support}</p> : null}
-            <div className="mt-8">
-              <FramedPhoto photo={photo} />
-            </div>
+        <p data-reveal className={STATEMENT}>
+          <Emphasis text={content.statement} />
+        </p>
+        {content.support ? (
+          <p data-reveal className="mt-6 max-w-[32rem] text-[16px] leading-[1.75] text-mist">
+            {content.support}
+          </p>
+        ) : null}
+        {photo ? (
+          <div className="mt-auto pt-10">
+            <FramedPhoto photo={photo} />
           </div>
-        </div>
-      </div>
+        ) : null}
+      </Reveal>
     </article>
   );
 }
@@ -122,15 +99,14 @@ export function MissionVision() {
           </Eyebrow>
         </div>
 
-        <QuietSeal className="mt-14 w-[min(15rem,56vw)] lg:mt-20" />
 
-        <div className="mt-12 grid border-t border-line lg:mt-16 lg:grid-cols-2 lg:items-start">
-          <Panel label="Our mission" content={MISSION} photo={PHOTOS.mission} className="pt-10 lg:pr-4 lg:pt-12" />
+        <div className="mt-12 grid border-t border-line lg:mt-16 lg:grid-cols-2">
+          <Panel label="Our mission" content={MISSION} photo={PHOTOS.mission} className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
             content={VISION}
             photo={PHOTOS.vision}
-            className="pb-10 lg:pl-4 lg:pt-12 lg:pb-12"
+            className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"
           />
 
           {/* The values: the third panel, across both columns, in orbit round the Ventrion star */}

@@ -17,12 +17,16 @@ export function EmblemOutline({ className = "", stroke = "currentColor", strokeW
   );
 }
 
-/** 03 Cropped corners: two emblems slipping in from opposite corners of a block. */
-export function CroppedCorners({ className = "text-mark/25" }: { className?: string }) {
+/**
+ * Cropped corners: two emblems at opposite corners of a block. "less" (03) lets most of each
+ * star in; "original" (02) centres them on the corners, so only their outer arcs show.
+ */
+export function CroppedCorners({ className = "text-mark/25", variant = "less", size = "w-[clamp(9rem,20vw,19rem)]" }: { className?: string; variant?: "less" | "original"; size?: string }) {
+  const place = variant === "original" ? ["left-0 top-0 -translate-x-1/2 -translate-y-1/2", "bottom-0 right-0 translate-x-1/2 translate-y-1/2"] : ["-left-[clamp(3rem,7vw,7rem)] -top-[clamp(3rem,7vw,7rem)]", "-bottom-[clamp(3rem,7vw,7rem)] -right-[clamp(3rem,7vw,7rem)]"];
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
-      <EmblemOutline className="absolute -left-[clamp(3rem,7vw,7rem)] -top-[clamp(3rem,7vw,7rem)] w-[clamp(9rem,20vw,19rem)]" />
-      <EmblemOutline className="absolute -bottom-[clamp(3rem,7vw,7rem)] -right-[clamp(3rem,7vw,7rem)] w-[clamp(9rem,20vw,19rem)]" />
+      <EmblemOutline className={`absolute ${place[0]} ${size}`} />
+      <EmblemOutline className={`absolute ${place[1]} ${size}`} />
     </div>
   );
 }
