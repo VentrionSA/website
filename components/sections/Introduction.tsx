@@ -258,9 +258,14 @@ export function Introduction() {
         <SplitHeading id="about-title" className="display-lg mt-8 max-w-[13ch] text-ivory">
           The network for <em className="text-burgundy">trusted trade.</em>
         </SplitHeading>
-        <Reveal stagger={0.12} className="mt-8 flex max-w-[44rem] flex-col items-center">
+        <Reveal stagger={0.12} className="mt-8 flex max-w-[44rem] flex-col items-center gap-5">
           <p data-reveal className="display-sm text-balance text-ivory">
             Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
+          </p>
+          <p data-reveal className="max-w-[40rem] text-balance font-text text-[16px] leading-[1.75] text-mist md:text-[17px]">
+            Ventrion is an independent trade facilitation house in Saudi Arabia. We create opportunities for offtakers and distributors across Asia,
+            Central Asia and the Middle East. We bring together the insight, relationships and judgement that turn sound opportunities
+            into exceptional results.
           </p>
         </Reveal>
 

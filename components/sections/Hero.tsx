@@ -105,16 +105,7 @@ export function Hero() {
               </span>
             </h1>
 
-            <p
-              className="hero-fade mt-6 max-w-[36rem] font-text text-[16px] leading-[1.6] text-paper/90 md:text-[18px] lg:mt-8"
-              style={i(2)}
-            >
-              Ventrion is an independent trade facilitation house in Saudi Arabia. We create opportunities for offtakers and distributors across Asia,
-              Central Asia and the Middle East. We bring together the insight, relationships and judgement that turn sound opportunities
-              into exceptional results.
-            </p>
-
-            <div className="hero-fade mt-8 flex flex-wrap gap-3 lg:mt-10" style={i(3)}>
+            <div className="hero-fade mt-8 flex flex-wrap gap-3 lg:mt-10" style={i(2)}>
               <a
                 href="#about"
                 className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
