@@ -3,30 +3,107 @@
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
-import { BACKDROPS } from "@/lib/backdrops";
+import { BACKDROPS, type HeroVideoSlide } from "@/lib/backdrops";
 import { HERO_REGIONS } from "@/lib/content";
 import { usePrefersReducedMotion } from "@/lib/device";
 
-const SLIDE_MS = 6500;
+/** How long a slide's cross-fade takes; an outgoing film plays on through it. */
+const FADE_MS = 1600;
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
+/** Films only where they will be welcome: not with reduced motion, data saving or a 2G link. */
+function useFilmsAllowed(reduce: boolean) {
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    setAllowed(!reduce && connection?.saveData !== true && !/(^|-)2g$/.test(connection?.effectiveType ?? ""));
+  }, [reduce]);
+  return allowed;
+}
+
 /**
- * The opening view: photographs that cross-fade one into the next, a faint green gradient
- * keeping the words legible over any of them, a headline and a short statement of what
- * Ventrion is, two ways in, and the regions set in a band beneath.
+ * A film slide: its poster (the film's first frame) shows at once; the film itself is fetched
+ * only when its slide is showing or next, plays only while showing, and fades in over the
+ * poster once it is actually playing, so the change is invisible.
+ */
+function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slide: HeroVideoSlide; active: boolean; upcoming: boolean; allowed: boolean; paused: boolean; priority: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!allowed || src || !(active || upcoming)) return;
+    setSrc(window.matchMedia("(max-width: 767px)").matches ? slide.small : slide.large);
+  }, [allowed, src, active, upcoming, slide]);
+
+  useEffect(() => {
+    const film = ref.current;
+    if (!film || !src) return;
+    if (active && !paused) {
+      film.play().catch(() => setPlaying(false));
+      return;
+    }
+    // leaving: play on through the cross-fade, then rest at the start for next time
+    const id = window.setTimeout(() => {
+      film.pause();
+      if (!active) film.currentTime = 0;
+    }, active ? 0 : FADE_MS);
+    return () => window.clearTimeout(id);
+  }, [active, paused, src]);
+
+  return (
+    <>
+      <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes="100vw" quality={85} className={`object-cover ${slide.position}`} />
+      {src ? (
+        <video
+          ref={ref}
+          src={src}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
+          onPlaying={() => setPlaying(true)}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${slide.position}`}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * The opening view: photographs and films that cross-fade one into the next, a faint green
+ * gradient keeping the words legible over any of them, a headline, two ways in, and the
+ * regions set in a band beneath. Each slide's bar fills while it shows, and the bar's own
+ * animation turns the slide, so the hero rests whenever it is off screen or the tab is hidden.
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const reduce = usePrefersReducedMotion();
+  const filmsAllowed = useFilmsAllowed(reduce);
   const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
   const slides = BACKDROPS.heroSlides;
+  const next = (slide + 1) % slides.length;
 
   useEffect(() => {
-    if (reduce) return;
-    const id = window.setInterval(() => setSlide((n) => (n + 1) % slides.length), SLIDE_MS);
-    return () => window.clearInterval(id);
-  }, [reduce, slides.length]);
+    const el = root.current;
+    if (!el) return;
+    let onScreen = true;
+    const update = () => setPaused(!onScreen || document.visibilityState === "hidden");
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -42,32 +119,16 @@ export function Hero() {
 
   return (
     <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100lvh] flex-col bg-ink lg:min-h-[100svh]">
-      {/* The photographs, cross-fading */}
+      {/* The photographs and films, cross-fading */}
       <div className="relative isolate flex min-h-[36rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
           {slides.map((s, n) => (
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
               <div className="hero-drift absolute inset-0">
-                {"video" in s ? (
-                  <video
-                    src={s.video}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className={`absolute inset-0 h-full w-full object-cover ${s.position}`}
-                  />
+                {s.kind === "video" ? (
+                  <HeroFilm slide={s} active={n === slide} upcoming={n === next} allowed={filmsAllowed} paused={paused} priority={n === 0} />
                 ) : (
-                  <Image
-                    src={s.src}
-                    alt=""
-                    fill
-                    priority={n === 0}
-                    unoptimized
-                    placeholder="blur"
-                    sizes="100vw"
-                    className={`object-cover ${s.position}`}
-                  />
+                  <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes="100vw" quality={85} className={`object-cover ${s.position}`} />
                 )}
               </div>
             </div>
@@ -121,18 +182,28 @@ export function Hero() {
             </div>
           </div>
 
-          {/* which picture is showing */}
-          <div className="mt-10 flex gap-2 lg:absolute lg:bottom-8 lg:right-[max(1.5rem,4vw)] lg:mt-0">
-            {slides.map((_, n) => (
+          {/* which slide is showing: its bar fills while it shows, and turns the slide when full */}
+          <div className="-mx-1 mt-7 flex gap-1 lg:absolute lg:bottom-5 lg:right-[max(1.5rem,4vw)] lg:mx-0 lg:mt-0">
+            {slides.map((s, n) => (
               <button
                 key={n}
                 type="button"
-                aria-label={`Show picture ${n + 1}`}
+                aria-label={`Show slide ${n + 1} of ${slides.length}`}
                 aria-current={n === slide}
                 onClick={() => setSlide(n)}
-                className="group py-2"
+                className="group flex h-11 items-center px-1"
               >
-                <span className={`block h-[2px] w-8 transition-colors duration-500 ${n === slide ? "bg-paper" : "bg-paper/35 group-hover:bg-paper/60"}`} />
+                <span className="relative block h-[2px] w-8 overflow-hidden bg-paper/35 transition-colors duration-500 group-hover:bg-paper/60">
+                  {n === slide ? (
+                    <span
+                      className="hero-progress absolute inset-0 origin-left bg-paper"
+                      style={{ animationDuration: `${s.ms}ms`, ...(paused ? { animationPlayState: "paused" } : {}) }}
+                      onAnimationEnd={(event) => {
+                        if (event.target === event.currentTarget) setSlide((current) => (current + 1) % slides.length);
+                      }}
+                    />
+                  ) : null}
+                </span>
               </button>
             ))}
           </div>

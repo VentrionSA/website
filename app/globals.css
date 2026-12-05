@@ -506,6 +506,23 @@
       animation: none;
     }
   }
+  /* The hero's slide bars: the showing slide's bar fills for as long as it shows, and its end
+     turns the slide, so the slides rest with it (preloader up, hero off screen, tab hidden) */
+  .hero-progress {
+    transform: scaleX(0);
+    animation-name: hero-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  body:has(#preloader) .hero-progress {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-progress {
+      animation: none;
+      transform: none;
+    }
+  }
 
   /* Principle photographs: the picture itself fades out at its edges (a mask, so no layer of
      page colour sits over a moving picture). Stacked, the lower edge dissolves under the title;
@@ -934,6 +951,15 @@
 @keyframes vm-march {
   to {
     stroke-dashoffset: -11;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
