@@ -55,11 +55,15 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)]">
       {/* the photograph sits behind the heading, the call bar and the links */}
       <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
-        {/* the Treasury at Petra by night, candlelit under the stars; a light shade at the top and foot
-            keeps the words clear while the stone glows through */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#140b07]">
-          <Image src={BACKDROPS.contact} alt="" fill sizes="100vw" quality={85} placeholder="blur" className="object-cover object-[62%_55%]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,8,6,0.55)_0%,rgba(12,8,6,0.25)_40%,rgba(12,8,6,0.3)_70%,rgba(12,8,6,0.7)_100%)]" />
+        {/* the Treasury at Petra glimpsed through the dark walls of the Siq. A tall photograph: on phones it
+            fills the section; on wider screens it stands whole in the centre and its dark rock melts into
+            the same near-black at the sides, so it is never stretched. A light shade at the top and foot
+            keeps the words clear. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#0b0706]">
+          <div className="contact-siq absolute inset-0 md:inset-auto md:inset-y-0 md:left-1/2 md:aspect-[440/697] md:-translate-x-1/2">
+            <Image src={BACKDROPS.contact} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" quality={90} placeholder="blur" className="object-cover object-[55%_50%]" />
+          </div>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,7,6,0.6)_0%,rgba(11,7,6,0.3)_38%,rgba(11,7,6,0.3)_68%,rgba(11,7,6,0.72)_100%)]" />
         </div>
         <div className="shell relative flex flex-col items-center text-center">
           <Eyebrow index="05" align="center" className="!text-paper/85">

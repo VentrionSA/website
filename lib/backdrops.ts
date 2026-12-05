@@ -13,7 +13,7 @@ import plantPoster from "@/assets/images/backdrops/hero-plant-poster.png";
 import glassTowers from "@/assets/images/backdrops/glass-towers.jpg";
 import ironGate from "@/assets/images/backdrops/iron-gate.webp";
 import iceWater from "@/assets/images/backdrops/ice-water.jpg";
-import petra from "@/assets/images/backdrops/contact-petra-night.jpg";
+import petra from "@/assets/images/backdrops/contact-petra-siq.jpg";
 import kingdomTower from "@/assets/images/backdrops/hero-kingdom-centre.webp";
 import sulfurShip from "@/assets/images/backdrops/hero-sulfur-ship.jpg";
 import tanks from "@/assets/images/backdrops/hero-tanks.jpg";
@@ -52,7 +52,7 @@ export const BACKDROPS = {
   closing: iceWater,
   /** A wrought-iron gate in a brick gateway, above Mission and Vision */
   gate: ironGate,
-  /** The Treasury at Petra by night, lit by candles under the stars (behind "Contact us") */
+  /** The Treasury at Petra glimpsed through the walls of the Siq (behind "Contact us"); a tall photograph */
   contact: petra,
   /** The hero slides, in order, each with how it is framed on phones and how long it shows */
   heroSlides,
