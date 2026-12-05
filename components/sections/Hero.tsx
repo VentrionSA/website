@@ -121,7 +121,19 @@ export function Hero() {
   const [paused, setPaused] = useState(false);
   // the visitor's own pause (the button by the slide bars)
   const [held, setHeld] = useState(false);
-  const slides = BACKDROPS.heroSlides;
+  // phones and wide screens each get their own first slide; settled before the preloader lifts
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => {
+      setPhone(mq.matches);
+      setSlide(0);
+    };
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const slides = BACKDROPS.heroSlides.filter((s) => !s.only || s.only === (phone ? "phone" : "desktop"));
   const next = (slide + 1) % slides.length;
   // a slide's picture is fetched once it is showing or next, and kept from then on
   const [seen, setSeen] = useState(() => new Set([0]));

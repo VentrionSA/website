@@ -2,18 +2,18 @@ import Image, { type StaticImageData } from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import refinery from "@/assets/images/industries/chemical-refinery.jpg";
+import sulfurPiles from "@/assets/images/industries/sulfur-piles-night.jpg";
 import { CroppedCorners } from "@/components/brand/Emblem";
-import sulfur from "@/assets/images/industries/mineral-sulfur.webp";
-import warehouse from "@/assets/images/industries/fertilizer-warehouse.webp";
+import refineryNight from "@/assets/images/industries/chemical-refinery-night.jpg";
+import spreading from "@/assets/images/industries/fertilizer-spreading.jpg";
 
 const INDUSTRIES: { name: string; image: StaticImageData; alt: string; position: string }[] = [
-  { name: "Industrial Chemical", image: sulfur, alt: "Raw yellow sulphur crystals in close-up.", position: "50% 50%" },
-  { name: "Agricultural Fertilizer", image: warehouse, alt: "A forklift carrying stacked white sacks of fertilizer through a warehouse.", position: "60% 50%" },
+  { name: "Industrial Chemical", image: refineryNight, alt: "A chemical plant lit up at dusk beneath storm clouds, its stack and pipework glowing.", position: "40% 50%" },
+  { name: "Agricultural Fertilizer", image: spreading, alt: "Farm workers broadcasting fertilizer by hand across a green rice field.", position: "60% 50%" },
 ];
 
 /**
- * "Our industries": the heading set in a refinery photograph on a shaded panel, then the industries, each name on a shaded glass panel over its photograph.
+ * "Our industries": the heading set in a night photograph of a bulk terminal on a shaded panel, then the industries, each name on a shaded glass panel over its photograph.
  * Images are served at full quality.
  */
 export function Industries() {
@@ -21,7 +21,7 @@ export function Industries() {
     <section id="industries" aria-labelledby="industries-title" className="relative isolate overflow-clip bg-ink py-[clamp(3.5rem,7vw,6rem)]">
       <CroppedCorners className="text-mark/[0.12]" />
       <Reveal className="relative isolate" y={24}>
-        <Image src={refinery} alt="A refinery under a blue sky, its towers and pipe racks in the sun." sizes="100vw" quality={100} placeholder="blur" className="h-auto min-h-[24rem] w-full object-cover sm:min-h-0" />
+        <Image src={sulfurPiles} alt="Lit stockpiles and conveyors at a bulk terminal at night, reflected in the water." sizes="100vw" quality={100} placeholder="blur" className="h-auto min-h-[24rem] w-full object-cover sm:min-h-0" />
         {/* the heading in the picture, on a shaded glass panel so it reads over the sky */}
         <div className="absolute inset-0 flex items-center justify-center p-5">
           <div className="bg-[#0b231c]/55 px-8 py-7 text-center backdrop-blur-[3px] sm:px-12 sm:py-9">

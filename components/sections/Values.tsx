@@ -8,13 +8,13 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { PhotoPrinciple } from "./principles/PhotoPrinciple";
 import columns from "@/assets/images/principles/columns.jpg";
-import laboratory from "@/assets/images/industries/laboratory.jpg";
+import seedling from "@/assets/images/industries/quality-seedling.webp";
 import boardroom from "@/assets/images/principles/boardroom.jpg";
 
 /**
  * The photographs behind the commitments, graded to the page's ivory: marble columns at
- * the head of a flight of steps, a doorway open between them (our relationships); two
- * scientists testing a sample at a laboratory bench (quality); and two people in conversation in a
+ * the head of a flight of steps, a doorway open between them (our relationships); a
+ * seedling rising from dark soil (quality); and two people in conversation in a
  * boardroom at dusk, the sea beyond the glass (due diligence).
  */
 const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string; overlap?: boolean; sizes?: string }> = {
@@ -25,10 +25,10 @@ const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "righ
     alt: "Marble columns at the top of a broad flight of steps, a doorway open between them in the morning light.",
   },
   quality: {
-    image: laboratory,
+    image: seedling,
     side: "right",
     position: "62% 40%",
-    alt: "Two scientists in white coats testing a sample at a laboratory bench.",
+    alt: "A young seedling rising from dark soil in the early sun, others growing behind it.",
   },
 };
 
