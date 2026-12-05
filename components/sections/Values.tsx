@@ -8,17 +8,17 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { PhotoPrinciple } from "./principles/PhotoPrinciple";
 import columns from "@/assets/images/principles/columns.jpg";
+import qualityChess from "@/assets/images/principles/quality-chess.jpg";
 import boardroom from "@/assets/images/principles/boardroom.jpg";
-
-const QUALITY_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/sovereign%20security%20intelligence%20consulting%20strategic%20advisory%20fiduciary%20resilience%20executive%20governance%20business%20continuity%20geopolitical%20awareness%20investigations%20compliance%20family%20office.png";
 
 /**
  * The photographs behind the commitments, graded to the page's ivory: marble columns at
  * the head of a flight of steps, a doorway open between them (our relationships); gold
- * chess pieces, the king and queen in focus (quality, from Ventrion's media host); and two
- * people in conversation in a boardroom at dusk, the sea beyond the glass (due diligence).
+ * chess pieces, the king and queen in focus (quality); and two people in conversation in a
+ * boardroom at dusk, the sea beyond the glass (due diligence). The chess photograph is dark
+ * and very wide, so its copy sits beneath it on narrow screens and it asks for a larger file.
  */
-const PHOTOS: Record<PrincipleId, { image: StaticImageData | string; side: "left" | "right"; position: string; alt: string }> = {
+const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string; overlap?: boolean; sizes?: string }> = {
   principals: {
     image: columns,
     side: "left",
@@ -26,10 +26,12 @@ const PHOTOS: Record<PrincipleId, { image: StaticImageData | string; side: "left
     alt: "Marble columns at the top of a broad flight of steps, a doorway open between them in the morning light.",
   },
   quality: {
-    image: QUALITY_IMAGE,
+    image: qualityChess,
     side: "right",
     position: "50% 50%",
     alt: "Gold chess pieces on a gold and ivory board, the king and queen in focus.",
+    overlap: false,
+    sizes: "(min-width: 1280px) 150vw, 100vw",
   },
 };
 
@@ -74,7 +76,7 @@ export function Values() {
           </div>
         </div>
 
-        <ul className="mt-[clamp(3rem,6vw,5rem)]">
+        <ul className="mt-[clamp(3rem,6vw,5rem)] xl:space-y-[clamp(3rem,6vw,6rem)]">
           {PRINCIPLES.map((principle) => (
             <PhotoPrinciple key={principle.id} principle={principle} {...PHOTOS[principle.id]} />
           ))}

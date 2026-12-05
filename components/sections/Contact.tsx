@@ -7,8 +7,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib/site";
 import { MarketClocks } from "./contact/MarketClocks";
-
-const CONTACT_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/contact_x300015.jpg";
+import contactEnvelope from "@/assets/images/sections/contact-envelope.jpg";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
 function CallBar() {
@@ -53,7 +52,7 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)]">
-            <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
+      <div className="relative isolate pt-[clamp(2.5rem,5vw,4.5rem)]">
         <div className="shell relative flex flex-col items-center text-center">
           <Eyebrow index="05" align="center">
             Contact us
@@ -65,7 +64,7 @@ export function Contact() {
           {/* the photograph at its own wide shape, as the head of the call bar beneath it */}
           <Reveal className="mt-10 w-full max-w-[46rem] sm:mt-12" y={20}>
             <figure className="relative aspect-[25/6] w-full overflow-hidden bg-[#0b1d2a]">
-              <Image src={CONTACT_IMAGE} alt="An envelope outlined in amber light over streams of digital data." fill sizes="(min-width: 640px) 46rem, 92vw" quality={85} className="object-cover" />
+              <Image src={contactEnvelope} alt="An envelope outlined in amber light over streams of digital data." fill sizes="(min-width: 640px) 46rem, 92vw" quality={85} placeholder="blur" className="object-cover" />
             </figure>
           </Reveal>
 

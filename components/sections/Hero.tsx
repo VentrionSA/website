@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Pause, Play } from "lucide-react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { BACKDROPS, type HeroVideoSlide } from "@/lib/backdrops";
 import { HERO_REGIONS } from "@/lib/content";
-import { usePrefersReducedMotion } from "@/lib/device";
 
 /** How long a slide's cross-fade takes; an outgoing film plays on through it. */
 const FADE_MS = 1600;
@@ -16,12 +16,16 @@ const COVER_SIZES = "(orientation: portrait) 200vh, 100vw";
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /** Films only where they will be welcome: not with reduced motion, data saving or a 2G link. */
-function useFilmsAllowed(reduce: boolean) {
+function useFilmsAllowed() {
   const [allowed, setAllowed] = useState(false);
   useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    setAllowed(!reduce && connection?.saveData !== true && !/(^|-)2g$/.test(connection?.effectiveType ?? ""));
-  }, [reduce]);
+    const update = () => setAllowed(!reduce.matches && connection?.saveData !== true && !/(^|-)2g$/.test(connection?.effectiveType ?? ""));
+    update();
+    reduce.addEventListener("change", update);
+    return () => reduce.removeEventListener("change", update);
+  }, []);
   return allowed;
 }
 
@@ -63,6 +67,12 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
   useEffect(() => {
     const film = ref.current;
     if (!film || !src) return;
+    if (!allowed) {
+      // reduced motion switched on mid-visit: back to the still
+      film.pause();
+      setPlaying(false);
+      return;
+    }
     if (active && !paused) {
       film.play().catch(() => setPlaying(false));
       return;
@@ -73,7 +83,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
       if (!active) film.currentTime = 0;
     }, active ? 0 : FADE_MS);
     return () => window.clearTimeout(id);
-  }, [active, paused, src]);
+  }, [active, paused, src, allowed]);
 
   return (
     <>
@@ -104,14 +114,21 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const reduce = usePrefersReducedMotion();
-  const filmsAllowed = useFilmsAllowed(reduce);
+  const filmsAllowed = useFilmsAllowed();
   // the opening film buffers behind the preloader but waits for it to lift before it rolls
   const preloaderGone = usePreloaderGone();
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
+  // the visitor's own pause (the button by the slide bars)
+  const [held, setHeld] = useState(false);
   const slides = BACKDROPS.heroSlides;
   const next = (slide + 1) % slides.length;
+  // a slide's picture is fetched once it is showing or next, and kept from then on
+  const [seen, setSeen] = useState(() => new Set([0]));
+  useEffect(() => {
+    setSeen((current) => (current.has(slide) ? current : new Set(current).add(slide)));
+  }, [slide]);
+  const mounted = (n: number) => seen.has(n) || n === next;
 
   useEffect(() => {
     const el = root.current;
@@ -150,8 +167,8 @@ export function Hero() {
           {slides.map((s, n) => (
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
               <div className="hero-drift absolute inset-0">
-                {s.kind === "video" ? (
-                  <HeroFilm slide={s} active={n === slide} upcoming={n === next} allowed={filmsAllowed} paused={paused || !preloaderGone} priority={n === 0} />
+                {!mounted(n) ? null : s.kind === "video" ? (
+                  <HeroFilm slide={s} active={n === slide} upcoming={n === next} allowed={filmsAllowed} paused={paused || held || !preloaderGone} priority={n === 0} />
                 ) : (
                   <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes={COVER_SIZES} quality={85} className={`object-cover ${s.position}`} />
                 )}
@@ -162,10 +179,10 @@ export function Hero() {
         {/* a faint green gradient from the left and the foot, so the words read over any picture */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.42)_0%,rgba(9,24,19,0.5)_40%,rgba(9,24,19,0.62)_70%,rgba(9,24,19,0.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.3)_0%,transparent_30%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.42)_0%,rgba(9,24,19,0.5)_40%,rgba(9,24,19,0.62)_70%,rgba(9,24,19,0.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
         />
 
-        <div className="shell relative flex flex-1 flex-col justify-end pb-14 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw]">
+        <div className="shell relative flex flex-1 flex-col justify-end pb-14 pt-[clamp(7.5rem,19svh,10.5rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-[#f6dcb0]">
           <div data-hero-copy className="max-w-[44rem] lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
               className="hero-fade flex items-center gap-4 whitespace-nowrap font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#f6dcb0] max-sm:gap-3 max-sm:tracking-[0.15em] md:text-[13px]"
@@ -222,7 +239,7 @@ export function Hero() {
                   {n === slide ? (
                     <span
                       className="hero-progress absolute inset-0 origin-left bg-paper"
-                      style={{ animationDuration: `${s.ms}ms`, ...(paused ? { animationPlayState: "paused" } : {}) }}
+                      style={{ animationDuration: `${s.ms}ms`, ...(paused || held ? { animationPlayState: "paused" } : {}) }}
                       onAnimationEnd={(event) => {
                         if (event.target === event.currentTarget) setSlide((current) => (current + 1) % slides.length);
                       }}
@@ -231,6 +248,15 @@ export function Hero() {
                 </span>
               </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={held}
+              aria-label={held ? "Play the slideshow" : "Pause the slideshow"}
+              onClick={() => setHeld((h) => !h)}
+              className="flex h-11 w-11 items-center justify-center text-paper/70 transition-colors hover:text-paper motion-reduce:hidden"
+            >
+              {held ? <Play className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />}
+            </button>
           </div>
         </div>
       </div>

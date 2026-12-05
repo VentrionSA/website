@@ -21,7 +21,7 @@ export function EdgeBand() {
           <p className="max-w-[18ch] text-balance font-serif text-[clamp(2.1rem,4vw,3.8rem)] font-medium leading-[1.04] tracking-[-0.01em] text-paper">
             <Emphasis text={EDGE.statement} className="text-[#f6dcb0]" />
           </p>
-          <p className="mt-4 max-w-[38rem] font-serif text-[1.2rem] italic leading-snug text-paper/90 sm:text-[1.4rem]">{EDGE.body}</p>
+          <p className="mt-4 max-w-[38rem] font-serif text-[1.2rem] italic leading-snug text-paper/90 text-pretty sm:text-[1.4rem]">{EDGE.body}</p>
         </div>
       </Reveal>
     </div>
