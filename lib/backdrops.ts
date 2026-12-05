@@ -13,7 +13,7 @@ import plantPoster from "@/assets/images/backdrops/hero-plant-poster.png";
 import glassTowers from "@/assets/images/backdrops/glass-towers.jpg";
 import ironGate from "@/assets/images/backdrops/iron-gate.webp";
 import refinery from "@/assets/images/industries/chemical-refinery.jpg";
-import harvest from "@/assets/images/industries/fertilizer-harvest.jpg";
+import openPit from "@/assets/images/industries/mining-open-pit.webp";
 
 export type HeroImageSlide = { kind: "image"; src: StaticImageData; position: string; ms: number };
 /** `position` anchors the poster and the wide film; the portrait cut is already framed. */
@@ -30,8 +30,8 @@ const heroSlides: HeroSlide[] = [
 ];
 
 export const BACKDROPS = {
-  /** A harvester working a ripe field at evening (closing section) */
-  closing: harvest,
+  /** An open-pit mine from above, its benches curving away (closing section) */
+  closing: openPit,
   /** A wrought-iron gate in a brick gateway, above Mission and Vision */
   gate: ironGate,
   /** The hero slides, in order, each with where its picture is anchored and how long it shows */
