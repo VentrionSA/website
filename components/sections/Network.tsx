@@ -108,8 +108,8 @@ export function Network() {
           </SplitHeading>
         </div>
 
-        {/* The map, from the spine to the right edge: it opens on the whole world, then closes in on the network */}
-        <div className="relative mt-[clamp(3rem,6vw,5rem)] ml-[var(--spine-w,0px)]">
+        {/* The map, edge to edge: it opens on the whole world, then closes in on the network */}
+        <div className="relative mt-[clamp(3rem,6vw,5rem)]">
           <div ref={mapBox} className="relative h-[118vw] sm:h-[68vw] lg:h-[min(80svh,52vw)]">
             <CornerFrame />
             <NetworkMap focusIndex={focus} cameraIndex={pick} zoomed={zoomed} onHover={hoverMarket} onSelect={select} onInteract={interact} calm={reduce} />

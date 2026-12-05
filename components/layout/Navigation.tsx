@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { usePathname } from "next/navigation";
 import { KeyRound } from "lucide-react";
@@ -18,6 +18,18 @@ export function Navigation() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  // when the phone menu closes (Escape, the toggle or a link), focus returns to the toggle,
+  // unless a link has already moved it into the page
+  useEffect(() => {
+    if (wasOpen.current && !open) {
+      const active = document.activeElement;
+      if (!active || active === document.body || active.closest("[data-mobile-menu]")) toggleRef.current?.focus({ preventScroll: true });
+    }
+    wasOpen.current = open;
+  }, [open]);
   const active = useActiveSection(SECTION_IDS, isHome);
 
   // The bar is always in view, on every section; it only condenses once the page scrolls.
@@ -88,6 +100,7 @@ export function Navigation() {
               <KeyRound className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
             </PortalTrigger>
             <button
+              ref={toggleRef}
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}

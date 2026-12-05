@@ -10,7 +10,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
-import { BACKDROPS } from "@/lib/backdrops";
+import { QuietSeal } from "@/components/brand/Emblem";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
 
@@ -34,28 +34,6 @@ function FramedPhoto({ photo }: { photo: Photo }) {
       <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
       <div className="relative aspect-[3/2] overflow-hidden bg-graphite">
         <Image src={photo.src} alt={photo.alt} fill sizes={PHOTO_SIZES} quality={85} placeholder="blur" className="object-cover" />
-      </div>
-    </figure>
-  );
-}
-
-/** Above mission and vision: a wrought-iron gate in a brick gateway, open onto the court beyond. */
-function Gate() {
-  return (
-    <figure className="relative mx-auto mt-14 max-w-[36rem] lg:mt-20">
-      <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
-      <div className="relative aspect-[968/683] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={BACKDROPS.gate}
-            alt="An ornate wrought-iron gate set in a red-brick gateway, a white cupola and brick hall beyond under a blue sky."
-            fill
-            sizes="(min-width: 640px) 36rem, 92vw"
-            unoptimized
-            placeholder="blur"
-            className="object-cover"
-          />
-        </div>
       </div>
     </figure>
   );
@@ -144,7 +122,7 @@ export function MissionVision() {
           </Eyebrow>
         </div>
 
-        <Gate />
+        <QuietSeal className="mt-14 w-[min(15rem,56vw)] lg:mt-20" />
 
         <div className="mt-12 grid border-t border-line lg:mt-16 lg:grid-cols-2 lg:items-start">
           <Panel label="Our mission" content={MISSION} photo={PHOTOS.mission} className="pt-10 lg:pr-4 lg:pt-12" />

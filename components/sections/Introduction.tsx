@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { EdgeBand } from "./about/EdgeBand";
+import { EmblemOutline } from "@/components/brand/Emblem";
 import { RadialBloom } from "./about/RadialBloom";
 
 export function Introduction() {
@@ -13,6 +14,7 @@ export function Introduction() {
         <Eyebrow index="01" align="center">
           About us
         </Eyebrow>
+        <EmblemOutline className="pointer-events-none absolute left-1/2 top-[clamp(2rem,4vw,3rem)] -z-10 w-[min(34rem,92vw)] -translate-x-1/2 text-mark/[0.05]" strokeWidth={0.8} />
         <SplitHeading id="about-title" className="display-lg mt-8 max-w-[13ch] text-ivory">
           The network for <em className="text-burgundy">trusted trade.</em>
         </SplitHeading>

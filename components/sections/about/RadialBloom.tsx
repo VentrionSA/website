@@ -167,13 +167,13 @@ export function RadialBloom() {
       <div
         ref={stage}
         aria-hidden="true"
-        className="bloom-stage relative ml-[var(--spine-w,0px)] mt-6 h-[560px] overflow-hidden sm:mt-8 sm:h-[clamp(520px,64vw,620px)] lg:mt-10 lg:h-[clamp(600px,46vw,700px)]"
+        className="bloom-stage relative mt-6 h-[560px] overflow-hidden sm:mt-8 sm:h-[clamp(520px,64vw,620px)] lg:mt-10 lg:h-[clamp(600px,46vw,700px)]"
       >
         <div ref={world} className="absolute left-1/2 top-1/2" />
       </div>
 
       {/* the caption: one line per act while it plays, then the key */}
-      <div aria-hidden="true" className="relative ml-[var(--spine-w,0px)] mt-2 px-5 sm:mt-0">
+      <div aria-hidden="true" className="relative mt-2 px-5 sm:mt-0">
         {CAPTIONS.map((c, i) => (
           <p
             key={c.title}

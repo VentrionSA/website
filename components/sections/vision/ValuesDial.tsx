@@ -91,8 +91,14 @@ export function ValuesDial() {
   return (
     <div ref={root} className={`values-dial mt-10 ${drawn ? "is-drawn" : ""}`}>
       <div className="mx-auto w-full max-w-[24rem] sm:max-w-[34rem] lg:max-w-[38rem]">
-        <svg viewBox="-215 -215 430 430" className="block h-auto w-full overflow-visible" role="img" aria-labelledby="values-dial-title">
-          <title id="values-dial-title">{VALUES.map((v) => `${v.name}: ${v.line}`).join(" ")}</title>
+        <ul className="sr-only">
+          {VALUES.map((v) => (
+            <li key={v.name}>
+              {v.name}: {v.line}
+            </li>
+          ))}
+        </ul>
+        <svg viewBox="-215 -215 430 430" className="block h-auto w-full overflow-visible" aria-hidden="true">
           <defs>
             {RINGS.map((ring, i) => (
               <path key={ring.r} id={`values-dial-${i}`} d={circlePath(lettering(VALUES[i].name, ring.r).baseline)} />

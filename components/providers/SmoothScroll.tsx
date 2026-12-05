@@ -52,7 +52,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     document.fonts?.ready.then(refresh).catch(() => undefined);
     window.addEventListener("load", refresh);
     // ...and whenever the page grows or shrinks later (late images, sections that size
-    // themselves), so whole-page scrubs such as the spine's run exactly to the foot
+    // themselves), so whole-page scrubs run exactly to the foot
     let pageHeight = document.documentElement.scrollHeight;
     let heightTimer = 0;
     const heightWatch = new ResizeObserver(() => {
