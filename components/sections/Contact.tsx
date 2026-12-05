@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, KeyRound, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
@@ -6,6 +7,8 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib/site";
 import { MarketClocks } from "./contact/MarketClocks";
+
+const CONTACT_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/contact_x300015.jpg";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
 function CallBar() {
@@ -59,7 +62,13 @@ export function Contact() {
             Speak with Ventrion <em className="text-burgundy">directly.</em>
           </SplitHeading>
 
-          <Reveal className="mt-12 w-full max-w-[46rem] sm:mt-14" y={30}>
+          <Reveal className="mt-10 w-full max-w-[46rem] overflow-hidden sm:mt-12" y={20}>
+            <figure className="relative aspect-[16/7] w-full overflow-hidden">
+              <Image src={CONTACT_IMAGE} alt="" fill sizes="(min-width: 640px) 46rem, 92vw" className="object-cover object-center" unoptimized />
+            </figure>
+          </Reveal>
+
+          <Reveal className="mt-5 w-full max-w-[46rem]" y={30}>
             <CallBar />
           </Reveal>
 

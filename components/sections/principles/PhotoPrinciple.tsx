@@ -30,7 +30,7 @@ export function PhotoPrinciple({
   principle: Pick<Principle, "title" | "lead" | "body" | "closing">;
   /** Anything that follows the principle's own words (the due diligence adds its standards). */
   children?: ReactNode;
-  image: StaticImageData;
+  image: StaticImageData | string;
   /** Where the photograph opens out; the copy takes the other side. */
   side: "left" | "right";
   /** object-position of the photograph, keeping its subject on its own side. */
@@ -49,7 +49,7 @@ export function PhotoPrinciple({
           over it: Safari can leave a hairline of the moving picture showing past such a layer. */}
       <div className="photo-fade relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
         <Drift className="absolute inset-x-0 -inset-y-[7%]" distance={6} scale={1.06}>
-          <Image src={image} alt={alt} fill sizes="100vw" quality={82} placeholder="blur" className="object-cover" style={{ objectPosition: position }} />
+          <Image src={image} alt={alt} fill sizes="100vw" quality={82} {...(typeof image !== "string" ? { placeholder: "blur" } : {})} className="object-cover" style={{ objectPosition: position }} />
         </Drift>
         {/* 1280px up: the page colour reaches in from the copy's side */}
         <div

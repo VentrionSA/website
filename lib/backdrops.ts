@@ -21,10 +21,12 @@ export const BACKDROPS = {
   closing: iceWater,
   /** A wrought-iron gate in a brick gateway, above Mission and Vision */
   gate: ironGate,
-  /** The hero slides, in order, each with where its picture is anchored */
+  /** The hero slides, in order; `src` entries are images, `video` entries are MP4 backgrounds */
   heroSlides: [
     { src: coastBridge, position: "object-[62%_50%]" },
+    { video: "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/Home_Form_Video.mp4", position: "object-center" },
     { src: glassTowers, position: "object-center" },
+    { video: "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/drone-view-of-billionaires-row-group-of-luxury-r-2025-12-17-13-32-21-utc.mp4", position: "object-center" },
     { src: riverEvening, position: "object-[30%_50%]" },
     { src: hero, position: "object-[74%_50%] md:object-[80%_50%] lg:object-right" },
   ],

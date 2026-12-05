@@ -8,8 +8,9 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { PhotoPrinciple } from "./principles/PhotoPrinciple";
 import columns from "@/assets/images/principles/columns.jpg";
-import wheatField from "@/assets/images/principles/wheat-field.jpg";
 import boardroom from "@/assets/images/principles/boardroom.jpg";
+
+const QUALITY_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/sovereign%20security%20intelligence%20consulting%20strategic%20advisory%20fiduciary%20resilience%20executive%20governance%20business%20continuity%20geopolitical%20awareness%20investigations%20compliance%20family%20office.png";
 
 /**
  * The photographs behind the commitments, graded to the page's ivory: marble columns at
@@ -17,7 +18,7 @@ import boardroom from "@/assets/images/principles/boardroom.jpg";
  * wheat with the nearest ears in focus and the field soft behind them (quality); and two
  * people in conversation in a boardroom at dusk, the sea beyond the glass (due diligence).
  */
-const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string }> = {
+const PHOTOS: Record<PrincipleId, { image: StaticImageData | string; side: "left" | "right"; position: string; alt: string }> = {
   principals: {
     image: columns,
     side: "left",
@@ -25,10 +26,10 @@ const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "righ
     alt: "Marble columns at the top of a broad flight of steps, a doorway open between them in the morning light.",
   },
   quality: {
-    image: wheatField,
+    image: QUALITY_IMAGE,
     side: "right",
-    position: "62% 62%",
-    alt: "Ripe wheat against a pale sky, the nearest ears in sharp focus.",
+    position: "50% 50%",
+    alt: "Strategic advisory — quality and governance.",
   },
 };
 

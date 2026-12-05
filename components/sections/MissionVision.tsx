@@ -4,6 +4,10 @@ import Image from "next/image";
 import { useRef } from "react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { MISSION, VISION, type Statement } from "@/lib/content";
+
+const MISSION_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/strategic%20intelligence%20enterprise%20advisory%20business%20resilience%20executive%20consulting%20cybersecurity%20governance%20geopolitical%20awareness%20fiduciary%20oversight%20investigations%20legal%20office%20family.jpg";
+const VISION_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/strategic%20risk%20advisory%20intelligence%20consulting%20executive%20security%20geopolitical%20analysis%20business%20resilience%20fiduciary%20services%20family%20office%20governance%20cybersecurity%20compliance%20enterpris.webp";
+const VALUES_IMAGE = "https://pub-0d530fac6991458aa6853f424f9dee74.r2.dev/KTK/img-governance-B6GIwJS3.jpg";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
@@ -37,7 +41,7 @@ function Gate() {
   );
 }
 
-function Panel({ label, content, className = "" }: { label: string; content: Statement; className?: string }) {
+function Panel({ label, content, image, imageAlt = "", className = "" }: { label: string; content: Statement; image?: string; imageAlt?: string; className?: string }) {
   return (
     <article className={`flex flex-col py-12 sm:py-14 lg:py-16 ${className}`}>
       <Reveal stagger={0.1}>
@@ -52,6 +56,11 @@ function Panel({ label, content, className = "" }: { label: string; content: Sta
           <p data-reveal className="mt-6 max-w-[32rem] text-[16px] leading-[1.75] text-mist">
             {content.support}
           </p>
+        ) : null}
+        {image ? (
+          <figure data-reveal className="mt-8 overflow-hidden">
+            <Image src={image} alt={imageAlt} width={800} height={450} className="w-full object-cover" unoptimized />
+          </figure>
         ) : null}
       </Reveal>
     </article>
@@ -95,24 +104,33 @@ export function MissionVision() {
         <Gate />
 
         <div className="mt-12 grid border-t border-line lg:mt-16 lg:grid-cols-2">
-          <Panel label="Our mission" content={MISSION} className="lg:pr-12 xl:pr-16" />
+          <Panel label="Our mission" content={MISSION} image={MISSION_IMAGE} imageAlt="Strategic intelligence and enterprise advisory." className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
             content={VISION}
+            image={VISION_IMAGE}
+            imageAlt="Strategic risk advisory and business resilience."
             className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"
           />
 
           {/* The values: the third panel, across both columns, in orbit round the Ventrion star */}
           <article className="border-t border-line py-12 sm:py-14 lg:col-span-2 lg:py-16">
-            <Reveal stagger={0.1}>
-              <p data-reveal className={LABEL}>
-                <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
-                Our values
-              </p>
-              <p data-reveal className={STATEMENT}>
-                <Emphasis text="Three things we hold to, *in everything we facilitate.*" />
-              </p>
-            </Reveal>
+            <div className="lg:grid lg:grid-cols-2 lg:gap-12 xl:gap-16">
+              <Reveal stagger={0.1}>
+                <p data-reveal className={LABEL}>
+                  <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
+                  Our values
+                </p>
+                <p data-reveal className={STATEMENT}>
+                  <Emphasis text="Three things we hold to, *in everything we facilitate.*" />
+                </p>
+              </Reveal>
+              <Reveal>
+                <figure data-reveal className="mt-8 overflow-hidden lg:mt-0">
+                  <Image src={VALUES_IMAGE} alt="Governance and institutional standards." width={800} height={450} className="w-full object-cover" unoptimized />
+                </figure>
+              </Reveal>
+            </div>
             <ValuesDial />
           </article>
         </div>

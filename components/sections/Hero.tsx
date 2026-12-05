@@ -48,16 +48,27 @@ export function Hero() {
           {slides.map((s, n) => (
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
               <div className="hero-drift absolute inset-0">
-                <Image
-                  src={s.src}
-                  alt=""
-                  fill
-                  priority={n === 0}
-                  unoptimized
-                  placeholder="blur"
-                  sizes="100vw"
-                  className={`object-cover ${s.position}`}
-                />
+                {"video" in s ? (
+                  <video
+                    src={s.video}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className={`absolute inset-0 h-full w-full object-cover ${s.position}`}
+                  />
+                ) : (
+                  <Image
+                    src={s.src}
+                    alt=""
+                    fill
+                    priority={n === 0}
+                    unoptimized
+                    placeholder="blur"
+                    sizes="100vw"
+                    className={`object-cover ${s.position}`}
+                  />
+                )}
               </div>
             </div>
           ))}
