@@ -27,7 +27,7 @@ export type HeroImageSlide = { kind: "image"; src: StaticImageData; position: st
 export type HeroVideoSlide = { kind: "video"; poster: StaticImageData; film: string; portrait?: string; position: string; ms: number } & Only;
 export type HeroSlide = HeroImageSlide | HeroVideoSlide;
 
-const facade = { kind: "video", poster: facadePoster, film: "/media/hero-facade-1080.mp4", portrait: "/media/hero-facade-portrait.mp4", position: "object-[60%_50%]", ms: 7700 } as const;
+const facade = { kind: "video", poster: facadePoster, film: "/media/hero-facade-1080.mp4", portrait: "/media/hero-facade-portrait.mp4", position: "object-[60%_50%]", ms: 6000 } as const;
 
 /**
  * The owner's order: first the Kingdom Centre on phones (the facade film on wide screens), then the
@@ -36,15 +36,15 @@ const facade = { kind: "video", poster: facadePoster, film: "/media/hero-facade-
  * (see Hero.tsx).
  */
 const heroSlides: HeroSlide[] = [
-  { kind: "image", src: kingdomTower, position: "object-center", ms: 6500, only: "phone" },
+  { kind: "image", src: kingdomTower, position: "object-center", ms: 5000, only: "phone" },
   { ...facade, only: "desktop" },
-  { kind: "image", src: sulfurShip, position: "object-[62%_50%]", ms: 6500 },
-  { kind: "image", src: tanks, position: "object-center", ms: 6500 },
-  { kind: "image", src: waterTower, position: "object-[50%_45%]", ms: 6500 },
+  { kind: "image", src: sulfurShip, position: "object-[62%_50%]", ms: 5000 },
+  { kind: "image", src: tanks, position: "object-center", ms: 5000 },
+  { kind: "image", src: waterTower, position: "object-[50%_45%]", ms: 5000 },
   { ...facade, only: "phone" },
-  { kind: "video", poster: plantPoster, film: "/media/hero-plant.mp4", position: "object-[55%_50%]", ms: 9000 },
-  { kind: "image", src: glassTowers, position: "object-center", ms: 6500 },
-  { kind: "video", poster: dronePoster, film: "/media/hero-drone-1080.mp4", portrait: "/media/hero-drone-portrait.mp4", position: "object-[60%_50%]", ms: 7800 },
+  { kind: "video", poster: plantPoster, film: "/media/hero-plant.mp4", position: "object-[55%_50%]", ms: 7000 },
+  { kind: "image", src: glassTowers, position: "object-center", ms: 5000 },
+  { kind: "video", poster: dronePoster, film: "/media/hero-drone-1080.mp4", portrait: "/media/hero-drone-portrait.mp4", position: "object-[60%_50%]", ms: 6000 },
 ];
 
 export const BACKDROPS = {
