@@ -243,7 +243,7 @@ export function Hero() {
               </span>
             </h1>
 
-            <div className="hero-fade mt-11 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
+            <div className="hero-fade mt-[clamp(3.5rem,9svh,5rem)] flex flex-col items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
               <a
                 href="#about"
                 className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
