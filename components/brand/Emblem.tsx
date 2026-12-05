@@ -73,12 +73,12 @@ export function QuietSeal({ className = "" }: { className?: string }) {
 }
 
 /** 07 Signature seam: a vertical hairline parted by the emblem, a short burgundy mark below. */
-export function SignatureSeam({ className = "" }: { className?: string }) {
+export function SignatureSeam({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
-    <div aria-hidden="true" className={`flex flex-col items-center text-mark ${className}`}>
-      <span className="h-14 w-px bg-mark/40" />
+    <div aria-hidden="true" className={`flex flex-col items-center ${light ? "text-paper" : "text-mark"} ${className}`}>
+      <span className={`h-14 w-px ${light ? "bg-paper/50" : "bg-mark/40"}`} />
       <EmblemOutline className="my-3 w-12" />
-      <span className="h-14 w-px bg-mark/40" />
+      <span className={`h-14 w-px ${light ? "bg-paper/50" : "bg-mark/40"}`} />
       <span className="mt-1 h-6 w-[2px] bg-burgundy" />
     </div>
   );

@@ -2,9 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, type ReactNode } from "react";
-import missionExcavator from "@/assets/images/industries/mining-excavator.webp";
 import visionShip from "@/assets/images/principles/ship-in-fog.jpg";
-import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { MISSION, VISION, type Statement } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,8 +10,8 @@ import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
-import { Compass, COURSE } from "./vision/Compass";
-import { Horizon } from "./vision/Horizon";
+import { ClosedCircle } from "./vision/ClosedCircle";
+import { EmblemGlobe } from "./vision/EmblemGlobe";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,2.35vw,2.3rem)] font-medium leading-[1.15] text-ivory";
@@ -21,8 +19,7 @@ const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,
 type Photo = { src: StaticImageData; alt: string };
 
 /** Ventrion's photographs for mission and vision. */
-const PHOTOS: Record<"mission" | "vision", Photo> = {
-  mission: { src: missionExcavator, alt: "An excavator breaking rock on the terraced face of a quarry." },
+const PHOTOS: Record<"vision", Photo> = {
   vision: { src: visionShip, alt: "A cargo ship sailing out through low cloud on a calm sea." },
 };
 
@@ -69,39 +66,12 @@ function Panel({ label, drawing, content, photo, className = "" }: { label: stri
 }
 
 /**
- * The opening of "Mission, Vision & Values": the mission over a compass with its course
- * laid, then the vision over a horizon with the sun rising, each with its photograph below
- * (the values follow). The drawings stay alive (the course holds with a faint sway, the sea moves
- * and the ship rides it), and as they scroll into view the course swings in and settles
- * and the sun climbs.
+ * The opening of "Mission, Vision & Values": the mission over the closed circle made convenient
+ * (ClosedCircle), then the vision over a globe whose every continent carries the Ventrion star
+ * (EmblemGlobe), with the vision's photograph below (the values follow).
  */
 export function MissionVision() {
   const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_QUERIES.motion, () => {
-        gsap.fromTo(
-          "[data-vm-sun]",
-          { y: 30 },
-          { y: 0, ease: "none", scrollTrigger: { trigger: "[data-vm-sun]", start: "top bottom", end: "top 40%", scrub: 0.8 } },
-        );
-        gsap.fromTo(
-          "[data-vm-course]",
-          { rotation: COURSE - 58, svgOrigin: "150 104" },
-          {
-            rotation: COURSE,
-            svgOrigin: "150 104",
-            duration: 2.6,
-            ease: "elastic.out(1, 0.42)",
-            scrollTrigger: { trigger: "[data-vm-course]", start: "top 82%", toggleActions: "play none none none" },
-          },
-        );
-      });
-    },
-    { scope: root },
-  );
 
   return (
     <section ref={root} id="mission" aria-labelledby="mission-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)]">
@@ -115,10 +85,10 @@ export function MissionVision() {
 
 
         <div className="mt-12 grid border-t border-line lg:mt-16 lg:grid-cols-2">
-          <Panel label="Our mission" drawing={<Compass />} content={MISSION} photo={PHOTOS.mission} className="lg:pr-12 xl:pr-16" />
+          <Panel label="Our mission" drawing={<ClosedCircle />} content={MISSION} className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
-            drawing={<Horizon />}
+            drawing={<EmblemGlobe />}
             content={VISION}
             photo={PHOTOS.vision}
             className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"

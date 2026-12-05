@@ -7,7 +7,7 @@ import { PortalTrigger } from "@/components/portal/ClientPortal";
 import { getCallAction, getMailtoHref, getWhatsAppHref, siteConfig } from "@/lib/site";
 import { MarketClocks } from "./contact/MarketClocks";
 import { SignatureSeam } from "@/components/brand/Emblem";
-import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
+import Image from "next/image";
 import { BACKDROPS } from "@/lib/backdrops";
 
 /** The call to action that closes the page: one wide burgundy bar, the number set large. */
@@ -43,9 +43,9 @@ function CallBar() {
 }
 
 const linkClass =
-  "group inline-flex items-center gap-3 text-[15px] text-ivory transition-opacity duration-500 hover:opacity-80";
+  "group inline-flex items-center gap-3 text-[15px] text-paper transition-opacity duration-500 hover:opacity-80 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]";
 const iconClass =
-  "flex h-10 w-10 shrink-0 items-center justify-center border border-line-strong transition-colors duration-500 group-hover:border-mark";
+  "flex h-10 w-10 shrink-0 items-center justify-center border border-paper/40 bg-black/15 backdrop-blur-[2px] transition-colors duration-500 group-hover:border-paper";
 
 export function Contact() {
   const whatsapp = getWhatsAppHref();
@@ -55,43 +55,47 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)]">
       {/* the photograph sits behind the heading, the call bar and the links */}
       <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
-        {/* the Treasury at Petra, washed in the page's ivory so every word stays clear over the stone */}
-        <SectionBackdrop src={BACKDROPS.contact} wash={0.5} side="center" objectClassName="object-[50%_45%]" />
+        {/* the Treasury at Petra by night, candlelit under the stars; a light shade at the top and foot
+            keeps the words clear while the stone glows through */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#140b07]">
+          <Image src={BACKDROPS.contact} alt="" fill sizes="100vw" quality={85} placeholder="blur" className="object-cover object-[62%_55%]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,8,6,0.55)_0%,rgba(12,8,6,0.25)_40%,rgba(12,8,6,0.3)_70%,rgba(12,8,6,0.7)_100%)]" />
+        </div>
         <div className="shell relative flex flex-col items-center text-center">
-          <Eyebrow index="05" align="center">
+          <Eyebrow index="05" align="center" className="!text-paper/85">
             Contact us
           </Eyebrow>
-          <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-ivory">
-            Speak with Ventrion <em className="text-burgundy">directly.</em>
+          <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-paper [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
+            Speak with Ventrion <em className="text-paper">directly.</em>
           </SplitHeading>
 
-          <SignatureSeam className="mt-10 sm:mt-12" />
+          <SignatureSeam light className="mt-10 sm:mt-12" />
 
           <Reveal className="mt-5 w-full max-w-[46rem]" y={30}>
             <CallBar />
           </Reveal>
 
-          <Reveal className="mt-9 flex w-full max-w-[60rem] justify-center border-t border-line pt-8" delay={0.1}>
+          <Reveal className="mt-9 flex w-full max-w-[60rem] justify-center border-t border-paper/25 pt-8" delay={0.1}>
             {/* stacked on phones with the icons in one column; a single centred row from 768px up */}
             <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-0">
               <div className={linkClass}>
                 <span className={iconClass}>
-                  <MapPin className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-paper" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <span className="flex flex-col text-left">
-                  <span className="eyebrow text-[9.5px] text-mist">Location</span>
+                  <span className="eyebrow text-[9.5px] text-paper/70">Location</span>
                   <span className="mt-0.5">Eastern Province, Saudi Arabia</span>
                 </span>
               </div>
               {mail ? (
                 <>
-                  <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
+                  <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-paper/30 md:block lg:mx-10" />
                   <a href={mail} className={linkClass}>
                     <span className={iconClass}>
-                      <Mail className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
+                      <Mail className="h-4 w-4 text-paper" strokeWidth={1.5} aria-hidden="true" />
                     </span>
                     <span className="flex flex-col text-left">
-                      <span className="eyebrow text-[9.5px] text-mist">Email</span>
+                      <span className="eyebrow text-[9.5px] text-paper/70">Email</span>
                       <span className="mt-0.5">{siteConfig.email}</span>
                     </span>
                   </a>
@@ -99,25 +103,25 @@ export function Contact() {
               ) : null}
               {whatsapp ? (
                 <>
-                  <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
+                  <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-paper/30 md:block lg:mx-10" />
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     <span className={iconClass}>
-                      <WhatsAppIcon className="h-4 w-4 text-mark" />
+                      <WhatsAppIcon className="h-4 w-4 text-paper" />
                     </span>
                     <span className="flex flex-col text-left">
-                      <span className="eyebrow text-[9.5px] text-mist">WhatsApp</span>
+                      <span className="eyebrow text-[9.5px] text-paper/70">WhatsApp</span>
                       <span className="mt-0.5">{siteConfig.whatsappNumber}</span>
                     </span>
                   </a>
                 </>
               ) : null}
-              <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-line-strong md:block lg:mx-10" />
+              <span aria-hidden="true" className="mx-7 hidden h-9 w-px bg-paper/30 md:block lg:mx-10" />
               <PortalTrigger className={linkClass}>
                 <span className={iconClass}>
-                  <KeyRound className="h-4 w-4 text-mark" strokeWidth={1.5} aria-hidden="true" />
+                  <KeyRound className="h-4 w-4 text-paper" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <span className="flex flex-col text-left">
-                  <span className="eyebrow text-[9.5px] text-mist">Client portal</span>
+                  <span className="eyebrow text-[9.5px] text-paper/70">Client portal</span>
                   <span className="mt-0.5">Track your investment</span>
                 </span>
               </PortalTrigger>

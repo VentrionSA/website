@@ -526,6 +526,27 @@
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
   }
+  /* the mission drawing: Ventrion's course draws itself in as it scrolls into view */
+  .vm-course-draw {
+    stroke-dasharray: 1;
+    animation: emblem-draw 2.2s var(--ease-premium) both;
+  }
+  @supports (animation-timeline: view()) {
+    .vm-course-draw {
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+  /* the vision drawing: the routes between the continents' stars flow outwards from Arabia */
+  .vm-routes {
+    animation: vm-routes 1.6s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vm-course-draw,
+    .vm-routes {
+      animation: none;
+    }
+  }
   /* the same slow drift for the hero's pictures on phones, where they fill the screen */
   @media (max-width: 767px) {
     .hero-drift-phone {
@@ -1002,6 +1023,12 @@
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes vm-routes {
+  to {
+    stroke-dashoffset: -6;
   }
 }
 
