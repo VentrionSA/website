@@ -14,7 +14,7 @@ import glassTowers from "@/assets/images/backdrops/glass-towers.jpg";
 import ironGate from "@/assets/images/backdrops/iron-gate.webp";
 import iceWater from "@/assets/images/backdrops/ice-water.jpg";
 import petra from "@/assets/images/backdrops/contact-petra.webp";
-import kingdomTower from "@/assets/images/backdrops/hero-kingdom-tower.jpg";
+import kingdomTower from "@/assets/images/backdrops/hero-kingdom-centre.webp";
 import sulfurShip from "@/assets/images/backdrops/hero-sulfur-ship.jpg";
 import tanks from "@/assets/images/backdrops/hero-tanks.jpg";
 import waterTower from "@/assets/images/backdrops/hero-water-tower.jpg";
