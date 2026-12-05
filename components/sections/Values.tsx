@@ -8,15 +8,14 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { PhotoPrinciple } from "./principles/PhotoPrinciple";
 import columns from "@/assets/images/principles/columns.jpg";
-import qualityChess from "@/assets/images/principles/quality-chess.jpg";
+import laboratory from "@/assets/images/industries/laboratory.jpg";
 import boardroom from "@/assets/images/principles/boardroom.jpg";
 
 /**
  * The photographs behind the commitments, graded to the page's ivory: marble columns at
- * the head of a flight of steps, a doorway open between them (our relationships); gold
- * chess pieces, the king and queen in focus (quality); and two people in conversation in a
- * boardroom at dusk, the sea beyond the glass (due diligence). The chess photograph is dark
- * and very wide, so its copy sits beneath it on narrow screens and it asks for a larger file.
+ * the head of a flight of steps, a doorway open between them (our relationships); two
+ * scientists testing a sample at a laboratory bench (quality); and two people in conversation in a
+ * boardroom at dusk, the sea beyond the glass (due diligence).
  */
 const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string; overlap?: boolean; sizes?: string }> = {
   principals: {
@@ -26,12 +25,10 @@ const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "righ
     alt: "Marble columns at the top of a broad flight of steps, a doorway open between them in the morning light.",
   },
   quality: {
-    image: qualityChess,
+    image: laboratory,
     side: "right",
-    position: "50% 50%",
-    alt: "Gold chess pieces on a gold and ivory board, the king and queen in focus.",
-    overlap: false,
-    sizes: "(min-width: 1280px) 150vw, 100vw",
+    position: "62% 40%",
+    alt: "Two scientists in white coats testing a sample at a laboratory bench.",
   },
 };
 

@@ -1,9 +1,10 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useRef } from "react";
-import missionMountain from "@/assets/images/sections/mission-mountain.jpg";
-import visionRiver from "@/assets/images/sections/vision-river.webp";
+import { useId, useRef, useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+import missionExcavator from "@/assets/images/industries/mining-excavator.webp";
+import visionRefinery from "@/assets/images/industries/chemical-refinery.jpg";
 import valuesGoldGlass from "@/assets/images/sections/values-gold-glass.jpg";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { MISSION, VISION, type Statement } from "@/lib/content";
@@ -22,8 +23,8 @@ type Photo = { src: StaticImageData; alt: string };
 
 /** Ventrion's photographs for mission, vision and values. */
 const PHOTOS: Record<"mission" | "vision" | "values", Photo> = {
-  mission: { src: missionMountain, alt: "A snow-capped mountain framed by red maple leaves against a clear blue sky." },
-  vision: { src: visionRiver, alt: "A river winding through dense green forest, seen from high above." },
+  mission: { src: missionExcavator, alt: "An excavator breaking rock on the terraced face of a quarry." },
+  vision: { src: visionRefinery, alt: "A refinery under a blue sky, its towers and pipe racks in the sun." },
   values: { src: valuesGoldGlass, alt: "Planes of brushed gold and clear glass meeting dark navy forms in soft light." },
 };
 
@@ -32,7 +33,7 @@ const PHOTO_SIZES = "(min-width: 1024px) 26rem, 92vw";
 /** A photograph in a fixed 3:2 frame inside the gate's hairline border, so nothing moves as it loads. */
 function FramedPhoto({ photo }: { photo: Photo }) {
   return (
-    <figure data-reveal className="relative w-full max-w-[26rem]">
+    <figure className="relative w-full max-w-[26rem]">
       <span aria-hidden="true" className="pointer-events-none absolute -inset-2 border border-mark/20" />
       <div className="relative aspect-[3/2] overflow-hidden bg-graphite">
         <Image src={photo.src} alt={photo.alt} fill sizes={PHOTO_SIZES} quality={85} placeholder="blur" className="object-cover" />
@@ -63,6 +64,29 @@ function Gate() {
   );
 }
 
+/** Folded by default to save room; opening it shows what lies beneath (text and photograph). */
+function Fold({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div data-reveal className="mt-6">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className="group inline-flex min-h-11 items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-burgundy"
+      >
+        {open ? "Show less" : `Read more${label ? ` about ${label}` : ""}`}
+        <ChevronDown className={`h-4 w-4 transition-transform duration-500 ${open ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden="true" />
+      </button>
+      <div id={id} className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden" inert={!open}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
 /** A statement and its photograph; side by side, the two panels' photographs share a baseline. */
 function Panel({ label, content, photo, className = "" }: { label: string; content: Statement; photo?: Photo; className?: string }) {
   return (
@@ -75,16 +99,14 @@ function Panel({ label, content, photo, className = "" }: { label: string; conte
         <p data-reveal className={STATEMENT}>
           <Emphasis text={content.statement} />
         </p>
-        {content.support ? (
-          <p data-reveal className="mt-6 max-w-[32rem] text-[16px] leading-[1.75] text-mist">
-            {content.support}
-          </p>
-        ) : null}
-        {photo ? (
-          <div className="mt-auto pt-10">
-            <FramedPhoto photo={photo} />
-          </div>
-        ) : null}
+        <Fold label={label.replace(/^Our /, "our ")}>
+          {content.support ? <p className="mt-2 max-w-[32rem] text-[16px] leading-[1.75] text-mist">{content.support}</p> : null}
+          {photo ? (
+            <div className="px-2 pb-2 pt-8">
+              <FramedPhoto photo={photo} />
+            </div>
+          ) : null}
+        </Fold>
       </Reveal>
     </article>
   );
@@ -147,8 +169,12 @@ export function MissionVision() {
                   <Emphasis text="Three things we hold to, *in everything we facilitate.*" />
                 </p>
               </Reveal>
-              <Reveal className="mt-10 lg:mt-0">
-                <FramedPhoto photo={PHOTOS.values} />
+              <Reveal stagger={0.1} className="mt-4 lg:mt-0">
+                <Fold label="our values">
+                  <div className="px-2 pb-2 pt-6">
+                    <FramedPhoto photo={PHOTOS.values} />
+                  </div>
+                </Fold>
               </Reveal>
             </div>
             <ValuesDial />

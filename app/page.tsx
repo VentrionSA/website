@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { Introduction } from "@/components/sections/Introduction";
 import { Network } from "@/components/sections/Network";
+import { Industries } from "@/components/sections/Industries";
 import { MissionVision } from "@/components/sections/MissionVision";
 import { Values } from "@/components/sections/Values";
 import { Closing } from "@/components/sections/Closing";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Hero />
       <Introduction />
       <Network />
+      <Industries />
       <MissionVision />
       <Values />
       <Contact />
