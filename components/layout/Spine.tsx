@@ -78,7 +78,7 @@ export function Spine() {
         </span>
       </span>
       <span />
-      <div ref={band} className="relative overflow-hidden bg-[#123b30]">
+      <div ref={band} className="relative overflow-hidden">
         <div ref={chain} className="absolute inset-x-0 top-0 will-change-transform">
           <svg viewBox={`${-SPINE_BAND / 2} 0 ${SPINE_BAND} ${count * SPINE_PERIOD}`} className="block h-auto w-full overflow-visible">
             <defs>
@@ -88,7 +88,7 @@ export function Spine() {
                 ))}
               </symbol>
             </defs>
-            <g className="spine-chain" fill="none" stroke="#f0ece2" strokeLinejoin="round">
+            <g className="spine-chain" fill="none" stroke="#184335" strokeLinejoin="round">
               {Array.from({ length: count }, (_, n) => (
                 <use key={n} href="#spine-star" y={n * SPINE_PERIOD} />
               ))}

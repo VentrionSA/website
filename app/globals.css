@@ -496,7 +496,6 @@
     display: grid;
     grid-template-columns: var(--spine-stripe) var(--spine-gap-outer) var(--spine-stripe) var(--spine-gap-inner) var(--spine-band);
     width: var(--spine-w);
-    background-color: var(--color-ink);
     clip-path: inset(0 0 0 0);
     transition: clip-path 1.6s var(--ease-premium) 0.15s;
   }
