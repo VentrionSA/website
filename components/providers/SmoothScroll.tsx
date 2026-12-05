@@ -51,10 +51,24 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
     document.fonts?.ready.then(refresh).catch(() => undefined);
     window.addEventListener("load", refresh);
+    // ...and whenever the page grows or shrinks later (late images, sections that size
+    // themselves), so whole-page scrubs such as the spine's run exactly to the foot
+    let pageHeight = document.documentElement.scrollHeight;
+    let heightTimer = 0;
+    const heightWatch = new ResizeObserver(() => {
+      const height = document.documentElement.scrollHeight;
+      if (Math.abs(height - pageHeight) < 2) return;
+      pageHeight = height;
+      window.clearTimeout(heightTimer);
+      heightTimer = window.setTimeout(refresh, 250);
+    });
+    heightWatch.observe(document.body);
 
     return () => {
       document.removeEventListener("click", onClick);
       window.removeEventListener("load", refresh);
+      heightWatch.disconnect();
+      window.clearTimeout(heightTimer);
       window.clearTimeout(hashTimer);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();

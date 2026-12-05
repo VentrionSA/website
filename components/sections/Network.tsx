@@ -108,14 +108,16 @@ export function Network() {
           </SplitHeading>
         </div>
 
-        {/* The map, edge to edge: it opens on the whole world, then closes in on the network */}
-        <div className="relative mt-[clamp(3rem,6vw,5rem)]">
+        {/* The map, from the spine to the right edge: it opens on the whole world, then closes in on the network */}
+        <div className="relative mt-[clamp(3rem,6vw,5rem)] ml-[var(--spine-w,0px)]">
           <div ref={mapBox} className="relative h-[118vw] sm:h-[68vw] lg:h-[min(80svh,52vw)]">
             <CornerFrame />
             <NetworkMap focusIndex={focus} cameraIndex={pick} zoomed={zoomed} onHover={hoverMarket} onSelect={select} onInteract={interact} calm={reduce} />
           </div>
+        </div>
 
-          <div className={`mx-auto mt-5 flex items-center justify-between gap-4 px-5 sm:px-0 max-w-[62rem]`}>
+        <div className="shell mt-5">
+          <div className="mx-auto flex max-w-[62rem] items-center justify-between gap-4">
             <p className="eyebrow flex items-center gap-3 text-[9.5px] text-mist sm:text-[10px]">
               <span aria-hidden="true" className="relative flex h-2 w-2">
                 {reduce ? null : <span className="absolute inset-0 animate-ping rounded-full bg-burgundy/50" />}

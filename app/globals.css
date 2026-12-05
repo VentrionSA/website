@@ -73,6 +73,25 @@
     text-size-adjust: 100%;
   }
 
+  /* The page gutter, and the Ventrion spine down the left edge (components/layout/Spine.tsx):
+     its band, its two pinstripes and the ivory between them, in the artwork's proportions.
+     --spine-w is its whole width, set only on pages that carry it. */
+  :root {
+    --gutter: clamp(1.25rem, 4.6vw, 5rem);
+    --spine-band: clamp(13px, calc(2.2vw + 5px), 48px);
+    --spine-stripe: max(1.5px, calc(0.035 * var(--spine-band)));
+    --spine-gap-outer: max(2px, calc(0.067 * var(--spine-band)));
+    --spine-gap-inner: max(2.5px, calc(0.099 * var(--spine-band)));
+  }
+  body:has([data-spine]) {
+    --spine-w: calc(var(--spine-band) + 2 * var(--spine-stripe) + var(--spine-gap-outer) + var(--spine-gap-inner));
+  }
+  @media print {
+    body:has([data-spine]) {
+      --spine-w: 0px;
+    }
+  }
+
   body {
     min-height: 100svh;
     background-color: var(--color-ink);
@@ -129,11 +148,14 @@
 /* ──────────────────────────────────────────────────────────────
    Utilities
    ────────────────────────────────────────────────────────────── */
+/* Where the spine runs down the left edge, the start padding makes room for it plus most of a
+   gutter, less whatever margin the centred shell already has on wide screens. */
 @utility shell {
   width: 100%;
   max-width: 1680px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4.6vw, 5rem);
+  padding-inline: var(--gutter);
+  padding-inline-start: max(var(--gutter), calc(var(--spine-w, 0px) + 0.7 * var(--gutter) - max(0px, (100vw - 1680px) / 2)));
 }
 
 @utility eyebrow {
@@ -224,7 +246,7 @@
 
   .skip-link {
     position: fixed;
-    left: 1rem;
+    left: calc(var(--spine-w, 0px) + 1rem);
     top: 1rem;
     z-index: 100;
     transform: translateY(-200%);
@@ -506,6 +528,60 @@
       animation: none;
     }
   }
+  /* The Ventrion spine (Spine.tsx): green pinstripe, ivory, burgundy pinstripe, ivory, band. It
+     unrolls down the page as the preloader lifts. The chain's line thickens a little as the band
+     narrows, so the stars keep their drawing on small screens. */
+  .site-spine {
+    display: grid;
+    grid-template-columns: var(--spine-stripe) var(--spine-gap-outer) var(--spine-stripe) var(--spine-gap-inner) var(--spine-band);
+    width: var(--spine-w);
+    background-color: var(--color-ink);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.6s var(--ease-premium) 0.15s;
+  }
+  body:has(#preloader) .site-spine {
+    clip-path: inset(0 0 100% 0);
+  }
+  .site-spine .spine-chain {
+    stroke-width: 0.4px;
+  }
+  @media (max-width: 1279.98px) {
+    .site-spine .spine-chain {
+      stroke-width: 0.5px;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .site-spine .spine-chain {
+      stroke-width: 0.65px;
+    }
+  }
+  @media (max-width: 639.98px) {
+    .site-spine .spine-chain {
+      stroke-width: 0.85px;
+    }
+  }
+  .spine-fill {
+    transform: scaleY(0);
+  }
+  .spine-tip svg {
+    width: max(7px, calc(0.2 * var(--spine-band)));
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-spine {
+      transition: none;
+    }
+    body:has(#preloader) .site-spine {
+      clip-path: inset(0 0 0 0);
+    }
+    .spine-fill {
+      transform: none;
+    }
+    .spine-tip {
+      display: none;
+    }
+  }
+
   /* The hero's slide bars: the showing slide's bar fills for as long as it shows, and its end
      turns the slide, so the slides rest with it (preloader up, hero off screen, tab hidden) */
   .hero-progress {
