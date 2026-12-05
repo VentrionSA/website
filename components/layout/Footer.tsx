@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import footerPlant from "@/assets/images/industries/footer-plant.jpg";
+import footerShip from "@/assets/images/backdrops/footer-icebreaker.jpg";
 import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
 import { Ornament } from "@/components/ui/Ornament";
 import { PortalTrigger } from "@/components/portal/ClientPortal";
@@ -24,8 +24,8 @@ export function Footer() {
       </h2>
       {/* The floating star: its centre sits exactly on the right edge, so half of it lies beyond
           the page and half reaches in. The outer box places it; the star itself floats. */}
-      {/* the plant under a blue sky, behind everything; the words sit on a frosted ivory panel */}
-      <Image src={footerPlant} alt="" fill sizes="100vw" quality={100} placeholder="blur" className="-z-10 object-cover object-[60%_40%]" />
+      {/* a tanker cutting through pack ice, seen from above, behind everything; the words sit on a frosted ivory panel */}
+      <Image src={footerShip} alt="" fill sizes="100vw" quality={100} placeholder="blur" className="-z-10 object-cover object-[50%_45%]" />
       <div className="shell relative pb-[clamp(1.5rem,4vw,3rem)] pt-[clamp(12rem,22vw,18rem)]">
         <div className="relative overflow-hidden bg-ink/[0.64] px-6 pb-10 pt-6 sm:bg-ink/[0.72] shadow-[0_30px_80px_-30px_rgba(9,24,19,0.55)] ring-1 ring-white/40 backdrop-blur-[6px] sm:px-10 lg:px-14 lg:pt-10">
         <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 text-mark/[0.06]">
