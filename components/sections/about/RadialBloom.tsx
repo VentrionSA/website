@@ -170,7 +170,7 @@ export function RadialBloom() {
           into the page above and below, so every mark of the diagram reads over it */}
       <div aria-hidden="true" className="bloom-backdrop pointer-events-none absolute inset-x-0 -bottom-6 top-0 -z-10 overflow-hidden">
         <Image src={terminalNight} alt="" fill sizes="100vw" quality={80} placeholder="blur" className="object-cover object-[50%_60%]" />
-        <div className="absolute inset-0 bg-ink/[0.74]" />
+        <div className="absolute inset-0 bg-ink/[0.42]" />
       </div>
       <div
         ref={stage}
