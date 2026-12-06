@@ -12,7 +12,7 @@ import { OrgMark, Place } from "./ui";
 
 /**
  * A client's dashboard. First, who they are: their logo in Ventrion's seal, their name, then the line
- * Ventrion writes to them, all over the emblem as a large, faint watermark; then how their trades
+ * Ventrion writes to them, then how their trades
  * stand: the three counts, and the band of stages (a star on each division). In the client portal on
  * a phone these fill the first screen, the band along its foot (`fill`; on short screens the head
  * tightens so the band still shows). Every count is a filter: a tap shows only those trades and
@@ -163,8 +163,6 @@ export function Dashboard({
       <div ref={intro} className={`relative isolate flex flex-col overflow-x-clip ${bleed} ${pad}`}>
         {/* who they are, and how it all stands */}
         <div className="relative flex flex-1 flex-col items-center justify-center pb-[clamp(0.75rem,2.8svh,1.5rem)] text-center">
-          {/* 01 the emblem as a watermark: large and faint, its arms running off the edges */}
-          <LogoMark className="pointer-events-none absolute left-1/2 top-[54%] -z-10 h-[min(27rem,100%)] w-auto -translate-x-1/2 -translate-y-1/2 text-pfg/[0.04] portal-dark:text-pfg/[0.05]" />
 
           {greeting ? <p className="mb-[clamp(0.75rem,2.4svh,1.25rem)] font-mono text-[10px] uppercase tracking-[0.24em] text-pmint short-screen:hidden">{greeting}</p> : null}
           <SealRing className="h-[clamp(4.75rem,13.5svh,6.75rem)] w-[clamp(4.75rem,13.5svh,6.75rem)] text-pfg/30 tiny-screen:h-16 tiny-screen:w-16">
@@ -215,6 +213,13 @@ export function Dashboard({
               );
             })}
           </div>
+        </div>
+
+        {/* a hairline with a light running down it: there is more below */}
+        <div aria-hidden="true" className="mx-auto mb-3 flex flex-col items-center">
+          <span className="relative block h-8 w-px overflow-hidden bg-pfg/20 short-screen:h-5">
+            <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-pfg/70" />
+          </span>
         </div>
 
         {/* the band of stages, edge to edge, a star on each division: each count shows its trades */}

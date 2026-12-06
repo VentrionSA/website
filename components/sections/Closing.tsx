@@ -50,15 +50,15 @@ export function Closing() {
       </div>
 
       <div className="shell grid min-h-[min(86svh,48rem)] items-end pb-[clamp(3.5rem,8vw,6rem)] pt-[min(46svh,22rem)] lg:grid-cols-12 lg:items-center lg:py-[clamp(5rem,8vw,7rem)]">
-        <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
+        <div className="flex flex-col items-center text-center lg:col-span-12">
           <span data-closing-star className="inline-block text-paper/90">
             <LogoMark className="h-12 w-auto sm:h-14" />
           </span>
           <SplitHeading
             id="closing-title"
-            className="mt-8 max-w-[19ch] text-balance font-serif text-[clamp(2.6rem,5vw,4.9rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.1rem,9vw,2.6rem)]"
+            className="mt-8 max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.1rem,9vw,2.6rem)]"
           >
-            Our counterparties deal with Ventrion.{" "}
+            Our <span className="text-burgundy">counterparties</span> deal with Ventrion.{" "}
             <span className="mt-2 block">
               We bring the world <em className="text-champagne">to them.</em>
             </span>

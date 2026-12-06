@@ -627,6 +627,10 @@
     stroke-dasharray: 1;
     animation: emblem-loop 2.6s var(--ease-cinematic) infinite;
   }
+  /* The client portal's scroll cue: a light running down a hairline */
+  .scroll-cue {
+    animation: scroll-cue 1.8s var(--ease-cinematic) infinite;
+  }
   /* The photograph in the emblem window, drifting slowly */
   .emblem-window-drift {
     animation: hero-drift 24s ease-in-out infinite alternate;
@@ -1242,6 +1246,15 @@
   }
 }
 
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
 @keyframes emblem-loop {
   0% {
     stroke-dashoffset: 1;
@@ -1350,9 +1363,9 @@
 /* Reduced motion stills the page's CSS animations, except the call-out cards' light (see the .vcard rules)
    and the portals' outline drawing itself in (once) or looping while a session opens */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-draw-later, .emblem-loop),
-  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-draw-later, .emblem-loop)::before,
-  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-draw-later, .emblem-loop)::after {
+  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-draw-later, .emblem-loop, .scroll-cue),
+  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-draw-later, .emblem-loop, .scroll-cue)::before,
+  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-draw-later, .emblem-loop, .scroll-cue)::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
