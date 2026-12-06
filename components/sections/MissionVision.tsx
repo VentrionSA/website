@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, type ReactNode } from "react";
-import visionShip from "@/assets/images/principles/ship-in-fog.jpg";
+import visionSkyline from "@/assets/images/principles/vision-skyline.jpg";
 import { MISSION, VISION, type Statement } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -21,7 +21,7 @@ type Photo = { src: StaticImageData; alt: string };
 
 /** Ventrion's photographs for mission and vision. */
 const PHOTOS: Record<"vision", Photo> = {
-  vision: { src: visionShip, alt: "A cargo ship sailing out through low cloud on a calm sea." },
+  vision: { src: visionSkyline, alt: "A figure at a high window looking out over a city skyline in the morning haze." },
 };
 
 const PHOTO_SIZES = "(min-width: 1024px) 26rem, 92vw";

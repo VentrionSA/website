@@ -23,7 +23,7 @@ export const siteConfig = {
     "Ventrion is an independent trade facilitation house in Saudi Arabia, creating opportunities for offtakers and distributors across the Middle East, Central Asia and Asia.",
 
   /** Business contact details — placeholders until confirmed. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@ventrion.sa",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@ventrion.sa",
   /**
    * The number the "Arrange a meeting" buttons dial, written as it should be displayed.
    * Without a number, those buttons become "Request a meeting" (an email asking Ventrion to be in touch).

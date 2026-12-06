@@ -64,6 +64,14 @@
    Base
    ────────────────────────────────────────────────────────────── */
 @layer base {
+  /* everything that can be pressed shows the pointing hand (Tailwind v4 leaves buttons on the arrow) */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
   html {
     background-color: var(--color-ink);
     color-scheme: light;
@@ -828,11 +836,9 @@
 
 /* ──────────────────────────────────────────────────────────────
    The call-out card (components/ui/Callout.tsx): buttery cream under a pearl lacquer, lit from the
-   top left, inside a fine metallic edge. A slow band of light sweeps across it, a current circles its
-   edge and the Ventrion seal sits at its head, its pearl ring breathing while a current runs round it.
-   The sweep, the seal and the ripple move by transform and opacity only; the edge current is one
-   stroke offset per card. All of it runs only while the card is on screen (data-live, set by the
-   card) and rests for reduced motion. Every cream stays within R−G ≤ 10 and G−B ≤ 18, clear of gold.
+   top left, inside a fine metallic edge. A slow band of light sweeps across it (transform only, and only
+   while the card is on screen: data-live, set by the card), and the Ventrion seal sits at its head in
+   a still pearl ring. Every cream stays within R−G ≤ 10 and G−B ≤ 18, clear of gold.
    ────────────────────────────────────────────────────────────── */
 .vcard {
   position: relative;
@@ -917,52 +923,10 @@
 .vcard-compact .vcard-spine {
   width: 0.875rem;
 }
-/* the current round the edge: on a spined card it circles the cream panel, along the spine's inner edge */
-.vcard-current {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-  fill: none;
-  stroke-width: 3px;
-  stroke-linecap: round;
-  stroke-dashoffset: 0;
-  visibility: hidden;
-  transform: scaleX(-1);
-  animation:
-    vcard-run var(--vcard-lap, 16s) linear infinite,
-    vcard-breathe 3.6s ease-in-out infinite;
-}
-.vcard-compact .vcard-current {
-  animation-duration: var(--vcard-lap, 12s), 3.6s;
-}
-.vcard-current[data-ready] {
-  visibility: visible;
-}
-.vcard-spined .vcard-current {
-  left: 1rem;
-  width: calc(100% - 1rem);
-}
-.vcard-spined.vcard-compact .vcard-current {
-  left: 0.875rem;
-  width: calc(100% - 0.875rem);
-}
 @media (min-width: 40rem) {
   .vcard-spine {
     width: 1.25rem;
   }
-  .vcard-spined .vcard-current {
-    left: 1.25rem;
-    width: calc(100% - 1.25rem);
-  }
-}
-.vcard-current .vcard-core {
-  stroke: #b52336;
-  stroke-width: 4px;
 }
 /* the seal */
 .vcard-seal-wrap {
@@ -998,56 +962,16 @@
   height: auto;
   filter: drop-shadow(0 1px 1px rgb(6 24 18 / 0.3)) drop-shadow(0 -0.5px 0 rgb(255 255 255 / 0.9));
 }
-.vcard-halo,
-.vcard-ripple {
+/* the still pearl ring round the seal */
+.vcard-halo {
   position: absolute;
   inset: -7px;
   border-radius: 9999px;
   pointer-events: none;
+  box-shadow: 0 0 0 0.5px rgb(24 67 53 / 0.14), inset 0 0 0 1.5px rgb(255 255 255 / 0.85), 0 1px 3px rgb(18 59 48 / 0.08);
 }
-.vcard-compact .vcard-halo,
-.vcard-compact .vcard-ripple {
+.vcard-compact .vcard-halo {
   inset: -5px;
-}
-/* the ring: polished pearl carrying a burgundy current, with a soft glow round the current's head */
-.vcard-halo {
-  box-shadow: 0 0 0 0.5px rgb(24 67 53 / 0.1);
-  animation: vcard-pulse 3.6s ease-in-out infinite;
-}
-.vcard-orbit,
-.vcard-orbit-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  animation: vcard-orbit 5.4s linear infinite;
-}
-.vcard-orbit {
-  background: conic-gradient(from 0deg, rgb(255 255 255 / 0.9) 0deg 200deg, rgb(240 205 210 / 0.45) 250deg, rgb(206 110 125 / 0.85) 318deg, #b52336 336deg 350deg, rgb(255 255 255 / 0.9) 351deg);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.25px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2.25px), #000 calc(100% - 2px));
-}
-.vcard-orbit-glow {
-  inset: -3px;
-  opacity: 0.55;
-  filter: blur(2.5px);
-}
-.vcard-orbit-glow > span {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: conic-gradient(from 0deg, rgb(181 35 54 / 0) 0deg 300deg, rgb(181 35 54 / 0.55) 340deg 350deg, rgb(181 35 54 / 0) 356deg);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-}
-.vcard-ripple {
-  --vcard-ripple: 1.38;
-  border: 1px solid rgb(181 35 54 / 0.4);
-  opacity: 0;
-  animation: vcard-ripple 7.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
-}
-/* the compact card is the quietest: no ripple, a slower comet */
-.vcard-compact .vcard-ripple {
-  display: none;
 }
 .vcard-rule {
   background: linear-gradient(90deg, rgb(24 67 53 / 0.3), rgb(24 67 53 / 0));
@@ -1055,8 +979,8 @@
 .vcard-rule-in {
   background: linear-gradient(270deg, rgb(24 67 53 / 0.3), rgb(24 67 53 / 0));
 }
-/* off screen, or before the card has measured itself, everything rests */
-.vcard:not([data-live]) :is(.vcard-sheen, .vcard-current, .vcard-halo, .vcard-orbit, .vcard-orbit-glow, .vcard-ripple) {
+/* off screen the sheen rests */
+.vcard:not([data-live]) .vcard-sheen {
   animation-play-state: paused;
 }
 @keyframes vcard-sheen {
@@ -1068,56 +992,8 @@
     transform: translateX(340%) skewX(-22deg);
   }
 }
-@keyframes vcard-run {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: var(--vcard-len, 0);
-  }
-}
-@keyframes vcard-breathe {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes vcard-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
-@keyframes vcard-orbit {
-  to {
-    transform: rotate(1turn);
-  }
-}
-/* one ripple to every second breath */
-@keyframes vcard-ripple {
-  0% {
-    transform: scale(0.94);
-    opacity: 0;
-  }
-  9% {
-    opacity: 0.35;
-  }
-  50%,
-  100% {
-    transform: scale(var(--vcard-ripple));
-    opacity: 0;
-  }
-}
-/* The cards' light keeps moving for everyone, reduced-motion settings included: it is slow, small and
-   never flashes, and it is part of the cards' finish. */
+/* The cards' sheen keeps moving for everyone, reduced-motion settings included: it is slow and never
+   flashes, and it is part of the cards' finish. */
 
 @keyframes eagles-swirl {
   to {

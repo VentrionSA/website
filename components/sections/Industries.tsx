@@ -6,15 +6,27 @@ import { Emphasis } from "@/components/ui/Emphasis";
 import sulfurPiles from "@/assets/images/industries/sulfur-piles-night.jpg";
 import refineryNight from "@/assets/images/industries/chemical-refinery-night.jpg";
 import spreading from "@/assets/images/industries/fertilizer-spreading.jpg";
+import terminalPortrait from "@/assets/images/industries/chemical-terminal-night-portrait.jpg";
+import tractorPortrait from "@/assets/images/industries/fertilizer-tractor-portrait.jpg";
 
-const INDUSTRIES: { name: string; image: StaticImageData; alt: string; position: string }[] = [
-  { name: "Industrial *Chemical*", image: refineryNight, alt: "A chemical plant lit up at dusk beneath storm clouds, its stack and pipework glowing.", position: "40% 50%" },
-  { name: "Agricultural *Fertilizer*", image: spreading, alt: "Farm workers broadcasting fertilizer by hand across a green rice field.", position: "60% 50%" },
+type Picture = { image: StaticImageData; alt: string; position: string };
+/** Each industry's photograph on wider screens, and a portrait one of its own on phones. */
+const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
+  {
+    name: "Industrial *Chemical*",
+    wide: { image: refineryNight, alt: "A chemical plant lit up at dusk beneath storm clouds, its stack and pipework glowing.", position: "40% 50%" },
+    phone: { image: terminalPortrait, alt: "A bulk terminal lit at night, its conveyors and stockpiles reflected in dark water.", position: "50% 40%" },
+  },
+  {
+    name: "Agricultural *Fertilizer*",
+    wide: { image: spreading, alt: "Farm workers broadcasting fertilizer by hand across a green rice field.", position: "60% 50%" },
+    phone: { image: tractorPortrait, alt: "A tractor spraying long green rows of crops, the rows leading the eye to it.", position: "50% 38%" },
+  },
 ];
 
 /**
  * "Our industries": the heading set in a night photograph of a bulk terminal over a soft pool of shade, then the
- * industries, each named over its photograph on milk glass (both in globals.css), set as the rest of the
+ * industries, each named over its photograph on milk glass (edge to edge on phones, on portrait photographs) (both in globals.css), set as the rest of the
  * site's headings: the display serif in green, the key word in burgundy italic.
  * Images are served at full quality.
  */
@@ -35,21 +47,27 @@ export function Industries() {
         </div>
       </Reveal>
 
-      <div className="shell mt-[clamp(2rem,4vw,3rem)]">
+      {/* on phones the industries run edge to edge, each on its own portrait photograph */}
+      <div className="mt-[clamp(2rem,4vw,3rem)] sm:shell">
         <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
           {INDUSTRIES.map((industry, n) => (
-            <li key={industry.name} className="group relative aspect-[4/3] overflow-hidden">
-              <Image
-                src={industry.image}
-                alt={industry.alt}
-                fill
-                sizes="(min-width: 640px) 50vw, 100vw"
-                quality={100}
-                placeholder="blur"
-                className="object-cover transition-transform duration-[1600ms] ease-premium group-hover:scale-[1.035]"
-                style={{ objectPosition: industry.position }}
-              />
-              <div className="glass-milk absolute inset-x-3 bottom-3 px-5 pb-4 pt-3.5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[calc(100%-3rem)] sm:px-8 sm:pb-6 sm:pt-5">
+            <li key={industry.name} className="group relative aspect-[3/4] overflow-hidden sm:aspect-[4/3]">
+              <span className="absolute inset-0 sm:hidden">
+                <Image src={industry.phone.image} alt={industry.phone.alt} fill sizes="100vw" quality={100} placeholder="blur" className="object-cover" style={{ objectPosition: industry.phone.position }} />
+              </span>
+              <span className="absolute inset-0 hidden sm:block">
+                <Image
+                  src={industry.wide.image}
+                  alt={industry.wide.alt}
+                  fill
+                  sizes="50vw"
+                  quality={100}
+                  placeholder="blur"
+                  className="object-cover transition-transform duration-[1600ms] ease-premium group-hover:scale-[1.035]"
+                  style={{ objectPosition: industry.wide.position }}
+                />
+              </span>
+              <div className="glass-milk absolute inset-x-4 bottom-4 px-5 pb-4 pt-3.5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[calc(100%-3rem)] sm:px-8 sm:pb-6 sm:pt-5">
                 <p aria-hidden="true" className="flex items-center gap-3 font-text text-[11px] font-medium uppercase tracking-[0.22em] text-burgundy sm:text-[12px]">
                   <span className="h-px w-7 bg-burgundy sm:w-9" />
                   <span className="tabular-nums">0{n + 1}</span>

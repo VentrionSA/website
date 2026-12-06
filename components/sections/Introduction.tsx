@@ -6,7 +6,6 @@ import { Callout } from "@/components/ui/Callout";
 import { Reveal } from "@/components/ui/Reveal";
 import { EdgeBand } from "./about/EdgeBand";
 import { EmblemOutline } from "@/components/brand/Emblem";
-import { WhisperRoom } from "./about/WhisperRoom";
 
 export function Introduction() {
   return (
@@ -35,9 +34,6 @@ export function Introduction() {
           </div>
         </Reveal>
       </div>
-
-      {/* the whispering room: the open market, the room Ventrion closes, and the word carried to one ear */}
-      <WhisperRoom />
 
       {/* what sets Ventrion apart */}
       <EdgeBand />

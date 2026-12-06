@@ -23,7 +23,7 @@ Values still in `[BRACKETS]` are treated as “not configured”. Set them in **
 | --- | --- | --- |
 | `NEXT_PUBLIC_CONTACT_PHONE` | `+966 5X XXX XXXX` | The "Arrange a meeting" buttons (contact section, closing, mobile menu, portal), which dial it, and the footer |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `+9665XXXXXXXX` | Contact section and footer (`wa.me` link with a pre-filled message); hidden until set |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | defaults to `info@ventrion.sa` | Contact section, footer, structured data |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | defaults to `contact@ventrion.sa` | Contact section, footer, structured data |
 | `NEXT_PUBLIC_COMPANY_LEGAL_NAME` | `Ventrion Company` | Privacy policy and terms |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.yourdomain.com` | Canonical URLs, sitemap, Open Graph (falls back to the Vercel URL) |
 

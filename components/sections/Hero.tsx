@@ -70,8 +70,7 @@ function Backdrop({ image }: { image: StaticImageData }) {
 /**
  * A film slide: its poster (the film's first frame) shows at once; the film itself is fetched
  * only when its slide is showing or next, plays only while showing, and fades in over the
- * poster once it is actually playing, so the change is invisible. Phones held upright get the
- * portrait cut where there is one, which is the very slice of the wide film the poster shows there.
+ * poster once it is actually playing, so the change is invisible.
  */
 function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slide: HeroVideoSlide; active: boolean; upcoming: boolean; allowed: boolean; paused: boolean; priority: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -80,7 +79,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
 
   useEffect(() => {
     if (!allowed || src || !(active || upcoming)) return;
-    setSrc(slide.portrait && window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches ? slide.portrait : slide.film);
+    setSrc(slide.film);
   }, [allowed, src, active, upcoming, slide]);
 
   useEffect(() => {
@@ -120,7 +119,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
             disablePictureInPicture
             disableRemotePlayback
             onPlaying={() => setPlaying(true)}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${src === slide.portrait ? "object-center" : slide.position} ${WIDE_FILM}`}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${slide.position} ${WIDE_FILM}`}
           />
         ) : null}
       </div>
@@ -239,7 +238,7 @@ export function Hero() {
                 </span>
               </span>
               <span className="line-mask">
-                <span className="hero-line italic" style={i(1)}>
+                <span className="hero-line italic text-burgundy" style={i(1)}>
                   In every direction.
                 </span>
               </span>
