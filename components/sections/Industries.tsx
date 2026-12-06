@@ -35,7 +35,7 @@ export function Industries() {
   return (
     <section id="industries" aria-labelledby="industries-title" className="relative isolate overflow-clip bg-ink py-[clamp(3.5rem,7vw,6rem)]">
       <Reveal className="relative isolate" y={24}>
-        <Image src={sulfurPiles} alt="Lit stockpiles and conveyors at a bulk terminal at night, reflected in the water." sizes="100vw" quality={100} placeholder="blur" className="h-auto min-h-[24rem] w-full object-cover sm:min-h-0" />
+        <Image src={sulfurPiles} alt="Lit stockpiles and conveyors at a bulk terminal at night, reflected in the water." sizes="100vw" quality={100} placeholder="blur" className="h-[24rem] w-full object-cover object-[50%_62%] sm:h-[clamp(24rem,38vw,34rem)]" />
         <div className="absolute inset-0 flex items-center justify-center p-5">
           {/* no box: the words sit on the photograph, over a soft pool of shade that fades to nothing */}
           <div className="relative isolate px-8 py-8 text-center [text-shadow:0_1px_14px_rgba(5,12,10,0.55)] sm:px-14 sm:py-11">
