@@ -13,7 +13,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 3. Commit (no model names in commits), push to the working branch given in the session.
 4. Vercel: the push builds a preview; promote it with a production redeploy
    (team `team_NS8JU0bbtfE0LYO6ZpCwLend`, project `prj_SbVnSyM6Dr1Xf60dhslygDhoNou1`),
-   then confirm it is READY. Live: https://website-ventrion.vercel.app
+   then confirm it is READY. Live: https://ventrion.sa (www.ventrion.sa redirects to it; DNS at Sahara:
+   A @ 216.198.79.1 and 64.29.17.1, CNAME www to Vercel; MX records untouched). Also https://website-ventrion.vercel.app
 5. Report briefly in plain language, with screenshots.
 
 ## Rules
