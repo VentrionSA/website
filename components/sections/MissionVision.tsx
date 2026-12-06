@@ -51,7 +51,7 @@ function Panel({ label, drawing, content, photo, className = "" }: { label: stri
           <Emphasis text={content.statement} />
         </p>
         {content.support ? (
-          <p data-reveal className="mt-6 max-w-[32rem] text-[16px] leading-[1.75] text-mist">
+          <p data-reveal className="mt-6 max-w-[38ch] font-serif text-[1.35rem] italic leading-snug text-ivory/85 sm:text-[1.5rem]">
             {content.support}
           </p>
         ) : null}

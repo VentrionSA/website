@@ -74,7 +74,7 @@ export const MISSION: Statement = {
   statement:
     "To advance global commodity trade through *unwavering integrity*, trusted partnerships and the creation of enduring commercial value.",
   support:
-    "We bring the latest technology to a time-honoured trade, so that every engagement is secure, simple and systematic: private portals where our principals and counterparts follow each stage as it happens, in confidence.",
+    "Our private platform makes every engagement secure, simple and traceable in real time.",
 };
 
 export const VISION: Statement = {
