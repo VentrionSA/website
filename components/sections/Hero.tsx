@@ -48,11 +48,13 @@ function usePreloaderGone() {
 
 /**
  * How the pictures sit. On phones (below 768 px) each fills the screen, framed by its slide's
- * `position`, and slowly drifts, as it always has. From 768 px up each is shown whole, never
- * cropped: at its own shape inside the frame (low in portrait, centred in landscape), with the
- * rest of the frame the same picture softly blurred, so there are no bars.
+ * `position`, and slowly drifts. From 768 px up each spans the full width, never cropped at the
+ * sides: centred in landscape (a tall picture loses a little top and foot), resting on the foot of
+ * the frame in portrait, with the rest of the frame the same picture softly blurred, so there are
+ * no bars. Next's `fill` sets the image's box inline, hence the important overrides.
  */
-const WIDE = "md:object-contain md:object-bottom md:landscape:object-center";
+const WIDE_IMAGE = "md:!top-1/2 md:!bottom-auto md:!h-auto md:-translate-y-1/2 md:portrait:!top-auto md:portrait:!bottom-0 md:portrait:translate-y-0";
+const WIDE_FILM = "md:top-1/2 md:bottom-auto md:h-auto md:-translate-y-1/2 md:portrait:top-auto md:portrait:bottom-0 md:portrait:translate-y-0";
 /** A phone held upright asks for a picture as wide as the screen is tall times its own shape. */
 const SIZES = "(max-width: 767px) and (orientation: portrait) 200vh, 100vw";
 
@@ -106,7 +108,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
     <>
       <Backdrop image={slide.poster} />
       <div className="hero-drift-phone absolute inset-0">
-        <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${slide.position} ${WIDE}`} />
+        <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${slide.position} ${WIDE_IMAGE}`} />
         {src ? (
           <video
             ref={ref}
@@ -118,7 +120,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
             disablePictureInPicture
             disableRemotePlayback
             onPlaying={() => setPlaying(true)}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${src === slide.portrait ? "object-center" : slide.position} ${WIDE}`}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${src === slide.portrait ? "object-center" : slide.position} ${WIDE_FILM}`}
           />
         ) : null}
       </div>
@@ -204,7 +206,7 @@ export function Hero() {
                 <>
                   <Backdrop image={s.src} />
                   <div className="hero-drift-phone absolute inset-0">
-                    <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${s.position} ${WIDE}`} />
+                    <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${s.position} ${WIDE_IMAGE}`} />
                   </div>
                 </>
               )}
