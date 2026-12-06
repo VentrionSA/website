@@ -12,7 +12,7 @@ import { useInViewport, usePrefersReducedMotion } from "@/lib/device";
  */
 const ZONES = [
   { label: "Saudi Arabia", offset: 180 },
-  { label: "United Arab Emirates", offset: 240 },
+  { label: "Azerbaijan", offset: 240 },
   { label: "Kazakhstan", offset: 300 },
   { label: "India", offset: 330 },
   { label: "Indonesia", offset: 420 },

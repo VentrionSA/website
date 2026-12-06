@@ -96,8 +96,8 @@ function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
 }
 
 /** The order the markets' tap areas are stacked in (the smallest last, so on top), and their margins in pixels. */
-const HIT_ORDER = ["kazakhstan", "china", "india", "indonesia", "saudi-arabia", "azerbaijan", "united-arab-emirates", "qatar", "bahrain"];
-const HIT_MARGIN: Record<string, number> = { azerbaijan: 18, "united-arab-emirates": 16, qatar: 20, bahrain: 26 };
+const HIT_ORDER = ["kazakhstan", "china", "india", "indonesia", "saudi-arabia", "azerbaijan", "qatar", "bahrain"];
+const HIT_MARGIN: Record<string, number> = { azerbaijan: 18, qatar: 20, bahrain: 26 };
 
 /** The oceans, named quietly on the water. */
 const WATERS = [
