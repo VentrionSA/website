@@ -200,7 +200,7 @@ export function Network() {
               We work only with principals and with counterparts who meet our standards.
             </p>
             <div className="mt-7 border-t border-mark/15 pt-6">
-              <p className="flex items-center gap-3 font-text text-[11.5px] font-medium uppercase tracking-[0.2em] text-burgundy">
+              <p className="flex items-center gap-3 font-text text-[11.5px] font-medium uppercase tracking-[0.2em] text-welcome">
                 <span aria-hidden="true" className="h-px w-8 bg-burgundy" />
                 How we work
               </p>
