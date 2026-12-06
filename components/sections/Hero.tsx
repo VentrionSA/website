@@ -221,7 +221,7 @@ export function Hero() {
         <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">
           <div data-hero-copy className="flex max-w-[44rem] flex-col lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
-              className="hero-fade flex items-center gap-3 whitespace-nowrap font-text max-sm:mt-[2.15rem] text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-champagne sm:text-[10.5px] lg:gap-4 lg:text-[11.5px]"
+              className="hero-fade flex items-center gap-3 whitespace-nowrap font-text max-sm:mt-[clamp(2.75rem,8svh,4.75rem)] text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-champagne sm:text-[10.5px] lg:gap-4 lg:text-[11.5px]"
               style={i(0)}
             >
               <span aria-hidden="true" className="h-px w-6 bg-champagne/70 lg:w-10" />
@@ -244,7 +244,7 @@ export function Hero() {
               </span>
             </h1>
 
-            <div className="hero-fade mt-[clamp(5rem,13.5svh,7rem)] flex flex-col items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
+            <div className="hero-fade mt-[clamp(5.5rem,17svh,9rem)] flex flex-col items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
               <a
                 href="#about"
                 className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
