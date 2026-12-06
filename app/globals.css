@@ -826,18 +826,314 @@
   }
 }
 
-.callout-glow {
-  animation: band-glow 9s ease-in-out infinite alternate;
+/* ──────────────────────────────────────────────────────────────
+   The call-out card (components/ui/Callout.tsx): buttery cream under a pearl lacquer, lit from the
+   top left, inside a fine metallic edge. A slow band of light sweeps across it, a current circles its
+   edge and the Ventrion seal sits at its head, its pearl ring breathing while a current runs round it.
+   The sweep, the seal and the ripple move by transform and opacity only; the edge current is one
+   stroke offset per card. All of it runs only while the card is on screen (data-live, set by the
+   card) and rests for reduced motion. Every cream stays within R−G ≤ 10 and G−B ≤ 18, clear of gold.
+   ────────────────────────────────────────────────────────────── */
+.vcard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 3px;
+  color: var(--color-ivory);
+  background:
+    radial-gradient(120% 95% at 0% 0%, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.35) 32%, rgb(255 255 255 / 0) 58%),
+    linear-gradient(118deg, rgb(255 255 255 / 0) 36%, rgb(255 255 255 / 0.5) 48%, rgb(255 255 255 / 0) 60%),
+    linear-gradient(118deg, rgb(255 255 255 / 0) 63%, rgb(255 255 255 / 0.32) 67%, rgb(255 255 255 / 0) 71%),
+    linear-gradient(118deg, rgb(24 67 53 / 0) 58%, rgb(24 67 53 / 0.035) 72%, rgb(24 67 53 / 0) 86%),
+    radial-gradient(65% 70% at 100% 0%, rgb(248 228 228 / 0.42) 0%, rgb(248 228 228 / 0) 70%),
+    radial-gradient(70% 80% at 100% 100%, rgb(234 238 228 / 0.32) 0%, rgb(234 238 228 / 0) 72%),
+    linear-gradient(155deg, #fffdf9 0%, #f7eee0 22%, #fdf9f2 42%, #f0e6d6 63%, #fbf7ef 82%, #f4ecdf 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(24 67 53 / 0.05),
+    0 1px 2px rgb(18 59 48 / 0.06),
+    0 18px 36px -24px rgb(18 59 48 / 0.2),
+    0 44px 90px -58px rgb(62 50 36 / 0.16);
 }
-.callout-star {
-  animation: callout-star 5s ease-in-out infinite;
+.vcard-compact {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(24 67 53 / 0.05),
+    0 1px 2px rgb(18 59 48 / 0.06),
+    0 12px 26px -18px rgb(18 59 48 / 0.22),
+    0 28px 56px -40px rgb(62 50 36 / 0.14);
 }
-@keyframes callout-star {
-  0%, 100% { opacity: 0.75; transform: rotate(0deg) scale(1); }
-  50% { opacity: 1; transform: rotate(45deg) scale(1.08); }
+/* the metallic edge: bright cream at the top left, a green hairline toward the bottom right */
+.vcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(150deg, rgb(255 255 255) 0%, rgb(255 253 248 / 0.9) 22%, rgb(24 67 53 / 0.1) 52%, rgb(24 67 53 / 0.18) 82%, rgb(255 255 255 / 0.7) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* the light on the lacquer: a fine laminated grain where the light falls, and the sweep */
+.vcard-light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vcard-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background: repeating-linear-gradient(172deg, rgb(255 255 255 / 0) 0 3px, rgb(255 255 255 / 0.55) 3px 4px);
+  -webkit-mask-image: linear-gradient(118deg, transparent 8%, #000 30%, rgb(0 0 0 / 0.5) 55%, transparent 78%);
+  mask-image: linear-gradient(118deg, transparent 8%, #000 30%, rgb(0 0 0 / 0.5) 55%, transparent 78%);
+}
+.vcard-sheen {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 50%;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 246 240 / 0.14) 24%, rgb(255 255 255 / 0.6) 50%, rgb(255 250 244 / 0.14) 76%, rgb(255 255 255 / 0) 100%);
+  transform: translateX(-140%) skewX(-22deg);
+  animation: vcard-sheen 9.5s cubic-bezier(0.45, 0.05, 0.3, 1) 1.2s infinite;
+}
+/* the burgundy Ventrion spine, in its own channel down the left edge */
+.vcard-spine {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 1;
+  width: 1rem;
+  background: linear-gradient(90deg, rgb(181 35 54 / 0.08), rgb(181 35 54 / 0.025));
+  box-shadow: inset -1px 0 0 rgb(181 35 54 / 0.16), 1px 0 0 rgb(255 255 255 / 0.75);
+}
+.vcard-compact .vcard-spine {
+  width: 0.875rem;
+}
+/* the current round the edge: on a spined card it circles the cream panel, along the spine's inner edge */
+.vcard-current {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  fill: none;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dashoffset: 0;
+  visibility: hidden;
+  transform: scaleX(-1);
+  animation:
+    vcard-run var(--vcard-lap, 16s) linear infinite,
+    vcard-breathe 3.6s ease-in-out infinite;
+}
+.vcard-compact .vcard-current {
+  animation-duration: var(--vcard-lap, 12s), 3.6s;
+}
+.vcard-current[data-ready] {
+  visibility: visible;
+}
+.vcard-spined .vcard-current {
+  left: 1rem;
+  width: calc(100% - 1rem);
+}
+.vcard-spined.vcard-compact .vcard-current {
+  left: 0.875rem;
+  width: calc(100% - 0.875rem);
+}
+@media (min-width: 40rem) {
+  .vcard-spine {
+    width: 1.25rem;
+  }
+  .vcard-spined .vcard-current {
+    left: 1.25rem;
+    width: calc(100% - 1.25rem);
+  }
+}
+.vcard-current .vcard-core {
+  stroke: #b52336;
+  stroke-width: 4px;
+}
+/* the seal */
+.vcard-seal-wrap {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+}
+.vcard-seal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(115% 115% at 30% 22%, #fff 0%, #fdfaf4 32%, #f4ede1 68%, #eae2d4 100%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255),
+    inset 0 -4px 7px rgb(18 59 48 / 0.09),
+    inset 0 0 0 1px rgb(24 67 53 / 0.14),
+    inset 0 0 0 2px rgb(255 255 255 / 0.8),
+    0 1px 0 rgb(255 255 255 / 0.9),
+    0 10px 20px -10px rgb(18 59 48 / 0.4);
+}
+.vcard-seal::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1.5px rgb(24 67 53 / 0.14), 0 1px 0 rgb(255 255 255 / 0.9);
+}
+.vcard-star {
+  position: relative;
+  width: 60%;
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgb(6 24 18 / 0.3)) drop-shadow(0 -0.5px 0 rgb(255 255 255 / 0.9));
+}
+.vcard-halo,
+.vcard-ripple {
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.vcard-compact .vcard-halo,
+.vcard-compact .vcard-ripple {
+  inset: -5px;
+}
+/* the ring: polished pearl carrying a burgundy current, with a soft glow round the current's head */
+.vcard-halo {
+  box-shadow: 0 0 0 0.5px rgb(24 67 53 / 0.1);
+  animation: vcard-pulse 3.6s ease-in-out infinite;
+}
+.vcard-orbit,
+.vcard-orbit-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: vcard-orbit 5.4s linear infinite;
+}
+.vcard-orbit {
+  background: conic-gradient(from 0deg, rgb(255 255 255 / 0.9) 0deg 200deg, rgb(240 205 210 / 0.45) 250deg, rgb(206 110 125 / 0.85) 318deg, #b52336 336deg 350deg, rgb(255 255 255 / 0.9) 351deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.25px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.25px), #000 calc(100% - 2px));
+}
+.vcard-orbit-glow {
+  inset: -3px;
+  opacity: 0.55;
+  filter: blur(2.5px);
+}
+.vcard-orbit-glow > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, rgb(181 35 54 / 0) 0deg 300deg, rgb(181 35 54 / 0.55) 340deg 350deg, rgb(181 35 54 / 0) 356deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+}
+.vcard-ripple {
+  --vcard-ripple: 1.38;
+  border: 1px solid rgb(181 35 54 / 0.4);
+  opacity: 0;
+  animation: vcard-ripple 7.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+/* the compact card is the quietest: no ripple, a slower comet */
+.vcard-compact .vcard-ripple {
+  display: none;
+}
+.vcard-rule {
+  background: linear-gradient(90deg, rgb(24 67 53 / 0.3), rgb(24 67 53 / 0));
+}
+.vcard-rule-in {
+  background: linear-gradient(270deg, rgb(24 67 53 / 0.3), rgb(24 67 53 / 0));
+}
+/* off screen, or before the card has measured itself, everything rests */
+.vcard:not([data-live]) :is(.vcard-sheen, .vcard-current, .vcard-halo, .vcard-orbit, .vcard-orbit-glow, .vcard-ripple) {
+  animation-play-state: paused;
+}
+@keyframes vcard-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  42%,
+  100% {
+    transform: translateX(340%) skewX(-22deg);
+  }
+}
+@keyframes vcard-run {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: var(--vcard-len, 0);
+  }
+}
+@keyframes vcard-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes vcard-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes vcard-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* one ripple to every second breath */
+@keyframes vcard-ripple {
+  0% {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  9% {
+    opacity: 0.35;
+  }
+  50%,
+  100% {
+    transform: scale(var(--vcard-ripple));
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .callout-glow, .callout-star { animation: none; }
+  .vcard-sheen,
+  .vcard-current,
+  .vcard-halo,
+  .vcard-orbit,
+  .vcard-orbit-glow,
+  .vcard-ripple {
+    animation: none;
+  }
+  /* the light at rest across the top left; the current and the ripple stand down */
+  .vcard-sheen {
+    transform: translateX(35%) skewX(-22deg);
+    opacity: 0.6;
+  }
+  .vcard-current,
+  .vcard-ripple {
+    display: none;
+  }
 }
 
 @keyframes eagles-swirl {

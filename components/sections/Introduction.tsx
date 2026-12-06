@@ -2,6 +2,7 @@
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
+import { Callout } from "@/components/ui/Callout";
 import { Reveal } from "@/components/ui/Reveal";
 import { EdgeBand } from "./about/EdgeBand";
 import { EmblemOutline } from "@/components/brand/Emblem";
@@ -24,9 +25,14 @@ export function Introduction() {
             Central Asia and the Middle East. We bring together the insight, relationships and judgement that turn sound opportunities
             into exceptional results.
           </p>
-          <p data-reveal className="display-sm text-balance text-ivory">
-            Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
-          </p>
+          {/* the promise, set as a card under the Ventrion seal */}
+          <div data-reveal className="mt-4 w-full max-w-[42rem]">
+            <Callout id="seal-reliable" as="div" align="center" spine={false}>
+              <p className="display-sm mx-auto mt-6 max-w-[30ch] text-balance text-ivory">
+                Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
+              </p>
+            </Callout>
+          </div>
         </Reveal>
       </div>
 

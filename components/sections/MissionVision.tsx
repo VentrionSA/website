@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Ornament } from "@/components/ui/Ornament";
+import { Callout } from "@/components/ui/Callout";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
 import { ClosedCircle } from "./vision/ClosedCircle";
@@ -51,9 +52,11 @@ function Panel({ label, drawing, content, photo, className = "" }: { label: stri
           <Emphasis text={content.statement} />
         </p>
         {content.support ? (
-          <p data-reveal className="mt-6 max-w-[38ch] font-serif text-[1.35rem] italic leading-snug text-ivory/85 sm:text-[1.5rem]">
-            {content.support}
-          </p>
+          <div data-reveal className="mt-8 max-w-[34rem]">
+            <Callout id={`seal-${label.toLowerCase().replace(/\s+/g, "-")}`} as="div" size="compact" spine={false}>
+              <p className="font-serif text-[1.25rem] italic leading-snug text-ivory/90 text-pretty sm:text-[1.4rem]">{content.support}</p>
+            </Callout>
+          </div>
         ) : null}
         {photo ? (
           <div className="mt-auto pt-10">
