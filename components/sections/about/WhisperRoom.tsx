@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, MOTION_QUERIES, ScrollTrigger } from "@/lib/gsap";
+import { gsap, MOTION_QUERIES } from "@/lib/gsap";
 import { MARK_PATH } from "@/components/brand/logo-paths";
 import { ROOM_INTRO_MS, roomBreakpoint, createRoom, type Room, type RoomBreakpoint } from "./room-engine";
 
@@ -71,7 +71,6 @@ export function WhisperRoom() {
   const world = useRef<HTMLDivElement>(null);
   const caps = useRef<(HTMLParagraphElement | null)[]>([]);
   const keyRef = useRef<HTMLDivElement>(null);
-  const slot = useRef<HTMLDivElement>(null);
   const phase = useRef<"idle" | "playing" | "done">("idle");
   const [bp, setBp] = useState<RoomBreakpoint | null>(null);
 
@@ -86,8 +85,7 @@ export function WhisperRoom() {
   useEffect(() => {
     const box = stage.current;
     const host = world.current;
-    const capSlot = slot.current;
-    if (!bp || !box || !host || !capSlot) return;
+    if (!bp || !box || !host) return;
     const room: Room = createRoom(host, caps.current, keyRef.current, bp);
     const reduce = window.matchMedia(MOTION_QUERIES.reduce).matches;
     let clock = 0;
@@ -132,13 +130,17 @@ export function WhisperRoom() {
 
     const ro = new ResizeObserver(fit);
     ro.observe(box);
-    // the story is told in its captions, so it starts only once the caption slot is on screen with the room above it
-    // (desktop: the stage top about 140 px down; phone: the room's top wall just under the header)
-    const trigger = ScrollTrigger.create({ trigger: capSlot, start: "center 92%", onEnter: start, onEnterBack: start });
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (frozenAt === null) living.forEach((a) => (visible ? a.play() : a.pause()));
-    });
+    // the story starts once a good part of the drawing is on screen (40%), measured live by the browser, so it never
+    // waits on a scroll position computed before the page above settled; it rests while the drawing is off screen
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        visible = entry.isIntersecting;
+        if (frozenAt === null) living.forEach((a) => (visible ? a.play() : a.pause()));
+        if (entry.intersectionRatio >= 0.4) start();
+      },
+      { threshold: [0, 0.4, 0.6, 1] },
+    );
     io.observe(box);
 
     window.__aboutSeek = (ms: number) => {
@@ -162,7 +164,6 @@ export function WhisperRoom() {
     return () => {
       ro.disconnect();
       io.disconnect();
-      trigger.kill();
       gsap.ticker.remove(tick);
       living.forEach((a) => a.cancel());
       if (phase.current === "playing") phase.current = "done";
@@ -178,7 +179,7 @@ export function WhisperRoom() {
       </div>
 
       {/* the caption: one line per act while it plays, then the key */}
-      <div ref={slot} aria-hidden="true" className="relative px-5">
+      <div aria-hidden="true" className="relative px-5">
         {CAPTIONS.map((c, i) => (
           <p
             key={c.title}
