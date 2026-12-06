@@ -82,7 +82,7 @@ export function Callout({
       </span>
       {spine ? (
         <span aria-hidden="true" className="vcard-spine">
-          <SpineStrip id={id} className="inset-x-0 text-burgundy" />
+          <SpineStrip id={id} className="inset-x-0 text-[#b52336]" />
         </span>
       ) : null}
       {compact ? (

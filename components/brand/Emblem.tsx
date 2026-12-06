@@ -260,7 +260,7 @@ export function SpineStrip({ id, className = "" }: { id: string; className?: str
   const count = 80;
   return (
     <span aria-hidden="true" className={`pointer-events-none absolute inset-y-0 block overflow-hidden ${className}`}>
-      <svg viewBox={`${-SPINE_BAND / 2} 0 ${SPINE_BAND} ${count * SPINE_PERIOD}`} className="block h-auto w-full" fill="none" stroke="currentColor" strokeWidth={1.1} strokeLinejoin="round">
+      <svg viewBox={`${-SPINE_BAND / 2} 0 ${SPINE_BAND} ${count * SPINE_PERIOD}`} className="block h-auto w-full" fill="none" stroke="currentColor" strokeWidth={0.6} strokeLinejoin="round">
         <defs>
           <symbol id={id} overflow="visible">
             {SPINE_STAR_PATHS.map((d) => (

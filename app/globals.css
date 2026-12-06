@@ -995,8 +995,9 @@
   left: 0;
   z-index: 1;
   width: 1rem;
-  background: linear-gradient(90deg, rgb(181 35 54 / 0.08), rgb(181 35 54 / 0.025));
-  box-shadow: inset -1px 0 0 rgb(181 35 54 / 0.16), 1px 0 0 rgb(255 255 255 / 0.75);
+  /* the spine in outline only: burgundy lines, no fill behind them */
+  background: none;
+  box-shadow: none;
 }
 .vcard-compact .vcard-spine {
   width: 0.875rem;
