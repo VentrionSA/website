@@ -75,7 +75,7 @@ export function Industries() {
                   <span className="h-px w-7 bg-champagne/80 sm:w-9" />
                   <span className="tabular-nums">0{n + 1}</span>
                 </p>
-                <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.9rem,3.1vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.006em] text-paper sm:mt-2">
+                <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.6rem,2.6vw,2.6rem)] font-medium uppercase leading-[1.08] tracking-[0.04em] text-paper sm:mt-2">
                   <Emphasis text={industry.name} className="text-champagne" />
                 </h3>
               </div>
