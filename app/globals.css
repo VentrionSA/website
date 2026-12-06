@@ -413,12 +413,6 @@
     }
   }
 
-  /* About us, the radial bloom (RadialBloom.tsx): it dissolves into the page above and below */
-  .bloom-stage {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
-  }
-
   /* The compass's pulsing ring */
   .flow-node-ring {
     transform-box: fill-box;

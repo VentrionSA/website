@@ -34,11 +34,12 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
-- About us diagram: `components/sections/about/RadialBloom.tsx` + `bloom-engine.ts` (a crowded market, a closing
-  ring that qualifies it, the counterparty world blooming out from the star; a seeded layout per breakpoint, scaled
-  to the stage). The 6.6 s opening is one render(t) on gsap.ticker, started at "top 65%"; the living loop after it
-  is Web Animations with ids starting `bloom-`. Freeze it for QA with `window.__aboutSeek(ms)` (0–6600 the opening,
-  beyond it the loop).
+- About us diagram: `components/sections/about/WhisperRoom.tsx` + `room-engine.ts` (the whispering room: an open
+  market where every word is overheard; the star closes an elliptical room round the principal, vets its one door and
+  admits one counterpart to the second focus, so the word reaches it alone; a seeded layout per breakpoint, fitted
+  whole to the stage). The 9.4 s opening is one render(t) on gsap.ticker, started at "top 65%"; the living loop after
+  it is Web Animations with ids starting `bloom-`, the fronts driven by `bloom-clock`. Freeze it for QA with
+  `window.__aboutSeek(ms)` (0–9400 the opening, beyond it the loop).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
