@@ -170,7 +170,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             >
               <p className="font-serif text-[1.4rem] leading-[1.15] text-ivory [@media(max-height:759px)]:hidden">
                 <span className="block">Creating opportunities.</span>
-                <em className="block text-burgundy">In every direction.</em>
+                <em className="block text-welcome">In every direction.</em>
               </p>
               <div className="mt-5 flex flex-col gap-2.5 [@media(max-height:759px)]:mt-0">
                 <a href={call.href} className="flex items-center gap-4 bg-burgundy px-5 py-3 text-paper shadow-[0_18px_40px_-24px_rgba(150,25,42,0.7)]">

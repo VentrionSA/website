@@ -58,6 +58,9 @@
 
   /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
   --color-champagne: #f6dcb0;
+
+  /* Welcome: warm bronze for italic emphasis on light grounds (champagne on dark ones) */
+  --color-welcome: #a3642a;
 }
 
 /* Light and shade of the blind emboss (components/brand/Emblem.tsx): on ivory, and in the dark portal */

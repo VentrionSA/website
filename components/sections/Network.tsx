@@ -104,7 +104,7 @@ export function Network() {
           >
             {/* on phones: the first phrase set left, the second right, the two overlapping in the middle to fill the width */}
             <span className="max-sm:block max-sm:whitespace-nowrap max-sm:text-left">Global growth.</span>{" "}
-            <em className="text-burgundy max-sm:block max-sm:whitespace-nowrap max-sm:text-right">Expanded possibilities.</em>
+            <em className="text-welcome max-sm:block max-sm:whitespace-nowrap max-sm:text-right">Expanded possibilities.</em>
           </SplitHeading>
         </div>
 
@@ -205,7 +205,7 @@ export function Network() {
                 How we work
               </p>
               <p className="mt-3 font-serif text-[clamp(1.15rem,1.8vw,1.4rem)] leading-[1.4] text-ivory">
-                Ventrion operates through <em className="text-burgundy">referral, selectivity, and long-term alignment.</em> Counterparts are scoped
+                Ventrion operates through <em className="text-welcome">referral, selectivity, and long-term alignment.</em> Counterparts are scoped
                 against compatibility, jurisdiction and industrial maturity.
               </p>
             </div>

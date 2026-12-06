@@ -38,7 +38,7 @@ export function Footer() {
             </a>
             <p className="display-sm mt-10 text-ivory">
               <span className="block">Creating opportunities.</span>
-              <em className="block text-burgundy">In every direction.</em>
+              <em className="block text-welcome">In every direction.</em>
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist">An independent trade facilitation company.</p>
           </div>

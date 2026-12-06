@@ -71,7 +71,7 @@ export function Values() {
               Our commitment
             </Eyebrow>
             <SplitHeading id="commitment-title" className="display-md mt-8 max-w-[22ch] text-balance text-ivory">
-              Every counterpart vetted. Every meeting in confidence. <em className="text-burgundy">Every commitment kept.</em>
+              Every counterpart vetted. Every meeting in confidence. <em className="text-welcome">Every commitment kept.</em>
             </SplitHeading>
           </div>
         </div>
