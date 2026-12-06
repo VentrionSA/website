@@ -99,7 +99,8 @@
     cursor: pointer;
   }
   html {
-    background-color: var(--color-ink);
+    /* Ventrion green behind the page: what Safari shows above the top (and below the foot) when the page is pulled past its edges */
+    background-color: var(--color-ivory);
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;

@@ -112,6 +112,14 @@ export function MissionVision() {
               </p>
             </Reveal>
             <ValuesDial />
+            {/* what Ventrion aspires to be known for, on the same call-out card as the mission's platform line */}
+            <Reveal className="mx-auto mt-10 max-w-[38rem]">
+              <Callout id="seal-aspire" as="div" size="compact" spine={false}>
+                <p className="font-serif text-[1.25rem] italic leading-snug text-ivory/90 text-pretty sm:text-[1.4rem]">
+                  At Ventrion we aspire to be known for the opportunities we create, the time we save, and the word we keep.
+                </p>
+              </Callout>
+            </Reveal>
           </article>
         </div>
       </div>
