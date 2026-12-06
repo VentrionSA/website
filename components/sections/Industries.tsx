@@ -15,20 +15,20 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
   {
     name: "Industrial *Chemical*",
     wide: { image: refineryNight, alt: "A chemical plant lit up at dusk beneath storm clouds, its stack and pipework glowing.", position: "40% 50%" },
-    phone: { image: terminalPortrait, alt: "A bulk terminal lit at night, its conveyors and stockpiles reflected in dark water.", position: "50% 40%" },
+    phone: { image: terminalPortrait, alt: "A terminal seen at night across a wide stretch of dark water that carries its lights.", position: "50% 40%" },
   },
   {
     name: "Agricultural *Fertilizer*",
-    wide: { image: spreading, alt: "Farm workers broadcasting fertilizer by hand across a green rice field.", position: "60% 50%" },
+    wide: { image: spreading, alt: "Farm workers spreading by hand across a flooded green field.", position: "60% 50%" },
     phone: { image: tractorPortrait, alt: "A tractor spraying long green rows of crops, the rows leading the eye to it.", position: "50% 38%" },
   },
 ];
 
 /**
- * "Our industries": the heading set in a night photograph of a bulk terminal over a soft pool of shade, then the
- * industries, each named over its photograph on milk glass (edge to edge on phones, on portrait photographs) (both in globals.css), set as the rest of the
- * site's headings: the display serif in green, the key word in burgundy italic.
- * Images are served at full quality.
+ * "Our industries": the heading set in a night photograph of a bulk terminal over a soft pool of shade,
+ * then the industries, each named on milk glass (globals.css) over its photograph, set as the rest of the
+ * site's headings: the display serif in green, the key word in burgundy italic. On phones the industries
+ * run edge to edge, each on a portrait photograph of its own. Images are served at full quality.
  */
 export function Industries() {
   return (

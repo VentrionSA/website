@@ -23,12 +23,11 @@ import warehouse from "@/assets/images/backdrops/hero-warehouse.webp";
 
 /** `only` limits a slide to phones (below 768 px) or to wider screens. */
 type Only = { only?: "phone" | "desktop" };
-/** `position` frames the picture on phones, where it fills the screen; wider screens show it whole. */
+/** `position` frames the picture on phones, where it fills the screen; wider screens show it across their full width. */
 export type HeroImageSlide = { kind: "image"; src: StaticImageData; position: string; ms: number } & Only;
 /** A film and its poster (the film's first frame). */
 export type HeroVideoSlide = { kind: "video"; poster: StaticImageData; film: string; position: string; ms: number } & Only;
 export type HeroSlide = HeroImageSlide | HeroVideoSlide;
-
 
 /**
  * The owner's order. Wide screens: the facade film, the sulphur port, the Khobar water tower, the plant

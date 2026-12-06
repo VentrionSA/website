@@ -238,7 +238,7 @@ export function Hero() {
                 </span>
               </span>
               <span className="line-mask">
-                <span className="hero-line italic text-burgundy" style={i(1)}>
+                <span className="hero-line italic text-burgundy [text-shadow:0_1px_2px_rgba(9,24,19,0.6),0_0_18px_rgba(9,24,19,0.6)]" style={i(1)}>
                   In every direction.
                 </span>
               </span>

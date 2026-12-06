@@ -54,7 +54,7 @@ export function Callout({
 }) {
   const compact = size === "compact";
   const center = align === "center";
-  const card = useRef<HTMLElement>(null);
+  const card = useRef<HTMLElement | null>(null);
 
   // the sheen moves only while the card is on screen
   useEffect(() => {
@@ -69,7 +69,11 @@ export function Callout({
     : `py-9 pr-6 sm:py-12 sm:pr-12 ${spine ? "pl-11 sm:pl-[4.5rem]" : "pl-6 sm:pl-12"}`;
 
   return (
-    <Tag ref={card as never} className={`vcard ${compact ? "vcard-compact" : ""} ${spine ? "vcard-spined" : ""} ${pad} ${center ? "text-center" : ""} ${className}`}>
+    <Tag
+      ref={(el: HTMLElement | null) => {
+        card.current = el;
+      }}
+      className={`vcard ${compact ? "vcard-compact" : ""} ${spine ? "vcard-spined" : ""} ${pad} ${center ? "text-center" : ""} ${className}`}>
       <span aria-hidden="true" className="vcard-light">
         <span className="vcard-sheen" />
       </span>
