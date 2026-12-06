@@ -45,7 +45,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   `components/brand/Emblem.tsx` (emblem window and fading pattern on the sign-in; seal ring, watermark,
   patterned stage band, signature seam and edge peeks on the dashboard; contour sweep and echoes on the
   closing band; embossed frame on the welcome; cropped corners on the meeting sheet and empty states).
-  The counts and the stage band filter the trades. New IDs (digits only, e.g. VNR-1234-5678-2611; VNR prefilled, dashes automatic in the portal): `node scripts/client-id.mjs new "Name" [--ends 2611]`.
+  The counts and the stage band filter the trades. New IDs (digits only, e.g. VNR-1234-5678-4821; VNR prefilled, dashes automatic in the portal): `node scripts/client-id.mjs new "Name" [--ends 4821]`.
 - Staff Portal (`/control`): `components/control/*`, `lib/control/*`, `app/api/control/*`.
   Edits are kept per device (localStorage). Documents and expedite requests use a private
   Vercel Blob store (`BLOB_READ_WRITE_TOKEN`); without it those features say so.

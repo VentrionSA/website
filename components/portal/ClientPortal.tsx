@@ -342,7 +342,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
         >
           {/* signing in: the emblem pattern, fading as it falls */}
           {session ? null : (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[22rem] text-pfg/[0.07]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[4.35rem] z-0 h-[19rem] text-pfg/[0.07] [mask-image:radial-gradient(circle_at_50%_4.6rem,transparent_0_3.6rem,#000_5.6rem)]">
               <FadingPattern id="portal-sign-in-pattern" />
             </div>
           )}
@@ -353,7 +353,13 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
               <LogoMark className="h-7 w-auto text-pfg" />
               <div className="leading-none">
                 <p className="font-text text-[12px] uppercase tracking-[0.3em] text-pfg">Ventrion</p>
-                <p className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.22em] text-pfg/50">Client portal</p>
+                {session ? (
+                  <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-pmint">
+                    <ShieldCheck className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" /> Verified · secure
+                  </p>
+                ) : (
+                  <p className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.22em] text-pfg/50">Client portal</p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -374,32 +380,30 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
             {scanning ? <span className="portal-scan absolute inset-y-0 left-0 w-1/3" style={{ backgroundImage: `linear-gradient(90deg, transparent, ${MINT}, transparent)` }} /> : null}
           </div>
 
-          <div className="relative px-6 pb-8 pt-7 sm:px-8">
+          <div className={`relative px-6 pb-8 sm:px-8 ${session ? "pt-[clamp(1rem,3.2svh,1.75rem)]" : "pt-7"}`}>
             {session ? (
               <>
-                <p className="flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-pmint">
-                  <ShieldCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Verified · secure session
-                </p>
                 <h2 id="portal-title" className="sr-only">
                   Track your investment
                 </h2>
                 <p id="portal-desc" className="sr-only">
-                  Your trades, each at its stage.
+                  Verified, secure session. Your trades, each at its stage.
                 </p>
-                <div className="mt-5">
+                <div>
                   <Dashboard record={session.record} fingerprint={session.fingerprint} greeting={session.firstVisit ? "Welcome" : "Welcome back"} fill inset="portal" />
                 </div>
 
-                {/* the close: the emblem's contours sweeping across a green band, an echo of it at the centre */}
-                <div className="relative isolate -mx-6 -mb-8 mt-12 overflow-hidden bg-[#123b30] px-6 pb-10 pt-11 text-center text-paper sm:-mx-8 sm:px-8">
-                  <ContourSweep className="text-[#8fb5a2]/20" />
-                  <ContourEchoes className="mx-auto w-[5.5rem] text-[#d8e6dd]" />
-                  <p className="mt-6 font-mono text-[9.5px] uppercase tracking-[0.28em] text-paper/60">Ventrion</p>
+                {/* the close: the emblem's contours echoing at the centre of a green band, a great contour sweeping
+                    behind them and kept clear of the words */}
+                <div className="relative isolate -mx-6 -mb-8 mt-12 overflow-hidden bg-[#123b30] px-6 pb-10 pt-12 text-center text-paper sm:-mx-8 sm:px-8">
+                  <ContourSweep className="text-[#8fb5a2]/[0.14] [mask-image:radial-gradient(ellipse_62%_30%_at_50%_74%,transparent_35%,#000_82%)]" />
+                  <ContourEchoes className="mx-auto w-[clamp(9rem,40vw,13rem)] text-[#d8e6dd]" />
+                  <p className="mt-8 font-mono text-[9.5px] uppercase tracking-[0.28em] text-paper/60">Ventrion</p>
                   <p className="mx-auto mt-2 max-w-[22rem] text-balance font-text text-[1.15rem] italic leading-snug text-paper/90">Every trade, held in confidence.</p>
                   <button
                     type="button"
                     onClick={endSession}
-                    className="mx-auto mt-7 inline-flex w-full max-w-[22rem] items-center justify-center gap-2 border border-paper/35 px-5 py-3.5 font-text text-[15.5px] text-paper transition-colors hover:border-paper/80 hover:bg-paper/[0.06]"
+                    className="mx-auto mt-7 inline-flex w-full max-w-[22rem] items-center justify-center gap-2 border border-paper/35 bg-[#123b30] px-5 py-3.5 font-text text-[15.5px] text-paper transition-colors hover:border-paper/80 hover:bg-[#174536] focus-visible:outline-paper"
                   >
                     <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> End session
                   </button>
@@ -407,12 +411,12 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
               </>
             ) : (
               <>
-                <EmblemWindow image={waterTower} position="50% 46%" sizes="160px" priority className="mx-auto mb-6 w-[clamp(5.5rem,13svh,7.5rem)] text-pfg/40" />
+                <EmblemWindow image={waterTower} position="50% 46%" sizes="180px" priority className="mx-auto mb-[clamp(0.75rem,2.4svh,1.5rem)] w-[clamp(3.75rem,11svh,8.5rem)] text-pfg/45" />
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pfg/45">
                   Session <span className="text-pfg/70">{reference}</span>
                 </p>
                 <h2 id="portal-title" className="mt-3 font-sans text-[2rem] font-semibold leading-[1.05] sm:text-[2.3rem]">
-                  Track your <em>investment.</em>
+                  Track your <em className="font-text font-normal italic">investment.</em>
                 </h2>
                 <p id="portal-desc" className="mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-pfg/70">
                   Every trade, live: stage, counterparty, next move.
@@ -420,7 +424,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
 
                 {phase === "restoring" ? (
                   <div className="mt-8 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-pfg/70" role="status">
-                    <EmblemOutline loop strokeWidth={0.45} className="h-9 w-9 shrink-0 text-pfg" />
+                    <EmblemOutline loop ghost strokeWidth={0.45} className="h-9 w-9 shrink-0 text-pfg" />
                     Restoring your session…
                   </div>
                 ) : (
@@ -546,8 +550,10 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
             )}
           </div>
 
-          <div className="relative flex items-center justify-between border-t border-pfg/10 px-6 py-3 font-mono text-[9.5px] uppercase tracking-[0.2em] text-pfg/40 sm:px-8">
-            <span>Esc to close</span>
+          <div
+            className={`relative flex items-center justify-between border-t px-6 py-3 font-mono text-[9.5px] uppercase tracking-[0.2em] sm:px-8 ${session ? "border-paper/10 bg-[#123b30] text-paper/45" : "border-pfg/10 text-pfg/40"}`}
+          >
+            <span className="[@media(hover:none)]:invisible">Esc to close</span>
             <span className="flex items-center gap-1.5">
               <Lock className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> {https ? "TLS · SHA-256" : "SHA-256"}
             </span>

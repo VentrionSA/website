@@ -14,7 +14,7 @@
  *
  * Issue a new Client ID and its registry entry with:
  *   node scripts/client-id.mjs new "Client name"            (VNTR-XXXX-XXXX-XXXX)
- *   node scripts/client-id.mjs new "Client name" --ends 2611  (VNTR-XXXX-XXXX-2611)
+ *   node scripts/client-id.mjs new "Client name" --ends 4821  (VNTR-XXXX-XXXX-4821)
  *
  * CLIENT_REGISTRY format (keys are fingerprints):
  *   {
@@ -38,7 +38,7 @@
  *       "pipeline": [
  *         { "counterparty": "Name", "stage": "LOI", "status": "Submitted · in review", "tone": "progress",
  *           "detail": "LOI submitted.", "reason": "Why it is pending", "next": "SCO", "updated": "2026-12-02",
- *           "ref": "VNTR-2611-04", "eta": "2026-12-10", "company": "Legal name", "country": "Country",
+ *           "ref": "VNTR-4821-04", "eta": "2026-12-10", "company": "Legal name", "country": "Country",
  *           "sector": "Sector", "website": "example.com", "registration": "CR 0000000", "about": "One line",
  *           "side": "Buyer", "contact": { "name": "Name", "title": "Title" }, "verified": true,
  *           "events": [{ "date": "2026-12-02", "label": "LOI submitted" }] }

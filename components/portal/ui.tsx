@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
 import { AE, AZ, BH, CN, ID, IN, KZ, QA, SA } from "country-flag-icons/react/3x2";
 
@@ -113,21 +113,31 @@ function initials(name: string) {
   return (words[0]?.[0] ?? "·").toUpperCase();
 }
 
-/** A logo in its circle; one that is missing or will not load shows the monogram instead, never a blank. */
-export function OrgMark({ name, logo, logoBg, size = 44, className = "" }: { name: string; logo?: string; logoBg?: string; size?: number; className?: string }) {
+/**
+ * A logo in its circle; one that is missing or will not load shows the monogram instead, never a blank
+ * (checked on error, and once mounted, for a page drawn on the server). `bare` shows the logo as it
+ * is, with no white ground or ring (inside a client's seal).
+ */
+export function OrgMark({ name, logo, logoBg, size = 44, bare = false, className = "" }: { name: string; logo?: string; logoBg?: string; size?: number; bare?: boolean; className?: string }) {
   const [broken, setBroken] = useState<string | null>(null);
+  const img = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const el = img.current;
+    if (logo && el && el.complete && el.naturalWidth === 0) setBroken(logo);
+  }, [logo]);
   if (logo && broken !== logo) {
     const src = logo.trimStart().startsWith("<") ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(logo)}` : logo;
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
+        ref={img}
         src={src}
         alt={`${name} logo`}
         width={size}
         height={size}
         onError={() => setBroken(logo)}
-        className={`shrink-0 rounded-full object-contain ring-1 ring-pfg/15 ${className}`}
-        style={{ width: size, height: size, backgroundColor: logoBg ?? "#ffffff", padding: 2 }}
+        className={`shrink-0 rounded-full object-contain ${bare ? "" : "ring-1 ring-pfg/15"} ${className}`}
+        style={{ width: size, height: size, backgroundColor: logoBg ?? (bare ? "transparent" : "#ffffff"), padding: bare ? 0 : 2 }}
       />
     );
   }

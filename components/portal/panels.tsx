@@ -125,8 +125,8 @@ export function MeetingPanel({ entry, fingerprint, onClose }: { entry: PipelineE
 
   return (
     <Sheet label="Request a meeting" onClose={onClose}>
-      <div className="relative isolate overflow-hidden px-6 pb-7 pt-6 sm:px-8 sm:pt-7">
-        <CroppedCorners variant="original" size="w-36" className="text-pfg/[0.12]" />
+      <div className="relative isolate overflow-hidden px-6 pb-10 pt-6 sm:px-8 sm:pt-7">
+        <CroppedCorners variant="original" size="w-32" className="text-pfg/[0.2]" />
         <div className="flex items-center justify-between">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pfg/50">
             Request a meeting{entry.ref ? <span className="text-pfg/75"> · {entry.ref}</span> : null}

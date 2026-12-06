@@ -81,10 +81,10 @@ function Rail({ stage, half }: { stage: DealStage; half: boolean }) {
               {now ? (
                 <span className="relative flex h-[15px] w-[15px]">
                   <span className="absolute inset-0 animate-ping rounded-full bg-burgundy/60 [animation-duration:2.2s]" />
-                  <span className="relative h-[15px] w-[15px] rounded-full bg-burgundy ring-[3px] ring-pbg" />
+                  <span className="relative h-[15px] w-[15px] rounded-full bg-burgundy ring-[3px] ring-pcard-solid" />
                 </span>
               ) : (
-                <span className={`mt-[3px] block h-[9px] w-[9px] rounded-full ring-[3px] ring-pbg ${done ? "bg-pmint" : "bg-pfg/25"}`} />
+                <span className={`mt-[3px] block h-[9px] w-[9px] rounded-full ring-[3px] ring-pcard-solid ${done ? "bg-pmint" : "bg-pfg/25"}`} />
               )}
             </span>
           );
@@ -314,9 +314,8 @@ function CounterpartyFile({ entry, staff }: { entry: PipelineEntry; staff?: Staf
   const known = staff?.known?.filter((k) => k.name) ?? [];
   return (
     <Fold title="Counterparty file">
-      <p className="font-sans text-[1.25rem] leading-snug text-pfg">{entry.company ?? entry.counterparty}</p>
-      {entry.about ? <p className="mt-2 text-[13.5px] leading-relaxed text-pfg/75">{entry.about}</p> : null}
-      <dl className="mt-3 grid gap-px overflow-hidden border border-pfg/10 bg-pfg/10 sm:grid-cols-2">
+      {entry.about ? <p className="mb-3 text-[13.5px] leading-relaxed text-pfg/75">{entry.about}</p> : null}
+      <dl className="grid gap-px overflow-hidden border border-pfg/10 bg-pfg/10 sm:grid-cols-2">
         {entry.address || entry.country ? (
           <div className="bg-pbg px-3 py-2.5 sm:col-span-2">
             <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
@@ -394,7 +393,7 @@ export function TradeCard({ entry, fingerprint, staff, clientKey, hidden = false
   const half = docs.some((d) => d.stage === entry.stage && d.available);
 
   return (
-    <li id={clientKey ? `trade-${clientKey}-${entry.ref}` : undefined} hidden={hidden} className="search-target overflow-hidden border border-pfg/12 bg-pcard">
+    <li id={clientKey ? `trade-${clientKey}-${entry.ref}` : undefined} hidden={hidden} className="search-target scroll-mt-24 overflow-hidden border border-pfg/12 bg-pcard">
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
           <span className="text-pfg/45">
@@ -486,10 +485,10 @@ export function TradeCard({ entry, fingerprint, staff, clientKey, hidden = false
           <ol className="space-y-0 border-l border-pfg/15 pl-4 pt-1">
             {events.map((ev, i) => (
               <li key={`${ev.date}-${i}`} className="relative pb-3 last:pb-0">
-                <span aria-hidden="true" className={`absolute -left-[1.3rem] top-[0.4rem] h-2 w-2 rounded-full ring-[3px] ring-pbg ${i === 0 ? "bg-burgundy" : "bg-pmint"}`} />
-                <p className="flex flex-wrap items-baseline gap-x-3">
+                <span aria-hidden="true" className={`absolute -left-[1.3rem] top-[0.3rem] h-2 w-2 rounded-full ring-[3px] ring-pcard-solid ${i === 0 ? "bg-burgundy" : "bg-pmint"}`} />
+                <p className="flex flex-col gap-0.5">
                   <span className="font-mono text-[10px] tracking-[0.12em] text-pfg/45">{formatDate(ev.date)}</span>
-                  <span className={`text-[13.5px] ${i === 0 ? "text-pfg" : "text-pfg/70"}`}>{ev.label}</span>
+                  <span className={`text-[13.5px] leading-snug ${i === 0 ? "text-pfg" : "text-pfg/70"}`}>{ev.label}</span>
                 </p>
               </li>
             ))}

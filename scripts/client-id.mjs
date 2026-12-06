@@ -3,7 +3,7 @@
  * Client IDs for the client portal ("Track your engagements").
  *
  *   node scripts/client-id.mjs new "Client name"              issue a new random Client ID and its registry entry
- *   node scripts/client-id.mjs new "Client name" --ends 2611  the same, with the ID ending in the given digits
+ *   node scripts/client-id.mjs new "Client name" --ends 4821  the same, with the ID ending in the given digits
  *   node scripts/client-id.mjs fingerprint <ID>               print the fingerprint of an existing ID
  *
  * Give the Client ID to the client privately. Add the printed entry to the
@@ -13,7 +13,7 @@
  */
 import { createHash, randomInt } from "node:crypto";
 
-const ALPHABET = "0123456789"; // IDs are digits only: VNTR-1234-5678-2611 (VNTR is prefilled in the portal)
+const ALPHABET = "0123456789"; // IDs are digits only: VNTR-1234-5678-4821 (VNTR is prefilled in the portal)
 
 const normalize = (raw) => raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
 const fingerprint = (raw) => createHash("sha256").update(normalize(raw)).digest("hex");
@@ -29,7 +29,7 @@ const ends = endsAt >= 0 ? (args[endsAt + 1] ?? "").replace(/\D/g, "") : undefin
 const rest = endsAt >= 0 ? args.filter((_, i) => i !== endsAt && i !== endsAt + 1) : args;
 
 if (command === "new" && ends !== undefined && ends.length !== 4) {
-  console.log("--ends takes four digits, e.g. --ends 2611");
+  console.log("--ends takes four digits, e.g. --ends 4821");
   process.exitCode = 1;
 } else if (command === "new") {
   const id = newId(ends);
@@ -50,6 +50,6 @@ if (command === "new" && ends !== undefined && ends.length !== 4) {
 } else if (command === "fingerprint" && rest[0]) {
   console.log(fingerprint(rest.join(" ")));
 } else {
-  console.log('Usage:\n  node scripts/client-id.mjs new "Client name" [--ends 2611]\n  node scripts/client-id.mjs fingerprint <ID>');
+  console.log('Usage:\n  node scripts/client-id.mjs new "Client name" [--ends 4821]\n  node scripts/client-id.mjs fingerprint <ID>');
   process.exitCode = 1;
 }

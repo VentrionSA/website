@@ -26,12 +26,12 @@ export function Welcome({ record, onEnter }: { record: ClientRecord; onEnter: ()
   return (
     <div className="fixed inset-0 z-[99] flex items-stretch justify-center bg-pbg text-pfg tall-screen:items-center tall-screen:p-4" role="dialog" aria-modal="true" aria-label={title} data-lenis-prevent>
       <motion.div
-        className="relative flex h-full w-full flex-col overflow-y-auto px-4 pb-4 pt-10 tall-screen:h-auto tall-screen:max-h-[calc(100svh-2rem)] tall-screen:max-w-[40rem] tall-screen:px-6 tall-screen:pb-6 tall-screen:pt-12"
+        className="relative flex h-full w-full flex-col overflow-y-auto px-4 pb-4 pt-14 tall-screen:h-auto tall-screen:max-h-[calc(100svh-2rem)] tall-screen:max-w-[40rem] tall-screen:px-6 tall-screen:pb-6 tall-screen:pt-12"
         initial="hidden"
         animate="shown"
         variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.16, delayChildren: 0.15 } } }}
       >
-        <EmbossedFrame className="flex flex-1 flex-col px-6 pb-8 pt-12 sm:px-10 tall-screen:flex-none">
+        <EmbossedFrame className="flex flex-1 flex-col bg-pfg/[0.02] px-6 pb-8 pt-12 sm:px-10 tall-screen:flex-none">
           {record.logo ? (
             <motion.div variants={{ hidden: { opacity: 0, scale: 0.85 }, shown: { opacity: 1, scale: 1, transition: { duration: 1.1, ease: EASE } } }}>
               <OrgMark name={name} logo={record.logo} size={58} />
@@ -42,7 +42,7 @@ export function Welcome({ record, onEnter }: { record: ClientRecord; onEnter: ()
           </motion.p>
           <motion.h2
             variants={{ hidden: { opacity: 0, y: 16 }, shown: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } } }}
-            className="mt-3 font-sans text-[2.1rem] font-semibold leading-[1.05] sm:text-[2.6rem]"
+            className="mt-3 font-sans text-[1.9rem] font-semibold leading-[1.05] sm:text-[2.6rem]"
           >
             {title}
           </motion.h2>

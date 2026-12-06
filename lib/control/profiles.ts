@@ -57,7 +57,7 @@ export type Profile = {
   clientReason?: string;
   /** The client who follows this counterparty in the client portal. */
   trackedBy?: string;
-  /** The client's own portal ID, masked: "VNTR-••••-••••-2611". */
+  /** The client's own portal ID, masked: "VNTR-••••-••••-4821". */
   portalId?: string;
   /** The trade this profile is in the client portal (VNTR-101 ...), so the two are shown together. */
   ref?: string;

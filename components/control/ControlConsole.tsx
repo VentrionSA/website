@@ -7,7 +7,7 @@ import { LogoWordmark } from "@/components/brand/Logo";
 import type { ClientRecord, DocStage, PipelineEntry } from "@/lib/client-portal";
 import { TIERS, TIER_COPY, blankProfile, priorityOf, type Profile, type Tier } from "@/lib/control/profiles";
 import type { LoginRecord, Notice } from "@/lib/portal-server";
-import { Dashboard } from "@/components/portal/Dashboard";
+import { Dashboard, SHOW_ALL_EVENT } from "@/components/portal/Dashboard";
 import type { StaffTools } from "@/components/portal/TradeCard";
 import { Flag, OrgMark, OverlayHost, ThemeToggle, countryName, themeClass, usePortalTheme } from "@/components/portal/ui";
 import { ProfileCard, type Change } from "./ProfileCard";
@@ -78,8 +78,10 @@ function profileForTrade(profiles: Profile[], entry: PipelineEntry) {
   );
 }
 
-/** Scrolls to an element and makes it glow for a moment. */
+/** Scrolls to an element and makes it glow for a moment (first showing every trade, if a filter hides it). */
 function reveal(id: string) {
+  const target = document.getElementById(id);
+  if (target?.closest("[hidden]")) target.dispatchEvent(new CustomEvent(SHOW_ALL_EVENT, { bubbles: true }));
   window.setTimeout(() => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -576,7 +578,7 @@ export function ControlConsole({
   const loginsShown = allLogins ? logins : logins.slice(0, 12);
 
   return (
-    <main id="main" className={`min-h-[100svh] overflow-x-hidden bg-pbg text-pfg transition-colors duration-500 ${themeClass(theme)}`}>
+    <main id="main" className={`min-h-[100svh] overflow-x-clip bg-pbg text-pfg transition-colors duration-500 ${themeClass(theme)}`}>
       <OverlayHost>
         <header className="sticky top-0 z-30 border-b border-pfg/10 bg-pbg/92 backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-[72rem] items-center gap-3 px-4 sm:h-16 sm:px-6">
