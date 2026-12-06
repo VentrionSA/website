@@ -72,9 +72,9 @@ export type Statement = {
 
 export const MISSION: Statement = {
   statement:
-    "Our mission is to bring *convenience and expediency* to global commodities: to carry a time-honoured trade into the modern world, without opening its circle.",
+    "To advance global commodity trade through *unwavering integrity*, trusted partnerships and the creation of enduring commercial value.",
   support:
-    "For those already within it, we make that circle work better. Every engagement is transparent, every commitment reliable and every party accountable, with each stage visible as it happens, so our counterparties arrive at the best possible outcome, sooner.",
+    "We bring the latest technology to a time-honoured trade, so that every engagement is secure, simple and systematic: private portals where our principals and counterparts follow each stage as it happens, in confidence.",
 };
 
 export const VISION: Statement = {
