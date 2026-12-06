@@ -100,13 +100,6 @@ export function PortalTrigger({ className = "", children, label }: { className?:
 
 type Phase = "idle" | "verifying" | "restoring" | "unverified" | "limited" | "error";
 
-function randomReference() {
-  const hex = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, "0"))
-    .join("")
-    .toUpperCase();
-  return `${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
-}
-
 function formatFingerprint(hex: string) {
   const up = hex.toUpperCase();
   return `${up.slice(0, 4)} ${up.slice(4, 8)} ${up.slice(8, 12)} ${up.slice(12, 16)} ··· ${up.slice(-4)}`;
@@ -135,7 +128,6 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
   const panel = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [theme, toggleTheme] = usePortalTheme();
-  const [reference] = useState(randomReference);
   const [https, setHttps] = useState(false);
   const [hashing, setHashing] = useState(false);
   const [handshake, setHandshake] = useState(0);
@@ -411,16 +403,15 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
               </>
             ) : (
               <>
-                <EmblemWindow image={waterTower} position="50% 46%" sizes="180px" priority className="mx-auto mb-[clamp(0.75rem,2.4svh,1.5rem)] w-[clamp(3.75rem,11svh,8.5rem)] text-pfg/45" />
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pfg/45">
-                  Session <span className="text-pfg/70">{reference}</span>
-                </p>
-                <h2 id="portal-title" className="mt-3 font-sans text-[2rem] font-semibold leading-[1.05] sm:text-[2.3rem]">
-                  Track your <em className="font-text font-normal italic">investment.</em>
-                </h2>
-                <p id="portal-desc" className="mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-pfg/70">
-                  Every trade, live: stage, counterparty, next move.
-                </p>
+                <div className="text-center">
+                  <h2 id="portal-title" className="text-balance font-serif text-[2.3rem] font-medium leading-[1.04] tracking-[-0.015em] sm:text-[2.75rem]">
+                    Track your <em className="italic text-burgundy">investment.</em>
+                  </h2>
+                  <p id="portal-desc" className="mx-auto mt-3.5 max-w-[27rem] text-balance font-serif text-[1.08rem] italic leading-snug text-pfg/75 sm:text-[1.15rem]">
+                    One private address for every trade. No emails to chase, no messages to follow up: each stage, each counterparty and every next step, held in confidence and within reach, wherever you are.
+                  </p>
+                </div>
+                <EmblemWindow image={waterTower} position="50% 46%" sizes="180px" priority className="mx-auto mt-[clamp(1rem,2.8svh,1.75rem)] w-[clamp(3.5rem,9svh,7rem)] text-pfg/45" />
 
                 {phase === "restoring" ? (
                   <div className="mt-8 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-pfg/70" role="status">
