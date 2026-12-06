@@ -26,9 +26,9 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
 
 /**
  * "Our industries": the heading set in a night photograph of a bulk terminal over a soft pool of shade,
- * its pretitle and key words in champagne,
+ * its pretitle and key words in damson (lilac),
  * then the industries, each named in the display serif straight on its photograph over a pool of shade,
- * the key word in champagne italic. On phones the industries
+ * the key word in damson italic. On phones the industries
  * run edge to edge, each on a portrait photograph of its own. Images are served at full quality.
  */
 export function Industries() {
@@ -40,9 +40,9 @@ export function Industries() {
           {/* no box: the words sit on the photograph, over a soft pool of shade that fades to nothing */}
           <div className="relative isolate px-8 py-8 text-center [text-shadow:0_1px_14px_rgba(5,12,10,0.55)] sm:px-14 sm:py-11">
             <span aria-hidden="true" className="pointer-events-none absolute -inset-x-[18%] -inset-y-[45%] -z-10 bg-[radial-gradient(closest-side,rgba(5,12,10,0.78),rgba(5,12,10,0.58)_45%,rgba(5,12,10,0.24)_75%,transparent)]" />
-            <Eyebrow align="center" className="!text-champagne lg:!text-[19px] lg:!tracking-[0.32em]">Our industries</Eyebrow>
+            <Eyebrow align="center" className="!text-damson-light lg:!text-[19px] lg:!tracking-[0.32em]">Our industries</Eyebrow>
             <SplitHeading id="industries-title" className="display-md mt-5 max-w-[20ch] text-balance text-paper sm:mt-6 lg:mt-7 lg:max-w-[24ch] lg:!text-[clamp(4.4rem,6vw,6.4rem)]">
-              Where we <em className="text-champagne">create opportunities.</em>
+              Where we <em className="text-damson-light">create opportunities.</em>
             </SplitHeading>
           </div>
         </div>
@@ -71,12 +71,12 @@ export function Industries() {
               {/* no box: the name sits on the photograph over a soft pool of shade, as the section's heading does */}
               <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-[radial-gradient(120%_85%_at_22%_100%,rgba(5,12,10,0.82),rgba(5,12,10,0.55)_42%,rgba(5,12,10,0.18)_72%,transparent)]" />
               <div className="absolute inset-x-5 bottom-5 [text-shadow:0_1px_14px_rgba(5,12,10,0.6)] sm:inset-x-8 sm:bottom-7">
-                <p aria-hidden="true" className="flex items-center gap-3 font-text text-[11px] font-medium uppercase tracking-[0.22em] text-champagne sm:text-[12px]">
-                  <span className="h-px w-7 bg-champagne/80 sm:w-9" />
+                <p aria-hidden="true" className="flex items-center gap-3 font-text text-[11px] font-medium uppercase tracking-[0.22em] text-damson-light sm:text-[12px]">
+                  <span className="h-px w-7 bg-damson-light/80 sm:w-9" />
                   <span className="tabular-nums">0{n + 1}</span>
                 </p>
                 <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.6rem,2.6vw,2.6rem)] font-medium uppercase leading-[1.08] tracking-[0.04em] text-paper sm:mt-2">
-                  <Emphasis text={industry.name} className="text-champagne" />
+                  <Emphasis text={industry.name} className="text-damson-light" />
                 </h3>
               </div>
             </li>

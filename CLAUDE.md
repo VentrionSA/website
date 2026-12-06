@@ -33,7 +33,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   The client portal title is "Track your investment" (the owner's choice).
 - Keep the repo's own formatting (long lines); do not run Prettier on files.
 - Palette: ink #f4f0e6 background, ivory #123b30 text, burgundy #b52336, mark #184335,
-  champagne #f6dcb0. Red bands #7d1323→#c3324a; green bands #0a241d→#1d5141.
+  champagne #f6dcb0 (retired); damson #644079 / lilac #d4bae4 (the third colour: emphasised and italic headline words, deep on light grounds, lilac on dark). Red bands #7d1323→#c3324a; green bands #0a241d→#1d5141.
 
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the

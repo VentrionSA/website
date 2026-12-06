@@ -405,7 +405,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
               <>
                 <div className="text-center">
                   <h2 id="portal-title" className="text-balance font-serif text-[2.3rem] font-medium leading-[1.04] tracking-[-0.015em] sm:text-[2.75rem]">
-                    Track your <em className="italic text-welcome portal-dark:text-pgold">investment.</em>
+                    Track your <em className="italic text-damson portal-dark:text-damson-light">investment.</em>
                   </h2>
                   <p id="portal-desc" className="mx-auto mt-3.5 max-w-[27rem] text-balance font-serif text-[1.08rem] italic leading-snug text-pfg/75 sm:text-[1.15rem]">
                     One private address for every trade. No emails to chase, no messages to follow up: each stage, each counterparty and every next step, held in confidence and within reach, wherever you are.

@@ -57,10 +57,12 @@
   --color-pred: #f2a0ab;
 
   /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
-  --color-champagne: #f6dcb0;
+  --color-champagne: #f6dcb0; /* no longer used on the public site; kept for reference */
 
-  /* Welcome: warm bronze for italic emphasis on light grounds (champagne on dark ones) */
-  --color-welcome: #a3642a;
+  /* Damson: the third colour, between the green and the red. Emphasised and italic headline
+     words: the deep tone on light grounds, the light tone (lilac) on dark grounds and photos */
+  --color-damson: #644079;
+  --color-damson-light: #d4bae4;
 }
 
 /* Light and shade of the blind emboss (components/brand/Emblem.tsx): on ivory, and in the dark portal */

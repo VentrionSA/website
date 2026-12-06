@@ -221,10 +221,10 @@ export function Hero() {
         <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">
           <div data-hero-copy className="flex max-w-[44rem] flex-col lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
-              className="hero-fade order-2 mt-6 flex items-center gap-3 whitespace-nowrap font-text lg:mt-8 text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-champagne sm:text-[10.5px] lg:gap-4 lg:text-[11.5px]"
+              className="hero-fade order-2 mt-6 flex items-center gap-3 whitespace-nowrap font-text lg:mt-8 text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-damson-light sm:text-[10.5px] lg:gap-4 lg:text-[11.5px]"
               style={i(0)}
             >
-              <span aria-hidden="true" className="h-px w-6 bg-champagne/70 lg:w-10" />
+              <span aria-hidden="true" className="h-px w-6 bg-damson-light/70 lg:w-10" />
               Independent trade facilitation
             </p>
 
@@ -239,7 +239,7 @@ export function Hero() {
               </span>
               <span className="line-mask">
                 <span className="hero-line italic text-paper" style={i(1)}>
-                  In every <span className="text-champagne">direction.</span>
+                  In every <span className="text-damson-light">direction.</span>
                 </span>
               </span>
             </h1>

@@ -16,7 +16,7 @@ export function Introduction() {
         </Eyebrow>
         <LogoMark className="pointer-events-none absolute left-1/2 top-[clamp(2rem,4vw,3rem)] -z-10 h-auto w-[min(34rem,92vw)] -translate-x-1/2 text-mark/[0.045] sm:w-[min(24rem,52vw)] lg:w-[min(30rem,32vw)]" />
         <SplitHeading id="about-title" className="display-lg mt-8 max-w-[13ch] text-ivory">
-          The network for <em className="text-welcome">trusted trade.</em>
+          The network for <em className="text-damson">trusted trade.</em>
         </SplitHeading>
         <Reveal stagger={0.12} className="mt-8 flex max-w-[44rem] flex-col items-center gap-5">
           <p data-reveal className="max-w-[40rem] text-balance font-text text-[16px] leading-[1.75] text-mist md:text-[17px]">
