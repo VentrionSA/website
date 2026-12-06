@@ -10,13 +10,13 @@ import { SignatureSeam } from "@/components/brand/Emblem";
 import Image from "next/image";
 import { BACKDROPS } from "@/lib/backdrops";
 
-/** The call to action that closes the page: one wide burgundy bar, the number set large. */
+/** The call to action that closes the page: one wide action-colour bar, the number set large. */
 function CallBar() {
   const call = getCallAction();
   return (
     <a
       href={call.href}
-      className="group relative flex w-full items-center gap-5 overflow-hidden bg-burgundy px-6 py-6 text-left text-paper shadow-[0_30px_60px_-34px_rgba(150,25,42,0.6)] transition-colors duration-500 hover:bg-burgundy-deep sm:gap-7 sm:px-10 sm:py-8"
+      className="group relative flex w-full items-center gap-5 overflow-hidden bg-burgundy px-6 py-6 text-left text-paper shadow-[0_30px_60px_-34px_color-mix(in_srgb,var(--color-burgundy-deep)_60%,transparent)] transition-colors duration-500 hover:bg-burgundy-deep sm:gap-7 sm:px-10 sm:py-8"
     >
       <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-paper/10" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full border border-paper/10" />
@@ -59,11 +59,12 @@ export function Contact() {
             fills the section; on wider screens it stands whole in the centre and its dark rock melts into
             the same near-black at the sides, so it is never stretched. A light shade at the top and foot
             keeps the words clear. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#0b0706]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[var(--contact-shade)]">
           <div className="contact-siq absolute inset-0 md:inset-auto md:inset-y-0 md:left-1/2 md:aspect-[440/697] md:-translate-x-1/2">
-            <Image src={BACKDROPS.contact} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" quality={90} placeholder="blur" className="object-cover object-[55%_50%]" />
+            <Image src={BACKDROPS.contact} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" quality={90} placeholder="blur" className="object-cover object-[55%_50%] [filter:grayscale(var(--contact-gray))]" />
+            <div className="absolute inset-0 bg-[var(--color-band-from)] opacity-[var(--contact-tint)] mix-blend-color" />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,7,6,0.6)_0%,rgba(11,7,6,0.3)_38%,rgba(11,7,6,0.3)_68%,rgba(11,7,6,0.72)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--contact-shade)_60%,transparent)_0%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_38%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_68%,color-mix(in_srgb,var(--contact-shade)_72%,transparent)_100%)]" />
         </div>
         <div className="shell relative flex flex-col items-center text-center">
           <Eyebrow index="05" align="center" className="!text-paper/85">

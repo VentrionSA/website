@@ -94,7 +94,7 @@ export function MissionVision() {
         </div>
       </div>
 
-      {/* what Ventrion values above all: the section's burgundy band */}
+      {/* what Ventrion values above all: the section's action-colour band */}
       <ValuesBand />
     </section>
   );

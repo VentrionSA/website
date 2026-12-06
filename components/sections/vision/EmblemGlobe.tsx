@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { feature } from "topojson-client";
 import { MARK_PATH } from "@/components/brand/logo-paths";
+import { ACCENT } from "@/lib/palette";
 
 /**
  * The vision, drawn: a globe turning slowly, every continent carrying the Ventrion star, with
@@ -15,7 +16,7 @@ import { MARK_PATH } from "@/components/brand/logo-paths";
 const LINE = "rgb(24 67 53 / 0.5)";
 const GREEN = "#184335";
 const SAGE = "#5b796c";
-const BURGUNDY = "#b52336";
+const BURGUNDY = ACCENT;
 
 const C = { x: 240, y: 100 };
 const R = 95;

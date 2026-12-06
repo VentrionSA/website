@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import countryData from "@/lib/geo/countries.json";
 import { MARKETS } from "@/lib/content";
 import { LogoMark } from "@/components/brand/Logo";
+import { ACCENT } from "@/lib/palette";
 
 type CountryData = { w: number; h: number; countries: { id: string | null; d: string }[] };
 
@@ -18,7 +19,7 @@ function project(lat: number, lon: number) {
 
 /**
  * Static 2D map used when WebGL is unavailable: the same country outlines as the
- * globe, with the network in green and the focused market in burgundy. Markers remain interactive.
+ * globe, with the network in green and the focused market in the action colour. Markers remain interactive.
  */
 export function FlatMap({
   focusIndex,
@@ -64,7 +65,7 @@ export function FlatMap({
         ctx.fillStyle = "#c9d1c5";
         ctx.fill(path);
         if (index >= 0) {
-          ctx.fillStyle = index === focusIndex ? "#b52336" : "#5b796c";
+          ctx.fillStyle = index === focusIndex ? ACCENT : "#5b796c";
           ctx.fill(path);
         }
       }

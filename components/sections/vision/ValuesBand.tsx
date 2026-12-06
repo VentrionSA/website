@@ -4,14 +4,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { BandEmblem } from "@/components/brand/Emblem";
 
 /**
- * The burgundy band closing "Mission, Vision & Values": what Ventrion values above all, with the
+ * The action-colour band closing "Mission, Vision & Values": what Ventrion values above all, with the
  * Ventrion symbol, faint, as its one decoration.
  */
 
 export function ValuesBand() {
   return (
-    <div className="relative isolate overflow-hidden bg-burgundy text-paper">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-burgundy" />
+    <div className="relative isolate overflow-hidden bg-[linear-gradient(110deg,var(--color-band-from)_0%,var(--color-band-to)_100%)] text-paper">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,var(--color-band-from)_0%,var(--color-band-to)_100%)]" />
       <BandEmblem />
 
       <Reveal className="shell flex flex-col gap-5 py-[clamp(1.25rem,3vw,2.25rem)] lg:flex-row lg:items-center lg:gap-12">

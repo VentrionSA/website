@@ -17,7 +17,7 @@ const SECTION_IDS = MENU_LINKS.flatMap((l) => l.sections);
 
 /**
  * The phone menu: the page's six sections, numbered as on the page, the one in view
- * marked in burgundy, each with a line of its own where the screen is tall enough. The
+ * marked in the action colour, each with a line of its own where the screen is tall enough. The
  * Ventrion star rests half off the right edge, as in the footer, and the tagline and the
  * two ways in (a meeting, the client portal) close it.
  */
@@ -173,7 +173,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 <em className="block text-damson">In every direction.</em>
               </p>
               <div className="mt-5 flex flex-col gap-2.5 [@media(max-height:759px)]:mt-0">
-                <a href={call.href} className="flex items-center gap-4 bg-burgundy px-5 py-3 text-paper shadow-[0_18px_40px_-24px_rgba(150,25,42,0.7)]">
+                <a href={call.href} className="flex items-center gap-4 bg-burgundy px-5 py-3 text-paper shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--color-burgundy-deep)_70%,transparent)]">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper/40">
                     <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>

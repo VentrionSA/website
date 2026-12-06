@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MARK_PATH } from "@/components/brand/logo-paths";
+import { ACCENT } from "@/lib/palette";
 
 /**
  * The mission, drawn: the closed circle of the trade kept closed, its members around the ring.
@@ -13,7 +14,7 @@ import { MARK_PATH } from "@/components/brand/logo-paths";
 
 const LINE = "rgb(24 67 53 / 0.5)";
 const GREEN = "#184335";
-const BURGUNDY = "#b52336";
+const BURGUNDY = ACCENT;
 const INK = "#f4f0e6";
 
 const C = { x: 226, y: 100 };

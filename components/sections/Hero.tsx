@@ -253,7 +253,7 @@ export function Hero() {
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-3 border border-transparent bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-[#c3324a]"
+                className="inline-flex items-center gap-3 border border-transparent bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-burgundy-hi"
               >
                 Arrange a meeting <span aria-hidden="true">&rarr;</span>
               </a>

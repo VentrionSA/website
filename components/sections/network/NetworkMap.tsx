@@ -5,6 +5,7 @@ import { gsap } from "@/lib/gsap";
 import { MARKETS } from "@/lib/content";
 import { LAND_PATH, MAP_PROJECTION, MAP_SIZE, NETWORK_PATHS } from "@/lib/geo/network-map";
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
+import { ACCENT } from "@/lib/palette";
 
 const { width: MW, height: MH } = MAP_SIZE;
 
@@ -187,7 +188,7 @@ const EDGE_FADE =
 
 /**
  * The network on a map of the world, in the site's colours: every country in sage, the
- * markets' countries in green, the one in focus in burgundy, with arcs drawn from it to
+ * markets' countries in green, the one in focus in the action colour, with arcs drawn from it to
  * the rest of the network.
  *
  * A camera frames the map. `zoomed` false shows the whole world; true closes in on the
@@ -204,7 +205,7 @@ export function NetworkMap({
   onInteract,
   calm = false,
 }: {
-  /** Highlighted in burgundy (hover or selection). */
+  /** Highlighted in the action colour (hover or selection). */
   focusIndex: number;
   /** The market the visitor last chose: if it is out of view, the map glides to it (the tour never moves the map). */
   cameraIndex: number;
@@ -602,7 +603,7 @@ export function NetworkMap({
           <Countries onHover={hover} onSelect={pick} />
         </svg>
 
-        {/* The market in focus, in burgundy, and the arcs drawn from it to the rest of the network */}
+        {/* The market in focus, in the action colour, and the arcs drawn from it to the rest of the network */}
         <svg
           ref={focusSvg}
           viewBox={`0 0 ${MW} ${MH}`}
@@ -610,12 +611,12 @@ export function NetworkMap({
           className="pointer-events-none absolute inset-0 h-full w-full"
           aria-hidden="true"
         >
-          {/* every market has its burgundy layer; the one in focus fades in as the last fades out */}
+          {/* every market has its action-colour layer; the one in focus fades in as the last fades out */}
           {MARKETS.map((market, i) => (
             <path
               key={market.id}
               d={NETWORK_PATHS[market.id]}
-              fill="#b52336"
+              fill={ACCENT}
               stroke="#f4f0e6"
               strokeWidth={0.8}
               strokeLinejoin="round"
@@ -638,7 +639,7 @@ export function NetworkMap({
                   style={calm ? undefined : { animationDelay: `${n * 70}ms` }}
                 />
                 {calm ? null : (
-                  <circle r={dot} fill="#b52336">
+                  <circle r={dot} fill={ACCENT}>
                     <animateMotion
                       dur="3.2s"
                       begin={`${0.9 + n * 0.25}s`}
@@ -721,7 +722,7 @@ export function NetworkMap({
                   )}
                   <span
                     aria-hidden="true"
-                    className="relative h-3 w-3 rounded-full border-2 border-paper bg-burgundy shadow-[0_2px_8px_rgb(150_25_42/0.45)]"
+                    className="relative h-3 w-3 rounded-full border-2 border-paper bg-burgundy shadow-[0_2px_8px_color-mix(in_srgb,var(--color-burgundy-deep)_45%,transparent)]"
                   />
                 </>
               ) : (

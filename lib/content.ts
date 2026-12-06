@@ -91,14 +91,14 @@ export const VALUES: Value[] = [
   { name: "Privacy", line: "Offtaker and distributor information is held in strict confidence and disclosed only with consent." },
 ];
 
-/** The line Ventrion's values come from: the burgundy band closing "Mission, Vision & Values". */
+/** The line Ventrion's values come from: the coloured band closing "Mission, Vision & Values". */
 export const VALUES_STATEMENT = {
   label: "What we value",
   statement: "At Ventrion, we value *transparency and shared interest* above all else.",
   support: "They guide every conversation, every commitment, and every relationship we build.",
 };
 
-/* ── What sets Ventrion apart: the burgundy band in "About us" ──────────── */
+/* ── What sets Ventrion apart: the coloured band in "About us" ──────────── */
 
 export const EDGE = {
   label: "What sets us apart",

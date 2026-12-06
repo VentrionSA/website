@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInViewport, usePrefersReducedMotion } from "@/lib/device";
+import { ACCENT } from "@/lib/palette";
 
 /**
  * The local time across the network's markets, as on the clock walls of the old trading
  * houses: one dial per time zone, each named for the zone's leading market, its hands in
- * the network's colours, the seconds in burgundy. None of these countries changes its
+ * the network's colours, the seconds in the action colour. None of these countries changes its
  * clocks for summer, so each keeps a fixed offset from UTC (Kazakhstan has kept one time,
  * UTC+5, since March 2024; Indonesia is shown on Western Indonesia Time).
  */
@@ -21,7 +22,7 @@ const ZONES = [
 
 const LINE = "rgb(24 67 53 / 0.5)";
 const GREEN = "#184335";
-const BURGUNDY = "#b52336";
+const BURGUNDY = ACCENT;
 
 function Dial({ now, offset, seconds }: { now: number | null; offset: number; seconds: boolean }) {
   const t = now === null ? null : new Date(now + offset * 60_000);

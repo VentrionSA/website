@@ -30,7 +30,7 @@ function Seal({ id, compact }: { id: string; compact: boolean }) {
 
 /**
  * The site's call-out card: buttery cream with a pearl lacquer sheen, lit from the top left under a
- * fine metallic edge; a slow band of light sweeps across it, and the Ventrion seal sits at its head. With `spine`, the Ventrion spine runs in burgundy down its left edge
+ * fine metallic edge; a slow band of light sweeps across it, and the Ventrion seal sits at its head. With `spine`, the Ventrion spine runs in the action colour down its left edge
  * (`id` names the spine's star and the seal's gradient, and must be unique on the page).
  * `size="compact"` sets the seal beside a single line and is the quietest; `align="center"` centres the
  * seal and copy.
@@ -82,7 +82,7 @@ export function Callout({
       </span>
       {spine ? (
         <span aria-hidden="true" className="vcard-spine">
-          <SpineStrip id={id} className="inset-x-0 text-[#b52336]" />
+          <SpineStrip id={id} className="inset-x-0 text-burgundy" />
         </span>
       ) : null}
       {compact ? (

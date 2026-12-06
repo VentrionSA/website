@@ -107,9 +107,9 @@ export function QuietSeal({ className = "" }: { className?: string }) {
 }
 
 /**
- * 07 Signature seam: a vertical hairline parted by the emblem, a short burgundy mark below. `light`
+ * 07 Signature seam: a vertical hairline parted by the emblem, a short action-colour mark below. `light`
  * draws it in ivory (on dark grounds); `current` in the text colour around it. `double` is the sheet's
- * own: two hairlines side by side, parted by the emblem, the burgundy run into the foot of the left one.
+ * own: two hairlines side by side, parted by the emblem, the action-colour run into the foot of the left one.
  */
 export function SignatureSeam({ className = "", light = false, current = false, double = false }: { className?: string; light?: boolean; current?: boolean; double?: boolean }) {
   const tone = current ? "" : light ? "text-paper" : "text-mark";

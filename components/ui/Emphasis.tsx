@@ -1,6 +1,6 @@
 /**
  * Renders headline copy where *starred* words become the house emphasis:
- * serif italic in burgundy. e.g. "Principals We *Know*". Pass a className
+ * serif italic in damson. e.g. "Principals We *Know*". Pass a className
  * (e.g. "text-ivory") for a quieter green emphasis.
  */
 export function Emphasis({ text, className = "text-damson" }: { text: string; className?: string }) {

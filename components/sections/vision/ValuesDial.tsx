@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { VALUES } from "@/lib/content";
 import { useInViewport, usePrefersReducedMotion } from "@/lib/device";
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
+import { ACCENT } from "@/lib/palette";
 
 /**
  * The three values as the rings of a dial turning round the Ventrion star, like the rete
  * of an astrolabe: each value lettered round its own ring, each ring turning at its own
  * pace (the middle one against the other two). One value at a time is lit, its ring and
- * its lettering in burgundy and its words brought forward in the list, moving on every
+ * its lettering in the action colour and its words brought forward in the list, moving on every
  * few seconds; pointing at, focusing or tapping a value lights it and holds it there. The
  * rings draw themselves in as the block arrives. Still for reduced motion.
  */
@@ -124,11 +125,11 @@ export function ValuesDial() {
                 onClick={() => choose(i)}
                 style={{ animationDuration: `${ring.dur}s`, animationDirection: ring.reverse ? "reverse" : "normal", cursor: "pointer" }}
               >
-                {/* the band, washed in burgundy when lit */}
+                {/* the band, washed in the action colour when lit */}
                 <circle
                   r={ring.r}
                   fill="none"
-                  stroke="#b52336"
+                  stroke={ACCENT}
                   strokeWidth={BAND * 2}
                   strokeOpacity={lit ? 0.07 : 0}
                   className="transition-[stroke-opacity] duration-700"
@@ -139,14 +140,14 @@ export function ValuesDial() {
                     r={edge}
                     pathLength={1}
                     fill="none"
-                    stroke={lit ? "#b52336" : "#184335"}
+                    stroke={lit ? ACCENT : "#184335"}
                     strokeOpacity={lit ? 0.7 : 0.24}
                     strokeWidth={lit ? 1.1 : 0.8}
                     className="values-dial-path"
                     style={{ transitionDelay: `${i * 0.2 + k * 0.1}s, 0s, 0s, 0s` }}
                   />
                 ))}
-                <g className="values-dial-letters" fill={lit ? "#b52336" : "#184335"} fillOpacity={lit ? 0.95 : 0.45}>
+                <g className="values-dial-letters" fill={lit ? ACCENT : "#184335"} fillOpacity={lit ? 0.95 : 0.45}>
                   {Array.from({ length: times }, (_, k) => (
                     <text key={k} className="font-sans" fontSize={FONT} fontWeight={600} letterSpacing={TRACK} textAnchor="middle">
                       <textPath href={`#values-dial-${i}`} startOffset={`${((k + 0.5) / times) * 100}%`}>

@@ -248,7 +248,7 @@ export function Dashboard({
                   onClick={() => choose({ kind: "stage", stage })}
                   className={`relative min-w-0 px-0.5 pb-3.5 pt-4 text-center transition-colors duration-300 hover:bg-paper/[0.04] focus-visible:outline-1 focus-visible:-outline-offset-4 focus-visible:outline-paper ${on ? "bg-paper/[0.12] hover:bg-paper/[0.12]" : ""}`}
                 >
-                  {on ? <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-burgundy" /> : null}
+                  {on ? <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-stage-bar" /> : null}
                   <span className={`block font-sans text-[1.55rem] font-semibold leading-none [font-variant-numeric:lining-nums] ${count ? "text-paper" : "text-paper/40"}`}>{count}</span>
                   <span className={`mt-1.5 block truncate font-mono text-[9px] uppercase tracking-[0.08em] max-[359px]:tracking-normal sm:text-[9.5px] sm:tracking-[0.12em] ${count ? "text-paper/80" : "text-paper/40"}`}>
                     {stage === "Prospective" ? (

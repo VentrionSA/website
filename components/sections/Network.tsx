@@ -34,7 +34,7 @@ export function Network() {
   const [hover, setHover] = useState<number | null>(null);
   const lastInteraction = useRef(0);
   const hoverRef = useRef<number | null>(null);
-  // Highlighted in burgundy: anything hovered, otherwise the selection.
+  // Highlighted in the action colour: anything hovered, otherwise the selection.
   const focus = hover ?? active;
 
   useEffect(() => {

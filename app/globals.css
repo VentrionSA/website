@@ -15,8 +15,8 @@
 @theme {
   /* Ivory and green. Token names are historical: "ink" is the page background
      (ivory) and "ivory" is the text colour (deep Ventrion green). Green leads;
-     burgundy is kept for the pop: primary buttons, headline emphasis, the
-     focused market on the globe. */
+     the action colour (token "burgundy") carries the primary buttons, the bands and the
+     focused market; damson carries the emphasised and italic words. */
   --color-ink: #f4f0e6;
   --color-coal: #efeade;
   --color-graphite: #ece6d8;
@@ -24,16 +24,25 @@
   --color-ivory: #123b30;
   --color-mist: #4f6359;
   --color-ash: #6f8077;
-  /* Burgundy: the accent (primary buttons, italic headline words) */
-  --color-burgundy: #b52336;
-  --color-burgundy-deep: #96192a;
+  /* The action colour (historical token name "burgundy"): primary buttons, the two bands, the map's
+     focused market, hairlines and markers. Claret, the wine relative of damson. Keep lib/palette.ts
+     ACCENT equal to --color-burgundy. */
+  --color-burgundy: #6b478c;
+  --color-burgundy-deep: #4e3467;
+  /* the hero button's hover over photographs lightens rather than darkens */
+  --color-burgundy-hi: #7a52a0;
+  /* the two coloured bands (About us, Values) */
+  --color-band-from: #332149;
+  --color-band-to: #684687;
+  /* the selected stage's bar on the portal's green stage band */
+  --color-stage-bar: #d4bae4;
   /* The Ventrion green: the star mark, ornaments and fine lines */
   --color-mark: #184335;
-  /* Theme-independent light text on burgundy, green or photos */
+  /* Theme-independent light text on the action colour, green or photos */
   --color-paper: #f4f0e6;
   --color-line: rgb(24 67 53 / 0.15);
   --color-line-strong: rgb(24 67 53 / 0.3);
-  --color-alert: #a8502f;
+  --color-alert: #644079;
   --color-whatsapp: #25d366;
 
   --font-serif: var(--font-display), "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -54,7 +63,7 @@
   --color-pcard-solid: #142b24;
   --color-pmint: #8cc5a8;
   --color-pgold: #f6dcb0;
-  --color-pred: #f2a0ab;
+  --color-pred: #d4bae4;
 
   /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
   --color-champagne: #f6dcb0; /* no longer used on the public site; kept for reference */
@@ -73,6 +82,13 @@
   --emboss-frame-light: rgb(255 255 255 / 0.9);
   --emboss-frame-shade: rgb(18 59 48 / 0.16);
 }
+/* Theme switches that are not colours: the Contact photograph's tint and the pearl cards' blush */
+:root {
+  --contact-shade: #0b0810;
+  --contact-gray: 1;
+  --contact-tint: 0.6;
+  --vcard-blush: 238 230 244;
+}
 .portal-dark {
   --emboss-light: rgb(255 255 255 / 0.13);
   --emboss-shade: rgb(0 0 0 / 0.5);
@@ -87,7 +103,7 @@
   --color-pcard-solid: #fcfbf8;
   --color-pmint: #24604a;
   --color-pgold: #8a6320;
-  --color-pred: #b52336;
+  --color-pred: #6b478c;
   color-scheme: light;
 }
 
@@ -704,7 +720,7 @@
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10rem, #000 calc(100% - 16rem), transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 10rem, #000 calc(100% - 16rem), transparent 100%);
   }
-  /* About us: the burgundy band. A few of its lines brighten in turn, its glow drifts and a
+  /* About us: the coloured band. A few of its lines brighten in turn, its glow drifts and a
      sheen crosses it. */
   .edge-line {
     animation: edge-line 6s ease-in-out infinite;
@@ -774,7 +790,7 @@
     stroke-dashoffset: 0.1;
     animation: band-route 4.2s linear infinite;
   }
-  /* Mission, Vision & Values: one of the burgundy band's two rings turns slowly */
+  /* Mission, Vision & Values: one of the coloured band's two rings turns slowly */
   .values-band-ring {
     transform-box: fill-box;
     transform-origin: center;
@@ -934,7 +950,7 @@
     linear-gradient(118deg, rgb(255 255 255 / 0) 36%, rgb(255 255 255 / 0.5) 48%, rgb(255 255 255 / 0) 60%),
     linear-gradient(118deg, rgb(255 255 255 / 0) 63%, rgb(255 255 255 / 0.32) 67%, rgb(255 255 255 / 0) 71%),
     linear-gradient(118deg, rgb(24 67 53 / 0) 58%, rgb(24 67 53 / 0.035) 72%, rgb(24 67 53 / 0) 86%),
-    radial-gradient(65% 70% at 100% 0%, rgb(248 228 228 / 0.42) 0%, rgb(248 228 228 / 0) 70%),
+    radial-gradient(65% 70% at 100% 0%, rgb(var(--vcard-blush) / 0.42) 0%, rgb(var(--vcard-blush) / 0) 70%),
     radial-gradient(70% 80% at 100% 100%, rgb(234 238 228 / 0.32) 0%, rgb(234 238 228 / 0) 72%),
     linear-gradient(155deg, #fffdf9 0%, #f7eee0 22%, #fdf9f2 42%, #f0e6d6 63%, #fbf7ef 82%, #f4ecdf 100%);
   box-shadow:
@@ -993,14 +1009,14 @@
   transform: translateX(-140%) skewX(-22deg);
   animation: vcard-sheen 9.5s cubic-bezier(0.45, 0.05, 0.3, 1) 1.2s infinite;
 }
-/* the burgundy Ventrion spine, in its own channel down the left edge */
+/* the action-colour Ventrion spine, in its own channel down the left edge */
 .vcard-spine {
   position: absolute;
   inset-block: 0;
   left: 0;
   z-index: 1;
   width: 1rem;
-  /* the spine in outline only: burgundy lines, no fill behind them */
+  /* the spine in outline only: action-colour lines, no fill behind them */
   background: none;
   box-shadow: none;
 }
@@ -1340,7 +1356,7 @@
 @keyframes search-flash {
   0%,
   60% {
-    box-shadow: 0 0 0 2px #b52336, 0 0 0 8px rgb(181 35 54 / 0.18);
+    box-shadow: 0 0 0 2px var(--color-burgundy), 0 0 0 8px color-mix(in srgb, var(--color-burgundy) 18%, transparent);
   }
   100% {
     box-shadow: 0 0 0 0 transparent;

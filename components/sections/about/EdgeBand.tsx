@@ -4,14 +4,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { BandEmblem } from "@/components/brand/Emblem";
 
 /**
- * What sets Ventrion apart, in the burgundy band of "About us": a pretitle (as in the
+ * What sets Ventrion apart, in the coloured band of "About us": a pretitle (as in the
  * values band), the statement in the display serif with its key words in italic, and the
  * Ventrion symbol, faint, as the band's one decoration.
  */
 export function EdgeBand() {
   return (
-    <div className="edge-band relative isolate mt-10 sm:mt-[clamp(4rem,8vw,7rem)] overflow-hidden bg-burgundy text-paper">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-burgundy" />
+    <div className="edge-band relative isolate mt-10 sm:mt-[clamp(4rem,8vw,7rem)] overflow-hidden bg-[linear-gradient(110deg,var(--color-band-from)_0%,var(--color-band-to)_100%)] text-paper">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,var(--color-band-from)_0%,var(--color-band-to)_100%)]" />
       <BandEmblem />
 
       <Reveal className="shell flex flex-col gap-5 py-[clamp(1.25rem,3vw,2.25rem)] lg:flex-row lg:items-center lg:gap-12">
