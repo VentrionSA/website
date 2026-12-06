@@ -142,6 +142,8 @@ const Countries = memo(function Countries({
       <path d={graticule} fill="none" stroke="rgb(24 67 53 / 0.07)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       <path d={outline} fill="none" stroke="rgb(24 67 53 / 0.16)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       <path d={LAND_PATH} fill="#d9ddd2" stroke="#f4f0e6" strokeWidth={0.8} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      {/* the UAE, drawn as plain land: on the map, not among the markets */}
+      <path d={NETWORK_PATHS["united-arab-emirates"]} fill="#d9ddd2" stroke="#f4f0e6" strokeWidth={0.8} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       {MARKETS.map((market) => (
         <path
           key={market.id}
