@@ -13,16 +13,17 @@ import { AE, AZ, BH, CN, ID, IN, KZ, QA, SA } from "country-flag-icons/react/3x2
 /* ── light and dark ───────────────────────────────────────────────────────────── */
 
 export type PortalTheme = "dark" | "light";
-const THEME_KEY = "ventrion.portal.theme";
+/* light is the default; a new key, so a dark choice made before light became the default is set aside */
+const THEME_KEY = "ventrion.portal.theme.v2";
 
 export function usePortalTheme(): [PortalTheme, () => void] {
-  const [theme, setTheme] = useState<PortalTheme>("dark");
+  const [theme, setTheme] = useState<PortalTheme>("light");
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(THEME_KEY);
       if (saved === "light" || saved === "dark") setTheme(saved);
     } catch {
-      /* storage blocked: dark it is */
+      /* storage blocked: light it is */
     }
   }, []);
   const toggle = useCallback(() => {
@@ -39,7 +40,7 @@ export function usePortalTheme(): [PortalTheme, () => void] {
   return [theme, toggle];
 }
 
-export const themeClass = (theme: PortalTheme) => (theme === "light" ? "portal-light" : "");
+export const themeClass = (theme: PortalTheme) => (theme === "light" ? "portal-light" : "portal-dark");
 
 export function ThemeToggle({ theme, onToggle, className = "" }: { theme: PortalTheme; onToggle: () => void; className?: string }) {
   const light = theme === "light";
@@ -112,12 +113,22 @@ function initials(name: string) {
   return (words[0]?.[0] ?? "·").toUpperCase();
 }
 
+/** A logo in its circle; one that is missing or will not load shows the monogram instead, never a blank. */
 export function OrgMark({ name, logo, logoBg, size = 44, className = "" }: { name: string; logo?: string; logoBg?: string; size?: number; className?: string }) {
-  if (logo) {
+  const [broken, setBroken] = useState<string | null>(null);
+  if (logo && broken !== logo) {
     const src = logo.trimStart().startsWith("<") ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(logo)}` : logo;
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={`${name} logo`} width={size} height={size} className={`shrink-0 rounded-full object-contain ring-1 ring-pfg/15 ${className}`} style={{ width: size, height: size, backgroundColor: logoBg ?? "#ffffff", padding: 2 }} />
+      <img
+        src={src}
+        alt={`${name} logo`}
+        width={size}
+        height={size}
+        onError={() => setBroken(logo)}
+        className={`shrink-0 rounded-full object-contain ring-1 ring-pfg/15 ${className}`}
+        style={{ width: size, height: size, backgroundColor: logoBg ?? "#ffffff", padding: 2 }}
+      />
     );
   }
   return (

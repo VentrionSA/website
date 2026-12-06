@@ -4,6 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Fingerprint, KeyRound, Loader2, Lock, ShieldCheck, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
+import { ContourEchoes, ContourSweep, EmblemOutline, EmblemWindow, FadingPattern } from "@/components/brand/Emblem";
+import waterTower from "@/assets/images/backdrops/hero-water-tower.jpg";
 import { fingerprintClientId, normalizeClientId, CLIENT_ID_MAX, CLIENT_ID_MIN, type ClientRecord, type PortalResponse } from "@/lib/client-portal";
 import { getMailtoHref, getCallAction, siteConfig } from "@/lib/site";
 import { startScroll, stopScroll } from "@/lib/scroll";
@@ -21,6 +23,11 @@ import { OverlayHost, ThemeToggle, themeClass, usePortalTheme } from "./ui";
  *
  * There is no time-out: once verified, the session lasts until the client ends it or
  * closes the tab (only the fingerprint is kept, in this tab's session storage).
+ *
+ * Its dress comes from the Ventrion emblem (components/brand/Emblem.tsx): the sign-in opens on a
+ * window onto the Khobar water tower, cut in the emblem's shape, over a fading emblem pattern;
+ * a restoring session draws the emblem in and out; the dashboard closes on a green band where
+ * the emblem's contours sweep and echo, with the way to end the session.
  */
 
 const MINT = "#8cc5a8";
@@ -137,6 +144,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
   const [phase, setPhase] = useState<Phase>("idle");
   const [step, setStep] = useState(0);
   const [retryAfter, setRetryAfter] = useState(0);
+  const [hint, setHint] = useState(false);
 
   // "VNTR" is fixed in front of the field; the visitor types only the rest, with no dashes
   const normalized = normalizeClientId(`VNTR${value}`);
@@ -208,6 +216,11 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // A session opening (or ending) starts from the top: the dashboard's first screen, or the sign-in.
+  useEffect(() => {
+    panel.current?.scrollTo({ top: 0 });
+  }, [session]);
+
   // Secure-session handshake: real checks, revealed in sequence.
   useEffect(() => {
     setHttps(window.location.protocol === "https:");
@@ -257,7 +270,12 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
 
   async function verify(event: FormEvent) {
     event.preventDefault();
-    if (!ready) return;
+    if (busy) return;
+    if (!ready) {
+      setHint(true);
+      input.current?.focus();
+      return;
+    }
     setPhase("verifying");
     setStep(1);
     try {
@@ -313,6 +331,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
           aria-modal="true"
           aria-labelledby="portal-title"
           aria-describedby="portal-desc"
+          data-portal-scroll
           className={`relative h-[100dvh] max-h-[100dvh] w-full overflow-y-auto overscroll-contain bg-pbg text-pfg shadow-[0_40px_120px_-24px_rgba(0,0,0,0.65)] ring-1 ring-pfg/10 transition-colors duration-500 tall-screen:h-auto tall-screen:max-h-[calc(100svh-3rem)] ${
             session ? "tall-screen:max-w-[40rem]" : "tall-screen:max-w-[35rem]"
           }`}
@@ -321,8 +340,12 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
           exit={{ opacity: 0, y: 18, transition: { duration: 0.25 } }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          {/* a soft glow at the top; no grid */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(140,197,168,0.14),transparent_70%)]" />
+          {/* signing in: the emblem pattern, fading as it falls */}
+          {session ? null : (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[22rem] text-pfg/[0.07]">
+              <FadingPattern id="portal-sign-in-pattern" />
+            </div>
+          )}
 
           {/* Header */}
           <div className="relative flex items-center justify-between gap-4 px-6 pb-4 pt-5 sm:px-8">
@@ -354,7 +377,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
           <div className="relative px-6 pb-8 pt-7 sm:px-8">
             {session ? (
               <>
-                <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-pmint">
+                <p className="flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-pmint">
                   <ShieldCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Verified · secure session
                 </p>
                 <h2 id="portal-title" className="sr-only">
@@ -364,18 +387,27 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                   Your trades, each at its stage.
                 </p>
                 <div className="mt-5">
-                  <Dashboard record={session.record} fingerprint={session.fingerprint} greeting={session.firstVisit ? "Welcome" : "Welcome back"} />
+                  <Dashboard record={session.record} fingerprint={session.fingerprint} greeting={session.firstVisit ? "Welcome" : "Welcome back"} fill inset="portal" />
                 </div>
-                <button
-                  type="button"
-                  onClick={endSession}
-                  className="mt-7 inline-flex w-full items-center justify-center gap-2 border border-pfg/25 px-5 py-3.5 font-text text-[15.5px] transition-colors hover:border-pfg/60"
-                >
-                  <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> End session
-                </button>
+
+                {/* the close: the emblem's contours sweeping across a green band, an echo of it at the centre */}
+                <div className="relative isolate -mx-6 -mb-8 mt-12 overflow-hidden bg-[#123b30] px-6 pb-10 pt-11 text-center text-paper sm:-mx-8 sm:px-8">
+                  <ContourSweep className="text-[#8fb5a2]/20" />
+                  <ContourEchoes className="mx-auto w-[5.5rem] text-[#d8e6dd]" />
+                  <p className="mt-6 font-mono text-[9.5px] uppercase tracking-[0.28em] text-paper/60">Ventrion</p>
+                  <p className="mx-auto mt-2 max-w-[22rem] text-balance font-text text-[1.15rem] italic leading-snug text-paper/90">Every trade, held in confidence.</p>
+                  <button
+                    type="button"
+                    onClick={endSession}
+                    className="mx-auto mt-7 inline-flex w-full max-w-[22rem] items-center justify-center gap-2 border border-paper/35 px-5 py-3.5 font-text text-[15.5px] text-paper transition-colors hover:border-paper/80 hover:bg-paper/[0.06]"
+                  >
+                    <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> End session
+                  </button>
+                </div>
               </>
             ) : (
               <>
+                <EmblemWindow image={waterTower} position="50% 46%" sizes="160px" priority className="mx-auto mb-6 w-[clamp(5.5rem,13svh,7.5rem)] text-pfg/40" />
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pfg/45">
                   Session <span className="text-pfg/70">{reference}</span>
                 </p>
@@ -387,9 +419,10 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                 </p>
 
                 {phase === "restoring" ? (
-                  <p className="mt-8 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-pfg/70" role="status">
-                    <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" /> Restoring your session…
-                  </p>
+                  <div className="mt-8 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-pfg/70" role="status">
+                    <EmblemOutline loop strokeWidth={0.45} className="h-9 w-9 shrink-0 text-pfg" />
+                    Restoring your session…
+                  </div>
                 ) : (
                   <>
                     <ul className="mt-6 space-y-2.5 border-y border-pfg/10 py-4 font-mono text-[11px] tracking-[0.04em]" aria-label="Session security">
@@ -427,6 +460,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                           value={value.match(/.{1,4}/g)?.join("-") ?? ""}
                           onChange={(event) => {
                             setValue(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^VNTR/, "").slice(0, CLIENT_ID_MAX - 4));
+                            setHint(false);
                             if (phase !== "idle" && phase !== "verifying") setPhase("idle");
                           }}
                           disabled={busy}
@@ -458,6 +492,11 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                       ) : null}
 
                       <div aria-live="polite">
+                        {hint && phase === "idle" ? (
+                          <p className="mt-4 border-l-2 border-burgundy bg-burgundy/[0.06] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-pfg/80">
+                            {hashing ? "Enter your Client ID, the digits after VNTR, then press Track." : "This browser cannot seal your ID securely. Please try another browser."}
+                          </p>
+                        ) : null}
                         {phase === "unverified" ? (
                           <div className="mt-5 border border-pred/40 bg-burgundy/10 p-4 text-[13.5px] leading-relaxed">
                             <p className="text-pfg">ID not recognised.</p>
@@ -487,8 +526,8 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
 
                       <button
                         type="submit"
-                        disabled={!ready}
-                        className="mt-6 flex w-full items-center justify-between gap-4 bg-burgundy px-6 py-4 font-text text-[17px] text-paper transition-[background-color,opacity] duration-300 hover:bg-burgundy-deep disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-burgundy"
+                        disabled={busy}
+                        className="mt-6 flex w-full items-center justify-between gap-4 bg-burgundy px-6 py-4 font-text text-[17px] text-paper transition-[background-color,opacity] duration-300 hover:bg-burgundy-deep disabled:cursor-wait"
                       >
                         <span className="flex items-center gap-3">
                           {phase === "verifying" ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" /> : <Lock className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}

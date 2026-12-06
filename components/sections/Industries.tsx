@@ -26,6 +26,7 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
 
 /**
  * "Our industries": the heading set in a night photograph of a bulk terminal over a soft pool of shade,
+ * its pretitle and key words in champagne,
  * then the industries, each named on milk glass (globals.css) over its photograph, set as the rest of the
  * site's headings: the display serif in green, the key word in burgundy italic. On phones the industries
  * run edge to edge, each on a portrait photograph of its own. Images are served at full quality.
@@ -39,9 +40,9 @@ export function Industries() {
           {/* no box: the words sit on the photograph, over a soft pool of shade that fades to nothing */}
           <div className="relative isolate px-8 py-8 text-center [text-shadow:0_1px_14px_rgba(5,12,10,0.55)] sm:px-14 sm:py-11">
             <span aria-hidden="true" className="pointer-events-none absolute -inset-x-[18%] -inset-y-[45%] -z-10 bg-[radial-gradient(closest-side,rgba(5,12,10,0.78),rgba(5,12,10,0.58)_45%,rgba(5,12,10,0.24)_75%,transparent)]" />
-            <Eyebrow align="center" className="!text-paper/85">Our industries</Eyebrow>
+            <Eyebrow align="center" className="!text-champagne">Our industries</Eyebrow>
             <SplitHeading id="industries-title" className="display-md mt-5 max-w-[20ch] text-balance text-paper sm:mt-6">
-              Where we <em className="text-paper">create opportunities.</em>
+              Where we <em className="text-champagne">create opportunities.</em>
             </SplitHeading>
           </div>
         </div>

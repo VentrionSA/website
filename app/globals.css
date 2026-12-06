@@ -48,6 +48,19 @@
   --color-pmint: #8cc5a8;
   --color-pgold: #f6dcb0;
   --color-pred: #f2a0ab;
+
+  /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
+  --color-champagne: #f6dcb0;
+}
+
+/* Light and shade of the blind emboss (components/brand/Emblem.tsx): on ivory, and in the dark portal */
+:root {
+  --emboss-light: rgb(255 255 255 / 0.95);
+  --emboss-shade: rgb(18 59 48 / 0.3);
+}
+.portal-dark {
+  --emboss-light: rgb(255 255 255 / 0.08);
+  --emboss-shade: rgb(0 0 0 / 0.5);
 }
 
 .portal-light {
@@ -581,6 +594,35 @@
     .emblem-draw {
       animation: none;
     }
+  }
+  /* The same outline drawn in as soon as it appears (the portals: a client's seal, the emblem window) */
+  .emblem-draw-now {
+    stroke-dasharray: 1;
+    animation: emblem-draw 1.8s var(--ease-premium) 0.25s both;
+  }
+  /* While the portal opens a session: the outline drawing itself in, then away, again and again */
+  .emblem-loop {
+    stroke-dasharray: 1;
+    animation: emblem-loop 2.6s var(--ease-cinematic) infinite;
+  }
+  /* The photograph in the emblem window, drifting slowly */
+  .emblem-window-drift {
+    animation: hero-drift 24s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .emblem-window-drift {
+      animation: none;
+    }
+  }
+  /* 04 Blind emboss and the embossed frame: the emblem and a hairline pressed into the ground, drawn by light and shade */
+  .blind-emboss {
+    filter: drop-shadow(1px 1px 0.6px var(--emboss-shade)) drop-shadow(-1px -1px 0.6px var(--emboss-light));
+  }
+  .emboss-frame {
+    border: 1px solid var(--emboss-shade);
+    box-shadow:
+      1px 1px 0 var(--emboss-light),
+      inset 1px 1px 0 var(--emboss-light);
   }
 
   /* The hero's slide bars: the showing slide's bar fills for as long as it shows, and its end
@@ -1169,6 +1211,18 @@
   }
 }
 
+@keyframes emblem-loop {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
 @keyframes hero-progress {
   from {
     transform: scaleX(0);
@@ -1262,11 +1316,12 @@
   }
 }
 
-/* Reduced motion stills the page's CSS animations, except the call-out cards' light (see the .vcard rules) */
+/* Reduced motion stills the page's CSS animations, except the call-out cards' light (see the .vcard rules)
+   and the portals' outline drawing itself in (once) or looping while a session opens */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.vcard, .vcard *),
-  *:not(.vcard, .vcard *)::before,
-  *:not(.vcard, .vcard *)::after {
+  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-loop),
+  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-loop)::before,
+  *:not(.vcard, .vcard *, .emblem-draw-now, .emblem-loop)::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;

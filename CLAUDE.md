@@ -20,8 +20,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - The repository is PUBLIC. Never put client names, counterparties, IDs or deal data in
   code, comments or commits. Real records live in Vercel environment variables:
   `CONTROL_DATA` (Staff Portal profiles), `CLIENT_REGISTRY` / `CLIENT_REGISTRY_<NAME>`
-  (client portal, keyed by SHA-256 fingerprint of the Client ID), `CONTROL_SECRET`.
-  Edit them with the Vercel tools; never decrypt values unless asked.
+  (client portal, keyed by SHA-256 fingerprint of the Client ID), `CLIENT_EDITS` (small corrections
+  laid over a record: a field set, or removed with null; trades keyed by ref; see `lib/client-registry.ts`),
+  `CONTROL_SECRET`. Edit them with the Vercel tools; never decrypt values unless asked. The registry
+  values are too large to read back whole through the tools, so make small changes in `CLIENT_EDITS`
+  rather than retyping a record (a retyped logo was corrupted once).
 - Creating paid resources (databases, storage) in the Vercel account needs the owner's OK.
 - Public site copy: no commodity names (except the trades named in "Our Relationships", the owner's choice); say "principal traders", "offtakers", "distributors" or "associates" rather than "clients" wherever possible; no "connect/introduce" (say "facilitate"); no
   "call" (say "meeting"; phone buttons read "Arrange a meeting"); never "cannot" about
@@ -38,7 +41,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
-  `app/api/portal/*` (incl. `expedite`). New IDs (digits only, e.g. VNR-1234-5678-2611; VNR prefilled, dashes automatic in the portal): `node scripts/client-id.mjs new "Name" [--ends 2611]`.
+  `app/api/portal/*` (incl. `expedite`). Light by default. Dressed with the emblem elements in
+  `components/brand/Emblem.tsx` (emblem window and fading pattern on the sign-in; seal ring, watermark,
+  patterned stage band, signature seam and edge peeks on the dashboard; contour sweep and echoes on the
+  closing band; embossed frame on the welcome; cropped corners on the meeting sheet and empty states).
+  The counts and the stage band filter the trades. New IDs (digits only, e.g. VNR-1234-5678-2611; VNR prefilled, dashes automatic in the portal): `node scripts/client-id.mjs new "Name" [--ends 2611]`.
 - Staff Portal (`/control`): `components/control/*`, `lib/control/*`, `app/api/control/*`.
   Edits are kept per device (localStorage). Documents and expedite requests use a private
   Vercel Blob store (`BLOB_READ_WRITE_TOKEN`); without it those features say so.

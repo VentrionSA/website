@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, CalendarCheck, Check, Loader2, X } from "lucide-react";
 import type { PipelineEntry, SpecSheet } from "@/lib/client-portal";
+import { CroppedCorners } from "@/components/brand/Emblem";
 import { Sheet } from "./ui";
 
 /** A product's specification, in Ventrion's own structure: whatever form it arrived in. */
@@ -101,7 +102,7 @@ export function SpecSheetPanel({ spec, entry, onClose }: { spec: SpecSheet; entr
   );
 }
 
-/** "Request a meeting": asked, confirmed, and thanked for, all in one panel. */
+/** "Request a meeting": asked, confirmed, and thanked for, all in one panel, the emblem cropped into its corners. */
 export function MeetingPanel({ entry, fingerprint, onClose }: { entry: PipelineEntry; fingerprint: string; onClose: () => void }) {
   const [state, setState] = useState<"ask" | "sending" | "sent" | "error">("ask");
   const name = entry.company ?? entry.counterparty;
@@ -124,7 +125,8 @@ export function MeetingPanel({ entry, fingerprint, onClose }: { entry: PipelineE
 
   return (
     <Sheet label="Request a meeting" onClose={onClose}>
-      <div className="px-6 pb-7 pt-6 sm:px-8 sm:pt-7">
+      <div className="relative isolate overflow-hidden px-6 pb-7 pt-6 sm:px-8 sm:pt-7">
+        <CroppedCorners variant="original" size="w-36" className="text-pfg/[0.12]" />
         <div className="flex items-center justify-between">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-pfg/50">
             Request a meeting{entry.ref ? <span className="text-pfg/75"> · {entry.ref}</span> : null}

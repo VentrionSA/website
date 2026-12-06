@@ -28,6 +28,9 @@
  *     }
  *   }
  *
+ * Small corrections go in CLIENT_EDITS rather than into these records (see lib/client-registry.ts),
+ * so a large record is never retyped for a one-line change.
+ *
  * A seller (or buyer) following several counterparties has a pipeline instead of, or as
  * well as, a timeline: each counterparty at its stage, what is happening, and why it is
  * pending, for the client to see:
@@ -60,7 +63,7 @@ export type ClientTimelineStep = { date?: string; label: string; done?: boolean 
 export const DEAL_STAGES = ["Prospective", "Meeting", "LOI", "SCO", "FCO", "SPA", "ICPO"] as const;
 export type DealStage = (typeof DEAL_STAGES)[number];
 
-/** The stages that carry a document, each with a slot in "Supporting documents". */
+/** The stages that carry a document, each with a slot in "Documents". */
 export const DOC_STAGES = ["LOI", "SCO", "FCO", "SPA", "ICPO"] as const;
 export type DocStage = (typeof DOC_STAGES)[number];
 
@@ -164,11 +167,16 @@ export type PortalResponse =
   | { status: "limited"; retryAfter: number }
   | { status: "invalid" };
 
+/** A trade that has closed. */
+export const isCompleted = (p: PipelineEntry) => Boolean(p.completed || p.tone === "done");
+
+/** An open trade waiting on something from the client: counted as "action needed". */
+export const needsAction = (p: PipelineEntry) => !isCompleted(p) && Boolean(p.action || p.tone === "todo");
+
 /** The trades in progress, those needing action, and those completed. */
 export function tradeSummary(pipeline: PipelineEntry[]) {
-  const completed = pipeline.filter((p) => p.completed || p.tone === "done").length;
-  const open = pipeline.filter((p) => !(p.completed || p.tone === "done"));
-  return { inProgress: open.length, actionNeeded: open.filter((p) => p.action || p.tone === "todo").length, completed };
+  const completed = pipeline.filter(isCompleted).length;
+  return { inProgress: pipeline.length - completed, actionNeeded: pipeline.filter(needsAction).length, completed };
 }
 
 /** The stages a trade's rail shows: from where it stands (or LOI, if later) to ICPO. */

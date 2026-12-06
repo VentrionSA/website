@@ -41,6 +41,7 @@ const entrySchema = z.object({
   about: text(600).optional(),
   side: text(40).optional(),
   logo: text(60_000).optional(),
+  logoBg: z.string().regex(/^#[0-9a-fA-F]{3,8}$/).optional(),
   products: z.array(z.object({ name: z.string().min(1).max(80), spec: specSchema.optional() })).max(8).optional(),
   product: text(80).optional(),
   quantity: text(120).optional(),
@@ -79,6 +80,56 @@ const recordSchema: z.ZodType<ClientRecord> = z.object({
 
 const registrySchema = z.record(z.string().regex(FINGERPRINT_PATTERN), recordSchema);
 
+/**
+ * CLIENT_EDITS: small corrections laid over the records above, so a large record is never retyped
+ * for a one-line change. Keyed by fingerprint. A field set to null is removed; "pipeline" holds
+ * edits to single trades, keyed by the trade's reference (VNTR-301 and VNR-301 are the same trade):
+ *   { "<fingerprint>": { "quote": "A new line", "pipeline": { "VNTR-301": { "status": "Signed", "reason": null } } } }
+ * An edited record must still be valid; one that is not is shown as it was, and the error is logged.
+ */
+const editsSchema = z.record(z.string().regex(FINGERPRINT_PATTERN), z.record(z.string(), z.unknown()));
+
+type Fields = Record<string, unknown>;
+const sameRef = (a?: string, b?: string) => Boolean(a && b) && a!.replace(/^VNR-/, "VNTR-") === b!.replace(/^VNR-/, "VNTR-");
+const isFields = (value: unknown): value is Fields => typeof value === "object" && value !== null && !Array.isArray(value);
+
+function overlay(base: Fields, edit: Fields): Fields {
+  const next = { ...base };
+  for (const [key, value] of Object.entries(edit)) {
+    if (value === null) delete next[key];
+    else next[key] = value;
+  }
+  return next;
+}
+
+function applyEdit(record: ClientRecord, edit: Fields): ClientRecord {
+  const { pipeline: trades, ...fields } = edit;
+  const next = overlay(record as Fields, fields);
+  if (isFields(trades) && record.pipeline) {
+    next.pipeline = record.pipeline.map((entry) => {
+      const change = Object.entries(trades).find(([ref]) => sameRef(ref, entry.ref))?.[1];
+      return isFields(change) ? overlay(entry as Fields, change) : entry;
+    });
+  }
+  const parsed = recordSchema.safeParse(next);
+  if (parsed.success) return parsed.data;
+  console.error("CLIENT_EDITS: an edit does not fit its record, so that record is shown without its edits.");
+  return record;
+}
+
+function loadEdits(): Map<string, Fields> {
+  const value = process.env.CLIENT_EDITS?.trim();
+  if (!value) return new Map();
+  try {
+    const parsed = editsSchema.safeParse(JSON.parse(value));
+    if (parsed.success) return new Map(Object.entries(parsed.data));
+    console.error("CLIENT_EDITS is not in the expected format; it is ignored until it is fixed.");
+  } catch {
+    console.error("CLIENT_EDITS is not valid JSON; it is ignored until it is fixed.");
+  }
+  return new Map();
+}
+
 let cache: { source: string; registry: Map<string, ClientRecord> } | null = null;
 
 /** CLIENT_REGISTRY (or, without it, the older INVESTOR_REGISTRY), then every CLIENT_REGISTRY_<NAME>. */
@@ -92,7 +143,7 @@ function registrySources(): [string, string][] {
 
 function loadRegistry(): Map<string, ClientRecord> {
   const sources = registrySources();
-  const source = JSON.stringify(sources);
+  const source = JSON.stringify([sources, process.env.CLIENT_EDITS ?? ""]);
   if (cache && cache.source === source) return cache.registry;
   const registry = new Map<string, ClientRecord>();
   for (const [key, value] of sources) {
@@ -104,10 +155,13 @@ function loadRegistry(): Map<string, ClientRecord> {
       console.error(`${key} is not valid JSON; its clients cannot be verified until it is fixed.`);
     }
   }
+  for (const [fingerprint, edit] of loadEdits()) {
+    const record = registry.get(fingerprint);
+    if (record) registry.set(fingerprint, applyEdit(record, edit));
+  }
   cache = { source, registry };
   return registry;
 }
-
 
 export function findClient(fingerprint: string) {
   return loadRegistry().get(fingerprint);

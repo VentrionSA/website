@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -31,9 +31,9 @@ import { OrgMark, Place, formatDate, useOverlay } from "./ui";
 /**
  * One trade, followed like a shipment: its reference and standing, the counterparty (with
  * their logo, flag and what they are procuring, each product opening its specification),
- * the stage rail, the terms, what it is waiting on, the counterparty's file, the supporting
- * documents for each stage (one click opens them), and every movement. A client can ask for
- * a meeting with the counterparty, or for a follow-up when a trade has not moved for a week.
+ * the stage rail, the terms, what it is waiting on, then three folds, closed until opened: the
+ * counterparty's file, the documents for each stage (one click opens them) and every movement.
+ * A client can ask for a meeting with the counterparty.
  *
  * The Staff Portal shows the same card, with its own additions (`staff`): who Ventrion
  * knows there, the requests made about this trade, and uploads for documents and logos.
@@ -187,6 +187,25 @@ function Procuring({ entry }: { entry: PipelineEntry }) {
   );
 }
 
+/** A section of the card, closed until it is opened. */
+function Fold({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-t border-pfg/10">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-pfg/60 transition-colors hover:text-pfg sm:px-5"
+      >
+        {title}
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden="true" />
+      </button>
+      {open ? <div className="px-4 pb-4 sm:px-5">{children}</div> : null}
+    </div>
+  );
+}
+
 /** One slot per stage: LOI, SCO, FCO, SPA, ICPO. One click opens what has been received. */
 function Documents({
   entry,
@@ -202,7 +221,6 @@ function Documents({
   onChange: (docs: PortalDocument[]) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
-  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState<DocStage | null>(null);
   const [target, setTarget] = useState<DocStage | null>(null);
   const ref = entry.ref ?? "";
@@ -221,18 +239,7 @@ function Documents({
   };
 
   return (
-    <div className="border-t border-pfg/10">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-pfg/60 transition-colors hover:text-pfg sm:px-5"
-      >
-        Supporting documents
-        <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
-      </button>
-      {open ? (
-      <div className="px-4 pb-4 sm:px-5">
+    <Fold title="Documents">
       <ul className="grid grid-cols-5 gap-1.5 sm:gap-2">
         {DOC_STAGES.map((stage) => {
           const doc = docs.find((d) => d.stage === stage && d.available);
@@ -297,98 +304,82 @@ function Documents({
         })}
       </ul>
       {staff ? <input ref={input} type="file" className="hidden" accept="application/pdf,image/*,.doc,.docx" onChange={(e) => void upload(e.target.files?.[0]).finally(() => (e.target.value = ""))} /> : null}
-      </div>
-      ) : null}
-    </div>
+    </Fold>
   );
 }
 
 /** The counterparty's file: the company, where it is, who the client deals with there. */
 function CounterpartyFile({ entry, staff }: { entry: PipelineEntry; staff?: StaffTools }) {
-  const [open, setOpen] = useState(false);
   const c = entry.contact;
   const known = staff?.known?.filter((k) => k.name) ?? [];
   return (
-    <div className="border-t border-pfg/10">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-pfg/60 transition-colors hover:text-pfg sm:px-5"
-      >
-        Counterparty file
-        <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
-      </button>
-      {open ? (
-        <div className="px-4 pb-4 sm:px-5">
-          <p className="font-sans text-[1.25rem] leading-snug text-pfg">{entry.company ?? entry.counterparty}</p>
-          {entry.about ? <p className="mt-2 text-[13.5px] leading-relaxed text-pfg/75">{entry.about}</p> : null}
-          <dl className="mt-3 grid gap-px overflow-hidden border border-pfg/10 bg-pfg/10 sm:grid-cols-2">
-            {entry.address || entry.country ? (
-              <div className="bg-pbg px-3 py-2.5 sm:col-span-2">
-                <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
-                  <MapPin className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> {entry.address ? "Headquarters" : "Based in"}
-                </dt>
-                <dd className="mt-1 text-[14px] leading-snug text-pfg">
-                  {entry.address ?? <Place code={entry.country} city={entry.city} />}
-                </dd>
-              </div>
-            ) : null}
-            {c?.name ? (
-              <div className="bg-pbg px-3 py-2.5">
-                <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
-                  <UserRound className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Counterparty
-                </dt>
-                <dd className="mt-1 text-[14px] leading-snug text-pfg">
-                  {c.name}
-                  {c.title ? <span className="block text-[12.5px] text-pfg/60">{c.title}</span> : null}
-                </dd>
-              </div>
-            ) : null}
-            {entry.website ? (
-              <div className="bg-pbg px-3 py-2.5">
-                <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
-                  <Globe2 className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Website
-                </dt>
-                <dd className="mt-1 break-all text-[14px] text-pfg">{entry.website}</dd>
-              </div>
-            ) : null}
-            {entry.registration ? (
-              <div className="bg-pbg px-3 py-2.5">
-                <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
-                  <Landmark className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Registration
-                </dt>
-                <dd className="mt-1 text-[14px] text-pfg">{entry.registration}</dd>
-              </div>
-            ) : null}
-          </dl>
-          {staff ? (
-            <div className="mt-3 border border-dashed border-pgold/40 bg-pgold/[0.05] px-3 py-2.5">
-              <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pgold">
-                <Users className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Who we know · staff only
-              </p>
-              {known.length ? (
-                <ul className="mt-1.5 space-y-1">
-                  {known.map((k) => (
-                    <li key={k.name} className="text-[14px] leading-snug text-pfg">
-                      {k.name}
-                      {k.role ? <span className="text-pfg/60"> · {k.role}</span> : null}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-1.5 text-[13px] text-pfg/55">No one recorded yet. Add them in the profile below.</p>
-              )}
-            </div>
-          ) : null}
+    <Fold title="Counterparty file">
+      <p className="font-sans text-[1.25rem] leading-snug text-pfg">{entry.company ?? entry.counterparty}</p>
+      {entry.about ? <p className="mt-2 text-[13.5px] leading-relaxed text-pfg/75">{entry.about}</p> : null}
+      <dl className="mt-3 grid gap-px overflow-hidden border border-pfg/10 bg-pfg/10 sm:grid-cols-2">
+        {entry.address || entry.country ? (
+          <div className="bg-pbg px-3 py-2.5 sm:col-span-2">
+            <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
+              <MapPin className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> {entry.address ? "Headquarters" : "Based in"}
+            </dt>
+            <dd className="mt-1 text-[14px] leading-snug text-pfg">
+              {entry.address ?? <Place code={entry.country} city={entry.city} />}
+            </dd>
+          </div>
+        ) : null}
+        {c?.name ? (
+          <div className="bg-pbg px-3 py-2.5">
+            <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
+              <UserRound className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Counterparty
+            </dt>
+            <dd className="mt-1 text-[14px] leading-snug text-pfg">
+              {c.name}
+              {c.title ? <span className="block text-[12.5px] text-pfg/60">{c.title}</span> : null}
+            </dd>
+          </div>
+        ) : null}
+        {entry.website ? (
+          <div className="bg-pbg px-3 py-2.5">
+            <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
+              <Globe2 className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Website
+            </dt>
+            <dd className="mt-1 break-all text-[14px] text-pfg">{entry.website}</dd>
+          </div>
+        ) : null}
+        {entry.registration ? (
+          <div className="bg-pbg px-3 py-2.5">
+            <dt className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">
+              <Landmark className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Registration
+            </dt>
+            <dd className="mt-1 text-[14px] text-pfg">{entry.registration}</dd>
+          </div>
+        ) : null}
+      </dl>
+      {staff ? (
+        <div className="mt-3 border border-dashed border-pgold/40 bg-pgold/[0.05] px-3 py-2.5">
+          <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-pgold">
+            <Users className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Who we know · staff only
+          </p>
+          {known.length ? (
+            <ul className="mt-1.5 space-y-1">
+              {known.map((k) => (
+                <li key={k.name} className="text-[14px] leading-snug text-pfg">
+                  {k.name}
+                  {k.role ? <span className="text-pfg/60"> · {k.role}</span> : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1.5 text-[13px] text-pfg/55">No one recorded yet. Add them in the profile below.</p>
+          )}
         </div>
       ) : null}
-    </div>
+    </Fold>
   );
 }
 
 
-export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: PipelineEntry; fingerprint?: string; staff?: StaffTools; clientKey?: string }) {
+export function TradeCard({ entry, fingerprint, staff, clientKey, hidden = false }: { entry: PipelineEntry; fingerprint?: string; staff?: StaffTools; clientKey?: string; hidden?: boolean }) {
   const overlay = useOverlay();
   const [docs, setDocs] = useState<PortalDocument[]>(entry.documents ?? []);
   const [logo, setLogo] = useState(entry.logo);
@@ -403,7 +394,7 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
   const half = docs.some((d) => d.stage === entry.stage && d.available);
 
   return (
-    <li id={clientKey ? `trade-${clientKey}-${entry.ref}` : undefined} className="search-target overflow-hidden border border-pfg/12 bg-pcard">
+    <li id={clientKey ? `trade-${clientKey}-${entry.ref}` : undefined} hidden={hidden} className="search-target overflow-hidden border border-pfg/12 bg-pcard">
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
           <span className="text-pfg/45">
@@ -491,9 +482,8 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
       <Documents entry={entry} docs={docs} staff={staff} clientKey={clientKey} onChange={setDocs} />
 
       {events.length ? (
-        <div className="border-t border-pfg/10 px-4 py-4 sm:px-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-pfg/60">Movement</p>
-          <ol className="mt-3 space-y-0 border-l border-pfg/15 pl-4">
+        <Fold title="Movement">
+          <ol className="space-y-0 border-l border-pfg/15 pl-4 pt-1">
             {events.map((ev, i) => (
               <li key={`${ev.date}-${i}`} className="relative pb-3 last:pb-0">
                 <span aria-hidden="true" className={`absolute -left-[1.3rem] top-[0.4rem] h-2 w-2 rounded-full ring-[3px] ring-pbg ${i === 0 ? "bg-burgundy" : "bg-pmint"}`} />
@@ -504,7 +494,7 @@ export function TradeCard({ entry, fingerprint, staff, clientKey }: { entry: Pip
               </li>
             ))}
           </ol>
-        </div>
+        </Fold>
       ) : null}
 
       {staff?.requests?.length ? (
