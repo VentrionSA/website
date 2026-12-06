@@ -9,7 +9,7 @@ import { MARK_PATH } from "@/components/brand/logo-paths";
  * The vision, drawn: a globe turning slowly, every continent carrying the Ventrion star, with
  * routes running out from Arabia to each of them. Drawn in the colours of the other drawings.
  * The land outlines (Natural Earth 1:110m) load after the page; the globe rests off screen and
- * holds still for reduced motion.
+ * holds still for reduced motion. Drag it to turn it; it keeps turning by itself.
  */
 
 const LINE = "rgb(24 67 53 / 0.5)";
@@ -52,9 +52,10 @@ export function EmblemGlobe() {
     let shapes: GeoPermissibleObjects | null = null;
 
     let lon = -30;
+    let tilt = -14;
     const draw = () => {
-      projection.rotate([lon, -14]);
-      const centre: [number, number] = [-lon, 14];
+      projection.rotate([lon, tilt]);
+      const centre: [number, number] = [-lon, -tilt];
       grid.setAttribute("d", path(graticule) ?? "");
       if (shapes) land.setAttribute("d", path(shapes) ?? "");
       routes.setAttribute("d", path(lines) ?? "");
@@ -68,7 +69,7 @@ export function EmblemGlobe() {
         }
         // stars shrink towards the rim, as if lying on the sphere
         const k = Math.max(0.35, Math.cos(away));
-        const size = (i === 0 ? 30 : 22) * k;
+        const size = 30 * k;
         g.style.opacity = String(Math.min(1, (Math.PI / 2 - away) * 3));
         g.setAttribute("transform", `translate(${xy[0] - size / 2} ${xy[1] - size / 2}) scale(${size / STAR})`);
       });
@@ -84,8 +85,36 @@ export function EmblemGlobe() {
     });
     draw();
 
+    // a visitor can turn the globe by dragging it; it carries on turning by itself
+    let drag: { x: number; y: number; lon: number; tilt: number } | null = null;
+    const down = (e: PointerEvent) => {
+      drag = { x: e.clientX, y: e.clientY, lon, tilt };
+      el.setPointerCapture(e.pointerId);
+    };
+    const move = (e: PointerEvent) => {
+      if (!drag) return;
+      const unit = 180 / (el.getBoundingClientRect().height || 200);
+      lon = drag.lon + (e.clientX - drag.x) * unit;
+      tilt = Math.max(-60, Math.min(60, drag.tilt - (e.clientY - drag.y) * unit));
+      draw();
+    };
+    const up = () => (drag = null);
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    const unhook = () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+    };
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return () => void (alive = false);
+    if (reduce) return () => {
+      alive = false;
+      unhook();
+    };
 
     let frame = 0;
     let last = 0;
@@ -93,7 +122,7 @@ export function EmblemGlobe() {
     const tick = (t: number) => {
       const dt = last ? Math.min(64, t - last) : 0;
       last = t;
-      lon += dt * 0.006;
+      if (!drag) lon += dt * 0.006;
       draw();
       frame = visible ? requestAnimationFrame(tick) : 0;
     };
@@ -107,13 +136,14 @@ export function EmblemGlobe() {
     watch.observe(el);
     return () => {
       alive = false;
+      unhook();
       watch.disconnect();
       cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
-    <svg ref={svg} viewBox="0 0 480 200" className="block h-auto w-full overflow-visible" role="img" aria-label="A globe turning slowly, every continent marked with the Ventrion star, with routes running out from Arabia to each.">
+    <svg ref={svg} viewBox="0 0 480 200" className="block h-auto w-full cursor-grab touch-pan-y overflow-visible select-none active:cursor-grabbing" role="img" aria-label="A globe turning slowly, every continent marked with the Ventrion star, with routes running out from Arabia to each.">
       <circle cx={C.x} cy={C.y} r={R + 14} fill="none" stroke={LINE} strokeOpacity={0.35} strokeWidth={0.6} strokeDasharray="2 5" />
       <circle cx={C.x} cy={C.y} r={R} fill="#e3e6dd" fillOpacity={0.55} stroke={LINE} strokeWidth={0.9} />
       <path data-grid fill="none" stroke={LINE} strokeOpacity={0.45} strokeWidth={0.45} />

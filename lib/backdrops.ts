@@ -2,20 +2,18 @@
  * Section photography and the hero's slides, all Ventrion's own choices. Industry pictures
  * live in assets/images/industries and are used at their original quality.
  *
- * The hero films live in public/media, H.264 without sound: the facade and the drone as 1080p cuts for
- * wide screens only; the plant film, served exactly as supplied, is the one film on phones.
+ * The hero films live in public/media, H.264 without sound: the facade and the city as 1080p cuts for
+ * wide screens only.
  */
 import type { StaticImageData } from "next/image";
 import facadePoster from "@/assets/images/backdrops/hero-facade-poster.jpg";
 import dronePoster from "@/assets/images/backdrops/hero-drone-poster.jpg";
-import plantPoster from "@/assets/images/backdrops/hero-plant-poster.png";
 import glassTowers from "@/assets/images/backdrops/glass-towers.jpg";
 import ironGate from "@/assets/images/backdrops/iron-gate.webp";
 import iceWater from "@/assets/images/backdrops/ice-water.jpg";
 import petra from "@/assets/images/backdrops/contact-petra-siq.jpg";
 import kingdomTower from "@/assets/images/backdrops/hero-kingdom-centre.webp";
 import sulfurShip from "@/assets/images/backdrops/hero-sulfur-ship.jpg";
-import tanks from "@/assets/images/backdrops/hero-tanks.jpg";
 import waterTower from "@/assets/images/backdrops/hero-water-tower.jpg";
 import sulfurYard from "@/assets/images/backdrops/hero-sulfur-yard-aerial.jpg";
 import containerBridge from "@/assets/images/backdrops/hero-container-bridge.jpg";
@@ -30,21 +28,18 @@ export type HeroVideoSlide = { kind: "video"; poster: StaticImageData; film: str
 export type HeroSlide = HeroImageSlide | HeroVideoSlide;
 
 /**
- * The owner's order. Wide screens: the facade film, the sulphur port, the Khobar water tower, the plant
- * film, the glass towers and the drone film. Phones: the Kingdom Centre, the sulphur port, the tank
- * farm, the sulphur yard from above, a container ship under a bridge, the plant film (the one film on
- * phones), the glass towers and a lit warehouse. On phones each picture fills the screen, framed by its
+ * The owner's order. Wide screens: the Khobar water tower, the sulphur port, the facade film, the glass
+ * towers and the city film. Phones: the Kingdom Centre, the sulphur port, the sulphur yard from above, a
+ * container ship under a bridge, the glass towers and a lit warehouse (no film on phones). On phones each picture fills the screen, framed by its
  * `position`; wider screens show it across their full width (see Hero.tsx).
  */
 const heroSlides: HeroSlide[] = [
-  { kind: "image", src: kingdomTower, position: "object-center", ms: 5000, only: "phone" },
-  { kind: "video", poster: facadePoster, film: "/media/hero-facade-1080.mp4", position: "object-center", ms: 6000, only: "desktop" },
-  { kind: "image", src: sulfurShip, position: "object-[62%_50%]", ms: 5000 },
-  { kind: "image", src: tanks, position: "object-center", ms: 5000, only: "phone" },
   { kind: "image", src: waterTower, position: "object-[50%_45%]", ms: 5000, only: "desktop" },
+  { kind: "image", src: kingdomTower, position: "object-center", ms: 5000, only: "phone" },
+  { kind: "image", src: sulfurShip, position: "object-[62%_50%]", ms: 5000 },
+  { kind: "video", poster: facadePoster, film: "/media/hero-facade-1080.mp4", position: "object-center", ms: 6000, only: "desktop" },
   { kind: "image", src: sulfurYard, position: "object-center", ms: 5000, only: "phone" },
   { kind: "image", src: containerBridge, position: "object-center", ms: 5000, only: "phone" },
-  { kind: "video", poster: plantPoster, film: "/media/hero-plant.mp4", position: "object-[55%_50%]", ms: 7000 },
   { kind: "image", src: glassTowers, position: "object-center", ms: 5000 },
   { kind: "video", poster: dronePoster, film: "/media/hero-drone-1080.mp4", position: "object-center", ms: 6000, only: "desktop" },
   { kind: "image", src: warehouse, position: "object-[50%_55%]", ms: 5000, only: "phone" },

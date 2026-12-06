@@ -13,6 +13,7 @@ import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
 import { ClosedCircle } from "./vision/ClosedCircle";
 import { EmblemGlobe } from "./vision/EmblemGlobe";
+import { VisionRoute } from "./vision/VisionRoute";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,2.35vw,2.3rem)] font-medium leading-[1.15] text-ivory";
@@ -39,7 +40,7 @@ function FramedPhoto({ photo }: { photo: Photo }) {
 }
 
 /** A statement under its drawing, with its photograph below; side by side, the two panels' photographs share a baseline. */
-function Panel({ label, drawing, content, photo, className = "" }: { label: string; drawing: ReactNode; content: Statement; photo?: Photo; className?: string }) {
+function Panel({ label, drawing, content, photo, extra, className = "" }: { label: string; drawing: ReactNode; content: Statement; photo?: Photo; extra?: ReactNode; className?: string }) {
   return (
     <article className={`flex flex-col py-12 sm:py-14 lg:py-16 ${className}`}>
       <div className="w-full max-w-[30rem]">{drawing}</div>
@@ -51,6 +52,7 @@ function Panel({ label, drawing, content, photo, className = "" }: { label: stri
         <p data-reveal className={STATEMENT}>
           <Emphasis text={content.statement} />
         </p>
+        {extra ? <div data-reveal>{extra}</div> : null}
         {content.support ? (
           <div data-reveal className="mt-8 max-w-[34rem]">
             <Callout id={`seal-${label.toLowerCase().replace(/\s+/g, "-")}`} as="div" size="compact" spine={false}>
@@ -93,6 +95,7 @@ export function MissionVision() {
             label="Our vision"
             drawing={<EmblemGlobe />}
             content={VISION}
+            extra={<VisionRoute />}
             photo={PHOTOS.vision}
             className="border-t border-line lg:border-l lg:border-t-0 lg:pl-12 xl:pl-16"
           />

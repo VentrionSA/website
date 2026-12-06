@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand/logo-paths";
-import { SpineStrip } from "@/components/brand/Emblem";
+import { BlindEmboss, SpineStrip } from "@/components/brand/Emblem";
 
 /**
  * The Ventrion seal: the star in green enamel, sunk into a pearl medallion inside a fine, still pearl
@@ -41,6 +41,7 @@ export function Callout({
   size = "default",
   align = "start",
   spine = true,
+  emboss = false,
   className = "",
   children,
 }: {
@@ -49,6 +50,8 @@ export function Callout({
   size?: "default" | "compact";
   align?: "start" | "center";
   spine?: boolean;
+  /** the Ventrion logo blind-embossed into the card in place of the enamel seal */
+  emboss?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -91,7 +94,7 @@ export function Callout({
         <div className="relative">
           <div className={`flex items-center gap-4 ${center ? "justify-center" : ""}`}>
             {center ? <span aria-hidden="true" className="vcard-rule-in h-px w-12 sm:w-20" /> : null}
-            <Seal id={id} compact={false} />
+            {emboss ? <BlindEmboss className="h-16 w-auto text-[#f5eee0] sm:h-[4.5rem]" /> : <Seal id={id} compact={false} />}
             <span aria-hidden="true" className={`vcard-rule h-px ${center ? "w-12 sm:w-20" : "flex-1"}`} />
           </div>
           {children}

@@ -27,8 +27,8 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
 /**
  * "Our industries": the heading set in a night photograph of a bulk terminal over a soft pool of shade,
  * its pretitle and key words in champagne,
- * then the industries, each named on milk glass (globals.css) over its photograph, set as the rest of the
- * site's headings: the display serif in green, the key word in burgundy italic. On phones the industries
+ * then the industries, each named in the display serif straight on its photograph over a pool of shade,
+ * the key word in champagne italic. On phones the industries
  * run edge to edge, each on a portrait photograph of its own. Images are served at full quality.
  */
 export function Industries() {
@@ -68,13 +68,15 @@ export function Industries() {
                   style={{ objectPosition: industry.wide.position }}
                 />
               </span>
-              <div className="glass-milk absolute inset-x-4 bottom-4 px-5 pb-4 pt-3.5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[calc(100%-3rem)] sm:px-8 sm:pb-6 sm:pt-5">
-                <p aria-hidden="true" className="flex items-center gap-3 font-text text-[11px] font-medium uppercase tracking-[0.22em] text-burgundy sm:text-[12px]">
-                  <span className="h-px w-7 bg-burgundy sm:w-9" />
+              {/* no box: the name sits on the photograph over a soft pool of shade, as the section's heading does */}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-[radial-gradient(120%_85%_at_22%_100%,rgba(5,12,10,0.82),rgba(5,12,10,0.55)_42%,rgba(5,12,10,0.18)_72%,transparent)]" />
+              <div className="absolute inset-x-5 bottom-5 [text-shadow:0_1px_14px_rgba(5,12,10,0.6)] sm:inset-x-8 sm:bottom-7">
+                <p aria-hidden="true" className="flex items-center gap-3 font-text text-[11px] font-medium uppercase tracking-[0.22em] text-champagne sm:text-[12px]">
+                  <span className="h-px w-7 bg-champagne/80 sm:w-9" />
                   <span className="tabular-nums">0{n + 1}</span>
                 </p>
-                <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.7rem,2.9vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.006em] text-ivory sm:mt-2">
-                  <Emphasis text={industry.name} />
+                <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.9rem,3.1vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.006em] text-paper sm:mt-2">
+                  <Emphasis text={industry.name} className="text-champagne" />
                 </h3>
               </div>
             </li>

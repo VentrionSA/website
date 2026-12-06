@@ -144,9 +144,9 @@ export function Network() {
             {/* The markets, by region: hover, tab to or tap a name to bring it forward on the map */}
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
               {REGIONS.map((region) => (
-                <div key={region} className={region === "Middle East" ? "row-span-2 sm:row-span-1" : ""}>
+                <div key={region} className={`sm:text-center ${region === "Middle East" ? "row-span-2 sm:row-span-1" : ""}`}>
                   <p className="eyebrow text-[10px] text-mist">{region}</p>
-                  <ul className="mt-3 space-y-2">
+                  <ul className="mt-3 space-y-2 sm:flex sm:flex-col sm:items-center">
                     {MARKETS.map((market, i) =>
                       market.region === region ? (
                         <li key={market.id}>
@@ -179,7 +179,7 @@ export function Network() {
             </div>
           </div>
 
-          <p className="mt-8 text-xs leading-relaxed text-mist/70">
+          <p className="mt-8 text-xs leading-relaxed text-mist/70 sm:text-center">
             Highlighted markets reflect the reach of our network. They do not indicate office locations.
           </p>
         </div>

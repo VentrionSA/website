@@ -77,11 +77,14 @@ const NET = (() => {
   const ys = [project(56, 90).y, project(-11, 120).y];
   return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
 })();
+/** On a phone the frame starts further west (at the Nile), so Saudi Arabia sits clear of the left edge. */
+const PHONE_WEST = project(24, 27).x;
 function networkCamera(w: number, h: number): Camera {
-  const dx = NET.x1 - NET.x0;
+  const x0 = w < 640 ? Math.min(NET.x0, PHONE_WEST) : NET.x0;
+  const dx = NET.x1 - x0;
   const dy = NET.y1 - NET.y0;
   const s = Math.min(w / (dx * 1.04), h / (dy * 1.12));
-  return { cx: (NET.x0 + NET.x1) / 2, cy: (NET.y0 + NET.y1) / 2, s };
+  return { cx: (x0 + NET.x1) / 2, cy: (NET.y0 + NET.y1) / 2, s };
 }
 
 /** A gentle arc between two markets, bowed to the north like a flight path. */

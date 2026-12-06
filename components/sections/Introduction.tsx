@@ -5,7 +5,7 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Callout } from "@/components/ui/Callout";
 import { Reveal } from "@/components/ui/Reveal";
 import { EdgeBand } from "./about/EdgeBand";
-import { EmblemOutline } from "@/components/brand/Emblem";
+import { LogoMark } from "@/components/brand/Logo";
 
 export function Introduction() {
   return (
@@ -14,7 +14,7 @@ export function Introduction() {
         <Eyebrow index="01" align="center">
           About us
         </Eyebrow>
-        <EmblemOutline className="pointer-events-none absolute left-1/2 top-[clamp(2rem,4vw,3rem)] -z-10 w-[min(34rem,92vw)] -translate-x-1/2 sm:w-[min(24rem,52vw)] lg:w-[min(30rem,32vw)] text-mark/[0.05]" strokeWidth={0.8} />
+        <LogoMark className="pointer-events-none absolute left-1/2 top-[clamp(2rem,4vw,3rem)] -z-10 h-auto w-[min(34rem,92vw)] -translate-x-1/2 text-mark/[0.045] sm:w-[min(24rem,52vw)] lg:w-[min(30rem,32vw)]" />
         <SplitHeading id="about-title" className="display-lg mt-8 max-w-[13ch] text-ivory">
           The network for <em className="text-burgundy">trusted trade.</em>
         </SplitHeading>
@@ -26,7 +26,7 @@ export function Introduction() {
           </p>
           {/* the promise, set as a card under the Ventrion seal */}
           <div data-reveal className="mt-4 w-full max-w-[42rem]">
-            <Callout id="seal-reliable" as="div" align="center" spine={false}>
+            <Callout id="seal-reliable" as="div" align="center" spine={false} emboss>
               <p className="display-sm mx-auto mt-6 max-w-[30ch] text-balance text-ivory">
                 Ventrion endeavours to be a <em className="text-ivory">reliable business partner</em> to all of its commercial counterparts.
               </p>

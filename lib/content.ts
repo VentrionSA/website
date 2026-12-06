@@ -74,12 +74,12 @@ export const MISSION: Statement = {
   statement:
     "To advance global commodity trade through *unwavering integrity*, trusted partnerships and the creation of enduring commercial value.",
   support:
-    "Our private platform makes every engagement secure, simple and traceable in real time.",
+    "Our platform makes every engagement secure, simple and traceable in real time.",
 };
 
 export const VISION: Statement = {
   statement:
-    "To be the *first choice* in global trade: the company people rely on, known for the opportunities we create, the time we save and the word we keep.",
+    "To become the *global highway* for physical commodity trade, giving principals a direct route to trusted counterparties and bringing each opportunity to its destination: a completed trade.",
 };
 
 /* ── Values ────────────────────────────────────────────────────────────── */
