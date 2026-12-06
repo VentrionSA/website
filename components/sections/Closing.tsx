@@ -56,7 +56,7 @@ export function Closing() {
           </span>
           <SplitHeading
             id="closing-title"
-            className="mt-8 max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.1rem,9vw,2.6rem)]"
+            className="mt-8 max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]"
           >
             Our <span className="text-burgundy">counterparties</span> deal with Ventrion.{" "}
             <span className="mt-2 block">
