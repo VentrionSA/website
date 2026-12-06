@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Fingerprint, KeyRound, Loader2, Lock, ShieldCheck, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
-import { ContourEchoes, ContourSweep, EmblemOutline, EmblemWindow, FadingPattern } from "@/components/brand/Emblem";
+import { ContourEchoes, ContourSweep, EmblemOutline, EmblemWindow, CroppedCorners } from "@/components/brand/Emblem";
 import waterTower from "@/assets/images/backdrops/hero-water-tower.jpg";
 import { fingerprintClientId, normalizeClientId, CLIENT_ID_MAX, CLIENT_ID_MIN, type ClientRecord, type PortalResponse } from "@/lib/client-portal";
 import { getMailtoHref, getCallAction, siteConfig } from "@/lib/site";
@@ -25,7 +25,7 @@ import { OverlayHost, ThemeToggle, themeClass, usePortalTheme } from "./ui";
  * closes the tab (only the fingerprint is kept, in this tab's session storage).
  *
  * Its dress comes from the Ventrion emblem (components/brand/Emblem.tsx): the sign-in opens on a
- * window onto the Khobar water tower, cut in the emblem's shape, over a fading emblem pattern;
+ * window onto the Khobar water tower, cut in the emblem's shape, between the emblem's cropped corners;
  * a restoring session draws the emblem in and out; the dashboard closes on a green band where
  * the emblem's contours sweep and echo, with the way to end the session.
  */
@@ -340,10 +340,10 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
           exit={{ opacity: 0, y: 18, transition: { duration: 0.25 } }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          {/* signing in: the emblem pattern, fading as it falls */}
+          {/* signing in: the emblem cropped into two corners (03) */}
           {session ? null : (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[4.35rem] z-0 h-[19rem] text-pfg/[0.07] [mask-image:radial-gradient(circle_at_50%_4.6rem,transparent_0_3.6rem,#000_5.6rem)]">
-              <FadingPattern id="portal-sign-in-pattern" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+              <CroppedCorners variant="less" size="w-36 sm:w-44" className="text-pfg/[0.14]" />
             </div>
           )}
 

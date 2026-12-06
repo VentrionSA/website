@@ -41,7 +41,7 @@ export function Callout({
   size = "default",
   align = "start",
   spine = true,
-  emboss = false,
+  emboss = true,
   className = "",
   children,
 }: {
@@ -87,7 +87,7 @@ export function Callout({
       ) : null}
       {compact ? (
         <div className={`relative flex items-center gap-5 sm:gap-6 ${center ? "justify-center" : "text-left"}`}>
-          <Seal id={id} compact />
+          {emboss ? <BlindEmboss className="h-12 w-auto shrink-0 text-[#f5eee0] sm:h-14" /> : <Seal id={id} compact />}
           <div className={center ? "min-w-0" : "min-w-0 flex-1"}>{children}</div>
         </div>
       ) : (
