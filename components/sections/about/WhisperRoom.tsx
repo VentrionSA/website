@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, MOTION_QUERIES } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import { MARK_PATH } from "@/components/brand/logo-paths";
 import { ROOM_INTRO_MS, roomBreakpoint, createRoom, type Room, type RoomBreakpoint } from "./room-engine";
 
@@ -62,9 +62,10 @@ function RoomGlyph() {
 /**
  * "About us", drawn: the whispering room (room-engine.ts). In the open market every word is overheard;
  * Ventrion, at the principal's side, closes a room round it, vets its one door and admits one counterpart;
- * the principal's word then reaches that counterpart whole, and no one else. It plays once as it scrolls
- * into view, then rests in a calm living state; it pauses off screen, and with reduced motion shows its
- * final picture, still.
+ * the principal's word then reaches that counterpart whole, and no one else. It plays as it scrolls into
+ * view, then rests in a calm living state; it pauses off screen, and plays again from the start whenever
+ * the reader leaves it and comes back. It plays for everyone, reduced-motion settings included: the
+ * story is the section's content, and its motion is gentle (no zoom, parallax or flashing).
  */
 export function WhisperRoom() {
   const stage = useRef<HTMLDivElement>(null);
@@ -87,7 +88,6 @@ export function WhisperRoom() {
     const host = world.current;
     if (!bp || !box || !host) return;
     const room: Room = createRoom(host, caps.current, keyRef.current, bp);
-    const reduce = window.matchMedia(MOTION_QUERIES.reduce).matches;
     let clock = 0;
     let visible = true;
     let frozenAt: number | null = null;
@@ -98,7 +98,7 @@ export function WhisperRoom() {
       const k = Math.min(box.clientWidth / room.W, box.clientHeight / room.H);
       host.style.transform = `translate(-50%, -50%) scale(${k})`;
       room.setScale(k);
-      room.render(frozenAt ?? (phase.current === "done" ? ROOM_INTRO_MS : clock), reduce);
+      room.render(frozenAt ?? (phase.current === "done" ? ROOM_INTRO_MS : clock));
     };
 
     const tick = (_time: number, delta: number) => {
@@ -111,21 +111,29 @@ export function WhisperRoom() {
       gsap.ticker.remove(tick);
       phase.current = "done";
       clock = ROOM_INTRO_MS;
-      room.render(ROOM_INTRO_MS, reduce);
-      if (reduce) return;
+      room.render(ROOM_INTRO_MS);
       living = room.living();
       if (!visible) living.forEach((a) => a.pause());
     };
     const start = () => {
       if (phase.current !== "idle" || frozenAt !== null) return;
-      if (reduce) return settle();
       phase.current = "playing";
       clock = 0;
       gsap.ticker.add(tick);
     };
 
+    // once told, the story waits at its start while the reader is away, and plays again on their return
+    const rewind = () => {
+      living.forEach((a) => a.cancel());
+      living = [];
+      gsap.ticker.remove(tick);
+      phase.current = "idle";
+      clock = 0;
+      room.render(0);
+    };
+
     fit();
-    if (phase.current !== "idle" || reduce) settle();
+    if (phase.current === "done") rewind();
     else room.render(0);
 
     const ro = new ResizeObserver(fit);
@@ -137,6 +145,7 @@ export function WhisperRoom() {
         const entry = entries[entries.length - 1];
         visible = entry.isIntersecting;
         if (frozenAt === null) living.forEach((a) => (visible ? a.play() : a.pause()));
+        if (!visible && phase.current === "done" && frozenAt === null) rewind();
         if (entry.intersectionRatio >= 0.4) start();
       },
       { threshold: [0, 0.4, 0.6, 1] },

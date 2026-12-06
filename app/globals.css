@@ -1116,25 +1116,8 @@
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .vcard-sheen,
-  .vcard-current,
-  .vcard-halo,
-  .vcard-orbit,
-  .vcard-orbit-glow,
-  .vcard-ripple {
-    animation: none;
-  }
-  /* the light at rest across the top left; the current and the ripple stand down */
-  .vcard-sheen {
-    transform: translateX(35%) skewX(-22deg);
-    opacity: 0.6;
-  }
-  .vcard-current,
-  .vcard-ripple {
-    display: none;
-  }
-}
+/* The cards' light keeps moving for everyone, reduced-motion settings included: it is slow, small and
+   never flashes, and it is part of the cards' finish. */
 
 @keyframes eagles-swirl {
   to {
@@ -1403,10 +1386,11 @@
   }
 }
 
+/* Reduced motion stills the page's CSS animations, except the call-out cards' light (see the .vcard rules) */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *:not(.vcard, .vcard *),
+  *:not(.vcard, .vcard *)::before,
+  *:not(.vcard, .vcard *)::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;

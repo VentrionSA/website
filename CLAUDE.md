@@ -38,7 +38,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   market where every word is overheard; the star closes an elliptical room round the principal, vets its one door and
   admits one counterpart to the second focus, so the word reaches it alone; a seeded layout per breakpoint, fitted
   whole to the stage). The 9.4 s opening is one render(t) on gsap.ticker, started once 40% of the stage is on screen
-  (IntersectionObserver); the living loop after it is Web Animations with ids starting `bloom-`, the fronts driven by
+  (IntersectionObserver), replayed whenever the reader leaves and returns, and played for everyone (reduced motion too); the living loop after it is Web Animations with ids starting `bloom-`, the fronts driven by
   `bloom-clock`. Freeze it for QA with `window.__aboutSeek(ms)` (0–9400 the opening, beyond it the loop).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
