@@ -219,9 +219,9 @@ export function Hero() {
         />
 
         <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">
-          <div data-hero-copy className="flex max-w-[44rem] flex-col lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
+          <div data-hero-copy className="flex max-w-[44rem] flex-col max-sm:flex-1 lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
             <p
-              className="hero-fade order-2 mt-6 flex items-center gap-3 whitespace-nowrap font-text lg:mt-8 text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-damson-light sm:text-[10.5px] lg:gap-4 lg:text-[11.5px]"
+              className="hero-fade order-1 flex items-center gap-3 whitespace-nowrap font-text max-sm:mt-[clamp(2.75rem,8svh,4.75rem)] text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-damson-light sm:text-[10.5px] lg:gap-4 lg:text-[11.5px]"
               style={i(0)}
             >
               <span aria-hidden="true" className="h-px w-6 bg-damson-light/70 lg:w-10" />
@@ -230,7 +230,7 @@ export function Hero() {
 
             <h1
               id="hero-title"
-              className="order-1 whitespace-nowrap font-serif text-[min(9.1vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.02em] text-paper max-sm:mt-[clamp(2.75rem,8svh,4.75rem)] lg:text-[min(5.4vw,10svh)]"
+              className="order-2 mt-6 whitespace-nowrap font-serif text-[min(9.1vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.02em] text-paper lg:mt-7 lg:text-[min(5.4vw,10svh)]"
             >
               <span className="line-mask">
                 <span className="hero-line" style={i(0)}>
@@ -244,7 +244,7 @@ export function Hero() {
               </span>
             </h1>
 
-            <div className="hero-fade order-3 mt-[clamp(6.5rem,20svh,10.5rem)] flex flex-col items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
+            <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-10 items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
               <a
                 href="#about"
                 className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
