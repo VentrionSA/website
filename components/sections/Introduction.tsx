@@ -5,7 +5,6 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Callout } from "@/components/ui/Callout";
 import { Reveal } from "@/components/ui/Reveal";
 import { EdgeBand } from "./about/EdgeBand";
-import { LogoMark } from "@/components/brand/Logo";
 
 export function Introduction() {
   return (
@@ -14,7 +13,6 @@ export function Introduction() {
         <Eyebrow index="01" align="center">
           About us
         </Eyebrow>
-        <LogoMark className="pointer-events-none absolute left-1/2 top-[clamp(2rem,4vw,3rem)] -z-10 h-auto w-[min(34rem,92vw)] -translate-x-1/2 text-mark/[0.045] sm:w-[min(24rem,52vw)] lg:w-[min(30rem,32vw)]" />
         <SplitHeading id="about-title" className="display-lg mt-8 max-w-[13ch] text-ivory">
           The network for <em className="text-damson">trusted trade.</em>
         </SplitHeading>

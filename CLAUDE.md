@@ -39,7 +39,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   only "direction." in Ventrion Red) with the strapline "Independent trade facilitation" on a red tag styled as the
   "Arrange a meeting" button; in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Industries title "Our industries" champagne #f6dcb0,
-  "create opportunities" grey; Contact "directly" red; closing "counterparties" and "to them" red. Where those words sit
+  "create opportunities" grey; industry cards: the numbers 01/02, their dashes and the key words ("Chemical",
+  "Fertilizer") in Ventrion Red; Contact "directly" in Ventrion Red (exact, by the owner's choice); closing "counterparties" and "to them" red. Where those words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
@@ -48,7 +49,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
-- About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram.
+- About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
