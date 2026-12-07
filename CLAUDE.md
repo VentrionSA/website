@@ -40,8 +40,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline is all white (ivory), "direction." included, with the strapline "Independent trade facilitation" on a red tag styled as the
   "Arrange a meeting" button; in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Industries title "Our industries" champagne #f6dcb0,
-  "create opportunities" grey; industry cards: the numbers 01/02, their dashes and the key words ("Chemical",
-  "Fertilizer") in Ventrion Red; Contact "directly" in Ventrion Red (exact, by the owner's choice); closing "counterparties" and "to them" red. Where those words sit
+  "create opportunities" grey; industry cards: the numbers 01/02 in ivory, their dashes and the key words ("Chemical",
+  "Fertilizer") in Ventrion Red, each name on one line on phones; Contact "directly" in Ventrion Red (exact, by the owner's choice); closing "counterparties" and "to them" red. Where those words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for

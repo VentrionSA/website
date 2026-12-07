@@ -84,9 +84,9 @@ export function Industries() {
               <div className="absolute inset-x-5 bottom-5 [text-shadow:0_1px_14px_rgba(5,12,10,0.6)] sm:inset-x-8 sm:bottom-7">
                 <p aria-hidden="true" className="flex items-center gap-3 font-text text-[11px] font-medium uppercase tracking-[0.22em] text-burgundy sm:text-[12px]">
                   <span className="h-px w-7 bg-burgundy sm:w-9" />
-                  <span className="tabular-nums">0{n + 1}</span>
+                  <span className="tabular-nums text-paper">0{n + 1}</span>
                 </p>
-                <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.6rem,2.6vw,2.6rem)] font-medium uppercase leading-[1.08] tracking-[0.04em] text-paper sm:mt-2">
+                <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.6rem,2.6vw,2.6rem)] font-medium uppercase leading-[1.08] tracking-[0.04em] text-paper max-sm:whitespace-nowrap max-sm:text-[min(1.6rem,calc((100vw-2.75rem)/13.8))] sm:mt-2">
                   <Emphasis text={industry.name} className="text-burgundy" />
                 </h3>
               </div>
