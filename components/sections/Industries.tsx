@@ -11,6 +11,10 @@ import tractorPortrait from "@/assets/images/industries/fertilizer-tractor-portr
 
 type Picture = { image: StaticImageData; alt: string; position: string };
 /** Each industry's photograph on wider screens, and a portrait one of its own on phones. */
+/** Under the heading: where Ventrion's network stands in its two industries. */
+const INDUSTRIES_CLAIM =
+  "Our network sits at the top of industrial chemicals and agricultural fertilizer, and it did not get there by waiting. We keep the circle small, the standard exacting and our word final. Others knock; we are already in the room.";
+
 const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
   {
     name: "Industrial *Chemical*",
@@ -46,6 +50,13 @@ export function Industries() {
             </SplitHeading>
           </div>
         </div>
+      </Reveal>
+
+      {/* the claim: where the network stands in these two industries */}
+      <Reveal className="shell" y={16}>
+        <p className="mx-auto mt-[clamp(2.25rem,4.5vw,3.5rem)] max-w-[44rem] text-balance text-center font-serif text-[clamp(1.35rem,2.1vw,1.8rem)] font-medium leading-[1.3] text-ivory">
+          {INDUSTRIES_CLAIM}
+        </p>
       </Reveal>
 
       {/* on phones the industries run edge to edge, each on its own portrait photograph */}

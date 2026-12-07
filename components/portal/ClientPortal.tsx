@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, Fingerprint, KeyRound, Loader2, Lock, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, Check, Fingerprint, KeyRound, Loader2, Lock, ShieldCheck, Timer, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { ContourEchoes, ContourSweep, EmblemOutline, CroppedCorners } from "@/components/brand/Emblem";
 import { fingerprintClientId, normalizeClientId, CLIENT_ID_MAX, CLIENT_ID_MIN, type ClientRecord, type PortalResponse } from "@/lib/client-portal";
@@ -218,7 +218,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
     setHttps(window.location.protocol === "https:");
     setHashing(typeof crypto !== "undefined" && !!crypto.subtle);
     setHandshake(0);
-    const timers = [1, 2].map((n) => window.setTimeout(() => setHandshake(n), 180 + n * 300));
+    const timers = [1, 2, 3].map((n) => window.setTimeout(() => setHandshake(n), 180 + n * 300));
     const focus = window.setTimeout(() => input.current?.focus({ preventScroll: true }), 420);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
@@ -299,9 +299,11 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
   const checks = [
     { icon: ShieldCheck, label: "Channel", value: https ? "Encrypted · HTTPS" : "Not encrypted (local preview)", ok: https },
     { icon: Fingerprint, label: "Client ID", value: hashing ? "Hashed on device · SHA-256" : "Hashing unavailable", ok: hashing },
+    // enforced by the server on every lookup (app/api/portal/route.ts): a rate limit, and one fixed minimum answer time
+    { icon: Timer, label: "Sign-in", value: "Rate limited · Uniform timing", ok: true },
   ];
   const verifySteps = ["Fingerprint sealed on this device", "Encrypted channel to Ventrion", "Registry lookup"];
-  const scanning = busy || (!session && handshake < 2);
+  const scanning = busy || (!session && handshake < checks.length);
   const showWelcome = session?.firstVisit && !session.welcomeShown;
 
   return (
@@ -404,11 +406,11 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
             ) : (
               <>
                 <div className="text-center">
-                  <h2 id="portal-title" className="text-balance font-serif text-[2.3rem] font-medium leading-[1.04] tracking-[-0.015em] sm:text-[2.75rem]">
-                    Track your <em className="italic text-damson portal-dark:text-damson-light">investment.</em>
+                  <h2 id="portal-title" className="text-balance font-sans text-[2rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[2.4rem]">
+                    Track your <em className="font-serif text-[1.2em] font-medium italic tracking-[-0.005em] text-burgundy portal-dark:text-pred">investment.</em>
                   </h2>
                   <p id="portal-desc" className="mx-auto mt-3.5 max-w-[27rem] text-balance font-serif text-[1.08rem] italic leading-snug text-pfg/75 sm:text-[1.15rem]">
-                    One private address for every trade. No emails to chase, no messages to follow up: each stage, each counterparty and every next step, held in confidence and within reach, wherever you are.
+                    Your private portal to peace of mind. Every deal in view, every party in accord, every next step in hand.
                   </p>
                 </div>
 
