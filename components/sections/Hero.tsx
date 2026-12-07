@@ -193,7 +193,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100lvh] flex-col bg-ink lg:min-h-[100svh]">
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100lvh+env(safe-area-inset-bottom))] flex-col bg-ink lg:min-h-[100svh]">
       {/* The photographs and films, cross-fading */}
       <div className="relative isolate flex min-h-[36rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
@@ -230,7 +230,7 @@ export function Hero() {
 
             <h1
               id="hero-title"
-              className="order-2 mt-6 whitespace-nowrap font-serif text-[min(9.1vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.02em] text-paper lg:mt-7 lg:text-[min(5.4vw,10svh)]"
+              className="order-2 mt-6 whitespace-nowrap font-serif text-[min(10.2vw,5.2rem)] font-medium leading-[1.02] tracking-[-0.02em] text-paper lg:mt-7 lg:text-[min(6.3vw,11.5svh)]"
             >
               <span className="line-mask">
                 <span className="hero-line" style={i(0)}>
@@ -297,15 +297,16 @@ export function Hero() {
         </div>
       </div>
 
-      {/* The regions, in a band beneath the photograph */}
-      <div className="relative flex h-[clamp(4.25rem,9svh,6rem)] items-center justify-center bg-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.7)]">
-        <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] font-text text-[11.5px] font-medium uppercase leading-none tracking-[0.16em] text-ivory sm:text-[13px] lg:text-[clamp(14px,1.473vw,25px)] lg:tracking-[0.145em]">
+      {/* The regions, in a band beneath the photograph. On phones the band runs on under Safari's floating
+          bar, the names set high in it, so they clear the bar and the next section starts below the first screen. */}
+      <div className="relative flex h-[clamp(4.25rem,9svh,6rem)] items-center justify-center bg-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.7)] max-sm:h-auto max-sm:items-start max-sm:pb-[calc(6.25rem+env(safe-area-inset-bottom))] max-sm:pt-[clamp(1.35rem,3.6svh,1.9rem)]">
+        <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-ivory sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
           <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-mark/45 sm:block" />
           {HERO_REGIONS.map((region, n) => (
             <Fragment key={region}>
               {n > 0 ? (
                 <>
-                  <span aria-hidden="true" className="h-4 w-px bg-mark/70 lg:h-[1.8vw]" />
+                  <span aria-hidden="true" className="h-[1.15em] w-px bg-mark/70 lg:h-[1.9vw]" />
                   <span className="sr-only">, </span>
                 </>
               ) : null}
