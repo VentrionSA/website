@@ -42,7 +42,7 @@ export function Industries() {
             <span aria-hidden="true" className="pointer-events-none absolute -inset-x-[18%] -inset-y-[45%] -z-10 bg-[radial-gradient(closest-side,rgba(5,12,10,0.78),rgba(5,12,10,0.58)_45%,rgba(5,12,10,0.24)_75%,transparent)]" />
             <Eyebrow align="center" className="!text-damson-light lg:!text-[19px] lg:!tracking-[0.32em]">Our industries</Eyebrow>
             <SplitHeading id="industries-title" className="display-md mt-5 max-w-[20ch] text-balance text-paper sm:mt-6 lg:mt-7 lg:max-w-[24ch] lg:!text-[clamp(4.4rem,6vw,6.4rem)]">
-              Where we <em className="text-grey">create opportunities.</em>
+              Where we <em className="text-grey-tint">create opportunities.</em>
             </SplitHeading>
           </div>
         </div>
