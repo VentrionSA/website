@@ -88,6 +88,8 @@ const registrySchema = z.record(z.string().regex(FINGERPRINT_PATTERN), recordSch
  * edits to single trades, keyed by the trade's reference (VNTR-301 and VNR-301 are the same trade):
  *   { "<fingerprint>": { "quote": "A new line", "pipeline": { "VNTR-301": { "status": "Signed", "reason": null } } } }
  * An edited record must still be valid; one that is not is shown as it was, and the error is logged.
+ * Further CLIENT_EDITS_<NAME> variables (e.g. CLIENT_EDITS_WELCOME) are laid on after it, in name order,
+ * so a new correction never needs the existing ones (a logo, say) retyped.
  */
 const editsSchema = z.record(z.string().regex(FINGERPRINT_PATTERN), z.record(z.string(), z.unknown()));
 
@@ -119,15 +121,21 @@ function applyEdit(record: ClientRecord, edit: Fields): ClientRecord {
   return record;
 }
 
-function loadEdits(): Map<string, Fields> {
-  const value = process.env.CLIENT_EDITS?.trim();
-  if (!value) return new Map();
+/** CLIENT_EDITS, then every CLIENT_EDITS_<NAME>, in that order. */
+function editSources(): [string, string][] {
+  const extra = Object.keys(process.env)
+    .filter((key) => /^CLIENT_EDITS_[A-Z0-9_]+$/.test(key))
+    .sort();
+  return ["CLIENT_EDITS", ...extra].map((key) => [key, process.env[key]?.trim() ?? ""] as [string, string]).filter(([, value]) => value);
+}
+
+function loadEdits(key: string, value: string): Map<string, Fields> {
   try {
     const parsed = editsSchema.safeParse(JSON.parse(value));
     if (parsed.success) return new Map(Object.entries(parsed.data));
-    console.error("CLIENT_EDITS is not in the expected format; it is ignored until it is fixed.");
+    console.error(`${key} is not in the expected format; it is ignored until it is fixed.`);
   } catch {
-    console.error("CLIENT_EDITS is not valid JSON; it is ignored until it is fixed.");
+    console.error(`${key} is not valid JSON; it is ignored until it is fixed.`);
   }
   return new Map();
 }
@@ -145,7 +153,8 @@ function registrySources(): [string, string][] {
 
 function loadRegistry(): Map<string, ClientRecord> {
   const sources = registrySources();
-  const source = JSON.stringify([sources, process.env.CLIENT_EDITS ?? ""]);
+  const edits = editSources();
+  const source = JSON.stringify([sources, edits]);
   if (cache && cache.source === source) return cache.registry;
   const registry = new Map<string, ClientRecord>();
   for (const [key, value] of sources) {
@@ -157,9 +166,11 @@ function loadRegistry(): Map<string, ClientRecord> {
       console.error(`${key} is not valid JSON; its clients cannot be verified until it is fixed.`);
     }
   }
-  for (const [fingerprint, edit] of loadEdits()) {
-    const record = registry.get(fingerprint);
-    if (record) registry.set(fingerprint, applyEdit(record, edit));
+  for (const [key, value] of edits) {
+    for (const [fingerprint, edit] of loadEdits(key, value)) {
+      const record = registry.get(fingerprint);
+      if (record) registry.set(fingerprint, applyEdit(record, edit));
+    }
   }
   cache = { source, registry };
   return registry;

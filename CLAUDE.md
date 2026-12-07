@@ -22,7 +22,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   code, comments or commits. Real records live in Vercel environment variables:
   `CONTROL_DATA` (Staff Portal profiles), `CLIENT_REGISTRY` / `CLIENT_REGISTRY_<NAME>`
   (client portal, keyed by SHA-256 fingerprint of the Client ID), `CLIENT_EDITS` (small corrections
-  laid over a record: a field set, or removed with null; trades keyed by ref; see `lib/client-registry.ts`),
+  laid over a record: a field set, or removed with null; trades keyed by ref; see `lib/client-registry.ts`;
+  further `CLIENT_EDITS_<NAME>` variables are laid on after it, e.g. `CLIENT_EDITS_WELCOME` holds a personal first-visit
+  welcome with its `signature`, so a new correction never retypes the existing ones),
   `CONTROL_SECRET`. Edit them with the Vercel tools; never decrypt values unless asked. The registry
   values are too large to read back whole through the tools, so make small changes in `CLIENT_EDITS`
   rather than retyping a record (a retyped logo was corrupted once).
@@ -30,7 +32,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Public site copy: no commodity names (except the trades named in "Our Relationships", the owner's choice); say "principal traders", "offtakers", "distributors" or "associates" rather than "clients" wherever possible; no "connect/introduce" (say "facilitate"); no
   "call" (say "meeting"; phone buttons read "Arrange a meeting"); never "cannot" about
   Ventrion; no "as peers"; no "partner" next to due diligence; no logistics claims.
-  The client portal title is "Track your investment" (the owner's choice).
+  The client portal title is "Track your investment" (the owner's choice; Manrope with "investment." in Cormorant italic, Ventrion Red).
 - Keep the repo's own formatting (long lines); do not run Prettier on files.
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey

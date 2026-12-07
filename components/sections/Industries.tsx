@@ -19,12 +19,12 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
   {
     name: "Industrial *Chemical*",
     wide: { image: refineryNight, alt: "A chemical plant lit up at dusk beneath storm clouds, its stack and pipework glowing.", position: "40% 50%" },
-    phone: { image: terminalPortrait, alt: "A terminal seen at night across a wide stretch of dark water that carries its lights.", position: "50% 40%" },
+    phone: { image: terminalPortrait, alt: "A terminal seen at night across a wide stretch of dark water that carries its lights.", position: "50% 45%" },
   },
   {
     name: "Agricultural *Fertilizer*",
-    wide: { image: spreading, alt: "Farm workers spreading by hand across a flooded green field.", position: "60% 50%" },
-    phone: { image: tractorPortrait, alt: "A tractor spraying long green rows of crops, the rows leading the eye to it.", position: "50% 38%" },
+    wide: { image: spreading, alt: "Farm workers spreading by hand across a flooded green field.", position: "50% 100%" },
+    phone: { image: tractorPortrait, alt: "A tractor spraying long green rows of crops, the rows leading the eye to it.", position: "50% 52%" },
   },
 ];
 
@@ -63,7 +63,7 @@ export function Industries() {
       <div className="mt-[clamp(2rem,4vw,3rem)] sm:shell">
         <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
           {INDUSTRIES.map((industry, n) => (
-            <li key={industry.name} className="group relative aspect-[3/4] overflow-hidden sm:aspect-[4/3]">
+            <li key={industry.name} className="group relative aspect-square overflow-hidden sm:aspect-[16/10]">
               <span className="absolute inset-0 sm:hidden">
                 <Image src={industry.phone.image} alt={industry.phone.alt} fill sizes="100vw" quality={100} placeholder="blur" className="object-cover" style={{ objectPosition: industry.phone.position }} />
               </span>
