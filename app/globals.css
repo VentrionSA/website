@@ -27,22 +27,22 @@
   /* The action colour (historical token name "burgundy"): primary buttons, the two bands, the map's
      focused market, hairlines and markers. Claret, the wine relative of damson. Keep lib/palette.ts
      ACCENT equal to --color-burgundy. */
-  --color-burgundy: #9e2549;
-  --color-burgundy-deep: #851d3d;
+  --color-burgundy: #b52336;
+  --color-burgundy-deep: #8e1a29;
   /* the hero button's hover over photographs lightens rather than darkens */
-  --color-burgundy-hi: #b02f51;
+  --color-burgundy-hi: #c52f40;
   /* the two coloured bands (About us, Values) */
-  --color-band-from: #5e1029;
-  --color-band-to: #a52649;
+  --color-band-from: #600d19;
+  --color-band-to: #ba293d;
   /* the selected stage's bar on the portal's green stage band */
-  --color-stage-bar: #9e2549;
+  --color-stage-bar: #b52336;
   /* The Ventrion green: the star mark, ornaments and fine lines */
   --color-mark: #184335;
   /* Theme-independent light text on the action colour, green or photos */
   --color-paper: #f4f0e6;
   --color-line: rgb(24 67 53 / 0.15);
   --color-line-strong: rgb(24 67 53 / 0.3);
-  --color-alert: #9e2549;
+  --color-alert: #b52336;
   --color-whatsapp: #25d366;
 
   --font-serif: var(--font-display), "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -63,15 +63,15 @@
   --color-pcard-solid: #142b24;
   --color-pmint: #8cc5a8;
   --color-pgold: #f6dcb0;
-  --color-pred: #f197a4;
+  --color-pred: #f17074;
 
   /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
   --color-champagne: #f6dcb0; /* no longer used on the public site; kept for reference */
 
   /* Damson: the third colour, between the green and the red. Emphasised and italic headline
      words: the deep tone on light grounds, the light tone (lilac) on dark grounds and photos */
-  --color-damson: #644079;
-  --color-damson-light: #d4bae4;
+  --color-damson: #841424;
+  --color-damson-light: #ef8c8c;
 }
 
 /* Light and shade of the blind emboss (components/brand/Emblem.tsx): on ivory, and in the dark portal */
@@ -104,7 +104,7 @@
   --color-pcard-solid: #fcfbf8;
   --color-pmint: #24604a;
   --color-pgold: #8a6320;
-  --color-pred: #9e2549;
+  --color-pred: #b52336;
   color-scheme: light;
 }
 
