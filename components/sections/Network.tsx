@@ -96,7 +96,8 @@ export function Network() {
     <section id="reach" aria-labelledby="network-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3.5rem,7vw,6rem)]">
       {/* The opening of the section and the map */}
       <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)]">
-        <div className="shell relative pt-[clamp(4.5rem,9vw,8rem)] max-sm:text-center">
+        {/* the space above "Our reach" matches the space above the red band that ends "About us" */}
+        <div className="shell relative pt-10 max-sm:text-center sm:pt-[clamp(4rem,8vw,7rem)]">
           <Eyebrow index="02">Our reach</Eyebrow>
           <SplitHeading
             id="network-title"
