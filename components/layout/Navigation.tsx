@@ -46,8 +46,8 @@ export function Navigation() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[60] border-b transition-[background-color,border-color,backdrop-filter] duration-700 ${
-          solid ? "border-line bg-ink/95 backdrop-blur-xl" : "border-transparent bg-transparent"
+        className={`liquid-glass fixed inset-x-0 top-0 z-[60] transition-[background-color,border-color,backdrop-filter] duration-700 ${
+          solid ? "liquid-glass-light" : "liquid-glass-clear"
         } ${isHome && !scrolled && !open ? "nav-on-photo" : ""}`}
       >
         <div
