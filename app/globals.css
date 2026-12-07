@@ -27,22 +27,22 @@
   /* The action colour (historical token name "burgundy"): primary buttons, the two bands, the map's
      focused market, hairlines and markers. Claret, the wine relative of damson. Keep lib/palette.ts
      ACCENT equal to --color-burgundy. */
-  --color-burgundy: #6b478c;
-  --color-burgundy-deep: #4e3467;
+  --color-burgundy: #9e2549;
+  --color-burgundy-deep: #851d3d;
   /* the hero button's hover over photographs lightens rather than darkens */
-  --color-burgundy-hi: #7d5a9c;
+  --color-burgundy-hi: #b02f51;
   /* the two coloured bands (About us, Values) */
-  --color-band-from: #332149;
-  --color-band-to: #684687;
+  --color-band-from: #5e1029;
+  --color-band-to: #a52649;
   /* the selected stage's bar on the portal's green stage band */
-  --color-stage-bar: #d4bae4;
+  --color-stage-bar: #9e2549;
   /* The Ventrion green: the star mark, ornaments and fine lines */
   --color-mark: #184335;
   /* Theme-independent light text on the action colour, green or photos */
   --color-paper: #f4f0e6;
   --color-line: rgb(24 67 53 / 0.15);
   --color-line-strong: rgb(24 67 53 / 0.3);
-  --color-alert: #6b478c;
+  --color-alert: #9e2549;
   --color-whatsapp: #25d366;
 
   --font-serif: var(--font-display), "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -63,14 +63,14 @@
   --color-pcard-solid: #142b24;
   --color-pmint: #8cc5a8;
   --color-pgold: #f6dcb0;
-  --color-pred: #bf8fe8;
+  --color-pred: #f197a4;
 
   /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
   --color-champagne: #f6dcb0; /* no longer used on the public site; kept for reference */
 
   /* Damson: the third colour, between the green and the red. Emphasised and italic headline
      words: the deep tone on light grounds, the light tone (lilac) on dark grounds and photos */
-  --color-damson: #56405f;
+  --color-damson: #644079;
   --color-damson-light: #d4bae4;
 }
 
@@ -84,11 +84,11 @@
 }
 /* Theme switches that are not colours: the Contact photograph's tint and the pearl cards' blush */
 :root {
-  --contact-shade: #06120e;
-  --contact-filter: grayscale(1) brightness(1.3) contrast(1.1);
+  --contact-shade: #0b0706;
+  --contact-filter: none;
   --contact-tint-color: #2a6b55;
-  --contact-tint: 0.85;
-  --vcard-blush: 238 230 244;
+  --contact-tint: 0;
+  --vcard-blush: 248 228 228;
 }
 .portal-dark {
   --emboss-light: rgb(255 255 255 / 0.13);
@@ -104,7 +104,7 @@
   --color-pcard-solid: #fcfbf8;
   --color-pmint: #24604a;
   --color-pgold: #8a6320;
-  --color-pred: #6b478c;
+  --color-pred: #9e2549;
   color-scheme: light;
 }
 

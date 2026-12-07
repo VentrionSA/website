@@ -32,8 +32,12 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   Ventrion; no "as peers"; no "partner" next to due diligence; no logistics claims.
   The client portal title is "Track your investment" (the owner's choice).
 - Keep the repo's own formatting (long lines); do not run Prettier on files.
-- Palette: ink #f4f0e6 background, ivory #123b30 text, burgundy #b52336, mark #184335,
-  champagne #f6dcb0 (retired); damson #644079 / lilac #d4bae4 (the third colour: emphasised and italic headline words, deep on light grounds, lilac on dark). Red bands #7d1323→#c3324a; green bands #0a241d→#1d5141.
+- Palette: ink #f4f0e6 background, ivory #123b30 text, mark #184335. The action colour (token `--color-burgundy`,
+  historical name) is claret #9e2549 (hover #851d3d; on photos #b02f51): buttons, the two coloured bands
+  (#5e1029→#a52649), the map's focused market, hairlines and markers. Damson #644079 / lilac #d4bae4 is the third colour:
+  emphasised and italic headline words (deep on light grounds, lilac on dark). Green bands #0a241d→#1d5141. Champagne retired.
+  Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for SVG attributes); a whole
+  colourway can be swapped by changing those values only (a no-red trial used damson #6b478c / bands #332149→#684687).
 
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the

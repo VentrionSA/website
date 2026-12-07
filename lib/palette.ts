@@ -4,4 +4,4 @@
  * Keep it equal to --color-burgundy in app/globals.css (the token's name is historical: it is the
  * site's action colour, whatever its hue).
  */
-export const ACCENT = "#6b478c";
+export const ACCENT = "#9e2549";
