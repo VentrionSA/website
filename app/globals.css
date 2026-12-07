@@ -1016,15 +1016,15 @@
   transform: translateX(-140%) skewX(-22deg);
   animation: vcard-sheen 9.5s cubic-bezier(0.45, 0.05, 0.3, 1) 1.2s infinite;
 }
-/* the action-colour Ventrion spine, in its own channel down the left edge */
+/* the Ventrion spine, in its own channel down the left edge */
 .vcard-spine {
   position: absolute;
   inset-block: 0;
   left: 0;
   z-index: 1;
   width: 1rem;
-  /* the spine in outline only: action-colour lines, no fill behind them */
-  background: none;
+  /* the spine: ivory outlines of the star on a solid strip of Ventrion Red */
+  background: var(--color-burgundy);
   box-shadow: none;
 }
 .vcard-compact .vcard-spine {

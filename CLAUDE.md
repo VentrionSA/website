@@ -52,6 +52,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
+- Call-out cards with `spine` carry the Ventrion spine down the left edge: ivory star outlines (`SpineStrip`, `components/brand/spine-paths.ts`)
+  on a solid strip of Ventrion Red (`.vcard-spine` in `app/globals.css`).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
