@@ -19,7 +19,7 @@ export function EdgeBand() {
         <span aria-hidden="true" className="h-px w-12 shrink-0 bg-paper/60 lg:h-16 lg:w-px" />
         <div>
           <p className="max-w-[18ch] text-balance font-serif text-[clamp(2.1rem,4vw,3.8rem)] font-medium leading-[1.04] tracking-[-0.01em] text-paper">
-            <Emphasis text={EDGE.statement} className="text-green-tint" />
+            <Emphasis text={EDGE.statement} className="text-grey-tint" />
           </p>
           <p className="mt-4 max-w-[38rem] font-serif text-[1.2rem] italic leading-snug text-paper/90 text-pretty sm:text-[1.4rem]">{EDGE.body}</p>
         </div>

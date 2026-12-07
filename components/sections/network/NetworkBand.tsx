@@ -13,10 +13,10 @@ export function NetworkBand() {
       <BandEmblem />
 
       <Reveal className="shell flex flex-col gap-5 py-[clamp(1.25rem,3vw,2.25rem)] lg:flex-row lg:items-center lg:gap-12">
-        <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-damson-light sm:text-[13px]">How we see it</p>
+        <p className="shrink-0 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-paper/75 sm:text-[13px]">How we see it</p>
         <span aria-hidden="true" className="h-px w-12 shrink-0 bg-paper/80 lg:h-16 lg:w-px" />
         <p className="max-w-[20ch] text-balance font-serif text-[clamp(2.1rem,3.9vw,3.6rem)] font-medium leading-[1.04] text-paper">
-          Wherever the deal goes, <em className="text-burgundy">we honour our commitments.</em>
+          Wherever the deal goes, <em className="text-grey-tint">we honour our commitments.</em>
         </p>
       </Reveal>
     </div>
