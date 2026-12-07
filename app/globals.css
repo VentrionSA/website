@@ -43,9 +43,9 @@
   /* Graphite Grey: map routes, diagram labels and secondary text; its lighter tint draws the dividers */
   --color-grey: #626a67;
   /* Lighter tints of the three colours, only where a word sits on a dark or red ground (photos, the red bands) */
-  --color-green-tint: #c6e0d3;
-  --color-grey-tint: #c4cac7;
-  --color-red-tint: #f19aa1;
+  --color-green-tint: #96d0b9;
+  --color-grey-tint: #cfdad6;
+  --color-red-tint: #f8a8a7;
   --color-line: rgb(98 106 103 / 0.2);
   --color-line-strong: rgb(98 106 103 / 0.38);
   --color-alert: #b32638;

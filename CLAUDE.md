@@ -38,7 +38,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: hero
   "opportunities" red, "direction." grey, strapline grey; About band "we see the opportunity" green; green band "we honour
   our commitments" red; Industries "create opportunities" grey; Values band "transparency and shared interest" green;
-  Contact "directly" red; closing "counterparties" and "to them" red; other italic emphasis on ivory in wine #841424
+  Contact "directly" red; closing "counterparties" and "to them" red; where those words sit on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
   SVG attributes). A green-and-purple trial exists as a preview (damson #6b478c actions, bands #332149→#684687).
 
