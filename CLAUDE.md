@@ -54,7 +54,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   Ventrion emblem on Saudi Arabia, routes between markets in `lib/content.ts` MARKETS).
 - Client portal: `components/portal/*`, `lib/client-portal.ts`, `lib/client-registry.ts`,
   `app/api/portal/*` (incl. `expedite`). Light by default. Dressed with the emblem elements in
-  `components/brand/Emblem.tsx` (emblem window and fading pattern on the sign-in; seal ring, watermark,
+  `components/brand/Emblem.tsx` (cropped corners on the sign-in, no star; seal ring, watermark,
   patterned stage band, signature seam and edge peeks on the dashboard; contour sweep and echoes on the
   closing band; embossed frame on the welcome; cropped corners on the meeting sheet and empty states).
   The counts and the stage band filter the trades. New IDs (digits only, e.g. VNR-1234-5678-4821; VNR prefilled, dashes automatic in the portal): `node scripts/client-id.mjs new "Name" [--ends 4821]`.

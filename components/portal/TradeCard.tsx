@@ -117,7 +117,7 @@ function Fact({ label, value }: { label: string; value?: string }) {
   if (!value) return null;
   return (
     <div className="min-w-0 bg-pbg px-3 py-2.5">
-      <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">{label}</dt>
+      <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-pred">{label}</dt>
       <dd className="mt-1 break-words text-[14px] leading-snug text-pfg">{value}</dd>
     </div>
   );
@@ -131,7 +131,7 @@ function ProductFact({ entry }: { entry: PipelineEntry }) {
   const verb = entry.side === "Seller" ? "Supplying" : "Procuring";
   return (
     <div className="min-w-0 bg-pbg px-3 py-2.5">
-      <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-pfg/50">{verb}</dt>
+      <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-pred">{verb}</dt>
       <dd className="mt-1 flex flex-wrap items-center gap-1">
         {products.map((product, i) => (
           <span key={product.name} className="inline-flex items-center gap-0.5">

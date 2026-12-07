@@ -4,8 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Fingerprint, KeyRound, Loader2, Lock, ShieldCheck, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
-import { ContourEchoes, ContourSweep, EmblemOutline, EmblemWindow, CroppedCorners } from "@/components/brand/Emblem";
-import waterTower from "@/assets/images/backdrops/hero-water-tower.jpg";
+import { ContourEchoes, ContourSweep, EmblemOutline, CroppedCorners } from "@/components/brand/Emblem";
 import { fingerprintClientId, normalizeClientId, CLIENT_ID_MAX, CLIENT_ID_MIN, type ClientRecord, type PortalResponse } from "@/lib/client-portal";
 import { getMailtoHref, getCallAction, siteConfig } from "@/lib/site";
 import { startScroll, stopScroll } from "@/lib/scroll";
@@ -24,10 +23,11 @@ import { OverlayHost, ThemeToggle, themeClass, usePortalTheme } from "./ui";
  * There is no time-out: once verified, the session lasts until the client ends it or
  * closes the tab (only the fingerprint is kept, in this tab's session storage).
  *
- * Its dress comes from the Ventrion emblem (components/brand/Emblem.tsx): the sign-in opens on a
- * window onto the Khobar water tower, cut in the emblem's shape, between the emblem's cropped corners;
+ * Its dress comes from the Ventrion emblem (components/brand/Emblem.tsx): the sign-in sits between the
+ * emblem's cropped corners;
  * a restoring session draws the emblem in and out; the dashboard closes on a green band where
- * the emblem's contours sweep and echo, with the way to end the session.
+ * the emblem's contours sweep and echo, with the way to end the session (on the page's own ground in
+ * the dark theme).
  */
 
 const MINT = "#8cc5a8";
@@ -387,7 +387,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
 
                 {/* the close: the emblem's contours echoing at the centre of a green band, a great contour sweeping
                     behind them and kept clear of the words */}
-                <div className="relative isolate -mx-6 -mb-8 mt-12 overflow-hidden bg-[#123b30] px-6 pb-10 pt-12 text-center text-paper sm:-mx-8 sm:px-8">
+                <div className="relative isolate -mx-6 -mb-8 mt-12 overflow-hidden bg-[#123b30] px-6 pb-10 pt-12 text-center text-paper portal-dark:border-t portal-dark:border-paper/10 portal-dark:bg-pbg sm:-mx-8 sm:px-8">
                   <ContourSweep className="text-[#8fb5a2]/[0.14] [mask-image:radial-gradient(ellipse_62%_30%_at_50%_74%,transparent_35%,#000_82%)]" />
                   <ContourEchoes className="mx-auto w-[clamp(9rem,40vw,13rem)] text-[#d8e6dd]" />
                   <p className="mt-8 font-mono text-[9.5px] uppercase tracking-[0.28em] text-paper/60">Ventrion</p>
@@ -395,7 +395,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                   <button
                     type="button"
                     onClick={endSession}
-                    className="mx-auto mt-7 inline-flex w-full max-w-[22rem] items-center justify-center gap-2 border border-paper/35 bg-[#123b30] px-5 py-3.5 font-text text-[15.5px] text-paper transition-colors hover:border-paper/80 hover:bg-[#174536] focus-visible:outline-paper"
+                    className="mx-auto mt-7 inline-flex w-full max-w-[22rem] items-center justify-center gap-2 border border-paper bg-paper px-5 py-3.5 font-text text-[15.5px] text-[#123a2f] transition-colors hover:border-[#e6dfcf] hover:bg-[#e6dfcf] focus-visible:outline-paper"
                   >
                     <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> End session
                   </button>
@@ -411,7 +411,6 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
                     One private address for every trade. No emails to chase, no messages to follow up: each stage, each counterparty and every next step, held in confidence and within reach, wherever you are.
                   </p>
                 </div>
-                <EmblemWindow image={waterTower} position="50% 46%" sizes="180px" priority className="mx-auto mt-[clamp(1rem,2.8svh,1.75rem)] w-[clamp(3.5rem,9svh,7rem)] text-pfg/45" />
 
                 {phase === "restoring" ? (
                   <div className="mt-8 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-pfg/70" role="status">
@@ -542,7 +541,7 @@ function PortalDialog({ onClose, session, setSession }: { onClose: () => void; s
           </div>
 
           <div
-            className={`relative flex items-center justify-between border-t px-6 py-3 font-mono text-[9.5px] uppercase tracking-[0.2em] sm:px-8 ${session ? "border-paper/10 bg-[#123b30] text-paper/45" : "border-pfg/10 text-pfg/40"}`}
+            className={`relative flex items-center justify-between border-t px-6 py-3 font-mono text-[9.5px] uppercase tracking-[0.2em] sm:px-8 ${session ? "border-paper/10 bg-[#123b30] text-paper/45 portal-dark:bg-pbg" : "border-pfg/10 text-pfg/40"}`}
           >
             <span className="[@media(hover:none)]:invisible">Esc to close</span>
             <span className="flex items-center gap-1.5">

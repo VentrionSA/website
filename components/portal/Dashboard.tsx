@@ -10,6 +10,9 @@ import { getLenis } from "@/lib/scroll";
 import { TradeCard, type StaffTools } from "./TradeCard";
 import { OrgMark, Place } from "./ui";
 
+/** How far above the foot of a phone's first screen the band of stages sits, in pixels. */
+const LIFT = 48;
+
 /**
  * A client's dashboard. First, who they are: their logo in Ventrion's seal, their name, then the line
  * Ventrion writes to them, then how their trades
@@ -17,7 +20,7 @@ import { OrgMark, Place } from "./ui";
  * a phone these fill the first screen, the band along its foot (`fill`; on short screens the head
  * tightens so the band still shows). Every count is a filter: a tap shows only those trades and
  * brings them into view; a second tap, or "Show all", shows every trade again. Below, a signature
- * seam leads down to the counterparties, each trade on its own card, and a blind-embossed emblem
+ * seam leads down to "Your deals", each trade on its own card, and a blind-embossed emblem
  * closes the list.
  *
  * The Staff Portal shows the same dashboard for each client, with its own tools on every trade
@@ -124,7 +127,7 @@ export function Dashboard({
     return () => el.removeEventListener(SHOW_ALL_EVENT, showAll);
   }, []);
 
-  // On a phone, the first screen ends with the band of stages along its foot.
+  // On a phone, the first screen ends with the band of stages a little above its foot, the deals just showing beneath.
   useEffect(() => {
     const el = intro.current;
     const panel = el?.closest<HTMLElement>("[data-portal-scroll]");
@@ -136,7 +139,7 @@ export function Dashboard({
         return;
       }
       const top = el.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
-      el.style.minHeight = `${Math.max(0, panel.clientHeight - top)}px`;
+      el.style.minHeight = `${Math.max(0, panel.clientHeight - top - LIFT)}px`;
     };
     fit();
     const observer = new ResizeObserver(fit);
@@ -216,8 +219,8 @@ export function Dashboard({
         </div>
 
         {/* a hairline with a light running down it: there is more below */}
-        <div aria-hidden="true" className="mx-auto mb-3 flex flex-col items-center">
-          <span className="relative block h-8 w-px overflow-hidden bg-pfg/20 short-screen:h-5">
+        <div aria-hidden="true" className="mx-auto mb-2 flex flex-col items-center">
+          <span className="relative block h-6 w-px overflow-hidden bg-pfg/20 short-screen:h-4">
             <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-pfg/70" />
           </span>
         </div>
@@ -267,13 +270,13 @@ export function Dashboard({
         </div>
       </div>
 
-      {/* down to the counterparties */}
+      {/* down to the deals */}
       <SignatureSeam current double className="mt-6 text-pfg/70" />
 
       <div ref={list} className={`relative mt-4 overflow-hidden py-4 text-center ${bleed} ${pad}`}>
         <EdgePeek className="w-[8.5rem] text-pfg/[0.14]" />
         <h3 ref={heading} tabIndex={-1} className="font-sans text-[1.45rem] font-semibold leading-none text-pfg outline-none sm:text-[1.6rem]">
-          Counterparties
+          Your deals
         </h3>
         <span aria-hidden="true" className="mx-auto mt-3 block h-px w-10 bg-burgundy" />
         <p className="mt-3 font-mono text-[9.5px] uppercase tracking-[0.2em] text-pfg/50">{filter ? `${visible.length} of ${plural(pipeline.length, "trade", "trades")}` : plural(pipeline.length, "trade", "trades")}</p>

@@ -9,7 +9,7 @@ import { Drift } from "@/components/ui/Drift";
 import { BACKDROPS } from "@/lib/backdrops";
 
 /**
- * The closing statement, over pack ice breaking into clear blue water: the
+ * The closing statement, over pack ice breaking into clear blue water, split by the emblem: the
  * relationship stays with Ventrion, and the world comes to the counterparty. A deep green shade
  * gathers behind the words (at the foot on phones, at the left from 1024px) so they read
  * clearly, while the gold and the flags keep their colour on the other side.
@@ -51,17 +51,15 @@ export function Closing() {
 
       <div className="shell grid min-h-[min(86svh,48rem)] items-end pb-[clamp(3.5rem,8vw,6rem)] pt-[min(46svh,22rem)] lg:grid-cols-12 lg:items-center lg:py-[clamp(5rem,8vw,7rem)]">
         <div className="flex flex-col items-center text-center lg:col-span-12">
-          <span data-closing-star className="inline-block text-paper/90">
+          {/* the statement split by the emblem: who deals with whom above it, what Ventrion does for them below */}
+          <SplitHeading id="closing-title" className="max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]">
+            Our <span className="text-burgundy">counterparties</span> deal with Ventrion.
+          </SplitHeading>
+          <span data-closing-star className="my-[clamp(1.5rem,3.5vw,2.5rem)] inline-block text-paper/90">
             <LogoMark className="h-12 w-auto sm:h-14" />
           </span>
-          <SplitHeading
-            id="closing-title"
-            className="mt-8 max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]"
-          >
-            Our <span className="text-burgundy">counterparties</span> deal with Ventrion.{" "}
-            <span className="mt-2 block">
-              We bring the world <em className="text-burgundy">to them.</em>
-            </span>
+          <SplitHeading as="p" delay={0.15} className="max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]">
+            We bring the world <em className="text-burgundy">to them.</em>
           </SplitHeading>
         </div>
       </div>
