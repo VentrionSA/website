@@ -69,7 +69,9 @@ const recordSchema: z.ZodType<ClientRecord> = z.object({
   city: text(80).optional(),
   logo: text(60_000).optional(),
   quote: text(600).optional(),
-  welcome: z.object({ title: text(160).optional(), paragraphs: z.array(text(1200)).min(1).max(8) }).optional(),
+  welcome: z
+    .object({ title: text(160).optional(), paragraphs: z.array(text(1200)).min(1).max(8), signature: z.object({ name: z.string().min(1).max(120), title: text(160).optional() }).optional() })
+    .optional(),
   status: z.string().min(1).max(160),
   stage: text(200).optional(),
   updated: text(40).optional(),

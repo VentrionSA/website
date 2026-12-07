@@ -9,7 +9,8 @@ import { OrgMark, useEscape } from "./ui";
 /**
  * The welcome a client sees the first time they sign in, and only then: a letter in a blind-
  * embossed frame, the Ventrion emblem pressed into its top edge. Their own words come from their
- * record (`welcome`); without them, a general welcome stands in.
+ * record (`welcome`), signed by whoever the record names (`welcome.signature`); without them, a general
+ * welcome stands in, signed by Ventrion.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -18,6 +19,7 @@ export function Welcome({ record, onEnter }: { record: ClientRecord; onEnter: ()
   useEscape(onEnter);
   const name = record.name ?? "";
   const title = record.welcome?.title ?? (name ? `Welcome, ${name}.` : "Welcome.");
+  const signature = record.welcome?.signature;
   const paragraphs = record.welcome?.paragraphs ?? [
     "It is a privilege to welcome you.",
     "Every trade we facilitate on your behalf now lives here — each counterparty, each stage and each document, the moment it moves. You have our full attention.",
@@ -57,9 +59,16 @@ export function Welcome({ record, onEnter }: { record: ClientRecord; onEnter: ()
               </motion.p>
             ))}
           </div>
-          <motion.div variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.9 } } }} className="mt-8 flex items-center gap-3">
-            <span className="h-px w-10 bg-pgold/70" />
-            <span className="font-text text-[1.1rem] italic text-pfg/85">Ventrion</span>
+          <motion.div variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.9 } } }} className="mt-8 flex items-start gap-3">
+            <span className="mt-[0.8rem] h-px w-10 shrink-0 bg-pgold/70" />
+            {signature ? (
+              <span className="min-w-0">
+                <span className="block font-text text-[1.1rem] italic text-pfg/85">{signature.name}</span>
+                {signature.title ? <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.2em] text-pfg/55">{signature.title}</span> : null}
+              </span>
+            ) : (
+              <span className="font-text text-[1.1rem] italic text-pfg/85">Ventrion</span>
+            )}
           </motion.div>
           <motion.button
             type="button"

@@ -151,8 +151,8 @@ export type ClientRecord = {
   logo?: string;
   /** The line Ventrion writes to them, shown on their dashboard as a quote. */
   quote?: string;
-  /** The welcome shown the first time they sign in: a title and paragraphs. */
-  welcome?: { title?: string; paragraphs: string[] };
+  /** The welcome shown the first time they sign in: a title, paragraphs and, if given, who signs it. */
+  welcome?: { title?: string; paragraphs: string[]; signature?: { name: string; title?: string } };
   status: string;
   stage?: string;
   updated?: string;
