@@ -21,7 +21,7 @@ const ZONES = [
 ];
 
 const LINE = "rgb(24 67 53 / 0.5)";
-const GREEN = "#184335";
+const GREEN = "#123a2f";
 const BURGUNDY = ACCENT;
 
 function Dial({ now, offset, seconds }: { now: number | null; offset: number; seconds: boolean }) {

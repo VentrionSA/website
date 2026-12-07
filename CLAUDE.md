@@ -32,12 +32,15 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   Ventrion; no "as peers"; no "partner" next to due diligence; no logistics claims.
   The client portal title is "Track your investment" (the owner's choice).
 - Keep the repo's own formatting (long lines); do not run Prettier on files.
-- Palette: ink #f4f0e6 background, ivory #123b30 text, mark #184335. The action colour (token `--color-burgundy`,
-  historical name) is claret #9e2549 (hover #851d3d; on photos #b02f51): buttons, the two coloured bands
-  (#5e1029→#a52649), the map's focused market, hairlines and markers. Damson #644079 / lilac #d4bae4 is the third colour:
-  emphasised and italic headline words (deep on light grounds, lilac on dark). Green bands #0a241d→#1d5141. Champagne retired.
-  Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for SVG attributes); a whole
-  colourway can be swapped by changing those values only (a no-red trial used damson #6b478c / bands #332149→#684687).
+- Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
+  Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
+  #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: hero
+  "opportunities" red, "direction." grey, strapline grey; About band "we see the opportunity" green; green band "we honour
+  our commitments" red; Industries "create opportunities" grey; Values band "transparency and shared interest" green;
+  Contact "directly" red; closing "counterparties" and "to them" red; other italic emphasis on ivory in wine #841424
+  (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
+  SVG attributes). A green-and-purple trial exists as a preview (damson #6b478c actions, bands #332149→#684687).
 
 ## Map of the code
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the

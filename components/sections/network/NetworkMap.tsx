@@ -631,7 +631,7 @@ export function NetworkMap({
                   id={`arc-${focusIndex}-${i}`}
                   d={d}
                   pathLength={1}
-                  stroke="rgb(24 67 53 / 0.5)"
+                  stroke="rgb(98 106 103 / 0.65)"
                   strokeWidth={1.1}
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"

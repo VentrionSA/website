@@ -19,7 +19,7 @@ export function ValuesBand() {
         <span aria-hidden="true" className="h-px w-12 shrink-0 bg-paper/60 lg:h-16 lg:w-px" />
         <div>
           <p className="max-w-[22ch] text-balance font-serif text-[clamp(2rem,3.6vw,3.3rem)] font-medium leading-[1.06] text-paper">
-            <Emphasis text={VALUES_STATEMENT.statement} className="text-paper" />
+            <Emphasis text={VALUES_STATEMENT.statement} className="text-ivory" />
           </p>
           <p className="mt-4 max-w-[33rem] font-serif text-[1.2rem] italic leading-snug text-paper/90 sm:text-[1.4rem]">{VALUES_STATEMENT.support}</p>
         </div>

@@ -107,7 +107,7 @@ export function ValuesDial() {
           </defs>
 
           {/* the fixed bezel */}
-          <g stroke="#184335" strokeLinecap="round">
+          <g stroke="#123a2f" strokeLinecap="round">
             {TICKS.map((t, i) => (
               <line key={i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} strokeOpacity={t.long ? 0.42 : 0.18} strokeWidth={t.long ? 1 : 0.7} />
             ))}
@@ -140,14 +140,14 @@ export function ValuesDial() {
                     r={edge}
                     pathLength={1}
                     fill="none"
-                    stroke={lit ? ACCENT : "#184335"}
+                    stroke={lit ? ACCENT : "#123a2f"}
                     strokeOpacity={lit ? 0.7 : 0.24}
                     strokeWidth={lit ? 1.1 : 0.8}
                     className="values-dial-path"
                     style={{ transitionDelay: `${i * 0.2 + k * 0.1}s, 0s, 0s, 0s` }}
                   />
                 ))}
-                <g className="values-dial-letters" fill={lit ? ACCENT : "#184335"} fillOpacity={lit ? 0.95 : 0.45}>
+                <g className="values-dial-letters" fill={lit ? ACCENT : "#123a2f"} fillOpacity={lit ? 0.95 : 0.45}>
                   {Array.from({ length: times }, (_, k) => (
                     <text key={k} className="font-sans" fontSize={FONT} fontWeight={600} letterSpacing={TRACK} textAnchor="middle">
                       <textPath href={`#values-dial-${i}`} startOffset={`${((k + 0.5) / times) * 100}%`}>
@@ -164,9 +164,9 @@ export function ValuesDial() {
           })}
 
           {/* the Ventrion star at the centre */}
-          <circle r={46} fill="#e3e6dd" fillOpacity={0.5} stroke="#184335" strokeOpacity={0.14} strokeWidth={0.8} />
+          <circle r={46} fill="#e3e6dd" fillOpacity={0.5} stroke="#123a2f" strokeOpacity={0.14} strokeWidth={0.8} />
           <svg x={-STAR / 2} y={-STAR / 2} width={STAR} height={STAR} viewBox={MARK_VIEWBOX} overflow="visible">
-            <path d={MARK_PATH} fill="#184335" fillRule="evenodd" />
+            <path d={MARK_PATH} fill="#123a2f" fillRule="evenodd" />
           </svg>
         </svg>
       </div>

@@ -21,13 +21,13 @@
   --color-coal: #efeade;
   --color-graphite: #ece6d8;
   --color-smoke: #e2dac9;
-  --color-ivory: #123b30;
-  --color-mist: #4f6359;
-  --color-ash: #6f8077;
+  --color-ivory: #123a2f;
+  --color-mist: #626a67;
+  --color-ash: #6f7774;
   /* The action colour (historical token name "burgundy"): primary buttons, the two bands, the map's
      focused market, hairlines and markers. Claret, the wine relative of damson. Keep lib/palette.ts
      ACCENT equal to --color-burgundy. */
-  --color-burgundy: #b52336;
+  --color-burgundy: #b32638;
   --color-burgundy-deep: #8e1a29;
   /* the hero button's hover over photographs lightens rather than darkens */
   --color-burgundy-hi: #c52f40;
@@ -35,14 +35,16 @@
   --color-band-from: #600d19;
   --color-band-to: #ba293d;
   /* the selected stage's bar on the portal's green stage band */
-  --color-stage-bar: #b52336;
+  --color-stage-bar: #b32638;
   /* The Ventrion green: the star mark, ornaments and fine lines */
-  --color-mark: #184335;
+  --color-mark: #123a2f;
   /* Theme-independent light text on the action colour, green or photos */
   --color-paper: #f4f0e6;
-  --color-line: rgb(24 67 53 / 0.15);
-  --color-line-strong: rgb(24 67 53 / 0.3);
-  --color-alert: #b52336;
+  /* Graphite Grey: map routes, diagram labels and secondary text; its lighter tint draws the dividers */
+  --color-grey: #626a67;
+  --color-line: rgb(98 106 103 / 0.2);
+  --color-line-strong: rgb(98 106 103 / 0.38);
+  --color-alert: #b32638;
   --color-whatsapp: #25d366;
 
   --font-serif: var(--font-display), "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -99,12 +101,12 @@
 
 .portal-light {
   --color-pbg: #f4f0e6;
-  --color-pfg: #123b30;
+  --color-pfg: #123a2f;
   --color-pcard: rgb(255 255 255 / 0.72);
   --color-pcard-solid: #fcfbf8;
   --color-pmint: #24604a;
   --color-pgold: #8a6320;
-  --color-pred: #b52336;
+  --color-pred: #b32638;
   color-scheme: light;
 }
 

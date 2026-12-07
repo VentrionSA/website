@@ -13,7 +13,7 @@ import { ACCENT } from "@/lib/palette";
  */
 
 const LINE = "rgb(24 67 53 / 0.5)";
-const GREEN = "#184335";
+const GREEN = "#123a2f";
 const BURGUNDY = ACCENT;
 const INK = "#f4f0e6";
 
@@ -75,11 +75,11 @@ export function ClosedCircle() {
         </g>
       )}
 
-      <g className="font-serif" fill={GREEN} fontSize={14} fontStyle="italic">
+      <g className="font-serif" fill="#626a67" fontSize={14} fontStyle="italic">
         <text x={A.x - 14} y={A.y + 4} textAnchor="end" fillOpacity={0.8}>
           The first meeting
         </text>
-        <text x={B.x + 20} y={B.y + 4} fill={BURGUNDY}>
+        <text x={B.x + 20} y={B.y + 4}>
           The best possible outcome
         </text>
       </g>

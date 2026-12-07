@@ -71,7 +71,7 @@ export function Contact() {
             Contact us
           </Eyebrow>
           <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-paper [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
-            Speak with Ventrion <em className="text-paper">directly.</em>
+            Speak with Ventrion <em className="text-burgundy">directly.</em>
           </SplitHeading>
 
           <SignatureSeam light className="mt-10 sm:mt-12" />

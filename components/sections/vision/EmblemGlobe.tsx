@@ -14,7 +14,7 @@ import { ACCENT } from "@/lib/palette";
  */
 
 const LINE = "rgb(24 67 53 / 0.5)";
-const GREEN = "#184335";
+const GREEN = "#123a2f";
 const SAGE = "#5b796c";
 const BURGUNDY = ACCENT;
 
@@ -149,7 +149,7 @@ export function EmblemGlobe() {
       <circle cx={C.x} cy={C.y} r={R} fill="#e3e6dd" fillOpacity={0.55} stroke={LINE} strokeWidth={0.9} />
       <path data-grid fill="none" stroke={LINE} strokeOpacity={0.45} strokeWidth={0.45} />
       <path data-land fill={SAGE} fillOpacity={0.5} stroke={GREEN} strokeOpacity={0.55} strokeWidth={0.5} strokeLinejoin="round" />
-      <path data-routes fill="none" stroke={BURGUNDY} strokeOpacity={0.7} strokeWidth={1} strokeDasharray="3 3" className="vm-routes" />
+      <path data-routes fill="none" stroke="#626a67" strokeOpacity={0.8} strokeWidth={1} strokeDasharray="3 3" className="vm-routes" />
       {[HOME, ...CONTINENTS].map((p, i) => (
         <g key={p.join()} data-star style={{ opacity: 0 }}>
           <path d={MARK_PATH} fillRule="evenodd" fill={i === 0 ? BURGUNDY : GREEN} stroke="#f4f0e6" strokeWidth={40} paintOrder="stroke" />
