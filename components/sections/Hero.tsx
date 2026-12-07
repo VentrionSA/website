@@ -239,7 +239,7 @@ export function Hero() {
               </span>
               <span className="line-mask">
                 <span className="hero-line italic text-paper" style={i(1)}>
-                  In every <span className="text-burgundy [text-shadow:0_1px_2px_rgba(9,24,19,0.6),0_0_18px_rgba(9,24,19,0.6)]">direction.</span>
+                  In every direction.
                 </span>
               </span>
             </h1>
