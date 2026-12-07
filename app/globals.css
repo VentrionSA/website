@@ -30,7 +30,7 @@
   --color-burgundy: #6b478c;
   --color-burgundy-deep: #4e3467;
   /* the hero button's hover over photographs lightens rather than darkens */
-  --color-burgundy-hi: #7a52a0;
+  --color-burgundy-hi: #7d5a9c;
   /* the two coloured bands (About us, Values) */
   --color-band-from: #332149;
   --color-band-to: #684687;
@@ -42,7 +42,7 @@
   --color-paper: #f4f0e6;
   --color-line: rgb(24 67 53 / 0.15);
   --color-line-strong: rgb(24 67 53 / 0.3);
-  --color-alert: #644079;
+  --color-alert: #6b478c;
   --color-whatsapp: #25d366;
 
   --font-serif: var(--font-display), "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -63,14 +63,14 @@
   --color-pcard-solid: #142b24;
   --color-pmint: #8cc5a8;
   --color-pgold: #f6dcb0;
-  --color-pred: #d4bae4;
+  --color-pred: #bf8fe8;
 
   /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
   --color-champagne: #f6dcb0; /* no longer used on the public site; kept for reference */
 
   /* Damson: the third colour, between the green and the red. Emphasised and italic headline
      words: the deep tone on light grounds, the light tone (lilac) on dark grounds and photos */
-  --color-damson: #644079;
+  --color-damson: #56405f;
   --color-damson-light: #d4bae4;
 }
 
@@ -84,9 +84,10 @@
 }
 /* Theme switches that are not colours: the Contact photograph's tint and the pearl cards' blush */
 :root {
-  --contact-shade: #0b0810;
-  --contact-gray: 1;
-  --contact-tint: 0.6;
+  --contact-shade: #06120e;
+  --contact-filter: grayscale(1) brightness(1.3) contrast(1.1);
+  --contact-tint-color: #2a6b55;
+  --contact-tint: 0.85;
   --vcard-blush: 238 230 244;
 }
 .portal-dark {

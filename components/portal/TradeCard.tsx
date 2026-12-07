@@ -69,7 +69,7 @@ function Rail({ stage, half }: { stage: DealStage; half: boolean }) {
     <div className="mt-5" role="img" aria-label={`Stage ${current + 1} of ${n}: ${stage}${half ? ", its document received" : ""}`}>
       <div className="relative h-[15px]">
         <div className="absolute left-[7px] right-[7px] top-[6px] h-[3px] rounded-full bg-pfg/12" />
-        <div className="absolute left-[7px] top-[6px] h-[3px] rounded-full bg-[linear-gradient(90deg,var(--color-pmint),var(--color-burgundy))]" style={{ width: `calc((100% - 14px) * ${pct / 100})` }} />
+        <div className="absolute left-[7px] top-[6px] h-[3px] rounded-full bg-[linear-gradient(90deg_in_oklch,var(--color-pmint),var(--color-burgundy))]" style={{ width: `calc((100% - 14px) * ${pct / 100})` }} />
         {half && current < n - 1 ? (
           <span className="absolute top-[4px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-burgundy shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-burgundy)_25%,transparent)]" style={{ left: at(reach) }} />
         ) : null}

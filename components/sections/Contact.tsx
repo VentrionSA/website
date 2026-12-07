@@ -16,7 +16,7 @@ function CallBar() {
   return (
     <a
       href={call.href}
-      className="group relative flex w-full items-center gap-5 overflow-hidden bg-burgundy px-6 py-6 text-left text-paper shadow-[0_30px_60px_-34px_color-mix(in_srgb,var(--color-burgundy-deep)_60%,transparent)] transition-colors duration-500 hover:bg-burgundy-deep sm:gap-7 sm:px-10 sm:py-8"
+      className="group relative flex w-full items-center gap-5 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper bg-burgundy px-6 py-6 text-left text-paper shadow-[0_30px_60px_-34px_color-mix(in_srgb,var(--color-burgundy-deep)_60%,transparent)] transition-colors duration-500 hover:bg-burgundy-deep sm:gap-7 sm:px-10 sm:py-8"
     >
       <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-paper/10" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full border border-paper/10" />
@@ -25,7 +25,7 @@ function CallBar() {
         <Phone className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} aria-hidden="true" />
       </span>
       <span className="relative min-w-0 flex-1">
-        <span className="block font-text text-[11px] uppercase tracking-[0.26em] text-paper/75 sm:text-[12px]">{call.label}</span>
+        <span className="block font-text text-[11px] uppercase tracking-[0.26em] text-paper/80 sm:text-[12px]">{call.label}</span>
         <span className="mt-2 block whitespace-nowrap font-serif text-[clamp(1.75rem,5.2vw,3.5rem)] font-medium leading-[0.95] [font-variant-numeric:lining-nums_tabular-nums]">
           {call.isPhone ? call.detail : "Speak with us"}
         </span>
@@ -61,8 +61,8 @@ export function Contact() {
             keeps the words clear. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[var(--contact-shade)]">
           <div className="contact-siq absolute inset-0 md:inset-auto md:inset-y-0 md:left-1/2 md:aspect-[440/697] md:-translate-x-1/2">
-            <Image src={BACKDROPS.contact} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" quality={90} placeholder="blur" className="object-cover object-[55%_50%] [filter:grayscale(var(--contact-gray))]" />
-            <div className="absolute inset-0 bg-[var(--color-band-from)] opacity-[var(--contact-tint)] mix-blend-color" />
+            <Image src={BACKDROPS.contact} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" quality={90} placeholder="blur" className="object-cover object-[55%_50%] [filter:var(--contact-filter)]" />
+            <div className="absolute inset-0 bg-[var(--contact-tint-color)] opacity-[var(--contact-tint)] mix-blend-color" />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--contact-shade)_60%,transparent)_0%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_38%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_68%,color-mix(in_srgb,var(--contact-shade)_72%,transparent)_100%)]" />
         </div>
