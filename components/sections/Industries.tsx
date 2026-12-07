@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { PhotoPrinciple } from "./principles/PhotoPrinciple";
 import { Ornament } from "@/components/ui/Ornament";
 import { Emphasis } from "@/components/ui/Emphasis";
 import plantDusk from "@/assets/images/industries/chemical-plant-dusk.jpg";
@@ -30,7 +31,7 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
 ];
 
 /**
- * "Our industries": the heading set in a night photograph of a bulk terminal over a soft pool of shade,
+ * "Our industries": set as the commitments are, the photograph fading into the page with the heading and the claim in green beside it,
  * its pretitle and key words in damson (lilac),
  * then the industries, each named in the display serif straight on its photograph over a pool of shade,
  * the key word in damson italic. On phones the industries
@@ -42,26 +43,19 @@ export function Industries() {
       <div className="shell mb-[clamp(2.5rem,5vw,4rem)]">
         <Ornament />
       </div>
-      <Reveal className="relative isolate" y={24}>
-        <Image src={plantDusk} alt="A chemical plant lit at dusk: stairways, columns and pipework against a deep blue sky." sizes="100vw" quality={100} placeholder="blur" className="h-[24rem] w-full object-cover object-[50%_40%] sm:object-[50%_26%] sm:h-[clamp(24rem,38vw,34rem)]" />
-        <div className="absolute inset-0 flex items-center justify-center p-5">
-          {/* no box: the words sit on the photograph, over a soft pool of shade that fades to nothing */}
-          <div className="relative isolate px-8 py-8 text-center [text-shadow:0_1px_14px_rgba(5,12,10,0.55)] sm:px-14 sm:py-11">
-            <span aria-hidden="true" className="pointer-events-none absolute -inset-x-[18%] -inset-y-[45%] -z-10 bg-[radial-gradient(closest-side,rgba(5,12,10,0.78),rgba(5,12,10,0.58)_45%,rgba(5,12,10,0.24)_75%,transparent)]" />
-            <Eyebrow align="center" className="!text-champagne lg:!text-[19px] lg:!tracking-[0.32em]">Our industries</Eyebrow>
-            <SplitHeading id="industries-title" className="display-md mt-5 max-w-[20ch] text-balance text-paper sm:mt-6 lg:mt-7 lg:max-w-[24ch] lg:!text-[clamp(4.4rem,6vw,6.4rem)]">
-              Where we <em className="text-grey-tint">create opportunities.</em>
-            </SplitHeading>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* the claim: where the network stands in these two industries */}
-      <Reveal className="shell" y={16}>
-        <p className="mx-auto mt-[clamp(2.25rem,4.5vw,3.5rem)] max-w-[44rem] text-balance text-center font-serif text-[clamp(1.35rem,2.1vw,1.8rem)] font-medium leading-[1.3] text-ivory">
-          {INDUSTRIES_CLAIM}
-        </p>
-      </Reveal>
+      {/* the heading set as the commitments are: the photograph fading into the page, the words in green beside it */}
+      <PhotoPrinciple
+        as="div"
+        titleAs="h2"
+        titleId="industries-title"
+        before={<Eyebrow className="mb-7 max-sm:items-start max-sm:text-left">Our industries</Eyebrow>}
+        principle={{ title: "Where we *create opportunities.*", lead: INDUSTRIES_CLAIM, body: [] }}
+        image={plantDusk}
+        side="right"
+        position="50% 40%"
+        alt="A chemical plant lit at dusk: stairways, columns and pipework against a deep blue sky."
+        overlap={false}
+      />
 
       {/* on phones the industries run edge to edge, each on its own portrait photograph */}
       <div className="mt-[clamp(2rem,4vw,3rem)] sm:shell">

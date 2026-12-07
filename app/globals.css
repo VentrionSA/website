@@ -424,6 +424,16 @@
     animation: hero-fade 1.4s var(--ease-premium) both;
     animation-delay: calc(0.55s + var(--i, 0) * 0.12s);
   }
+  /* the hero's signature mark: its rule grows out from the star */
+  .hero-rule {
+    transform-origin: left center;
+    animation: hero-rule 1.6s var(--ease-premium) 1.05s both;
+  }
+  @keyframes hero-rule {
+    from {
+      transform: scaleX(0);
+    }
+  }
 
   /* Homepage preloader */
   .preloader {
@@ -447,7 +457,8 @@
   }
   /* Hold the hero entrance until the curtain lifts */
   body:has(#preloader) .hero-line,
-  body:has(#preloader) .hero-fade {
+  body:has(#preloader) .hero-fade,
+  body:has(#preloader) .hero-rule {
     animation-play-state: paused;
   }
 

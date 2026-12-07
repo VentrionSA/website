@@ -27,7 +27,18 @@ export function PhotoPrinciple({
   overlap = true,
   sizes = "100vw",
   children,
+  as: Wrapper = "li",
+  titleAs: Title = "h3",
+  titleId,
+  before,
 }: {
+  /** The wrapper: a list item inside the commitments' list, or a plain block where it stands alone. */
+  as?: "li" | "div";
+  /** The title's element: h3 inside a section, h2 where it heads a section of its own. */
+  titleAs?: "h2" | "h3";
+  titleId?: string;
+  /** Set above the title, e.g. the section's eyebrow. */
+  before?: ReactNode;
   principle: Pick<Principle, "title" | "lead" | "body" | "closing">;
   /** Anything that follows the principle's own words (the due diligence adds its standards). */
   children?: ReactNode;
@@ -46,7 +57,7 @@ export function PhotoPrinciple({
   const photoRight = side === "right";
 
   return (
-    <li className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
+    <Wrapper className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
       {/* The photograph: a block above the copy, then from 1280px the band's background. Its edges
           fade out by a mask on the photograph itself (photo-fade), not by a layer of page colour laid
           over it: Safari can leave a hairline of the moving picture showing past such a layer. */}
@@ -72,9 +83,10 @@ export function PhotoPrinciple({
             stagger={0.1}
             className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:w-[40%] xl:max-w-none xl:py-24 ${photoRight ? "" : "sm:ml-auto"}`}
           >
-            <h3 data-reveal className={PRINCIPLE_TITLE}>
+            {before}
+            <Title data-reveal id={titleId} className={PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />
-            </h3>
+            </Title>
             {principle.lead ? (
               <p data-reveal className="mt-7 max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
                 <Emphasis text={principle.lead} className="text-ivory" />
@@ -98,6 +110,6 @@ export function PhotoPrinciple({
           </Reveal>
         </div>
       </div>
-    </li>
+    </Wrapper>
   );
 }

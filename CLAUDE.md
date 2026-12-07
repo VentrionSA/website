@@ -37,10 +37,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
   #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
-  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline is all white (ivory), "direction." included, with the strapline "Independent trade facilitation" on a red tag styled as the
-  "Arrange a meeting" button; in the red and green bands the text is ivory and the emphasised words grey (titles such as
-  "How we see it" and "What sets us apart" white-ish, ivory at 75%); Industries title "Our industries" champagne #f6dcb0,
-  "create opportunities" grey; industry cards: the numbers 01/02 in ivory, their dashes and the key words ("Chemical",
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline is all white (ivory), "direction." included; above it the signature mark (the small ivory star with a fine
+  rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, serving principal
+  traders, offtakers and distributors." (the red tag is gone); in the red and green bands the text is ivory and the emphasised words grey (titles such as
+  "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
+  eyebrow and heading in green, "create opportunities." in wine, the claim in a corporate voice); industry cards: the numbers 01/02 in ivory, their dashes and the key words ("Chemical",
   "Fertilizer") in Ventrion Red, each name on one line on phones; Contact "directly" in Ventrion Red (exact, by the owner's choice); closing "counterparties" and "to them" red. Where those words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424

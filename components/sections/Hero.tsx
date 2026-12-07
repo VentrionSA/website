@@ -6,6 +6,7 @@ import { Pause, Play } from "lucide-react";
 import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { BACKDROPS, type HeroVideoSlide } from "@/lib/backdrops";
 import { HERO_REGIONS } from "@/lib/content";
+import { LogoMark } from "@/components/brand/Logo";
 
 /** How long a slide's cross-fade takes; an outgoing film plays on through it. */
 const FADE_MS = 1600;
@@ -221,13 +222,15 @@ export function Hero() {
 
         <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">
           <div data-hero-copy className="flex max-w-[44rem] flex-col max-sm:flex-1 lg:max-w-none text-paper [text-shadow:0_1px_18px_rgba(9,24,19,0.35)] lg:pl-[0.72vw]">
-            {/* the strapline on a red tag, styled as the "Arrange a meeting" button */}
-            <p
-              className="hero-fade order-1 inline-flex items-center self-start whitespace-nowrap bg-burgundy px-3.5 py-2 font-text max-sm:mt-[clamp(2.75rem,8svh,4.75rem)] text-[10px] font-medium uppercase leading-none tracking-[0.16em] text-paper [text-shadow:none] sm:text-[10.5px] lg:px-4 lg:py-2.5 lg:text-[11.5px]"
+            {/* the signature mark: the Ventrion star, small, a fine rule running out from it */}
+            <span
+              aria-hidden="true"
+              className="hero-fade order-1 flex items-center self-start text-paper max-sm:mt-[clamp(2.75rem,8svh,4.75rem)] [filter:drop-shadow(0_1px_8px_rgba(9,24,19,0.45))]"
               style={i(0)}
             >
-              Independent trade facilitation
-            </p>
+              <LogoMark className="block h-auto w-[clamp(20px,2.05vw,30px)] shrink-0" />
+              <span className="hero-rule ml-[clamp(12px,1.2vw,18px)] block h-px w-[clamp(150px,18vw,290px)] bg-[linear-gradient(90deg,rgb(244_240_230/0.8),rgb(244_240_230/0.5)_40%,transparent)]" />
+            </span>
 
             <h1
               id="hero-title"
@@ -244,6 +247,14 @@ export function Hero() {
                 </span>
               </span>
             </h1>
+
+            {/* what Ventrion is, and for whom */}
+            <p
+              className="hero-fade order-2 mt-[clamp(1.1rem,1.6vw,1.6rem)] max-w-[22rem] font-text text-[clamp(15px,1.25vw,19px)] leading-[1.55] text-paper/[0.88] [text-shadow:0_1px_14px_rgba(9,24,19,0.5)] sm:max-w-[34rem]"
+              style={i(1)}
+            >
+              An independent trade facilitation house in Saudi Arabia, serving principal traders, offtakers and distributors.
+            </p>
 
             <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-10 items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
               <a
