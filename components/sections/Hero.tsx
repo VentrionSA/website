@@ -186,7 +186,8 @@ export function Hero() {
       mm.add(MOTION_QUERIES.motion, () => {
         const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true } as const;
         gsap.to("[data-hero-media]", { yPercent: 9, scale: 1.04, ease: "none", scrollTrigger: st });
-        gsap.to("[data-hero-copy]", { yPercent: -12, autoAlpha: 0.15, ease: "none", scrollTrigger: st });
+        // the copy drifts up a touch with the page; it never fades, so the buttons stay solid
+        gsap.to("[data-hero-copy]", { yPercent: -8, ease: "none", scrollTrigger: st });
       });
     },
     { scope: root },

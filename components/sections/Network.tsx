@@ -5,6 +5,7 @@ import { MARKETS, REGIONS } from "@/lib/content";
 import { useInViewport, usePrefersReducedMotion } from "@/lib/device";
 import { NetworkMap } from "./network/NetworkMap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Ornament } from "@/components/ui/Ornament";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { NetworkBand } from "./network/NetworkBand";
@@ -98,6 +99,7 @@ export function Network() {
       <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)]">
         {/* the space above "Our reach" matches the space above the red band that ends "About us" */}
         <div className="shell relative pt-10 max-sm:text-center sm:pt-[clamp(4rem,8vw,7rem)]">
+          <Ornament className="mb-[clamp(3.5rem,7vw,6rem)]" />
           <Eyebrow index="02">Our reach</Eyebrow>
           <SplitHeading
             id="network-title"

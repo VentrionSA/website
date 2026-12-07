@@ -46,10 +46,10 @@ export function Closing() {
             className="object-cover object-[60%_50%] lg:object-[50%_50%]"
           />
         </Drift>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,24,19,0.25)_0%,rgba(9,24,19,0.45)_42%,rgba(9,24,19,0.88)_78%,rgba(9,24,19,0.94)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.92)_0%,rgba(9,24,19,0.82)_32%,rgba(9,24,19,0.38)_56%,rgba(9,24,19,0.08)_78%,rgba(9,24,19,0.04)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,24,19,0.35)_0%,rgba(9,24,19,0.62)_30%,rgba(9,24,19,0.7)_62%,rgba(9,24,19,0.55)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.92)_0%,rgba(9,24,19,0.82)_32%,rgba(9,24,19,0.38)_56%,rgba(9,24,19,0.08)_78%,rgba(9,24,19,0.04)_100%)]" />
       </div>
 
-      <div className="shell grid min-h-[min(86svh,48rem)] items-end pb-[clamp(3.5rem,8vw,6rem)] pt-[min(46svh,22rem)] lg:grid-cols-12 lg:items-center lg:py-[clamp(5rem,8vw,7rem)]">
+      <div className="shell grid min-h-[min(86svh,48rem)] items-center py-[clamp(4rem,10svh,6rem)] lg:grid-cols-12 lg:py-[clamp(5rem,8vw,7rem)]">
         <div className="flex flex-col items-center text-center lg:col-span-12">
           {/* the statement split by the emblem: who deals with whom above it, what Ventrion does for them below */}
           <SplitHeading id="closing-title" className="max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]">

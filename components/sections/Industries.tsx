@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { Ornament } from "@/components/ui/Ornament";
 import { Emphasis } from "@/components/ui/Emphasis";
 import plantDusk from "@/assets/images/industries/chemical-plant-dusk.jpg";
 import refineryNight from "@/assets/images/industries/chemical-refinery-night.jpg";
@@ -13,7 +14,7 @@ type Picture = { image: StaticImageData; alt: string; position: string };
 /** Each industry's photograph on wider screens, and a portrait one of its own on phones. */
 /** Under the heading: where Ventrion's network stands in its two industries. */
 const INDUSTRIES_CLAIM =
-  "Our network sits at the top of industrial chemicals and agricultural fertilizer, and it did not get there by waiting. We keep the circle small, the standard exacting and our word final. Others knock; we are already in the room.";
+  "Our network stands at the top of the industrial chemical and agricultural fertilizer sectors. We engage selectively, hold every mandate to an exacting standard and complete due diligence on each counterparty before we facilitate any trade.";
 
 const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
   {
@@ -38,6 +39,9 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
 export function Industries() {
   return (
     <section id="industries" aria-labelledby="industries-title" className="relative isolate overflow-clip bg-ink py-[clamp(3.5rem,7vw,6rem)]">
+      <div className="shell mb-[clamp(2.5rem,5vw,4rem)]">
+        <Ornament />
+      </div>
       <Reveal className="relative isolate" y={24}>
         <Image src={plantDusk} alt="A chemical plant lit at dusk: stairways, columns and pipework against a deep blue sky." sizes="100vw" quality={100} placeholder="blur" className="h-[24rem] w-full object-cover object-[50%_40%] sm:object-[50%_26%] sm:h-[clamp(24rem,38vw,34rem)]" />
         <div className="absolute inset-0 flex items-center justify-center p-5">

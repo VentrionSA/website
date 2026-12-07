@@ -51,6 +51,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
+- Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
+  `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).
 - Call-out cards with `spine` carry the Ventrion spine down the left edge: ivory star outlines (`SpineStrip`, `components/brand/spine-paths.ts`)
   on a solid strip of Ventrion Red (`.vcard-spine` in `app/globals.css`).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;

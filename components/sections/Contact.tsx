@@ -1,5 +1,6 @@
 import { ArrowUpRight, KeyRound, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Ornament } from "@/components/ui/Ornament";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/icons";
@@ -67,6 +68,7 @@ export function Contact() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--contact-shade)_60%,transparent)_0%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_38%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_68%,color-mix(in_srgb,var(--contact-shade)_72%,transparent)_100%)]" />
         </div>
         <div className="shell relative flex flex-col items-center text-center">
+          <Ornament light className="mb-[clamp(2.5rem,5vw,4rem)] w-full" />
           <Eyebrow index="05" align="center" className="!text-paper/85">
             Contact us
           </Eyebrow>

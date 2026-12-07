@@ -1,6 +1,7 @@
 "use client";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Ornament } from "@/components/ui/Ornament";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Callout } from "@/components/ui/Callout";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,8 +9,11 @@ import { EdgeBand } from "./about/EdgeBand";
 
 export function Introduction() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pt-[clamp(1.75rem,3vw,2.75rem)]">
-      <div className="shell flex flex-col items-center text-center">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)] max-sm:pt-0">
+      <div className="shell">
+        <Ornament />
+      </div>
+      <div className="shell mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">
         <Eyebrow index="01" align="center">
           About us
         </Eyebrow>
