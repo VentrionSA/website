@@ -44,7 +44,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   eyebrow and heading in green, "create opportunities." in wine, the claim in the owner's words, two paragraphs, plain, the second opening "Millions of tons"); "Our reach":
   "Global growth." and "Expanded possibilities." each on one line; on photographs the emphasised words are ivory (the owner found the dark red unreadable there; sulphur yellow
   and the red over a deeper shade were previewed and not chosen): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
-  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; closing "counterparties" and "to them" ivory italic, over a soft text shadow. Where other emphasised words sit
+  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; closing "counterparties" and "to them" in sulphur yellow #e9d45e italic (token `sulphur`, the owner's choice), over a soft text shadow. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
@@ -60,6 +60,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Central Asia | Asia")
   has "Middle East" and "Asia" in equal columns either side of "Central Asia" from 640px, so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship (the
   Kingdom Centre slide was removed at the owner's request).
+- Our commitment: each block is set as Our industries is, its name as the small label (`Eyebrow`) and a heading sentence beneath (`PhotoPrinciple`
+  `before`): "Our relationships" / "Built on *trust and discretion.*" then the lead and body; "The Ventrion standard" (was "Quality over quantity") /
+  "Quality runs through *everything we facilitate*: the product, the people and the process." (a heading over 60 characters takes `PRINCIPLE_TITLE_LONG`,
+  the same face a step smaller on a wider measure); "Due diligence" / "Applied to every party, *without exception.*".
 - Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
   `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).
 - Call-out cards with `spine` carry the Ventrion spine down the left edge: ivory star outlines (`SpineStrip`, `components/brand/spine-paths.ts`)

@@ -33,11 +33,15 @@ const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "righ
   },
 };
 
+/** Each commitment is set as "Our industries" is: its name as the small label, the heading sentence beneath it. */
+const LABEL = "mb-7 max-sm:items-start max-sm:text-left";
+
 /** Due diligence: brief and formal, with how Ventrion treats enquiries beneath it. */
 function DueDiligence() {
   return (
     <PhotoPrinciple
-      principle={{ title: DUE_DILIGENCE.title, lead: DUE_DILIGENCE.lead, body: DUE_DILIGENCE.body }}
+      principle={{ title: DUE_DILIGENCE.title, body: DUE_DILIGENCE.body }}
+      before={<Eyebrow className={LABEL}>{DUE_DILIGENCE.label}</Eyebrow>}
       image={boardroom}
       side="left"
       position="30% 40%"
@@ -78,7 +82,13 @@ export function Values() {
 
         <ul className="mt-[clamp(3rem,6vw,5rem)]">
           {PRINCIPLES.map((principle) => (
-            <PhotoPrinciple key={principle.id} principle={principle} {...PHOTOS[principle.id]} />
+            <PhotoPrinciple
+              key={principle.id}
+              principle={principle}
+              before={principle.label ? <Eyebrow className={LABEL}>{principle.label}</Eyebrow> : null}
+              {...PHOTOS[principle.id]}
+              overlap={false}
+            />
           ))}
           <DueDiligence />
         </ul>

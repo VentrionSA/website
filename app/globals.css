@@ -78,6 +78,8 @@
      words: the deep tone on light grounds, the light tone (lilac) on dark grounds and photos */
   --color-damson: #841424;
   --color-damson-light: #ef8c8c;
+  /* sulphur yellow: the closing statement's two key phrases, over the dark ice photograph */
+  --color-sulphur: #e9d45e;
 }
 
 /* Light and shade of the blind emboss (components/brand/Emblem.tsx): on ivory, and in the dark portal */

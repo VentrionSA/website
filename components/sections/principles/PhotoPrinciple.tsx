@@ -8,6 +8,10 @@ import { Drift } from "@/components/ui/Drift";
 /** The principles' titles: large, solid, set in the display serif. */
 export const PRINCIPLE_TITLE =
   "max-w-[14ch] text-balance font-serif text-[clamp(2.75rem,5.2vw,5.75rem)] font-medium leading-[1.02] tracking-[-0.01em] text-ivory";
+/** The same face for a heading a full sentence long (the quality commitment): a step smaller on a wider measure, so it
+ *  settles in about four lines instead of seven. */
+export const PRINCIPLE_TITLE_LONG =
+  "max-w-[22ch] text-balance font-serif text-[clamp(2.15rem,3.7vw,4.1rem)] font-medium leading-[1.06] tracking-[-0.01em] text-ivory";
 
 /**
  * A principle set over a photograph, used as the band's background.
@@ -89,7 +93,7 @@ export function PhotoPrinciple({
             className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:w-[40%] xl:max-w-none xl:py-24 ${photoRight ? "" : "sm:ml-auto"}`}
           >
             {before}
-            <Title data-reveal id={titleId} className={PRINCIPLE_TITLE}>
+            <Title data-reveal id={titleId} className={principle.title.replace(/\*/g, "").length > 60 ? PRINCIPLE_TITLE_LONG : PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />
             </Title>
             {leadParagraphs.map((paragraph, i) => (

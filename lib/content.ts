@@ -112,6 +112,9 @@ export type PrincipleId = "principals" | "quality";
 
 export type Principle = {
   id: PrincipleId;
+  /** The small label above the heading, set as "Our industries" is. */
+  label?: string;
+  /** The heading sentence, set as "Where we create opportunities." is; *starred* words in wine italic. */
   title: string;
   /** Opening sentence, set in the serif. *Starred* words are emphasised. */
   lead?: string;
@@ -123,7 +126,8 @@ export type Principle = {
 export const PRINCIPLES: Principle[] = [
   {
     id: "principals",
-    title: "Our *Relationships*",
+    label: "Our relationships",
+    title: "Built on *trust and discretion.*",
     lead: "Our circle runs deep across the fertiliser, metals, agricultural and agrochemical trades, and counts among it *some of the most established names in each.*",
     body: [
       "We welcome every new relationship, provided it is one worth keeping. In our experience, they last a lifetime.",
@@ -131,8 +135,8 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     id: "quality",
-    title: "*Quality* Over Quantity",
-    lead: "Quality runs through *everything we facilitate*: the product, the people and the process.",
+    label: "The Ventrion standard",
+    title: "Quality runs through *everything we facilitate*: the product, the people and the process.",
     body: [
       "Every product facilitated through Ventrion meets the procurer’s requirements and expectations. And the whole process is handled professionally.",
     ],
@@ -142,8 +146,8 @@ export const PRINCIPLES: Principle[] = [
 /* ── Due diligence, and how we treat enquiries: closing "Our commitment" ── */
 
 export const DUE_DILIGENCE = {
-  title: "Due *Diligence*",
-  lead: "Applied to every party, *without exception.*",
+  label: "Due diligence",
+  title: "Applied to every party, *without exception.*",
   body: [
     "Every counterparty is subject to Ventrion’s due diligence before any engagement proceeds. It is carried out on every engagement, in line with international compliance standards and regulatory frameworks, and it is never waived.",
   ],
