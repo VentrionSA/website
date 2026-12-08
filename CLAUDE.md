@@ -58,8 +58,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
 - Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom. Phones: 52px
-  throughout, the lock-up (star 28px, wordmark 112px) never shrinks, and once the page scrolls the wordmark fades away and the star stands alone;
-  it comes back only at the top of the page again (the owner's choice); from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
+  throughout, the lock-up a star of 28px beside a wordmark of 92px, and it stays put as the page scrolls (a fade-on-scroll was tried and taken out); from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
   the lock-up centres exactly (an inline link left it 4px high), level with the key, the menu and the nav links; the wordmark has an explicit width
   and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px the lock-up is set to the hero's own star and
   hairline (`lg:pl-[calc(0.5rem+0.72vw)]`, the hero copy's own inset), so the two stars stand on one line, measured at 0.0px apart. From 1024px the glass takes its colour from whatever passes under it, as glass does (the owner found the old
