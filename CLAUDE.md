@@ -37,8 +37,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
   #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
-  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline in ivory with "opportunities." and "direction." in Ventrion Red (the owner's choice), brightened to #e04a5f
-  (token `burgundy-bright`) because the exact #B32638 sank into the dark hero photographs; above it the signature mark (the small ivory star with a fine
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in champagne italic #f6dcb0 (the owner's
+  colourway, from a screenshot of an earlier version; the red trial used token `burgundy-bright` #e04a5f); above it the signature mark (the small ivory star with a fine
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, for principal
   traders, offtakers and distributors worldwide." (the red tag is gone; never "serving" next to "principal", the owner finds it servile); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
