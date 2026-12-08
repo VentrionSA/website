@@ -43,7 +43,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   traders, offtakers and distributors worldwide." (the red tag is gone; never "serving" next to "principal", the owner finds it servile); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
   eyebrow and heading in green, "create opportunities." in wine, the claim in the owner's words, two paragraphs, plain, the second opening "Millions of tons"); "Our reach":
-  "Global growth." and "Expanded possibilities." each on one line; on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
+  "Global growth." and "Expanded possibilities." each on one line, the second indented from 640px to start at the first line's midpoint; on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
   (above) and the closing (sulphur, below): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
   Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; closing "counterparties" and "to them" in sulphur yellow #e9d45e italic (token `sulphur`, the owner's choice), over a soft text shadow. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint

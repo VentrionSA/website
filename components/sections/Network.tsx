@@ -105,9 +105,10 @@ export function Network() {
             id="network-title"
             className="display-xl mt-8 text-ivory max-sm:mx-auto max-sm:text-[11.2vw] max-sm:leading-[1.02]"
           >
-            {/* each phrase on a line of its own; on phones the first set left, the second right, the two overlapping in the middle to fill the width */}
+            {/* each phrase on a line of its own; on phones the first set left, the second right, the two overlapping in the middle to fill the width;
+                from 640px the second line starts where the first line's midpoint falls ("Global growth." is 5.72em wide) */}
             <span className="block whitespace-nowrap max-sm:text-left">Global growth.</span>{" "}
-            <em className="block whitespace-nowrap text-damson max-sm:text-right">Expanded possibilities.</em>
+            <em className="block whitespace-nowrap text-damson max-sm:text-right sm:pl-[2.86em]">Expanded possibilities.</em>
           </SplitHeading>
         </div>
 
