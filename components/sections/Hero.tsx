@@ -253,7 +253,7 @@ export function Hero() {
               className="hero-fade order-2 mt-[clamp(1.1rem,1.6vw,1.6rem)] max-w-[22rem] font-text text-[clamp(15px,1.25vw,19px)] leading-[1.55] text-paper/[0.88] [text-shadow:0_1px_14px_rgba(9,24,19,0.5)] sm:max-w-[34rem]"
               style={i(1)}
             >
-              An independent trade facilitation house in Saudi Arabia, serving principal traders, offtakers and distributors.
+              An independent trade facilitation house in Saudi Arabia, for principal traders, offtakers and distributors worldwide.
             </p>
 
             <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-10 items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
