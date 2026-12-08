@@ -78,7 +78,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   `pb-[calc(100lvh_-_100svh_+_1.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar. The corporate line runs to
   `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide.
   On phones the slideshow opens on the sulphur ship, then the vessel highway (two container ships passing under a road bridge, seen from above;
-  it replaced the lower-resolution copy of the same photograph), then the glass towers and the warehouse. The building-facade film was removed from
+  the owner's chosen edit of the photograph, which replaced an earlier, smaller copy of the same scene), then the glass towers and the warehouse. The building-facade film was removed from
   wide screens at the owner's request, leaving the water tower, the sulphur port, the glass towers and the city film; the Kingdom Centre and the
   aerial sulphur-yard slides went earlier.
 - Mission, Vision & Values: the mission and the vision stand in two columns, each a drawing, a label, the statement and a pearl call-out card.
