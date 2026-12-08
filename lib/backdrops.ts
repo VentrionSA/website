@@ -12,7 +12,6 @@ import glassTowers from "@/assets/images/backdrops/glass-towers.jpg";
 import ironGate from "@/assets/images/backdrops/iron-gate.webp";
 import iceWater from "@/assets/images/backdrops/ice-water.jpg";
 import petra from "@/assets/images/backdrops/contact-petra-siq.jpg";
-import kingdomTower from "@/assets/images/backdrops/hero-kingdom-centre.webp";
 import sulfurShip from "@/assets/images/backdrops/hero-sulfur-ship.jpg";
 import waterTower from "@/assets/images/backdrops/hero-water-tower.jpg";
 import sulfurYard from "@/assets/images/backdrops/hero-sulfur-yard-aerial.jpg";
@@ -35,7 +34,6 @@ export type HeroSlide = HeroImageSlide | HeroVideoSlide;
  */
 const heroSlides: HeroSlide[] = [
   { kind: "image", src: waterTower, position: "object-[50%_45%]", ms: 5000, only: "desktop" },
-  { kind: "image", src: kingdomTower, position: "object-center", ms: 5000, only: "phone" },
   { kind: "image", src: sulfurShip, position: "object-[62%_50%]", ms: 5000 },
   { kind: "video", poster: facadePoster, film: "/media/hero-facade-1080.mp4", position: "object-center", ms: 6000, only: "desktop" },
   { kind: "image", src: sulfurYard, position: "object-center", ms: 5000, only: "phone" },
