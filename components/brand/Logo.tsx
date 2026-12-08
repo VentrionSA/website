@@ -8,6 +8,7 @@ export function LogoMark({ className, title }: SvgProps) {
     <svg
       viewBox={MARK_VIEWBOX}
       className={className}
+      overflow="visible"
       fill="currentColor"
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
@@ -24,6 +25,8 @@ export function LogoWordmark({ className, title }: SvgProps) {
     <svg
       viewBox={WORDMARK_VIEWBOX}
       className={className}
+      // drawn past its box: the "O" sits a fraction above the viewBox foot, and Safari's rounding trimmed it
+      overflow="visible"
       fill="currentColor"
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}

@@ -66,8 +66,10 @@ export function Navigation() {
             />
           </a>
 
+          {/* the menu in small tracked capitals, the family of the section labels ("OUR INDUSTRIES") and of the wordmark beside it */}
           <nav aria-label="Primary" className="hidden lg:-mr-[0.9vw] lg:block">
-            <ul className="flex items-center gap-[clamp(1.4rem,2.3vw,3rem)]">
+            {/* lifted 1px: Manrope sets its capitals a touch low in the line, this puts them on the wordmark's centre line */}
+            <ul className="relative -top-px flex items-center gap-[clamp(1.4rem,2.3vw,3rem)]">
               {NAV_LINKS.map((link) => {
                 const id = link.href.replace("/#", "");
                 const isActive = active === id;
@@ -76,7 +78,7 @@ export function Navigation() {
                     <a
                       href={link.href}
                       aria-current={isActive ? "true" : undefined}
-                      className={`link-draw font-text text-[clamp(15px,1.12vw,20px)] tracking-[0.025em] text-ivory transition-opacity duration-500 ${
+                      className={`link-draw font-sans text-[11px] font-medium uppercase leading-none tracking-[0.15em] after:-bottom-[0.6rem] xl:text-[11.5px] xl:tracking-[0.18em] text-ivory transition-opacity duration-500 ${
                         isActive ? "" : "opacity-90 hover:opacity-100"
                       }`}
                     >
@@ -86,9 +88,9 @@ export function Navigation() {
                 );
               })}
               <li className="flex items-center gap-[clamp(1.4rem,2.3vw,3rem)]">
-                <span aria-hidden="true" className="h-5 w-px bg-mark/30" />
-                <PortalTrigger className="link-draw flex items-center gap-2 font-text text-[clamp(14px,1.02vw,18px)] tracking-[0.025em] text-ivory opacity-90 transition-opacity duration-500 hover:opacity-100">
-                  <KeyRound className="h-[0.95em] w-[0.95em]" strokeWidth={1.5} aria-hidden="true" />
+                <span aria-hidden="true" className="h-4 w-px bg-mark/30" />
+                <PortalTrigger className="link-draw flex items-center gap-2 font-sans text-[11px] font-medium uppercase leading-none tracking-[0.15em] after:-bottom-[0.6rem] xl:text-[11.5px] xl:tracking-[0.18em] text-ivory opacity-90 transition-opacity duration-500 hover:opacity-100">
+                  <KeyRound className="h-[1.15em] w-[1.15em]" strokeWidth={1.6} aria-hidden="true" />
                   Client portal
                 </PortalTrigger>
               </li>
@@ -98,7 +100,7 @@ export function Navigation() {
           <div className="relative z-10 flex items-center gap-1 lg:hidden">
             <PortalTrigger
               label="Client portal"
-              className="flex h-11 w-11 items-center justify-center text-ivory transition-opacity hover:opacity-80"
+              className="flex h-11 w-11 items-center justify-center text-ivory transition-[color,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-80"
             >
               <KeyRound className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
             </PortalTrigger>
@@ -113,12 +115,12 @@ export function Navigation() {
             >
               <span className="relative block h-3 w-7">
                 <span
-                  className={`absolute left-0 h-px w-full bg-ivory transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute left-0 h-px w-full bg-ivory transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     open ? "top-1/2 rotate-45" : "top-0"
                   }`}
                 />
                 <span
-                  className={`absolute left-0 h-px bg-ivory transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute left-0 h-px bg-ivory transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     open ? "top-1/2 w-full -rotate-45" : "top-full w-2/3"
                   }`}
                 />

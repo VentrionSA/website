@@ -61,6 +61,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px
   its lettering is ivory throughout: clear glass over the hero, and once the page scrolls (or from the start on pages with no hero, the legal pages)
   smoked glass, a 42% Ventrion Green tint over the page blurred 24px, saturated 2x and dimmed to 0.58 (ivory measured at 4.75:1 or better everywhere);
+  the desktop menu is set in small tracked capitals in Manrope 500 (the section labels' family, beside the wordmark's geometric caps: 11px,
+  0.15em; 11.5px, 0.18em from 1280px), chosen by a judged comparison with the serif options;
   below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Central Asia | Asia")
   has "Middle East" and "Asia" in equal columns either side of "Central Asia" from 640px, so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship, then the container bridge (the
   Kingdom Centre and the aerial sulphur-yard slides were removed at the owner's request).
