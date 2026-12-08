@@ -40,8 +40,9 @@ export function Navigation() {
   }, [open]);
 
   const solid = scrolled && !open;
-  // A standard bar: 64px over the hero and 56px once scrolled on phones, 80px and 64px from 1024px;
-  // the lock-up settles a size smaller as the bar slims.
+  // A standard bar. Phones: 60px throughout, the lock-up never shrinks. From 1024px: 64px over the hero,
+  // 56px once scrolled, the lock-up a size smaller. The wordmark is given both width and height (748:94):
+  // Safari sizes a small auto-height SVG a fraction short and trimmed the foot of the "O".
   const morph = "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
   return (
@@ -53,14 +54,15 @@ export function Navigation() {
       >
         <div
           className={`shell flex items-center justify-between ${morph} ${
-            solid ? "h-[56px] lg:h-[64px]" : "h-[64px] lg:h-[80px]"
+            solid ? "h-[60px] lg:h-[56px]" : "h-[60px] lg:h-[64px]"
           }`}
         >
-          <a href="/#top" className="relative z-10 -m-2 p-2" aria-label="Ventrion — back to top">
+          {/* a flex box, not an inline link, so no line-height gap sits under the lock-up and it centres in the bar */}
+          <a href="/#top" className="relative z-10 -m-2 flex items-center p-2" aria-label="Ventrion — back to top">
             <LogoLockup
               className={`gap-2.5 ${morph} lg:gap-3`}
-              markClassName={`w-auto ${morph} ${solid ? "h-[24px] lg:h-[28px]" : "h-[28px] lg:h-[36px]"}`}
-              wordClassName={`h-auto ${morph} ${solid ? "w-[86px] lg:w-[98px]" : "w-[98px] lg:w-[126px]"}`}
+              markClassName={`h-[28px] w-auto overflow-visible ${morph} ${solid ? "lg:h-[26px]" : "lg:h-[30px]"}`}
+              wordClassName={`h-[14.07px] w-[112px] overflow-visible ${morph} ${solid ? "lg:h-[12.06px] lg:w-[96px]" : "lg:h-[13.57px] lg:w-[108px]"}`}
             />
           </a>
 

@@ -616,15 +616,18 @@
     background-color: transparent;
     background-image: linear-gradient(color-mix(in srgb, var(--color-ink) 36%, transparent), color-mix(in srgb, var(--color-ink) 36%, transparent));
   }
-  /* from 1024px the bar's lettering is ivory throughout, so once the page scrolls the glass is tinted
-     Ventrion Green behind it, deep enough for the ivory to read over the light page */
+  /* from 1024px the bar's lettering is ivory throughout, so once the page scrolls the glass is smoked: a light
+     Ventrion Green tint (42%) over the page blurred, saturated and dimmed behind it, so the colours beneath show
+     through (the red and green bands, the photographs) while the ivory still reads at 4.5:1 or better everywhere */
   @media (min-width: 64rem) {
     /* ...and on pages without a hero photograph (the legal pages) the bar is tinted from the start */
     .liquid-glass-light,
     .liquid-glass-clear:not(.nav-on-photo) {
       --color-ivory: #f4f0e6;
       --color-mark: #f4f0e6;
-      background-image: linear-gradient(color-mix(in srgb, #123a2f 80%, transparent), color-mix(in srgb, #123a2f 80%, transparent));
+      background-image: linear-gradient(color-mix(in srgb, #123a2f 42%, transparent), color-mix(in srgb, #123a2f 42%, transparent));
+      -webkit-backdrop-filter: blur(24px) saturate(2) brightness(0.58);
+      backdrop-filter: blur(24px) saturate(2) brightness(0.58);
     }
     .liquid-glass-light::before,
     .liquid-glass-clear:not(.nav-on-photo)::before {

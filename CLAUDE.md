@@ -55,9 +55,12 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
-- Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom, a standard
-  height (phones 64px over the hero, 56px scrolled; from 1024px 80px and 64px) with the lock-up sized to match. From 1024px
-  its lettering is ivory throughout: clear glass over the hero, and once the page scrolls (or from the start on pages with no hero, the legal pages) a Ventrion Green tint (80%) behind the ivory;
+- Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom. Phones: 60px
+  throughout, the lock-up (star 28px, wordmark 112px) never shrinks; from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
+  the lock-up centres exactly (an inline link left it 4px high), level with the key, the menu and the nav links; the wordmark has an explicit width
+  and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px
+  its lettering is ivory throughout: clear glass over the hero, and once the page scrolls (or from the start on pages with no hero, the legal pages)
+  smoked glass, a 42% Ventrion Green tint over the page blurred 24px, saturated 2x and dimmed to 0.58 (ivory measured at 4.75:1 or better everywhere);
   below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Central Asia | Asia")
   has "Middle East" and "Asia" in equal columns either side of "Central Asia" from 640px, so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship, then the container bridge (the
   Kingdom Centre and the aerial sulphur-yard slides were removed at the owner's request).
