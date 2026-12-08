@@ -100,13 +100,16 @@ export function Network() {
         {/* the space above "Our reach" matches the space above the red band that ends "About us" */}
         <div className="shell relative pt-10 max-sm:text-center sm:pt-[clamp(4rem,8vw,7rem)]">
           <Ornament className="mb-[clamp(3.5rem,7vw,6rem)]" />
-          <Eyebrow index="02">Our reach</Eyebrow>
+          <Eyebrow index="02" align="center">
+            Our reach
+          </Eyebrow>
           <SplitHeading
             id="network-title"
-            className="display-xl mt-8 text-ivory max-sm:mx-auto max-sm:text-[11.2vw] max-sm:leading-[1.02]"
+            className="display-xl mt-8 text-ivory max-sm:mx-auto max-sm:text-[11.2vw] max-sm:leading-[1.02] sm:mx-auto sm:w-fit"
           >
             {/* each phrase on a line of its own; on phones the first set left, the second right, the two overlapping in the middle to fill the width;
-                from 640px the second line starts where the first line's midpoint falls ("Global growth." is 5.72em wide) */}
+                from 640px the second line starts where the first line's midpoint falls ("Global growth." is 5.72em wide) and the staggered pair,
+                measured as one block, stands on the centre line of the page */}
             <span className="block whitespace-nowrap max-sm:text-left">Global growth.</span>{" "}
             <em className="block whitespace-nowrap text-damson max-sm:text-right sm:pl-[2.86em]">Expanded possibilities.</em>
           </SplitHeading>

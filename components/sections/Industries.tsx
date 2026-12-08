@@ -14,7 +14,7 @@ type Picture = { image: StaticImageData; alt: string; position: string };
 /** Under the heading, in the owner's words: where Ventrion's network stands in its two industries, then what has passed through its hands. */
 const INDUSTRIES_CLAIM = [
   "Our network stands at the top of the industrial chemical and agricultural fertilizer sectors. They have been a part of what makes our world grow and develop.",
-  "Millions of tons were moved through their hands, but the true effect of our network is immeasurable.",
+  "Millions of tons were moved through their hands, but the true effect of our associates cannot be measured by numbers or expressed by words.",
 ];
 
 const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [

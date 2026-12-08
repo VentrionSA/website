@@ -12,6 +12,9 @@ import { MobileMenu } from "./MobileMenu";
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.href.replace("/#", ""));
 
+// the bar's own middle line, where it looks to see what it is passing over (60px on phones, 56-64px from 1024px)
+const BAR_MID = 30;
+
 export function Navigation() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -32,6 +35,41 @@ export function Navigation() {
   }, [open]);
   const active = useActiveSection(SECTION_IDS, isHome);
 
+  // What the glass is standing over. The photographs and the two coloured bands are marked `data-nav-dark`
+  // in the page; a one-pixel band across the bar's own middle watches for them, so the glass can smoke over
+  // and its lettering turn ivory there, and go back to the frosted page colour over the ivory.
+  const [onDark, setOnDark] = useState(false);
+  useEffect(() => {
+    const marks = document.querySelectorAll("[data-nav-dark]");
+    if (!marks.length) {
+      setOnDark(false);
+      return;
+    }
+    const seen = new Set<Element>();
+    let io: IntersectionObserver | null = null;
+    const watch = () => {
+      io?.disconnect();
+      seen.clear();
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) seen.add(e.target);
+            else seen.delete(e.target);
+          }
+          setOnDark(seen.size > 0);
+        },
+        { rootMargin: `-${BAR_MID}px 0px -${Math.max(0, window.innerHeight - BAR_MID - 1)}px 0px`, threshold: 0 },
+      );
+      marks.forEach((m) => io?.observe(m));
+    };
+    watch();
+    window.addEventListener("resize", watch);
+    return () => {
+      window.removeEventListener("resize", watch);
+      io?.disconnect();
+    };
+  }, [pathname]);
+
   // The bar is always in view, on every section; it only condenses once the page scrolls.
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 32));
 
@@ -48,9 +86,9 @@ export function Navigation() {
   return (
     <>
       <header
-        className={`liquid-glass fixed inset-x-0 top-0 z-[60] transition-[background-color,box-shadow,backdrop-filter] duration-700 ${
+        className={`liquid-glass fixed inset-x-0 top-0 z-[60] transition-[background-color,background-image,box-shadow,backdrop-filter] duration-700 ${
           solid ? "liquid-glass-light" : "liquid-glass-clear"
-        } ${isHome && !scrolled && !open ? "nav-on-photo" : ""}`}
+        } ${onDark ? "nav-on-dark" : ""} ${isHome && !scrolled && !open ? "nav-on-photo" : ""}`}
       >
         <div
           className={`shell flex items-center justify-between ${morph} ${
@@ -78,7 +116,7 @@ export function Navigation() {
                     <a
                       href={link.href}
                       aria-current={isActive ? "true" : undefined}
-                      className={`link-draw font-sans text-[11px] font-medium uppercase leading-none tracking-[0.15em] after:-bottom-[0.6rem] xl:text-[11.5px] xl:tracking-[0.18em] text-ivory transition-opacity duration-500 ${
+                      className={`link-draw font-sans text-[11px] font-medium uppercase leading-none tracking-[0.15em] after:-bottom-[0.6rem] xl:text-[11.5px] xl:tracking-[0.18em] text-ivory transition-[color,opacity] duration-700 ${
                         isActive ? "" : "opacity-90 hover:opacity-100"
                       }`}
                     >
@@ -88,8 +126,8 @@ export function Navigation() {
                 );
               })}
               <li className="flex items-center gap-[clamp(1.4rem,2.3vw,3rem)]">
-                <span aria-hidden="true" className="h-4 w-px bg-mark/30" />
-                <PortalTrigger className="link-draw flex items-center gap-2 font-sans text-[11px] font-medium uppercase leading-none tracking-[0.15em] after:-bottom-[0.6rem] xl:text-[11.5px] xl:tracking-[0.18em] text-ivory opacity-90 transition-opacity duration-500 hover:opacity-100">
+                <span aria-hidden="true" className="h-4 w-px bg-mark/30 transition-colors duration-700" />
+                <PortalTrigger className="link-draw flex items-center gap-2 font-sans text-[11px] font-medium uppercase leading-none tracking-[0.15em] after:-bottom-[0.6rem] xl:text-[11.5px] xl:tracking-[0.18em] text-ivory opacity-90 transition-[color,opacity] duration-700 hover:opacity-100">
                   <KeyRound className="h-[1.15em] w-[1.15em]" strokeWidth={1.6} aria-hidden="true" />
                   Client portal
                 </PortalTrigger>

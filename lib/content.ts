@@ -29,7 +29,7 @@ export const MENU_LINKS: MenuLink[] = [
 ];
 
 /** The regions named in the band beneath the hero. */
-export const HERO_REGIONS = ["Middle East", "Central Asia", "Asia"] as const;
+export const HERO_REGIONS = ["Middle East", "Asia", "Central Asia"] as const;
 
 /* ── Markets (network reach — not office locations) ─────────────────────── */
 

@@ -74,8 +74,11 @@ export function Values() {
             <Eyebrow index="04" align="center">
               Our commitment
             </Eyebrow>
-            <SplitHeading id="commitment-title" className="display-md mt-8 max-w-[22ch] text-balance text-ivory">
-              Every counterpart vetted. Every meeting in confidence. <em className="text-damson">Every commitment kept.</em>
+            {/* from 1024px each sentence takes a line of its own; below that the three run on and balance */}
+            <SplitHeading id="commitment-title" className="display-md mt-8 max-w-[22ch] text-balance text-ivory lg:max-w-none">
+              <span className="lg:block">Every counterpart vetted.</span>{" "}
+              <span className="lg:block">Every meeting in confidence.</span>{" "}
+              <em className="text-damson lg:block">Every commitment kept.</em>
             </SplitHeading>
           </div>
         </div>

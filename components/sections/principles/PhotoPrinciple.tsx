@@ -18,7 +18,12 @@ export const PRINCIPLE_TITLE_LONG =
  *
  * From 1280px up the photograph runs the full width of the band, and the page colour
  * reaches in from the copy's side so the words sit on ivory while the picture opens out
- * on the other side. Below that the photograph sits above the copy, edge to edge, and the
+ * on the other side. Where the copy stands on the right (the relationships and the due
+ * diligence) its column is held narrow enough that its left edge falls at 66% of the window
+ * at any width, inside the page colour's wedge, so its words keep clear of the picture: the
+ * wedge is measured on the photograph, which runs edge to edge, while the copy is measured
+ * on the shell, which stops at 1680px, so a plain percentage drifts off it as the screen widens.
+ * Below that the photograph sits above the copy, edge to edge, and the
  * title rises over its faded lower edge. The picture drifts gently as the page scrolls;
  * the title stays fully solid.
  */
@@ -90,7 +95,7 @@ export function PhotoPrinciple({
         <div className="shell">
           <Reveal
             stagger={0.1}
-            className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:w-[40%] xl:max-w-none xl:py-24 ${photoRight ? "" : "sm:ml-auto"}`}
+            className={`pb-16 sm:max-w-[36rem] sm:pb-20 xl:max-w-none xl:py-24 ${photoRight ? "xl:w-[40%]" : "sm:ml-auto xl:w-[clamp(22rem,calc(50%-16vw),34%)]"}`}
           >
             {before}
             <Title data-reveal id={titleId} className={principle.title.replace(/\*/g, "").length > 60 ? PRINCIPLE_TITLE_LONG : PRINCIPLE_TITLE}>

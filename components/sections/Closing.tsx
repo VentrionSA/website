@@ -33,7 +33,7 @@ export function Closing() {
   );
 
   return (
-    <section ref={root} id="closing" aria-labelledby="closing-title" className="relative isolate overflow-clip bg-[#0b1d17] text-paper">
+    <section ref={root} data-nav-dark id="closing" aria-labelledby="closing-title" className="relative isolate overflow-clip bg-[#0b1d17] text-paper">
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         <Drift className="absolute inset-x-0 -inset-y-[8%]" distance={8} scale={1.06}>
           <Image
@@ -51,15 +51,16 @@ export function Closing() {
 
       <div className="shell grid min-h-[min(86svh,48rem)] items-center py-[clamp(4rem,10svh,6rem)] lg:grid-cols-12 lg:py-[clamp(5rem,8vw,7rem)]">
         <div className="flex flex-col items-center text-center lg:col-span-12">
-          {/* the statement split by the emblem: who deals with whom above it, what Ventrion does for them below */}
+          {/* the statement split by the emblem: who deals with whom above it, what Ventrion does for them below.
+              It is set in one colour throughout, the page ivory: the two phrases are marked by the italic alone */}
           <SplitHeading id="closing-title" className="max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]">
-            Our <em className="text-sulphur [text-shadow:0_2px_18px_rgba(0,0,0,0.6),0_0_2px_rgba(0,0,0,0.35)]">counterparties</em> deal with Ventrion.
+            Our <em className="text-paper">counterparties</em> deal with Ventrion.
           </SplitHeading>
           <span data-closing-star className="my-[clamp(1.5rem,3.5vw,2.5rem)] inline-block text-paper/90">
             <LogoMark className="h-12 w-auto sm:h-14" />
           </span>
           <SplitHeading as="p" delay={0.15} className="max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]">
-            We bring the world <em className="text-sulphur [text-shadow:0_2px_18px_rgba(0,0,0,0.6),0_0_2px_rgba(0,0,0,0.35)]">to them.</em>
+            We bring the world <em className="text-paper">to them.</em>
           </SplitHeading>
         </div>
       </div>

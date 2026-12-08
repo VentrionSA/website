@@ -25,7 +25,10 @@ function Panel({ label, drawing, content, extra, className = "" }: { label: stri
           <span aria-hidden="true" className="h-px w-10 bg-burgundy sm:w-12" />
           {label}
         </h3>
-        <p data-reveal className={STATEMENT}>
+        {/* from 1024px the mission's four lines are held to the height of the vision's six (6.9em: six lines at
+            the statement's 1.15 leading, the same count at every width, the measure being set in ch), so the two
+            pearl cards below them start on the same line */}
+        <p data-reveal className={`${STATEMENT} lg:min-h-[6.9em]`}>
           <Emphasis text={content.statement} />
         </p>
         {extra ? <div data-reveal>{extra}</div> : null}

@@ -55,7 +55,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-clip bg-ink pb-[clamp(3rem,6vw,5rem)]">
       {/* the photograph sits behind the heading, the call bar and the links */}
-      <div className="relative isolate pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
+      <div data-nav-dark className="relative isolate pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
         {/* the Treasury at Petra glimpsed through the dark walls of the Siq. A tall photograph: on phones it
             fills the section; on wider screens it stands whole in the centre and its dark rock melts into
             the same near-black at the sides, so it is never stretched. A light shade at the top and foot

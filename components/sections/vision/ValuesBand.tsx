@@ -10,7 +10,7 @@ import { BandEmblem } from "@/components/brand/Emblem";
 
 export function ValuesBand() {
   return (
-    <div className="relative isolate overflow-hidden bg-[linear-gradient(110deg,var(--color-band-from)_0%,var(--color-band-to)_100%)] text-paper">
+    <div data-nav-dark className="relative isolate overflow-hidden bg-[linear-gradient(110deg,var(--color-band-from)_0%,var(--color-band-to)_100%)] text-paper">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,var(--color-band-from)_0%,var(--color-band-to)_100%)]" />
       <BandEmblem />
 

@@ -8,7 +8,7 @@ import { BandEmblem } from "@/components/brand/Emblem";
 
 export function NetworkBand() {
   return (
-    <div className="relative isolate overflow-hidden bg-ivory text-paper">
+    <div data-nav-dark className="relative isolate overflow-hidden bg-ivory text-paper">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,#0a241d_0%,#103429_44%,#174536_74%,#1d5141_100%)]" />
       <BandEmblem />
 

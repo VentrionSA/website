@@ -43,9 +43,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   traders, offtakers and distributors worldwide." (the red tag is gone; never "serving" next to "principal", the owner finds it servile); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
   eyebrow and heading in green, "create opportunities." in wine, the claim in the owner's words, two paragraphs, plain, the second opening "Millions of tons"); "Our reach":
-  "Global growth." and "Expanded possibilities." each on one line, the second indented from 640px to start at the first line's midpoint; on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
-  (above) and the closing (sulphur, below): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
-  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; closing "counterparties" and "to them" in sulphur yellow #e9d45e italic (token `sulphur`, the owner's choice), over a soft text shadow. Where other emphasised words sit
+  "Global growth." and "Expanded possibilities." each on one line, the second indented from 640px to start at the first line's midpoint, and the staggered
+  pair measured as one block and stood on the centre line (`sm:mx-auto sm:w-fit`); its label is centred, as 01, 03, 04 and 05 are (`Eyebrow align="center"`); on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
+  (above) and the closing (one ivory, below): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
+  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; the closing is set in one ivory throughout, "counterparties" and "to them" marked by the italic alone (the owner's choice; the sulphur yellow
+  #e9d45e they carried is kept as the token `sulphur`). Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
@@ -58,19 +60,32 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom. Phones: 60px
   throughout, the lock-up (star 28px, wordmark 112px) never shrinks; from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
   the lock-up centres exactly (an inline link left it 4px high), level with the key, the menu and the nav links; the wordmark has an explicit width
-  and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px
-  its lettering is ivory throughout: clear glass over the hero, and once the page scrolls (or from the start on pages with no hero, the legal pages)
-  smoked glass, a 46% Ventrion Green tint over the page blurred 24px, saturated 2x and dimmed to 0.54 (ivory measured at 5.3:1 or better everywhere;
-  42%/0.58 dipped to 4.4:1 over the ivory page);
+  and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px the glass takes its colour from whatever passes under it, as glass does (the owner found the old
+  bar read as a green slab over the ivory): over the page it is the page's own ivory at 68%, blurred 22px and saturated 1.9, so it all but disappears
+  over the ivory and only frosts what goes beneath, the lettering Ventrion Green as it is on phones; over the photographs and the three coloured bands it
+  smokes instead, a 42% Ventrion Green tint over the ground blurred 24px, saturated 2x and dimmed to 0.6, the lettering ivory. Those grounds carry
+  `data-nav-dark` (hero stage, the About and Mission red bands, the green band of Our reach, Contact's photograph, Closing) and an IntersectionObserver
+  watching a 1px band 30px down the bar switches between the two, both ways over 700ms. Measured 5.2:1 or better in both states, lettering and glass;
+  a 68% ivory veil is what the green needs over the darkest corner of a photograph.
+  Clear glass over the hero before the page scrolls (and on pages with no hero, the legal pages, the frosted glass from the start);
   the desktop menu is set in small tracked capitals in Manrope 500 (the section labels' family, beside the wordmark's geometric caps: 11px,
   0.15em; 11.5px, 0.18em from 1280px), chosen by a judged comparison with the serif options;
-  below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Central Asia | Asia")
-  has "Middle East" and "Asia" in equal columns either side of "Central Asia" from 640px, so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship, then the container bridge (the
+  below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Asia | Central Asia", the owner's order)
+  has the two outer names in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship, then the container bridge (the
   Kingdom Centre and the aerial sulphur-yard slides were removed at the owner's request).
-- Our commitment: each block is set as Our industries is, its name as the small label (`Eyebrow`) and a heading sentence beneath (`PhotoPrinciple`
+- Mission, Vision & Values: the mission and the vision stand in two columns, each a drawing, a label, the statement and a pearl call-out card.
+  From 1024px the statements are held to a common `lg:min-h-[6.9em]` (six lines at their 1.15 leading; the mission runs to four and the vision to
+  six at every width, the measure being set in ch), so the two cards start on the same line (the owner asked for the mission's to come down to the
+  vision's). Do not put that minimum on the values statement below them, which is one line.
+- Our commitment: its heading takes a line to each sentence from 1024px ("Every counterpart vetted." / "Every meeting in confidence." /
+  "*Every commitment kept.*", each a `lg:block` on a heading whose measure is released with `lg:max-w-none`); below that the three run on and balance.
+  Each block is set as Our industries is, its name as the small label (`Eyebrow`) and a heading sentence beneath (`PhotoPrinciple`
   `before`): "Our relationships" / "Built on *trust and discretion.*" then the lead and body; "The Ventrion standard" (was "Quality over quantity") /
   "Quality runs through *everything we facilitate*: the product, the people and the process." (a heading over 60 characters takes `PRINCIPLE_TITLE_LONG`,
-  the same face a step smaller on a wider measure); "Due diligence" / "Applied to every party, *without exception.*".
+  the same face a step smaller on a wider measure); "Due diligence" / "Applied to every party, *without exception.*". Where the copy stands on the right of the photograph (the relationships and the
+  due diligence) its column is `xl:w-[clamp(22rem,calc(50%-16vw),34%)]`, so its left edge falls at 66% of the window at any width and its words keep
+  clear of the picture: the page colour's wedge is measured on the photograph, which runs edge to edge, while the copy is measured on the shell, which
+  stops at 1680px, so a plain percentage drifts off the wedge as the screen widens.
 - Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
   `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).
 - Call-out cards with `spine` carry the Ventrion spine down the left edge: ivory star outlines (`SpineStrip`, `components/brand/spine-paths.ts`)
