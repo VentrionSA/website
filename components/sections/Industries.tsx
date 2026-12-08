@@ -1,7 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SplitHeading } from "@/components/ui/SplitHeading";
-import { Reveal } from "@/components/ui/Reveal";
 import { PhotoPrinciple } from "./principles/PhotoPrinciple";
 import { Ornament } from "@/components/ui/Ornament";
 import { Emphasis } from "@/components/ui/Emphasis";
@@ -13,9 +11,13 @@ import tractorPortrait from "@/assets/images/industries/fertilizer-tractor-portr
 
 type Picture = { image: StaticImageData; alt: string; position: string };
 /** Each industry's photograph on wider screens, and a portrait one of its own on phones. */
-/** Under the heading: where Ventrion's network stands in its two industries. */
-const INDUSTRIES_CLAIM =
-  "Our network stands at the top of the industrial chemical and agricultural fertilizer sectors. We engage selectively, hold every mandate to an exacting standard and complete due diligence on each counterparty before we facilitate any trade.";
+/** Under the heading: where Ventrion's network stands in its two industries, "Millions" in Ventrion Red and "tons" in Ventrion Green. */
+const INDUSTRIES_CLAIM = (
+  <>
+    Our network stands at the top of the industrial chemical and agricultural fertilizer sectors. They have been a part of what makes our world grow and develop.{" "}
+    <em className="text-burgundy">Millions</em> of <em className="text-ivory">tons</em> were moved through their hands, but the true effect of our network is immeasurable.
+  </>
+);
 
 const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
   {
@@ -32,9 +34,9 @@ const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
 
 /**
  * "Our industries": set as the commitments are, the photograph fading into the page with the heading and the claim in green beside it,
- * its pretitle and key words in damson (lilac),
+ * "create opportunities." in wine,
  * then the industries, each named in the display serif straight on its photograph over a pool of shade,
- * the key word in damson italic. On phones the industries
+ * the key word in ivory italic. On phones the industries
  * run edge to edge, each on a portrait photograph of its own. Images are served at full quality.
  */
 export function Industries() {
@@ -49,7 +51,8 @@ export function Industries() {
         titleAs="h2"
         titleId="industries-title"
         before={<Eyebrow className="mb-7 max-sm:items-start max-sm:text-left">Our industries</Eyebrow>}
-        principle={{ title: "Where we *create opportunities.*", lead: INDUSTRIES_CLAIM, body: [] }}
+        principle={{ title: "Where we *create opportunities.*", body: [] }}
+        lead={INDUSTRIES_CLAIM}
         image={plantDusk}
         side="right"
         position="50% 40%"
@@ -78,14 +81,14 @@ export function Industries() {
                 />
               </span>
               {/* no box: the name sits on the photograph over a soft pool of shade, as the section's heading does */}
-              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-[radial-gradient(120%_85%_at_22%_100%,rgba(5,12,10,0.82),rgba(5,12,10,0.55)_42%,rgba(5,12,10,0.18)_72%,transparent)]" />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-[radial-gradient(120%_85%_at_22%_100%,rgba(5,12,10,0.88),rgba(5,12,10,0.64)_42%,rgba(5,12,10,0.26)_72%,transparent)]" />
               <div className="absolute inset-x-5 bottom-5 [text-shadow:0_1px_14px_rgba(5,12,10,0.6)] sm:inset-x-8 sm:bottom-7">
                 <p aria-hidden="true" className="flex items-center gap-3 font-text text-[11px] font-medium uppercase tracking-[0.22em] text-burgundy sm:text-[12px]">
                   <span className="h-px w-7 bg-burgundy sm:w-9" />
                   <span className="tabular-nums text-paper">0{n + 1}</span>
                 </p>
                 <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.6rem,2.6vw,2.6rem)] font-medium uppercase leading-[1.08] tracking-[0.04em] text-paper max-sm:whitespace-nowrap max-sm:text-[min(1.6rem,calc((100vw-2.75rem)/13.8))] sm:mt-2">
-                  <Emphasis text={industry.name} className="text-burgundy" />
+                  <Emphasis text={industry.name} className="text-paper" />
                 </h3>
               </div>
             </li>

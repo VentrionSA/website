@@ -31,6 +31,7 @@ export function PhotoPrinciple({
   titleAs: Title = "h3",
   titleId,
   before,
+  lead,
 }: {
   /** The wrapper: a list item inside the commitments' list, or a plain block where it stands alone. */
   as?: "li" | "div";
@@ -39,6 +40,8 @@ export function PhotoPrinciple({
   titleId?: string;
   /** Set above the title, e.g. the section's eyebrow. */
   before?: ReactNode;
+  /** The lead set by hand, where its key words take colours of their own (Our industries). */
+  lead?: ReactNode;
   principle: Pick<Principle, "title" | "lead" | "body" | "closing">;
   /** Anything that follows the principle's own words (the due diligence adds its standards). */
   children?: ReactNode;
@@ -87,9 +90,9 @@ export function PhotoPrinciple({
             <Title data-reveal id={titleId} className={PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />
             </Title>
-            {principle.lead ? (
+            {lead || principle.lead ? (
               <p data-reveal className="mt-7 max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
-                <Emphasis text={principle.lead} className="text-ivory" />
+                {lead ?? <Emphasis text={principle.lead ?? ""} className="text-ivory" />}
               </p>
             ) : null}
             {principle.body.map((paragraph, i) => (

@@ -41,8 +41,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, serving principal
   traders, offtakers and distributors." (the red tag is gone); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
-  eyebrow and heading in green, "create opportunities." in wine, the claim in a corporate voice); industry cards: the numbers 01/02 in ivory, their dashes and the key words ("Chemical",
-  "Fertilizer") in Ventrion Red, each name on one line on phones; Contact "directly" in Ventrion Red (exact, by the owner's choice); closing "counterparties" and "to them" red. Where those words sit
+  eyebrow and heading in green, "create opportunities." in wine, the claim in the owner's words with "Millions" in Ventrion Red and "tons" in green italic); "Our reach":
+  "Global growth." and "Expanded possibilities." each on one line; on photographs the emphasised words are ivory (the owner found the dark red unreadable there; sulphur yellow
+  and the red over a deeper shade were previewed and not chosen): industry cards with the numbers 01/02 and the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
+  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; closing "counterparties" and "to them" ivory. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for

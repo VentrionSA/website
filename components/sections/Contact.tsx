@@ -65,7 +65,7 @@ export function Contact() {
             <Image src={BACKDROPS.contact} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" quality={90} placeholder="blur" className="object-cover object-[55%_50%] [filter:var(--contact-filter)]" />
             <div className="absolute inset-0 bg-[var(--contact-tint-color)] opacity-[var(--contact-tint)] mix-blend-color" />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--contact-shade)_60%,transparent)_0%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_38%,color-mix(in_srgb,var(--contact-shade)_30%,transparent)_68%,color-mix(in_srgb,var(--contact-shade)_72%,transparent)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--contact-shade)_66%,transparent)_0%,color-mix(in_srgb,var(--contact-shade)_38%,transparent)_38%,color-mix(in_srgb,var(--contact-shade)_36%,transparent)_68%,color-mix(in_srgb,var(--contact-shade)_76%,transparent)_100%)]" />
         </div>
         <div className="shell relative flex flex-col items-center text-center">
           <Ornament light className="mb-[clamp(2.5rem,5vw,4rem)] w-full" />
@@ -73,7 +73,7 @@ export function Contact() {
             Contact us
           </Eyebrow>
           <SplitHeading id="contact-title" className="display-lg mt-8 max-w-[17ch] text-balance text-paper [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
-            Speak with Ventrion <em className="text-burgundy">directly.</em>
+            Speak with Ventrion <em className="text-paper">directly.</em>
           </SplitHeading>
 
           <SignatureSeam light className="mt-10 sm:mt-12" />
