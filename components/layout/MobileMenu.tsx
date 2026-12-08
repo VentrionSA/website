@@ -115,7 +115,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           {/* scrolls on its own when a short screen cannot hold it all (Lenis leaves it alone) */}
           <div
             data-lenis-prevent
-            className="shell relative flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[5.75rem]"
+            className="shell relative flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[4.5rem]"
           >
             <nav aria-label="Mobile">
               <ul className="border-t border-line">

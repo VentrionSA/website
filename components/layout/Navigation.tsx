@@ -40,7 +40,8 @@ export function Navigation() {
   }, [open]);
 
   const solid = scrolled && !open;
-  // Transitions for the lock-up as it settles from the large hero size into the compact bar.
+  // A standard bar: 64px over the hero and 56px once scrolled on phones, 80px and 64px from 1024px;
+  // the lock-up settles a size smaller as the bar slims.
   const morph = "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
   return (
@@ -52,18 +53,18 @@ export function Navigation() {
       >
         <div
           className={`shell flex items-center justify-between ${morph} ${
-            solid ? "h-[68px]" : "h-[clamp(84px,7.5vw,128px)]"
+            solid ? "h-[56px] lg:h-[64px]" : "h-[64px] lg:h-[80px]"
           }`}
         >
           <a href="/#top" className="relative z-10 -m-2 p-2" aria-label="Ventrion — back to top">
             <LogoLockup
-              className={`${morph} ${solid ? "gap-3" : "gap-3 lg:gap-[1.14vw]"}`}
-              markClassName={`w-auto ${morph} ${solid ? "h-[30px]" : "h-[38px] lg:h-[clamp(44px,4.2vw,72px)]"}`}
-              wordClassName={`h-auto ${morph} ${solid ? "w-[104px]" : "w-[118px] lg:w-[clamp(132px,12.3vw,212px)]"}`}
+              className={`gap-2.5 ${morph} lg:gap-3`}
+              markClassName={`w-auto ${morph} ${solid ? "h-[24px] lg:h-[28px]" : "h-[28px] lg:h-[36px]"}`}
+              wordClassName={`h-auto ${morph} ${solid ? "w-[86px] lg:w-[98px]" : "w-[98px] lg:w-[126px]"}`}
             />
           </a>
 
-          <nav aria-label="Primary" className={`hidden lg:-mr-[0.9vw] lg:block ${morph} ${solid ? "" : "-translate-y-[0.8vw]"}`}>
+          <nav aria-label="Primary" className="hidden lg:-mr-[0.9vw] lg:block">
             <ul className="flex items-center gap-[clamp(1.4rem,2.3vw,3rem)]">
               {NAV_LINKS.map((link) => {
                 const id = link.href.replace("/#", "");

@@ -41,7 +41,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, serving principal
   traders, offtakers and distributors." (the red tag is gone); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
-  eyebrow and heading in green, "create opportunities." in wine, the claim in the owner's words with "Millions" in Ventrion Red and "tons" in green, both semibold italic); "Our reach":
+  eyebrow and heading in green, "create opportunities." in wine, the claim in the owner's words, two paragraphs, plain, the second opening "Millions of tons"); "Our reach":
   "Global growth." and "Expanded possibilities." each on one line; on photographs the emphasised words are ivory (the owner found the dark red unreadable there; sulphur yellow
   and the red over a deeper shade were previewed and not chosen): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
   Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; closing "counterparties" and "to them" ivory italic, over a soft text shadow. Where other emphasised words sit
@@ -54,7 +54,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
-- Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom. From 1024px
+- Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom, a standard
+  height (phones 64px over the hero, 56px scrolled; from 1024px 80px and 64px) with the lock-up sized to match. From 1024px
   its lettering is ivory throughout: clear glass over the hero, and once the page scrolls a Ventrion Green tint (80%) behind the ivory;
   below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Central Asia | Asia")
   sits in three equal columns from 640px so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship (the

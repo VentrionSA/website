@@ -28,7 +28,7 @@ export type HeroSlide = HeroImageSlide | HeroVideoSlide;
 
 /**
  * The owner's order. Wide screens: the Khobar water tower, the sulphur port, the facade film, the glass
- * towers and the city film. Phones: the Kingdom Centre, the sulphur port, the sulphur yard from above, a
+ * towers and the city film. Phones: the sulphur port, the sulphur yard from above, a
  * container ship under a bridge, the glass towers and a lit warehouse (no film on phones). On phones each picture fills the screen, framed by its
  * `position`; wider screens show it across their full width (see Hero.tsx).
  */

@@ -31,7 +31,7 @@ export function PhotoPrinciple({
   titleAs: Title = "h3",
   titleId,
   before,
-  lead,
+  leads,
 }: {
   /** The wrapper: a list item inside the commitments' list, or a plain block where it stands alone. */
   as?: "li" | "div";
@@ -40,8 +40,8 @@ export function PhotoPrinciple({
   titleId?: string;
   /** Set above the title, e.g. the section's eyebrow. */
   before?: ReactNode;
-  /** The lead set by hand, where its key words take colours of their own (Our industries). */
-  lead?: ReactNode;
+  /** A lead of more than one paragraph, each set as the lead is (Our industries). */
+  leads?: string[];
   principle: Pick<Principle, "title" | "lead" | "body" | "closing">;
   /** Anything that follows the principle's own words (the due diligence adds its standards). */
   children?: ReactNode;
@@ -58,7 +58,8 @@ export function PhotoPrinciple({
   overlap?: boolean;
 }) {
   const photoRight = side === "right";
-  const hasLead = Boolean(lead || principle.lead);
+  const leadParagraphs = leads ?? (principle.lead ? [principle.lead] : []);
+  const hasLead = leadParagraphs.length > 0;
 
   return (
     <Wrapper className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
@@ -91,11 +92,11 @@ export function PhotoPrinciple({
             <Title data-reveal id={titleId} className={PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />
             </Title>
-            {hasLead ? (
-              <p data-reveal className="mt-7 max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
-                {lead ?? <Emphasis text={principle.lead ?? ""} className="text-ivory" />}
+            {leadParagraphs.map((paragraph, i) => (
+              <p key={paragraph.slice(0, 24)} data-reveal className={`${i === 0 ? "mt-7" : "mt-5"} max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]`}>
+                <Emphasis text={paragraph} className="text-ivory" />
               </p>
-            ) : null}
+            ))}
             {principle.body.map((paragraph, i) => (
               <p
                 key={paragraph.slice(0, 24)}

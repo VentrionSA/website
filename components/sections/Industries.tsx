@@ -11,13 +11,11 @@ import tractorPortrait from "@/assets/images/industries/fertilizer-tractor-portr
 
 type Picture = { image: StaticImageData; alt: string; position: string };
 /** Each industry's photograph on wider screens, and a portrait one of its own on phones. */
-/** Under the heading: where Ventrion's network stands in its two industries, "Millions" in Ventrion Red and "tons" in Ventrion Green. */
-const INDUSTRIES_CLAIM = (
-  <>
-    Our network stands at the top of the industrial chemical and agricultural fertilizer sectors. They have been a part of what makes our world grow and develop.{" "}
-    <em className="font-semibold text-burgundy">Millions</em> of <em className="font-semibold text-ivory">tons</em> were moved through their hands, but the true effect of our network is immeasurable.
-  </>
-);
+/** Under the heading, in the owner's words: where Ventrion's network stands in its two industries, then what has passed through its hands. */
+const INDUSTRIES_CLAIM = [
+  "Our network stands at the top of the industrial chemical and agricultural fertilizer sectors. They have been a part of what makes our world grow and develop.",
+  "Millions of tons were moved through their hands, but the true effect of our network is immeasurable.",
+];
 
 const INDUSTRIES: { name: string; wide: Picture; phone: Picture }[] = [
   {
@@ -52,7 +50,7 @@ export function Industries() {
         titleId="industries-title"
         before={<Eyebrow className="mb-7 max-sm:items-start max-sm:text-left">Our industries</Eyebrow>}
         principle={{ title: "Where we *create opportunities.*", body: [] }}
-        lead={INDUSTRIES_CLAIM}
+        leads={INDUSTRIES_CLAIM}
         image={plantDusk}
         side="right"
         position="50% 40%"
