@@ -56,9 +56,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
 - Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom, a standard
   height (phones 64px over the hero, 56px scrolled; from 1024px 80px and 64px) with the lock-up sized to match. From 1024px
-  its lettering is ivory throughout: clear glass over the hero, and once the page scrolls a Ventrion Green tint (80%) behind the ivory;
+  its lettering is ivory throughout: clear glass over the hero, and once the page scrolls (or from the start on pages with no hero, the legal pages) a Ventrion Green tint (80%) behind the ivory;
   below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Central Asia | Asia")
-  sits in three equal columns from 640px so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship (the
+  has "Middle East" and "Asia" in equal columns either side of "Central Asia" from 640px, so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship (the
   Kingdom Centre slide was removed at the owner's request).
 - Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
   `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).

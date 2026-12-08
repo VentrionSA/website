@@ -615,12 +615,15 @@
   /* from 1024px the bar's lettering is ivory throughout, so once the page scrolls the glass is tinted
      Ventrion Green behind it, deep enough for the ivory to read over the light page */
   @media (min-width: 64rem) {
-    .liquid-glass-light {
+    /* ...and on pages without a hero photograph (the legal pages) the bar is tinted from the start */
+    .liquid-glass-light,
+    .liquid-glass-clear:not(.nav-on-photo) {
       --color-ivory: #f4f0e6;
       --color-mark: #f4f0e6;
       background-image: linear-gradient(color-mix(in srgb, #123a2f 80%, transparent), color-mix(in srgb, #123a2f 80%, transparent));
     }
-    .liquid-glass-light::before {
+    .liquid-glass-light::before,
+    .liquid-glass-clear:not(.nav-on-photo)::before {
       opacity: 0.4;
     }
   }

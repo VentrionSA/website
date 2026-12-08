@@ -312,7 +312,7 @@ export function Hero() {
       {/* The regions, in a band beneath the photograph. On phones the band runs on under Safari's floating
           bar, the names set high in it, so they clear the bar and the next section starts below the first screen. */}
       <div className="relative flex h-[clamp(4.25rem,9svh,6rem)] items-center justify-center bg-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.7)] max-sm:h-auto max-sm:items-start max-sm:pb-[calc(6.25rem+env(safe-area-inset-bottom))] max-sm:pt-[clamp(1.35rem,3.6svh,1.9rem)]">
-        {/* from 640px three equal columns, so "Central Asia" sits on the centre line and the dividers and side rules mirror each other */}
+        {/* from 640px "Middle East" and "Asia" sit in equal columns either side of "Central Asia", so it is on the centre line and the dividers and side rules mirror each other */}
         <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-ivory sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
           <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-mark/45 sm:block" />
           {HERO_REGIONS.map((region, n) => (
