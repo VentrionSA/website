@@ -78,9 +78,10 @@ export function Navigation() {
   }, [open]);
 
   const solid = scrolled && !open;
-  // A standard bar. Phones: 60px throughout, the lock-up never shrinks. From 1024px: 64px over the hero,
-  // 56px once scrolled, the lock-up a size smaller. The wordmark is given both width and height (748:94):
-  // Safari sizes a small auto-height SVG a fraction short and trimmed the foot of the "O".
+  // A standard bar. Phones: 52px throughout, the lock-up never shrinks, and once the page scrolls the
+  // wordmark fades away, leaving the star; it comes back only at the top of the page again. From 1024px:
+  // 64px over the hero, 56px once scrolled, the lock-up a size smaller. The wordmark is given both width
+  // and height (748:94): Safari sizes a small auto-height SVG a fraction short and trimmed the foot of the "O".
   const morph = "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
   return (
@@ -92,15 +93,15 @@ export function Navigation() {
       >
         <div
           className={`shell flex items-center justify-between ${morph} ${
-            solid ? "h-[60px] lg:h-[56px]" : "h-[60px] lg:h-[64px]"
+            solid ? "h-[52px] lg:h-[56px]" : "h-[52px] lg:h-[64px]"
           }`}
         >
           {/* a flex box, not an inline link, so no line-height gap sits under the lock-up and it centres in the bar */}
-          <a href="/#top" className="relative z-10 -m-2 flex items-center p-2" aria-label="Ventrion — back to top">
+          <a href="/#top" className="relative z-10 -m-2 flex items-center p-2 lg:pl-[calc(0.5rem+0.72vw)]" aria-label="Ventrion — back to top">
             <LogoLockup
               className={`gap-2.5 ${morph} lg:gap-3`}
               markClassName={`h-[28px] w-auto overflow-visible ${morph} ${solid ? "lg:h-[26px]" : "lg:h-[30px]"}`}
-              wordClassName={`h-[14.07px] w-[112px] overflow-visible ${morph} ${solid ? "lg:h-[12.06px] lg:w-[96px]" : "lg:h-[13.57px] lg:w-[108px]"}`}
+              wordClassName={`h-[14.07px] w-[112px] overflow-visible ${morph} lg:opacity-100 ${solid ? "max-lg:opacity-0 lg:h-[12.06px] lg:w-[96px]" : "lg:h-[13.57px] lg:w-[108px]"}`}
             />
           </a>
 

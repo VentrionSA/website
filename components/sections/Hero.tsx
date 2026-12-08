@@ -217,7 +217,7 @@ export function Hero() {
         {/* a faint green gradient from the left and the foot, so the words read over any picture */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.74)_0%,rgba(9,24,19,0.6)_32%,rgba(9,24,19,0.42)_56%,rgba(9,24,19,0.2)_78%,rgba(9,24,19,0.36)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.78)_0%,rgba(9,24,19,0.55)_38%,rgba(9,24,19,0.12)_70%,rgba(9,24,19,0.05)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.74)_0%,rgba(9,24,19,0.6)_32%,rgba(9,24,19,0.46)_56%,rgba(9,24,19,0.3)_78%,rgba(9,24,19,0.44)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.82)_0%,rgba(9,24,19,0.64)_38%,rgba(9,24,19,0.2)_70%,rgba(9,24,19,0.06)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
         />
 
         <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">
@@ -251,10 +251,10 @@ export function Hero() {
 
             {/* what Ventrion is, and for whom */}
             <p
-              className="hero-fade order-2 mt-[clamp(1.1rem,1.6vw,1.6rem)] max-w-[22rem] font-text text-[clamp(15px,1.25vw,19px)] leading-[1.55] text-paper/[0.88] [text-shadow:0_1px_14px_rgba(9,24,19,0.5)] sm:max-w-[34rem]"
+              className="hero-fade order-2 mt-[clamp(1.1rem,1.6vw,1.6rem)] max-w-[22rem] font-text text-[clamp(15px,1.25vw,19px)] leading-[1.55] text-paper [text-shadow:0_1px_3px_rgba(9,24,19,0.55),0_2px_18px_rgba(9,24,19,0.7)] sm:max-w-[38rem]"
               style={i(1)}
             >
-              An independent trade facilitation house in Saudi Arabia, for principal traders, offtakers and distributors worldwide.
+              An independent trade facilitation house in Saudi Arabia, for principal traders, offtakers, distributors and consumers worldwide.
             </p>
 
             <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-10 items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
@@ -308,27 +308,28 @@ export function Hero() {
             </button>
           </div>
         </div>
-      </div>
 
-      {/* The regions, in a band beneath the photograph. On phones the band runs on under Safari's floating
-          bar, the names set high in it, so they clear the bar and the next section starts below the first screen. */}
-      <div className="relative flex h-[clamp(4.25rem,9svh,6rem)] items-center justify-center bg-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.7)] max-sm:h-auto max-sm:items-start max-sm:pb-[calc(6.25rem+env(safe-area-inset-bottom))] max-sm:pt-[clamp(1.35rem,3.6svh,1.9rem)]">
-        {/* from 640px "Middle East" and "Central Asia" sit in equal columns either side of "Asia", so it is on the centre line and the dividers and side rules mirror each other */}
-        <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-ivory sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
-          <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-mark/45 sm:block" />
-          {HERO_REGIONS.map((region, n) => (
-            <Fragment key={region}>
-              {n > 0 ? (
-                <>
-                  <span aria-hidden="true" className="h-[1.15em] w-px bg-mark/70 lg:h-[1.9vw]" />
-                  <span className="sr-only">, </span>
-                </>
-              ) : null}
-              <span className="-mr-[0.145em] whitespace-nowrap sm:justify-self-center">{region}</span>
-            </Fragment>
-          ))}
-          <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-mark/45 sm:block" />
-        </p>
+        {/* The regions, standing over the foot of the photograph itself, so the picture fills the screen and the
+            next section starts below it. On phones they sit clear of Safari's floating bar; the names, the dividers
+            and the side rules are the page ivory over a soft shadow, as the hero's other words are. */}
+        <div className="relative z-10 flex justify-center px-[var(--gutter)] pb-[clamp(1.1rem,3.4svh,2.1rem)] max-sm:pb-[calc(100lvh_-_100svh_+_1.5rem_+_env(safe-area-inset-bottom))]">
+          {/* from 640px "Middle East" and "Central Asia" sit in equal columns either side of "Asia", so it is on the centre line and the dividers and side rules mirror each other */}
+          <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:w-full sm:max-w-[1680px] sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-paper [text-shadow:0_1px_14px_rgba(9,24,19,0.55)] sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
+            <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-paper/50 sm:block" />
+            {HERO_REGIONS.map((region, n) => (
+              <Fragment key={region}>
+                {n > 0 ? (
+                  <>
+                    <span aria-hidden="true" className="h-[1.15em] w-px bg-paper/70 lg:h-[1.9vw]" />
+                    <span className="sr-only">, </span>
+                  </>
+                ) : null}
+                <span className="-mr-[0.145em] whitespace-nowrap sm:justify-self-center">{region}</span>
+              </Fragment>
+            ))}
+            <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-paper/50 sm:block" />
+          </p>
+        </div>
       </div>
     </section>
   );

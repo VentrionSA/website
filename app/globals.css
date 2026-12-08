@@ -672,13 +672,28 @@
       animation-range: entry 10% cover 40%;
     }
   }
-  /* the vision drawing: the routes between the continents' stars flow outwards from Arabia */
-  .vm-routes {
-    animation: vm-routes 1.6s linear infinite;
+  /* the vision drawing: the vessels only breathe on the swell, so the photograph's composition holds
+     at every moment, and the lorries keep running the deck. */
+  .vh-lane,
+  .vh-lorry,
+  .vh-lorry-back {
+    transform-box: view-box;
+    will-change: transform;
+  }
+  .vh-lane {
+    animation: vh-lane 11s ease-in-out infinite alternate;
+  }
+  .vh-lorry {
+    animation: vh-lorry 15s linear infinite;
+  }
+  .vh-lorry-back {
+    animation: vh-lorry-back 18s linear infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .vm-course-draw,
-    .vm-routes {
+    .vh-lane,
+    .vh-lorry,
+    .vh-lorry-back {
       animation: none;
     }
   }
@@ -1377,9 +1392,21 @@
   }
 }
 
-@keyframes vm-routes {
+@keyframes vh-lane {
   to {
-    stroke-dashoffset: -6;
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes vh-lorry {
+  to {
+    transform: translateX(560px);
+  }
+}
+
+@keyframes vh-lorry-back {
+  to {
+    transform: translateX(-560px);
   }
 }
 

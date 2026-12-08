@@ -10,10 +10,12 @@ import { Callout } from "@/components/ui/Callout";
 import { ValuesDial } from "./vision/ValuesDial";
 import { ValuesBand } from "./vision/ValuesBand";
 import { ClosedCircle } from "./vision/ClosedCircle";
-import { EmblemGlobe } from "./vision/EmblemGlobe";
+import { VesselHighway } from "./vision/VesselHighway";
 
 const LABEL = "flex items-center gap-4 font-text text-[12px] font-medium uppercase tracking-[0.2em] text-ivory sm:text-[13px]";
 const STATEMENT = "mt-6 max-w-[31ch] text-balance font-serif text-[clamp(1.7rem,2.35vw,2.3rem)] font-medium leading-[1.15] text-ivory";
+/** The line on each panel's pearl card. From 1024px it is set to the column, so both cards hold two lines. */
+const CARD_LINE = "font-serif text-[1.25rem] italic leading-snug text-ivory/90 text-pretty sm:text-[1.4rem] lg:text-[clamp(0.95rem,1.3vw,1.35rem)]";
 
 /** A statement under its drawing, with anything that goes with it below. */
 function Panel({ label, drawing, content, extra, className = "" }: { label: string; drawing: ReactNode; content: Statement; extra?: ReactNode; className?: string }) {
@@ -33,9 +35,11 @@ function Panel({ label, drawing, content, extra, className = "" }: { label: stri
         </p>
         {extra ? <div data-reveal>{extra}</div> : null}
         {content.support ? (
-          <div data-reveal className="mt-8 max-w-[34rem]">
+          <div data-reveal className="mt-8 max-w-[34rem] lg:max-w-none">
             <Callout id={`seal-${label.toLowerCase().replace(/\s+/g, "-")}`} as="div" size="compact" spine={false}>
-              <p className="font-serif text-[1.25rem] italic leading-snug text-ivory/90 text-pretty sm:text-[1.4rem]">{content.support}</p>
+              {/* from 1024px the type is set to the width of the column, so the longer of the two (the vision's)
+                  settles on two lines and the two cards stand the same size */}
+              <p className={CARD_LINE}>{content.support}</p>
             </Callout>
           </div>
         ) : null}
@@ -67,14 +71,12 @@ export function MissionVision() {
           <Panel label="Our mission" drawing={<ClosedCircle />} content={MISSION} className="lg:pr-12 xl:pr-16" />
           <Panel
             label="Our vision"
-            drawing={<EmblemGlobe />}
+            drawing={<VesselHighway />}
             content={VISION}
             extra={
-              <div className="mt-8 max-w-[34rem]">
+              <div className="mt-8 max-w-[34rem] lg:max-w-none">
                 <Callout id="seal-aspire" as="div" size="compact" spine={false}>
-                  <p className="font-serif text-[1.25rem] italic leading-snug text-ivory/90 text-pretty sm:text-[1.4rem]">
-                    At Ventrion we aspire to be known for the opportunities we create, the time we save, and the word we keep.
-                  </p>
+                  <p className={CARD_LINE}>At Ventrion we aspire to be known for the opportunities we create, the time we save, and the word we keep.</p>
                 </Callout>
               </div>
             }

@@ -57,10 +57,12 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
-- Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom. Phones: 60px
-  throughout, the lock-up (star 28px, wordmark 112px) never shrinks; from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
+- Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom. Phones: 52px
+  throughout, the lock-up (star 28px, wordmark 112px) never shrinks, and once the page scrolls the wordmark fades away and the star stands alone;
+  it comes back only at the top of the page again (the owner's choice); from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
   the lock-up centres exactly (an inline link left it 4px high), level with the key, the menu and the nav links; the wordmark has an explicit width
-  and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px the glass takes its colour from whatever passes under it, as glass does (the owner found the old
+  and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px the lock-up is set to the hero's own star and
+  hairline (`lg:pl-[calc(0.5rem+0.72vw)]`, the hero copy's own inset), so the two stars stand on one line, measured at 0.0px apart. From 1024px the glass takes its colour from whatever passes under it, as glass does (the owner found the old
   bar read as a green slab over the ivory): over the page it is the page's own ivory at 68%, blurred 22px and saturated 1.9, so it all but disappears
   over the ivory and only frosts what goes beneath, the lettering Ventrion Green as it is on phones; over the photographs and the three coloured bands it
   smokes instead, a 42% Ventrion Green tint over the ground blurred 24px, saturated 2x and dimmed to 0.6, the lettering ivory. Those grounds carry
@@ -70,10 +72,21 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   Clear glass over the hero before the page scrolls (and on pages with no hero, the legal pages, the frosted glass from the start);
   the desktop menu is set in small tracked capitals in Manrope 500 (the section labels' family, beside the wordmark's geometric caps: 11px,
   0.15em; 11.5px, 0.18em from 1280px), chosen by a judged comparison with the serif options;
-  below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Asia | Central Asia", the owner's order)
-  has the two outer names in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship, then the container bridge (the
-  Kingdom Centre and the aerial sulphur-yard slides were removed at the owner's request).
+  below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
+  stand over the foot of the photograph itself, not in a band beneath it, so the picture fills the screen at every width; the two outer names
+  sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones they carry
+  `pb-[calc(100lvh_-_100svh_+_1.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar. The corporate line runs to
+  `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide.
+  On phones the slideshow opens on the sulphur ship, then the vessel highway (two container ships passing under a road bridge, seen from above;
+  it replaced the lower-resolution copy of the same photograph), then the glass towers and the warehouse. The building-facade film was removed from
+  wide screens at the owner's request, leaving the water tower, the sulphur port, the glass towers and the city film; the Kingdom Centre and the
+  aerial sulphur-yard slides went earlier.
 - Mission, Vision & Values: the mission and the vision stand in two columns, each a drawing, a label, the statement and a pearl call-out card.
+  The vision's drawing is `components/sections/vision/VesselHighway.tsx`, after the owner's photograph: two laden vessels holding a lane seen from
+  above, a road crossing over them with lorries running its deck, and the Ventrion star where the lane and the road meet. The vessels only breathe
+  on the swell, so the photograph's composition holds at every moment; the lorries do the running (`.vh-*` in `app/globals.css`, still for reduced
+  motion). It replaced the turning globe (`EmblemGlobe`, in the history if it is ever wanted back). Both pearl cards hold two lines and stand the
+  same size from 1152px up: the card fills its column from 1024px and its line is set to `lg:text-[clamp(0.95rem,1.3vw,1.35rem)]`.
   From 1024px the statements are held to a common `lg:min-h-[6.9em]` (six lines at their 1.15 leading; the mission runs to four and the vision to
   six at every width, the measure being set in ch), so the two cards start on the same line (the owner asked for the mission's to come down to the
   vision's). Do not put that minimum on the values statement below them, which is one line.
