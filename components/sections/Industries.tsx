@@ -15,7 +15,7 @@ type Picture = { image: StaticImageData; alt: string; position: string };
 const INDUSTRIES_CLAIM = (
   <>
     Our network stands at the top of the industrial chemical and agricultural fertilizer sectors. They have been a part of what makes our world grow and develop.{" "}
-    <em className="text-burgundy">Millions</em> of <em className="text-ivory">tons</em> were moved through their hands, but the true effect of our network is immeasurable.
+    <em className="font-semibold text-burgundy">Millions</em> of <em className="font-semibold text-ivory">tons</em> were moved through their hands, but the true effect of our network is immeasurable.
   </>
 );
 

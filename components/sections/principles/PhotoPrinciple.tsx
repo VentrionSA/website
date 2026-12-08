@@ -58,6 +58,7 @@ export function PhotoPrinciple({
   overlap?: boolean;
 }) {
   const photoRight = side === "right";
+  const hasLead = Boolean(lead || principle.lead);
 
   return (
     <Wrapper className="relative isolate xl:flex xl:min-h-[min(88svh,52vw)] xl:items-center">
@@ -90,7 +91,7 @@ export function PhotoPrinciple({
             <Title data-reveal id={titleId} className={PRINCIPLE_TITLE}>
               <Emphasis text={principle.title} />
             </Title>
-            {lead || principle.lead ? (
+            {hasLead ? (
               <p data-reveal className="mt-7 max-w-[30ch] font-serif text-[1.45rem] leading-snug text-ivory/90 sm:text-[1.6rem]">
                 {lead ?? <Emphasis text={principle.lead ?? ""} className="text-ivory" />}
               </p>
@@ -99,7 +100,7 @@ export function PhotoPrinciple({
               <p
                 key={paragraph.slice(0, 24)}
                 data-reveal
-                className={`max-w-[34rem] text-[16px] leading-[1.8] text-mist ${i === 0 && !principle.lead ? "mt-7" : "mt-5"}`}
+                className={`max-w-[34rem] text-[16px] leading-[1.8] text-mist ${i === 0 && !hasLead ? "mt-7" : "mt-5"}`}
               >
                 {paragraph}
               </p>
