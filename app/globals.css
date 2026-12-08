@@ -78,6 +78,8 @@
      words: the deep tone on light grounds, the light tone (lilac) on dark grounds and photos */
   --color-damson: #841424;
   --color-damson-light: #ef8c8c;
+  /* Ventrion Red brightened for the dark hero photographs, where the exact #b32638 sinks ("opportunities.", "direction.") */
+  --color-burgundy-bright: #e04a5f;
   /* sulphur yellow: the closing statement's two key phrases, over the dark ice photograph */
   --color-sulphur: #e9d45e;
 }

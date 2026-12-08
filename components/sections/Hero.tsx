@@ -238,12 +238,12 @@ export function Hero() {
             >
               <span className="line-mask">
                 <span className="hero-line" style={i(0)}>
-                  Creating opportunities.
+                  Creating <span className="text-burgundy-bright">opportunities.</span>
                 </span>
               </span>
               <span className="line-mask">
                 <span className="hero-line italic text-paper" style={i(1)}>
-                  In every direction.
+                  In every <span className="text-burgundy-bright">direction.</span>
                 </span>
               </span>
             </h1>

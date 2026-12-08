@@ -14,7 +14,6 @@ import iceWater from "@/assets/images/backdrops/ice-water.jpg";
 import petra from "@/assets/images/backdrops/contact-petra-siq.jpg";
 import sulfurShip from "@/assets/images/backdrops/hero-sulfur-ship.jpg";
 import waterTower from "@/assets/images/backdrops/hero-water-tower.jpg";
-import sulfurYard from "@/assets/images/backdrops/hero-sulfur-yard-aerial.jpg";
 import containerBridge from "@/assets/images/backdrops/hero-container-bridge.jpg";
 import warehouse from "@/assets/images/backdrops/hero-warehouse.webp";
 
@@ -28,7 +27,7 @@ export type HeroSlide = HeroImageSlide | HeroVideoSlide;
 
 /**
  * The owner's order. Wide screens: the Khobar water tower, the sulphur port, the facade film, the glass
- * towers and the city film. Phones: the sulphur port, the sulphur yard from above, a
+ * towers and the city film. Phones: the sulphur port, a
  * container ship under a bridge, the glass towers and a lit warehouse (no film on phones). On phones each picture fills the screen, framed by its
  * `position`; wider screens show it across their full width (see Hero.tsx).
  */
@@ -36,7 +35,6 @@ const heroSlides: HeroSlide[] = [
   { kind: "image", src: waterTower, position: "object-[50%_45%]", ms: 5000, only: "desktop" },
   { kind: "image", src: sulfurShip, position: "object-[62%_50%]", ms: 5000 },
   { kind: "video", poster: facadePoster, film: "/media/hero-facade-1080.mp4", position: "object-center", ms: 6000, only: "desktop" },
-  { kind: "image", src: sulfurYard, position: "object-center", ms: 5000, only: "phone" },
   { kind: "image", src: containerBridge, position: "object-center", ms: 5000, only: "phone" },
   { kind: "image", src: glassTowers, position: "object-center", ms: 5000 },
   { kind: "video", poster: dronePoster, film: "/media/hero-drone-1080.mp4", position: "object-center", ms: 6000, only: "desktop" },

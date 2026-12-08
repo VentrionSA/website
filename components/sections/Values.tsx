@@ -18,7 +18,7 @@ import boardroom from "@/assets/images/principles/boardroom.jpg";
  * hand testing seedlings in glass tubes with a pipette (quality); and two people in conversation in a
  * boardroom at dusk, the sea beyond the glass (due diligence).
  */
-const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string; overlap?: boolean; sizes?: string }> = {
+const PHOTOS: Record<PrincipleId, { image: StaticImageData; side: "left" | "right"; position: string; alt: string; sizes?: string }> = {
   principals: {
     image: columns,
     side: "left",

@@ -37,13 +37,14 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
   #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
-  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline is all white (ivory), "direction." included; above it the signature mark (the small ivory star with a fine
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline in ivory with "opportunities." and "direction." in Ventrion Red (the owner's choice), brightened to #e04a5f
+  (token `burgundy-bright`) because the exact #B32638 sank into the dark hero photographs; above it the signature mark (the small ivory star with a fine
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, for principal
   traders, offtakers and distributors worldwide." (the red tag is gone; never "serving" next to "principal", the owner finds it servile); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
   eyebrow and heading in green, "create opportunities." in wine, the claim in the owner's words, two paragraphs, plain, the second opening "Millions of tons"); "Our reach":
-  "Global growth." and "Expanded possibilities." each on one line; on photographs the emphasised words are ivory (the owner found the dark red unreadable there; sulphur yellow
-  and the red over a deeper shade were previewed and not chosen): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
+  "Global growth." and "Expanded possibilities." each on one line; on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
+  (above) and the closing (sulphur, below): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
   Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; closing "counterparties" and "to them" in sulphur yellow #e9d45e italic (token `sulphur`, the owner's choice), over a soft text shadow. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
@@ -58,8 +59,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   height (phones 64px over the hero, 56px scrolled; from 1024px 80px and 64px) with the lock-up sized to match. From 1024px
   its lettering is ivory throughout: clear glass over the hero, and once the page scrolls (or from the start on pages with no hero, the legal pages) a Ventrion Green tint (80%) behind the ivory;
   below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions band ("Middle East | Central Asia | Asia")
-  has "Middle East" and "Asia" in equal columns either side of "Central Asia" from 640px, so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship (the
-  Kingdom Centre slide was removed at the owner's request).
+  has "Middle East" and "Asia" in equal columns either side of "Central Asia" from 640px, so "Central Asia" is on the centre line. On phones the hero slideshow opens on the sulphur ship, then the container bridge (the
+  Kingdom Centre and the aerial sulphur-yard slides were removed at the owner's request).
 - Our commitment: each block is set as Our industries is, its name as the small label (`Eyebrow`) and a heading sentence beneath (`PhotoPrinciple`
   `before`): "Our relationships" / "Built on *trust and discretion.*" then the lead and body; "The Ventrion standard" (was "Quality over quantity") /
   "Quality runs through *everything we facilitate*: the product, the people and the process." (a heading over 60 characters takes `PRINCIPLE_TITLE_LONG`,
