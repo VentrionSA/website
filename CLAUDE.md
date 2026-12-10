@@ -37,8 +37,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
   #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
-  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in champagne italic #f6dcb0 (the owner's
-  colourway, from a screenshot of an earlier version; the red trial used token `burgundy-bright` #e04a5f); above it the signature mark (the small ivory star with a fine
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in celadon italic #a8ddc4 (token `celadon`,
+  the owner's choice; it replaced champagne #f6dcb0, which stands on elsewhere. The house green-tint #96d0b9 is pitched for small emphasised words and its hairlines sink into the pale
+  sky of the glass-towers slide at headline size, so the display line takes the same sage a step brighter; the red trial used token `burgundy-bright` #e04a5f); above it the signature mark (the small ivory star with a fine
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, for principal
   traders, offtakers and distributors worldwide." (the red tag is gone; never "serving" next to "principal", the owner finds it servile); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
@@ -61,7 +62,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   throughout, the lock-up a star of 28px beside a wordmark of 92px, and it stays put as the page scrolls (a fade-on-scroll was tried and taken out); from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
   the lock-up centres exactly (an inline link left it 4px high), level with the key, the menu and the nav links; the wordmark has an explicit width
   and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px the lock-up is set to the hero's own star and
-  hairline (`lg:pl-[calc(0.5rem+0.72vw)]`, the hero copy's own inset), so the two stars stand on one line, measured at 0.0px apart. From 1024px the glass takes its colour from whatever passes under it, as glass does (the owner found the old
+  hairline (`lg:pl-[calc(0.5rem+0.72vw)]`, the hero copy's own inset), so the two stars stand on one line, measured at 0.0px apart. At every width the glass takes its colour from whatever passes under it, as glass does (the owner found the old
   bar read as a green slab over the ivory): over the page it is the page's own ivory at 68%, blurred 22px and saturated 1.9, so it all but disappears
   over the ivory and only frosts what goes beneath, the lettering Ventrion Green as it is on phones; over the photographs and the three coloured bands it
   smokes instead, a 42% Ventrion Green tint over the ground blurred 24px, saturated 2x and dimmed to 0.6, the lettering ivory. Those grounds carry
@@ -71,7 +72,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   Clear glass over the hero before the page scrolls (and on pages with no hero, the legal pages, the frosted glass from the start);
   the desktop menu is set in small tracked capitals in Manrope 500 (the section labels' family, beside the wordmark's geometric caps: 11px,
   0.15em; 11.5px, 0.18em from 1280px), chosen by a judged comparison with the serif options;
-  below 1024px the scrolled bar keeps the milky page-colour glass with green lettering. The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
+  phones take the same two states (a milky page-colour veil was tried below 1024px and taken out: over the hero it read as an ivory band laid across the
+  top of the photograph, which the owner wanted unbroken; measured 7.4:1 or better on a phone at every scroll position). The hero section's own ground is
+  the photograph's dark green rather than the page ivory, so no load, rubber-band or sub-pixel seam can show ivory above the picture on an iPhone;
+  `html` is Ventrion Green for the same reason, behind the page. The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
   stand over the foot of the photograph itself, not in a band beneath it, so the picture fills the screen at every width; the two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones they carry
   `pb-[calc(100lvh_-_100svh_+_1.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar. The corporate line runs to
@@ -100,6 +104,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stops at 1680px, so a plain percentage drifts off the wedge as the screen widens.
 - Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
   `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).
+- The hero's two buttons are "About Ventrion" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). The second one
+  used to ask for the meeting; the owner found that odd at the top of the page, so the hero now invites rather than asks and the meeting
+  is offered where it is earned — at Contact, and in the header throughout. "Arrange a meeting" remains the phone buttons' label (`lib/site.ts`).
 - Call-out cards with `spine` carry the Ventrion spine down the left edge: ivory star outlines (`SpineStrip`, `components/brand/spine-paths.ts`)
   on a solid strip of Ventrion Red (`.vcard-spine` in `app/globals.css`).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;

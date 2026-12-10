@@ -195,7 +195,9 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100lvh+env(safe-area-inset-bottom))] flex-col bg-ink lg:min-h-[100svh]">
+    // the section's own ground is the photograph's dark green, not the page ivory: the stage fills it, but
+    // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100lvh+env(safe-area-inset-bottom))] flex-col bg-[#0b1d17] lg:min-h-[100svh]">
       {/* The photographs and films, cross-fading */}
       <div data-nav-dark className="relative isolate flex min-h-[36rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
@@ -242,8 +244,8 @@ export function Hero() {
                 </span>
               </span>
               <span className="line-mask">
-                {/* the owner's colourway: the first line ivory, the second in champagne */}
-                <span className="hero-line italic text-champagne" style={i(1)}>
+                {/* the owner's colourway: the first line ivory, the second in celadon */}
+                <span className="hero-line italic text-celadon" style={i(1)}>
                   In every direction.
                 </span>
               </span>
@@ -264,11 +266,14 @@ export function Hero() {
               >
                 About Ventrion
               </a>
+              {/* The hero invites, it does not ask: the meeting is offered at Contact, once the case
+                  has been read, and in the header throughout. Here the action colour points at the
+                  proof of the headline's claim instead. */}
               <a
-                href="#contact"
+                href="#reach"
                 className="inline-flex items-center gap-3 border border-transparent bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-burgundy-hi"
               >
-                Arrange a meeting <span aria-hidden="true">&rarr;</span>
+                Our reach <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>

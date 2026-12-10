@@ -71,8 +71,13 @@
   --color-pgold: #f6dcb0;
   --color-pred: #df6877;
 
-  /* Champagne: gold lettering, kept for dark grounds (the green band, the hero, the closing) */
+  /* Champagne: gold lettering, kept for dark grounds (the green band, the closing) */
   --color-champagne: #f6dcb0; /* the "Our industries" title */
+
+  /* Celadon: the hero headline's second line, "In every direction." The house green-tint above is
+     pitched for small emphasised words; at headline size on the glass-towers slide its hairlines
+     sink into the pale sky, so the display line takes the same sage one step brighter. */
+  --color-celadon: #a8ddc4;
 
   /* Damson: the third colour, between the green and the red. Emphasised and italic headline
      words: the deep tone on light grounds, the light tone (lilac) on dark grounds and photos */
@@ -614,33 +619,32 @@
      as a solid ivory band. With no colour to copy, the page shows through up there too, blurred. */
   .liquid-glass-light {
     background-color: transparent;
-    background-image: linear-gradient(color-mix(in srgb, var(--color-ink) 36%, transparent), color-mix(in srgb, var(--color-ink) 36%, transparent));
   }
-  /* From 1024px the glass takes its colour from whatever is passing under it, as glass does. Over the page it is
+  /* The glass takes its colour from whatever is passing under it, as glass does, at every width. Over the page it is
      the page's own ivory, frosted: the words and pictures blur out as they go beneath and the bar all but
-     disappears over the ivory, with the lettering in Ventrion Green as it is on phones. The veil is heavy enough
+     disappears over the ivory, with the lettering in Ventrion Green. The veil is heavy enough
      (68%) that the green still reads at 5:1 or better over the darkest corner of a photograph passing under it. */
-  @media (min-width: 64rem) {
-    /* ...and on pages without a hero photograph (the legal pages) the bar is frosted from the start */
-    .liquid-glass-light,
-    .liquid-glass-clear:not(.nav-on-photo) {
-      background-image: linear-gradient(color-mix(in srgb, var(--color-ink) 68%, transparent), color-mix(in srgb, var(--color-ink) 68%, transparent));
-      -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.02);
-      backdrop-filter: blur(22px) saturate(1.9) brightness(1.02);
-    }
-    /* over the photographs and the two coloured bands (marked data-nav-dark in the page) the same pane smokes
-       over instead: a light Ventrion Green tint over the ground dimmed behind it, the lettering ivory. The
-       colours beneath still show through, and the ivory reads at 5:1 or better even on a photograph's bright sky */
-    .liquid-glass.nav-on-dark:not(.nav-on-photo) {
-      --color-ivory: #f4f0e6;
-      --color-mark: #f4f0e6;
-      background-image: linear-gradient(color-mix(in srgb, #123a2f 42%, transparent), color-mix(in srgb, #123a2f 42%, transparent));
-      -webkit-backdrop-filter: blur(24px) saturate(2) brightness(0.6);
-      backdrop-filter: blur(24px) saturate(2) brightness(0.6);
-    }
-    .liquid-glass.nav-on-dark:not(.nav-on-photo)::before {
-      opacity: 0.4;
-    }
+  /* ...and on pages without a hero photograph (the legal pages) the bar is frosted from the start */
+  .liquid-glass-light,
+  .liquid-glass-clear:not(.nav-on-photo) {
+    background-image: linear-gradient(color-mix(in srgb, var(--color-ink) 68%, transparent), color-mix(in srgb, var(--color-ink) 68%, transparent));
+    -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.02);
+    backdrop-filter: blur(22px) saturate(1.9) brightness(1.02);
+  }
+  /* over the photographs and the two coloured bands (marked data-nav-dark in the page) the same pane smokes
+     over instead: a light Ventrion Green tint over the ground dimmed behind it, the lettering ivory. The
+     colours beneath still show through, and the ivory reads at 5:1 or better even on a photograph's bright sky.
+     On phones this is what keeps the hero one unbroken photograph: the old milky page-colour veil read as an
+     ivory band laid across the top of the picture. */
+  .liquid-glass.nav-on-dark:not(.nav-on-photo) {
+    --color-ivory: #f4f0e6;
+    --color-mark: #f4f0e6;
+    background-image: linear-gradient(color-mix(in srgb, #123a2f 42%, transparent), color-mix(in srgb, #123a2f 42%, transparent));
+    -webkit-backdrop-filter: blur(24px) saturate(2) brightness(0.6);
+    backdrop-filter: blur(24px) saturate(2) brightness(0.6);
+  }
+  .liquid-glass.nav-on-dark:not(.nav-on-photo)::before {
+    opacity: 0.4;
   }
   .liquid-glass-clear {
     background-color: transparent;
