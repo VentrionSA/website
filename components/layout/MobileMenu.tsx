@@ -91,7 +91,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          data-mobile-menu className="fixed inset-0 z-40 overflow-hidden bg-ink lg:hidden"
+          data-mobile-menu className="menu-glass fixed inset-0 z-40 overflow-hidden lg:hidden"
           initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
@@ -133,7 +133,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                         exit={{ y: "110%", transition: { duration: 0.4, ease: EASE } }}
                         transition={{ delay: 0.28 + i * 0.06, duration: 1, ease: EASE_OUT }}
                       >
-                        <span className={`eyebrow w-7 shrink-0 self-start pt-[0.8rem] tabular-nums [@media(max-height:620px)]:pt-[0.65rem] ${current ? "text-burgundy" : "text-mist"}`}>
+                        <span className={`eyebrow w-7 shrink-0 self-start pt-[0.8rem] tabular-nums [@media(max-height:620px)]:pt-[0.65rem] ${current ? "text-burgundy" : "text-ivory/90"}`}>
                           {link.index}
                         </span>
                         <span className="min-w-0 flex-1">
@@ -145,12 +145,12 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                           >
                             {link.label}
                           </span>
-                          <span className="mt-1 hidden truncate font-text text-[12.5px] tracking-[0.01em] text-mist [@media(min-height:820px)]:block">
+                          <span className="mt-1 hidden truncate font-text text-[12.5px] tracking-[0.01em] text-ivory/90 [@media(min-height:820px)]:block">
                             {link.note}
                           </span>
                         </span>
                         <ArrowRight
-                          className={`h-4 w-4 shrink-0 transition-transform duration-500 group-active:translate-x-1 ${current ? "text-burgundy" : "text-mist/60"}`}
+                          className={`h-4 w-4 shrink-0 transition-transform duration-500 group-active:translate-x-1 ${current ? "text-burgundy" : "text-ivory/70"}`}
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />

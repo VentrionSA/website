@@ -652,6 +652,16 @@
     box-shadow: none;
   }
 
+  /* The phone menu is the same glass as the bar above it, taken across the whole screen: the page's own
+     ivory at 72%, blurred far enough that the photograph beneath reads as colour and movement rather than
+     as a picture, so the menu's Ventrion Green lettering keeps its contrast on every ground. */
+  .menu-glass {
+    background-color: transparent;
+    background-image: linear-gradient(color-mix(in srgb, var(--color-ink) 72%, transparent), color-mix(in srgb, var(--color-ink) 72%, transparent));
+    -webkit-backdrop-filter: blur(30px) saturate(1.8);
+    backdrop-filter: blur(30px) saturate(1.8);
+  }
+
   .hero-drift {
     transform-origin: 84% 22%;
     animation: hero-drift 30s ease-in-out infinite alternate;

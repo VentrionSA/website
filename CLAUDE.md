@@ -107,6 +107,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - The hero's two buttons are "About Ventrion" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). The second one
   used to ask for the meeting; the owner found that odd at the top of the page, so the hero now invites rather than asks and the meeting
   is offered where it is earned — at Contact, and in the header throughout. "Arrange a meeting" remains the phone buttons' label (`lib/site.ts`).
+- The phone menu (`components/layout/MobileMenu.tsx`) is the same glass as the bar: the page's own ivory at 72% over a 30px blur
+  (`.menu-glass`), so the photograph beneath reads as colour and movement rather than as a picture. It was a solid ivory sheet; the
+  owner asked for glassmorphism. Its secondary type is Ventrion Green at reduced strength rather than Graphite Grey, which is pitched
+  for ivory grounds and fell to 2.9:1 on glass over a photograph: numerals and notes at 90%, the arrows at 70%. Measured over the hero
+  photographs, the red band and the page: headings 6.5:1 or better, numerals 5.3:1, arrows 3.5:1.
 - Call-out cards with `spine` carry the Ventrion spine down the left edge: ivory star outlines (`SpineStrip`, `components/brand/spine-paths.ts`)
   on a solid strip of Ventrion Red (`.vcard-spine` in `app/globals.css`).
 - Map: `components/sections/network/NetworkMap.tsx` (flat map; opens on the world, zooms into the network when in view;
