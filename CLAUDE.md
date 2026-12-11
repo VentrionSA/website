@@ -37,9 +37,13 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
   #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
-  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in celadon italic #a8ddc4 (token `celadon`,
-  the owner's choice; it replaced champagne #f6dcb0, which stands on elsewhere. The house green-tint #96d0b9 is pitched for small emphasised words and its hairlines sink into the pale
-  sky of the glass-towers slide at headline size, so the display line takes the same sage a step brighter; the red trial used token `burgundy-bright` #e04a5f); above it the signature mark (the small ivory star with a fine
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in verdigris italic #657f7f (token `verdigris`,
+  the owner's own colour, asked for three times). It is a MID tone where every other hero word is light, so it is the one line that can sink into a photograph rather than sit over it;
+  rather than dim the pictures with a heavier veil, the line carries its own ground — `.hero-line--verdigris` in `app/globals.css`, five stacked near-black text-shadows from 1px to 40px,
+  which darken only what touches the letters. Measured glyphs against the ring around them: 2.98:1 on the warehouse slide at its worst, 3.3 to 4.6:1 everywhere else, against the 3:1 a
+  display line needs. Do not weaken that halo without re-measuring. Celadon #a8ddc4 (token `celadon`) came before it and still carries the closing; champagne #f6dcb0 before that, which
+  stands on elsewhere. The house green-tint #96d0b9 is pitched for small emphasised words and its hairlines sink into the pale
+  sky of the glass-towers slide at headline size; the red trial used token `burgundy-bright` #e04a5f; above it the signature mark (the small ivory star with a fine
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, for principal
   traders, offtakers and distributors worldwide." (the red tag is gone; never "serving" next to "principal", the owner finds it servile); in the red and green bands the text is ivory and the emphasised words grey (titles such as
   "How we see it" and "What sets us apart" white-ish, ivory at 75%); Our industries is set as the commitments are (`PhotoPrinciple`: the photograph fading into the page, the
@@ -51,9 +55,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   marked by the italic alone before that, and the sulphur yellow #e9d45e they carried earlier is kept as the token `sulphur`). Celadon runs about 9.3:1
   on the ice-water photograph. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
-  #f8a8a7) so they stay readable; "In every direction." in the footer is verdigris #657f7f (token `verdigris`, the owner's own colour, a muted grey-teal
-  patina): 3.8:1 on the page ivory, which carries that display line. It is not used on the hero (1.3:1 over those photographs, which is why the headline takes
-  celadon) nor in the phone menu, whose glass is only part ivory (2.0:1 over a photograph), so the menu's slogan keeps the wine. Other italic emphasis on ivory in wine #841424
+  #f8a8a7) so they stay readable; "In every direction." is verdigris in the footer too, 3.8:1 on the page ivory. It is not used in the phone
+  menu, whose glass is only part ivory (2.0:1 over a photograph), so the menu's slogan keeps the wine. Other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
   SVG attributes). A green-and-purple trial exists as a preview (damson #6b478c actions, bands #332149→#684687).
 

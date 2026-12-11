@@ -672,6 +672,19 @@
     backdrop-filter: blur(30px) saturate(1.8);
   }
 
+  /* The hero's second line is a mid tone, so it needs its own ground. A tight, opaque halo on the
+     glyphs darkens only what touches the letters; a deeper veil over the whole stage would dim the
+     photograph itself, which is the thing the hero is for. Three stacked shadows: a close one that
+     draws the edge, a middle that separates, and a wide one that seats the line on the picture. */
+  .hero-line--verdigris {
+    text-shadow:
+      0 0 1px rgb(4 11 9 / 0.95),
+      0 0 4px rgb(4 11 9 / 0.95),
+      0 0 9px rgb(4 11 9 / 0.9),
+      0 1px 18px rgb(4 11 9 / 0.88),
+      0 2px 40px rgb(4 11 9 / 0.8);
+  }
+
   .hero-drift {
     transform-origin: 84% 22%;
     animation: hero-drift 30s ease-in-out infinite alternate;

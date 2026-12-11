@@ -244,8 +244,12 @@ export function Hero() {
                 </span>
               </span>
               <span className="line-mask">
-                {/* the owner's colourway: the first line ivory, the second in celadon */}
-                <span className="hero-line italic text-celadon" style={i(1)}>
+                {/* The owner's colourway: the first line ivory, the second in verdigris. Verdigris is a mid
+                    tone where the other hero words are light, so it is the one line on the page that can be
+                    lost in a photograph rather than over it. It carries its own shade: a tight dark halo on
+                    the glyphs themselves, which lifts the ground away from the letters without dimming the
+                    picture the way a deeper veil would. */}
+                <span className="hero-line hero-line--verdigris italic text-verdigris" style={i(1)}>
                   In every direction.
                 </span>
               </span>
