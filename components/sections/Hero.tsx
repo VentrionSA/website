@@ -62,7 +62,7 @@ const SIZES = "(max-width: 767px) and (orientation: portrait) 200vh, 100vw";
 function Backdrop({ image }: { image: StaticImageData }) {
   return (
     <div className="absolute inset-0 hidden md:block">
-      <div className="hero-drift absolute -inset-[6%] bg-cover bg-center blur-2xl brightness-[0.78]" style={{ backgroundImage: `url(${image.blurDataURL})` }} />
+      <div className="absolute -inset-[6%] bg-cover bg-center blur-2xl brightness-[0.78]" style={{ backgroundImage: `url(${image.blurDataURL})` }} />
       <div className="absolute inset-0 bg-[#0b1d17]/25" />
     </div>
   );
@@ -107,7 +107,7 @@ function HeroFilm({ slide, active, upcoming, allowed, paused, priority }: { slid
   return (
     <>
       <Backdrop image={slide.poster} />
-      <div className="hero-drift-phone absolute inset-0">
+      <div className="absolute inset-0">
         <Image src={slide.poster} alt="" fill priority={priority} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${slide.position} ${WIDE_IMAGE}`} />
         {src ? (
           <video
@@ -186,8 +186,9 @@ export function Hero() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_QUERIES.motion, () => {
         const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true } as const;
-        gsap.to("[data-hero-media]", { yPercent: 9, scale: 1.04, ease: "none", scrollTrigger: st });
-        // the copy drifts up a touch with the page; it never fades, so the buttons stay solid
+        // the photographs are NOT moved or scaled on scroll: a scrubbed yPercent/scale on a
+        // full-screen picture repaints the whole layer on every frame and the owner felt it as
+        // stutter. Only the copy drifts, which is small and cheap.
         gsap.to("[data-hero-copy]", { yPercent: -8, ease: "none", scrollTrigger: st });
       });
     },
@@ -200,7 +201,7 @@ export function Hero() {
     <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100dvh] flex-col bg-ink lg:min-h-[100svh]">
       {/* The photographs and films, cross-fading */}
       <div data-nav-dark className="relative isolate flex min-h-[26rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
-        <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
+        <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20">
           {slides.map((s, n) => (
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
               {!mounted(n) ? null : s.kind === "video" ? (
@@ -208,7 +209,7 @@ export function Hero() {
               ) : (
                 <>
                   <Backdrop image={s.src} />
-                  <div className="hero-drift-phone absolute inset-0">
+                  <div className="absolute inset-0">
                     <Image src={s.src} alt="" fill priority={n === 0} placeholder="blur" sizes={SIZES} quality={85} className={`object-cover ${s.position} ${WIDE_IMAGE}`} />
                   </div>
                 </>

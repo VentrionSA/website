@@ -111,7 +111,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   On phones the slideshow opens on the sulphur ship, then the vessel highway (two container ships passing under a road bridge, seen from above;
   the owner's chosen edit of the photograph, which replaced an earlier, smaller copy of the same scene), then the glass towers and the warehouse. The building-facade film was removed from
   wide screens at the owner's request, leaving the water tower, the sulphur port, the glass towers and the city film; the Kingdom Centre and the
-  aerial sulphur-yard slides went earlier.
+  aerial sulphur-yard slides went earlier. The warehouse photograph was cropped to its top 70% (1430x1400) to lose the empty foreground floor the owner saw; at that aspect the
+  phone stage shows its full height and crops the sides, so a vertical `position` no longer moves it and the slide is set `object-center`. Measured on it after the crop: nav
+  lettering 5.2:1 at worst, the ivory headline 5.6:1, the corporate line 3.8:1, the celadon line 3.0:1 against the brightest tenth of the ground right at the glyphs.
 - Mission, Vision & Values: the mission and the vision stand in two columns, each a drawing, a label, the statement and a pearl call-out card.
   The vision's drawing is `components/sections/vision/VesselHighway.tsx`, after the owner's photograph: two laden vessels holding a lane seen from
   above, a road crossing over them with lorries running its deck, and the Ventrion star where the lane and the road meet. The vessels only breathe
@@ -131,7 +133,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   clear of the picture: the page colour's wedge is measured on the photograph, which runs edge to edge, while the copy is measured on the shell, which
   stops at 1680px, so a plain percentage drifts off the wedge as the screen widens.
 - Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
-  `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).
+  `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid). The PHOTOGRAPHS do not move at all: a scrubbed `yPercent`/`scale` on the media
+  layer and an ambient Ken Burns loop (`.hero-drift`, 30s scale(1) to scale(1.08)) both ran on them and the owner felt the pair as stutter, since either repaints a full-screen
+  layer on every frame. Both are gone, with the promoted compositing layer (`will-change-transform`) that went with them; only the copy drifts, which is small and cheap. The
+  client portal's `.emblem-window-drift` had been sharing the hero's keyframes and now has its own.
 - The hero's two buttons are "About us" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). The action button is the larger of the two, at the owner's
   request: its lettering stays the size of its neighbour's so the pair still reads as one set, and the extra size is carried by the padding and by an arrow set at 1.8em
   (199x61 against 129x50). Side by side they are centred on each other, not top-aligned. On phones they are lifted clear of the floor of the copy column

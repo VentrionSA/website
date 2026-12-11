@@ -715,11 +715,6 @@
       0 0 36px rgb(4 11 9 / 0.42);
   }
 
-  .hero-drift {
-    transform-origin: 84% 22%;
-    animation: hero-drift 30s ease-in-out infinite alternate;
-    will-change: transform;
-  }
   /* Contact: on wider screens the tall Petra photograph stands whole in the centre, its sides melting
      into the section's near-black */
   @media (min-width: 768px) {
@@ -766,17 +761,6 @@
   }
   /* the same slow drift for the hero's pictures on phones, where they fill the screen */
   @media (max-width: 767px) {
-    .hero-drift-phone {
-      transform-origin: 84% 22%;
-      animation: hero-drift 30s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-drift,
-    .hero-drift-phone {
-      animation: none;
-    }
   }
   /* The emblem's outline drawing itself in (components/brand/Emblem.tsx) */
   .emblem-draw {
@@ -813,9 +797,10 @@
   .scroll-cue {
     animation: scroll-cue 1.8s var(--ease-cinematic) infinite;
   }
-  /* The photograph in the emblem window, drifting slowly */
+  /* The photograph in the emblem window, drifting slowly. It carries its own keyframes: the hero's
+     pictures used to share them and no longer drift at all. */
   .emblem-window-drift {
-    animation: hero-drift 24s ease-in-out infinite alternate;
+    animation: emblem-window-drift 24s ease-in-out infinite alternate;
   }
   @media (prefers-reduced-motion: reduce) {
     .emblem-window-drift {
@@ -1477,7 +1462,7 @@
   }
 }
 
-@keyframes hero-drift {
+@keyframes emblem-window-drift {
   from {
     transform: scale(1);
   }

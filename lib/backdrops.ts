@@ -3,7 +3,8 @@
  * live in assets/images/industries and are used at their original quality.
  *
  * The hero films live in public/media, H.264 without sound: the facade and the city as 1080p cuts for
- * wide screens only.
+ * wide screens only. The warehouse was cropped to its top 70% (1430x1400) to lose the empty foreground floor;
+ * at that aspect the phone stage shows its full height, so a vertical `position` no longer moves it.
  */
 import type { StaticImageData } from "next/image";
 import dronePoster from "@/assets/images/backdrops/hero-drone-poster.jpg";
@@ -37,7 +38,7 @@ const heroSlides: HeroSlide[] = [
   { kind: "image", src: vesselHighway, position: "object-center", ms: 5000, only: "phone" },
   { kind: "image", src: glassTowers, position: "object-center", ms: 5000 },
   { kind: "video", poster: dronePoster, film: "/media/hero-drone-1080.mp4", position: "object-center", ms: 6000, only: "desktop" },
-  { kind: "image", src: warehouse, position: "object-[50%_55%]", ms: 5000, only: "phone" },
+  { kind: "image", src: warehouse, position: "object-center", ms: 5000, only: "phone" },
 ];
 
 export const BACKDROPS = {
