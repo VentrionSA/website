@@ -96,12 +96,13 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   The regions take the same `env(safe-area-inset-bottom)` in their own padding, so they stand 40px off the foot of the screen either way. `html` carries no background of its own: it was Ventrion Green, and the owner asked for the green behind the page to go. With nothing there the canvas
   takes the body's, so what Safari shows above the top and below the foot when the page is pulled past its edges is the page's own ivory. (The other green a phone shows at the very top is
   `themeColor` in `app/layout.tsx`, #123b30, which tints Safari's own chrome rather than the page.) The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
-  stand BELOW the photograph, on a band of the hero's own dark, not over the picture. They were moved onto the picture once so it could fill the screen, and the owner has since asked for
-  them outside it again; the SECTION still holds the whole screen, so About us stays out of sight on landing, and the photograph takes what is left — about 90% of the screen at every size.
-  The two outer names
-  sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones the band carries
-  `pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar.
-  They stand 40px off the foot at every width; the slide dots stay on the picture, where the slideshow is. The corporate line runs to
+  stand BELOW the photograph, on the page's own ivory, set in Ventrion Green as the page is. They were on the picture once so it could fill the screen; the owner asked for them outside it,
+  then for the band to be the site's ivory rather than a dark one, so the ivory now runs unbroken from the foot of the photograph through to About us. The two outer names
+  sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and the band carries `env(safe-area-inset-bottom)` in its padding so they clear the home indicator.
+  The SECTION is `100dvh` — the LIVE viewport, not `max(100lvh,100dvh)`: sized to the tallest state the band needed `100lvh - 100svh` of bottom padding to lift the countries into view at
+  landing, and that padding showed as a dead band of around 200px once the page was scrolled, which the owner saw. Tracking the live viewport means the hero is always exactly the screen
+  and the band needs no lift. The cost is that the hero resizes as Safari's toolbar collapses; the gain is that nothing is ever dead space. The photograph takes about 91% of the screen at
+  every size, the band the rest, and the slide dots stay on the picture. The corporate line runs to
   `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide. The TOP of that veil was 74% on phones and
   62% on wide screens, and read as a flat green band laid across the top of the photograph — the owner saw it twice and it was not the canvas, which is a separate green that was taken out
   first and did not help. It is 44% on phones now and a whisper on wide screens, so the picture runs up behind the bar. Taking it to nothing broke the lit warehouse slide, where a pale

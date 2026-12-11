@@ -197,7 +197,7 @@ export function Hero() {
   return (
     // the section's own ground is the photograph's dark green, not the page ivory: the stage fills it, but
     // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(max(100lvh,100dvh)+env(safe-area-inset-bottom))] flex-col bg-[#0b1d17] lg:min-h-[100svh]">
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100dvh] flex-col bg-ink lg:min-h-[100svh]">
       {/* The photographs and films, cross-fading */}
       <div data-nav-dark className="relative isolate flex min-h-[26rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
@@ -319,24 +319,24 @@ export function Hero() {
       </div>
 
       {/* The regions, standing BELOW the photograph rather than over it: the owner asked for them outside
-          the picture. The band is the hero's own dark, so the names keep their ivory, and the section still
+          the picture. The band is the page's own ivory, so the names are set in Ventrion Green as the page is, and the section still
           holds the whole screen, so About us stays out of sight on landing. */}
-      <div className="relative z-10 flex shrink-0 justify-center px-[var(--gutter)] pb-[clamp(1.6rem,4.4svh,2.9rem)] pt-[clamp(1.1rem,3svh,2rem)] max-sm:pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]">
+      <div className="relative z-10 flex shrink-0 justify-center px-[var(--gutter)] pb-[calc(clamp(1.3rem,3.4svh,2.4rem)+env(safe-area-inset-bottom))] pt-[clamp(1.1rem,3svh,2rem)]">
           {/* from 640px "Middle East" and "Central Asia" sit in equal columns either side of "Asia", so it is on the centre line and the dividers and side rules mirror each other */}
-          <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:w-full sm:max-w-[1680px] sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-paper [text-shadow:0_1px_14px_rgba(9,24,19,0.55)] sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
-            <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-paper/50 sm:block" />
+          <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:w-full sm:max-w-[1680px] sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-ivory sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
+            <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-mark/30 sm:block" />
             {HERO_REGIONS.map((region, n) => (
               <Fragment key={region}>
                 {n > 0 ? (
                   <>
-                    <span aria-hidden="true" className="h-[1.15em] w-px bg-paper/70 lg:h-[1.9vw]" />
+                    <span aria-hidden="true" className="h-[1.15em] w-px bg-mark/45 lg:h-[1.9vw]" />
                     <span className="sr-only">, </span>
                   </>
                 ) : null}
                 <span className="-mr-[0.145em] whitespace-nowrap sm:justify-self-center">{region}</span>
               </Fragment>
             ))}
-            <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-paper/50 sm:block" />
+            <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-mark/30 sm:block" />
           </p>
         </div>
     </section>
