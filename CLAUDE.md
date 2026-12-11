@@ -89,11 +89,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   phones take the same two states (a milky page-colour veil was tried below 1024px and taken out: over the hero it read as an ivory band laid across the
   top of the photograph, which the owner wanted unbroken; measured 7.4:1 or better on a phone at every scroll position). The hero section's own ground is
   the photograph's dark green rather than the page ivory, so no load, rubber-band or sub-pixel seam can show ivory above the picture on an iPhone. The STAGE, not the section, carries the
-  height — `max(100lvh,100dvh)` plus the bottom safe area plus 2rem — so the PHOTOGRAPH overhangs the viewport by 32px and the regions are held 2rem clear of the stage's floor so they still
-  land 40px off the foot of the screen. That overhang is what stops the ivory section showing under Safari's floating toolbar on an iPhone 13 Pro Max, which the owner saw. It was first done
-  with a flat strip of the photograph's dark below the stage and the owner saw that too, as a blank green band between the picture and About us; the stage grew instead, so the picture itself
-  fills it. Checked on every iPhone from the SE to the 15 Pro Max, toolbar out or in: 32px of overhang every time, regions on screen every time.
-  `html` carries no background of its own: it was Ventrion Green, and the owner asked for the green behind the page to go. With nothing there the canvas
+  height — `max(100lvh,100dvh)` plus the bottom safe area — so the picture ends at the edge of the screen on a flat display and runs the safe area's own ~34px past it on a notched iPhone,
+  which is what keeps the ivory section out from under Safari's floating toolbar. A further 2rem of overhang was added on top of that when the owner first saw the ivory on a 13 Pro Max,
+  first as a flat strip of the photograph's dark below the stage (which read as a blank green band and was taken out) and then by growing the stage so the picture filled it; the owner then
+  asked for that extra overhang to go, so only the safe area's own cover is left. If the ivory ever shows again at the foot on a notched iPhone, this is the thing to put back.
+  The regions take the same `env(safe-area-inset-bottom)` in their own padding, so they stand 40px off the foot of the screen either way. `html` carries no background of its own: it was Ventrion Green, and the owner asked for the green behind the page to go. With nothing there the canvas
   takes the body's, so what Safari shows above the top and below the foot when the page is pulled past its edges is the page's own ivory. (The other green a phone shows at the very top is
   `themeColor` in `app/layout.tsx`, #123b30, which tints Safari's own chrome rather than the page.) The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
   stand over the foot of the photograph itself, not in a band beneath it, so the picture fills the screen at every width; the two outer names

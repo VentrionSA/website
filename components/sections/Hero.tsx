@@ -199,7 +199,7 @@ export function Hero() {
     // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here
     <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex flex-col bg-[#0b1d17]">
       {/* The photographs and films, cross-fading */}
-      <div data-nav-dark className="relative isolate flex min-h-[calc(max(100lvh,100dvh)+env(safe-area-inset-bottom)+2rem)] flex-1 flex-col overflow-hidden bg-[#0b1d17] lg:min-h-[calc(100svh+2rem)]">
+      <div data-nav-dark className="relative isolate flex min-h-[calc(max(100lvh,100dvh)+env(safe-area-inset-bottom))] flex-1 flex-col overflow-hidden bg-[#0b1d17] lg:min-h-[100svh]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
           {slides.map((s, n) => (
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
@@ -320,7 +320,7 @@ export function Hero() {
         {/* The regions, standing over the foot of the photograph itself, so the picture fills the screen and the
             next section starts below it. On phones they sit clear of Safari's floating bar; the names, the dividers
             and the side rules are the page ivory over a soft shadow, as the hero's other words are. */}
-        <div className="relative z-10 flex justify-center px-[var(--gutter)] pb-[calc(clamp(1.6rem,4.4svh,2.9rem)+2rem)] max-sm:pb-[calc(100lvh_-_100svh_+_4.5rem_+_env(safe-area-inset-bottom))]">
+        <div className="relative z-10 flex justify-center px-[var(--gutter)] pb-[clamp(1.6rem,4.4svh,2.9rem)] max-sm:pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]">
           {/* from 640px "Middle East" and "Central Asia" sit in equal columns either side of "Asia", so it is on the centre line and the dividers and side rules mirror each other */}
           <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:w-full sm:max-w-[1680px] sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-paper [text-shadow:0_1px_14px_rgba(9,24,19,0.55)] sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
             <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-paper/50 sm:block" />
