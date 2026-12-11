@@ -658,6 +658,26 @@
   .liquid-glass.nav-on-dark:not(.nav-on-photo)::before {
     opacity: 0.4;
   }
+  /* Over a photograph the pane only blurs, so on a bright ground — the lit warehouse, where a pale
+     ceiling sits right under the bar — the ivory lettering has nothing to sit on. Rather than put the
+     veil back over the picture, the lettering carries its own shade, as the hero's second line does. */
+  .liquid-glass.nav-on-dark a,
+  .liquid-glass.nav-on-dark button,
+  .liquid-glass.nav-on-photo a,
+  .liquid-glass.nav-on-photo button {
+    text-shadow:
+      0 0 1px rgb(4 11 9 / 0.55),
+      0 0 7px rgb(4 11 9 / 0.62),
+      0 0 18px rgb(4 11 9 / 0.45);
+  }
+  .liquid-glass.nav-on-dark svg,
+  .liquid-glass.nav-on-photo svg {
+    filter:
+      drop-shadow(0 0 1px rgb(4 11 9 / 0.55))
+      drop-shadow(0 0 6px rgb(4 11 9 / 0.6))
+      drop-shadow(0 0 16px rgb(4 11 9 / 0.4));
+  }
+
   .liquid-glass-clear {
     background-color: transparent;
     background-image: linear-gradient(rgb(244 240 230 / 0.03), rgb(244 240 230 / 0.03));

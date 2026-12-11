@@ -101,7 +101,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   `pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar.
   They stand 40px off the foot at every width (the owner asked for them a little higher, from 24px on phones and 31 on desktop); the slide dots sit in the shell above and ride up with them,
   so the gap between the two is unchanged. The corporate line runs to
-  `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide.
+  `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide. The TOP of that veil was 74% on phones and
+  62% on wide screens, and read as a flat green band laid across the top of the photograph — the owner saw it twice and it was not the canvas, which is a separate green that was taken out
+  first and did not help. It is 44% on phones now and a whisper on wide screens, so the picture runs up behind the bar. Taking it to nothing broke the lit warehouse slide, where a pale
+  ceiling sits right under the bar (2.5:1), so the nav LETTERING carries its own shade there instead — a text-shadow and a matching drop-shadow on the marks, in the `nav-on-dark` and
+  `nav-on-photo` states. Measured against the ground right at the glyphs: 6.1:1 at worst on that slide, 9.2 to 13.9:1 elsewhere, and 5.3:1 across twenty-five scroll positions.
   On phones the slideshow opens on the sulphur ship, then the vessel highway (two container ships passing under a road bridge, seen from above;
   the owner's chosen edit of the photograph, which replaced an earlier, smaller copy of the same scene), then the glass towers and the warehouse. The building-facade film was removed from
   wide screens at the owner's request, leaving the water tower, the sulphur port, the glass towers and the city film; the Kingdom Centre and the
