@@ -145,8 +145,10 @@
     cursor: pointer;
   }
   html {
-    /* Ventrion green behind the page: what Safari shows above the top (and below the foot) when the page is pulled past its edges */
-    background-color: var(--color-ivory);
+    /* Nothing of its own behind the page. With no colour here the canvas takes the body's, so what
+       Safari shows above the top and below the foot when the page is pulled past its edges is the
+       page's own ivory rather than a band of Ventrion Green. */
+    background-color: transparent;
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;

@@ -93,7 +93,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   land 40px off the foot of the screen. That overhang is what stops the ivory section showing under Safari's floating toolbar on an iPhone 13 Pro Max, which the owner saw. It was first done
   with a flat strip of the photograph's dark below the stage and the owner saw that too, as a blank green band between the picture and About us; the stage grew instead, so the picture itself
   fills it. Checked on every iPhone from the SE to the 15 Pro Max, toolbar out or in: 32px of overhang every time, regions on screen every time.
-  `html` is Ventrion Green for the same reason, behind the page. The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
+  `html` carries no background of its own: it was Ventrion Green, and the owner asked for the green behind the page to go. With nothing there the canvas
+  takes the body's, so what Safari shows above the top and below the foot when the page is pulled past its edges is the page's own ivory. (The other green a phone shows at the very top is
+  `themeColor` in `app/layout.tsx`, #123b30, which tints Safari's own chrome rather than the page.) The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
   stand over the foot of the photograph itself, not in a band beneath it, so the picture fills the screen at every width; the two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones they carry
   `pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar.
