@@ -118,7 +118,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stops at 1680px, so a plain percentage drifts off the wedge as the screen widens.
 - Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
   `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).
-- The hero's two buttons are "About us" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). On phones they are lifted clear of the floor of the copy column
+- The hero's two buttons are "About us" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). The action button is the larger of the two, at the owner's
+  request: its lettering stays the size of its neighbour's so the pair still reads as one set, and the extra size is carried by the padding and by an arrow set at 1.8em
+  (199x61 against 129x50). Side by side they are centred on each other, not top-aligned. On phones they are lifted clear of the floor of the copy column
   (`max-sm:[@media(min-height:700px)]:mb-[11svh]`); the lift is held back on short phones, where the iPhone SE has no room for it and the regions would go under the fold. The second one
   used to ask for the meeting; the owner found that odd at the top of the page, so the hero now invites rather than asks and the meeting
   is offered where it is earned — at Contact, and in the header throughout. "Arrange a meeting" remains the phone buttons' label (`lib/site.ts`).

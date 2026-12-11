@@ -260,7 +260,7 @@ export function Hero() {
               An independent trade facilitation house in Saudi Arabia, for principal traders, offtakers, distributors and consumers worldwide.
             </p>
 
-            <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-8 max-sm:[@media(min-height:700px)]:mb-[11svh] items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
+            <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-8 max-sm:[@media(min-height:700px)]:mb-[11svh] items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center lg:mt-14" style={i(2)}>
               <a
                 href="#about"
                 className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
@@ -272,9 +272,11 @@ export function Hero() {
                   proof of the headline's claim instead. */}
               <a
                 href="#reach"
-                className="inline-flex items-center gap-3 border border-transparent bg-burgundy px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-burgundy-hi"
+                className="inline-flex items-center gap-4 border border-transparent bg-burgundy px-8 py-[1.15rem] font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-burgundy-hi"
               >
-                Our reach <span aria-hidden="true">&rarr;</span>
+                {/* the action button is the larger of the two. The lettering stays the size of its neighbour's,
+                    so the pair still reads as one set; the arrow and the padding carry the extra size. */}
+                Our reach <span aria-hidden="true" className="text-[1.8em] leading-none">&rarr;</span>
               </a>
             </div>
           </div>
