@@ -67,8 +67,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Sections: `components/sections/*` (Hero, Introduction, Network = "Our reach" with the
   map, MissionVision, Values = "Our commitment", Contact, Closing). Copy in `lib/content.ts`.
 - About us: heading, paragraph and the promise on a call-out card (`components/ui/Callout.tsx`); no diagram and no emblem behind the heading.
-  It opens higher than it did, at the owner's request: the section's own top padding is `clamp(1.5rem,3vw,2.75rem)` and the gap between the section break and the
-  "01 About us" label is `clamp(2rem,4.4vw,4rem)` — 32px on phones and 63 on desktop, from 56 and 96. The hero is untouched by it and still overhangs the first screen.
+  It opens higher than it did, at the owner's request (the gap between the section break and the "01 About us" label was 56px on phones and 96 on desktop). The section break now stands
+  halfway between the photograph and that label: the section's top padding and the label's top margin are the same `clamp(1rem,3.7vw,3.4rem)`, 16px either side on phones and 53 on
+  desktop, which centres it without changing the total space. The hero is untouched by any of it and still overhangs the first screen.
 - Header (`components/layout/Navigation.tsx`, `.liquid-glass*` in `app/globals.css`): liquid glass with no rim lines top or bottom. Phones: 52px
   throughout, the lock-up a star of 28px beside a wordmark of 92px, and it stays put as the page scrolls (a fade-on-scroll was tried and taken out); from 1024px 64px over the hero and 56px scrolled. The logo link is a flex box so
   the lock-up centres exactly (an inline link left it 4px high), level with the key, the menu and the nav links; the wordmark has an explicit width
