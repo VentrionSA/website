@@ -260,7 +260,7 @@ export function Hero() {
               An independent trade facilitation house in Saudi Arabia, for principal traders, offtakers, distributors and consumers worldwide.
             </p>
 
-            <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-8 max-sm:[@media(min-height:700px)]:mb-[11svh] items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center lg:mt-14" style={i(2)}>
+            <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-8 max-sm:[@media(min-height:700px)]:mb-[14svh] items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center lg:mt-14" style={i(2)}>
               <a
                 href="#about"
                 className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
@@ -320,7 +320,7 @@ export function Hero() {
         {/* The regions, standing over the foot of the photograph itself, so the picture fills the screen and the
             next section starts below it. On phones they sit clear of Safari's floating bar; the names, the dividers
             and the side rules are the page ivory over a soft shadow, as the hero's other words are. */}
-        <div className="relative z-10 flex justify-center px-[var(--gutter)] pb-[clamp(1.1rem,3.4svh,2.1rem)] max-sm:pb-[calc(100lvh_-_100svh_+_1.5rem_+_env(safe-area-inset-bottom))]">
+        <div className="relative z-10 flex justify-center px-[var(--gutter)] pb-[clamp(1.6rem,4.4svh,2.9rem)] max-sm:pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]">
           {/* from 640px "Middle East" and "Central Asia" sit in equal columns either side of "Asia", so it is on the centre line and the dividers and side rules mirror each other */}
           <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:w-full sm:max-w-[1680px] sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-paper [text-shadow:0_1px_14px_rgba(9,24,19,0.55)] sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
             <span aria-hidden="true" className="hidden h-px w-[6.9vw] bg-paper/50 sm:block" />

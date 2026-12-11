@@ -92,7 +92,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   `html` is Ventrion Green for the same reason, behind the page. The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
   stand over the foot of the photograph itself, not in a band beneath it, so the picture fills the screen at every width; the two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones they carry
-  `pb-[calc(100lvh_-_100svh_+_1.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar. The corporate line runs to
+  `pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar.
+  They stand 40px off the foot at every width (the owner asked for them a little higher, from 24px on phones and 31 on desktop); the slide dots sit in the shell above and ride up with them,
+  so the gap between the two is unchanged. The corporate line runs to
   `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide.
   On phones the slideshow opens on the sulphur ship, then the vessel highway (two container ships passing under a road bridge, seen from above;
   the owner's chosen edit of the photograph, which replaced an earlier, smaller copy of the same scene), then the glass towers and the warehouse. The building-facade film was removed from
@@ -121,7 +123,7 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - The hero's two buttons are "About us" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). The action button is the larger of the two, at the owner's
   request: its lettering stays the size of its neighbour's so the pair still reads as one set, and the extra size is carried by the padding and by an arrow set at 1.8em
   (199x61 against 129x50). Side by side they are centred on each other, not top-aligned. On phones they are lifted clear of the floor of the copy column
-  (`max-sm:[@media(min-height:700px)]:mb-[11svh]`); the lift is held back on short phones, where the iPhone SE has no room for it and the regions would go under the fold. The second one
+  (`max-sm:[@media(min-height:700px)]:mb-[14svh]`, raised from 11 at the owner's request); the lift is held back on short phones, where the iPhone SE has no room for it and the regions would go under the fold. The second one
   used to ask for the meeting; the owner found that odd at the top of the page, so the hero now invites rather than asks and the meeting
   is offered where it is earned — at Contact, and in the header throughout. "Arrange a meeting" remains the phone buttons' label (`lib/site.ts`).
 - The phone menu (`components/layout/MobileMenu.tsx`) is the same glass as the bar: the page's own ivory at 72% over a 30px blur
