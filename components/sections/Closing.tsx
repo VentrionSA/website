@@ -54,13 +54,13 @@ export function Closing() {
           {/* the statement split by the emblem: who deals with whom above it, what Ventrion does for them below.
               It is set in one colour throughout, the page ivory: the two phrases are marked by the italic alone */}
           <SplitHeading id="closing-title" className="max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]">
-            Our <em className="text-paper">counterparties</em> deal with Ventrion.
+            Our <em className="text-celadon">counterparties</em> deal with Ventrion.
           </SplitHeading>
           <span data-closing-star className="my-[clamp(1.5rem,3.5vw,2.5rem)] inline-block text-paper/90">
             <LogoMark className="h-12 w-auto sm:h-14" />
           </span>
           <SplitHeading as="p" delay={0.15} className="max-w-[22ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,6.2rem)] font-medium leading-[1.03] tracking-[-0.01em] text-paper [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] max-sm:max-w-none max-sm:text-[clamp(2.75rem,12.6vw,3.6rem)] max-sm:leading-[1.02]">
-            We bring the world <em className="text-paper">to them.</em>
+            We bring the world <em className="text-celadon">to them.</em>
           </SplitHeading>
         </div>
       </div>

@@ -47,8 +47,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   "Global growth." and "Expanded possibilities." each on one line, the second indented from 640px to start at the first line's midpoint, and the staggered
   pair measured as one block and stood on the centre line (`sm:mx-auto sm:w-fit`); its label is centred, as 01, 03, 04 and 05 are (`Eyebrow align="center"`); on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
   (above) and the closing (one ivory, below): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
-  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; the closing is set in one ivory throughout, "counterparties" and "to them" marked by the italic alone (the owner's choice; the sulphur yellow
-  #e9d45e they carried is kept as the token `sulphur`). Where other emphasised words sit
+  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; the closing is set in ivory with "counterparties" and "to them" in celadon, the hero headline's colour (the owner's choice; they were
+  marked by the italic alone before that, and the sulphur yellow #e9d45e they carried earlier is kept as the token `sulphur`). Celadon runs about 9.3:1
+  on the ice-water photograph. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
@@ -65,7 +66,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   hairline (`lg:pl-[calc(0.5rem+0.72vw)]`, the hero copy's own inset), so the two stars stand on one line, measured at 0.0px apart. At every width the glass takes its colour from whatever passes under it, as glass does (the owner found the old
   bar read as a green slab over the ivory): over the page it is the page's own ivory at 68%, blurred 22px and saturated 1.9, so it all but disappears
   over the ivory and only frosts what goes beneath, the lettering Ventrion Green as it is on phones; over the photographs and the three coloured bands it
-  smokes instead, a 42% Ventrion Green tint over the ground blurred 24px, saturated 2x and dimmed to 0.6, the lettering ivory. Those grounds carry
+  smokes instead, and the shade is NEUTRAL, not green: a near-black veil at 34% over the ground blurred 24px, saturated 1.3 and dimmed to 0.68, the lettering
+  ivory. A 42% Ventrion Green tint was tried and the owner found the bar still read as a green band over the hero, which it did — over the sunset slide it sat
+  at hue 123deg where the photograph beneath was at 60. The green was never carrying the contrast: the ivory measures 9.9:1 or better even over a photograph's
+  bright sky. The veil is kept rather than dropped so the lettering still has a ground where backdrop-filter is unsupported. Those grounds carry
   `data-nav-dark` (hero stage, the About and Mission red bands, the green band of Our reach, Contact's photograph, Closing) and an IntersectionObserver
   watching a 1px band 30px down the bar switches between the two, both ways over 700ms. Measured 5.2:1 or better in both states, lettering and glass;
   a 68% ivory veil is what the green needs over the darkest corner of a photograph.
