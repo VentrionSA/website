@@ -96,11 +96,12 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   The regions take the same `env(safe-area-inset-bottom)` in their own padding, so they stand 40px off the foot of the screen either way. `html` carries no background of its own: it was Ventrion Green, and the owner asked for the green behind the page to go. With nothing there the canvas
   takes the body's, so what Safari shows above the top and below the foot when the page is pulled past its edges is the page's own ivory. (The other green a phone shows at the very top is
   `themeColor` in `app/layout.tsx`, #123b30, which tints Safari's own chrome rather than the page.) The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
-  stand over the foot of the photograph itself, not in a band beneath it, so the picture fills the screen at every width; the two outer names
-  sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones they carry
+  stand BELOW the photograph, on a band of the hero's own dark, not over the picture. They were moved onto the picture once so it could fill the screen, and the owner has since asked for
+  them outside it again; the SECTION still holds the whole screen, so About us stays out of sight on landing, and the photograph takes what is left — about 90% of the screen at every size.
+  The two outer names
+  sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones the band carries
   `pb-[calc(100lvh_-_100svh_+_2.5rem_+_env(safe-area-inset-bottom))]` so they clear Safari's floating bar.
-  They stand 40px off the foot at every width (the owner asked for them a little higher, from 24px on phones and 31 on desktop); the slide dots sit in the shell above and ride up with them,
-  so the gap between the two is unchanged. The corporate line runs to
+  They stand 40px off the foot at every width; the slide dots stay on the picture, where the slideshow is. The corporate line runs to
   `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide. The TOP of that veil was 74% on phones and
   62% on wide screens, and read as a flat green band laid across the top of the photograph — the owner saw it twice and it was not the canvas, which is a separate green that was taken out
   first and did not help. It is 44% on phones now and a whisper on wide screens, so the picture runs up behind the bar. Taking it to nothing broke the lit warehouse slide, where a pale
@@ -133,7 +134,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - The hero's two buttons are "About us" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). The action button is the larger of the two, at the owner's
   request: its lettering stays the size of its neighbour's so the pair still reads as one set, and the extra size is carried by the padding and by an arrow set at 1.8em
   (199x61 against 129x50). Side by side they are centred on each other, not top-aligned. On phones they are lifted clear of the floor of the copy column
-  (`max-sm:[@media(min-height:700px)]:mb-[14svh]`, raised from 11 at the owner's request); the lift is held back on short phones, where the iPhone SE has no room for it and the regions would go under the fold. The second one
+  (`max-sm:[@media(min-height:800px)]:mb-[14svh]`, raised from 11 at the owner's request); the lift needs an 800px-tall screen because below that — the iPhone SE, or a Pro Max with
+  Safari's toolbar out — there is no room for it once the regions have their own band, and the countries go under the fold; the lift is held back on short phones, where the iPhone SE has no room for it and the regions would go under the fold. The second one
   used to ask for the meeting; the owner found that odd at the top of the page, so the hero now invites rather than asks and the meeting
   is offered where it is earned — at Contact, and in the header throughout. "Arrange a meeting" remains the phone buttons' label (`lib/site.ts`).
 - The phone menu (`components/layout/MobileMenu.tsx`) is the same glass as the bar: the page's own ivory at 72% over a 30px blur
