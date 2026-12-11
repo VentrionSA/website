@@ -37,15 +37,15 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
   #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
-  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in verdigris italic #657f7f (token `verdigris`,
-  the owner's own colour, asked for three times). It is a MID tone where every other hero word is light, so it is the one line that can sink into a photograph rather than sit over it;
-  rather than dim the pictures with a heavier veil, the line carries its own ground — `.verdigris-on-photo` in `app/globals.css`, six stacked near-black text-shadows from 1px to 40px,
-  which darken only what touches the letters. Every layer is CONCENTRIC: offsets lean the ink downward and the halo starts to read as a drop shadow laid on the picture rather than as the
-  picture being darker near the letters (a judged comparison found it where the aura crossed the edge between the dark mountain and the sulphur pile). The tight layers carry the contrast;
-  the outermost is held back at 0.6, because it added little and did most of the visible washing. The phone veil through the band the headline sits in was deepened a little at the same time
-  (0.6 to 0.67 at 32%, 0.46 to 0.53 at 56%), which is what carries the warehouse slide, the hardest ground on the site: a flat mid-grey at almost exactly verdigris's own luminance.
-  Measured glyphs against the ring around them: 3.2:1 at worst (the glass towers), 3.4 to 4.6:1 elsewhere, against the 3:1 a display line needs. Do not weaken the halo or that veil
-  without re-measuring. The closing's "counterparties" and "to them" take the same verdigris and the same halo (3.8:1 at worst, on a phone); celadon #a8ddc4 (token `celadon`) carried both before it and is kept; champagne #f6dcb0 before that, which
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in verdigris-light italic #b2dede (token `verdigris-light`: the owner's own
+  colour #657f7f at headline brightness, same hue 180deg and same 20% saturation). The deep #657f7f was tried on the hero and taken off: it is a MID tone where every other hero word
+  is light, so it sank into the photographs rather than sitting over them, and carrying it took a six-layer halo plus a deeper phone veil to reach 3.2:1. The light one clears 7.1:1
+  at worst with the veil back as it was and a far gentler halo. Both still carry `.verdigris-on-photo` in `app/globals.css`, four concentric near-black text-shadows out to 36px, which
+  seat the line on bright grounds (the glass towers, the lit warehouse); every layer is concentric because offsets lean the ink downward and the halo starts to read as a drop shadow
+  laid on the picture rather than as the picture being darker near the letters. Measured glyphs against the ring around them: 7.1:1 at worst, 8.4 to 13:1 elsewhere. The closing's
+  "counterparties" and "to them" take the same colour and halo (9.2:1 at worst). The deep #657f7f (token `verdigris`) stays on the FOOTER, where the ground is the page ivory and the
+  light one would measure 1.2:1 and vanish: one hue, light for photographs and deep for the page. Celadon #a8ddc4 (token `celadon`) carried the hero and closing before all of this and
+  is kept; champagne #f6dcb0 before that, which
   stands on elsewhere. The house green-tint #96d0b9 is pitched for small emphasised words and its hairlines sink into the pale
   sky of the glass-towers slide at headline size; the red trial used token `burgundy-bright` #e04a5f; above it the signature mark (the small ivory star with a fine
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, for principal
@@ -55,11 +55,11 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   "Global growth." and "Expanded possibilities." each on one line, the second indented from 640px to start at the first line's midpoint, and the staggered
   pair measured as one block and stood on the centre line (`sm:mx-auto sm:w-fit`); its label is centred, as 01, 03, 04 and 05 are (`Eyebrow align="center"`); on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
   (above) and the closing (one ivory, below): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
-  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; the closing is set in ivory with "counterparties" and "to them" in verdigris, the hero headline's colour, carrying the same
-  `.verdigris-on-photo` halo (3.8:1 at worst; the ice water is dark, so it is an easier ground than the hero). They were celadon before that, marked by the italic alone before that, and the
+  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; the closing is set in ivory with "counterparties" and "to them" in verdigris-light, the hero headline's colour, carrying the same
+  `.verdigris-on-photo` halo (9.2:1 at worst). They were the deep verdigris before that, celadon before that, marked by the italic alone before that, and the
   sulphur yellow #e9d45e they carried earliest is kept as the token `sulphur`. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
-  #f8a8a7) so they stay readable; "In every direction." is verdigris in the footer too, 3.8:1 on the page ivory. It is not used in the phone
+  #f8a8a7) so they stay readable; "In every direction." in the footer is the deep verdigris #657f7f, 3.8:1 on the page ivory. It is not used in the phone
   menu, whose glass is only part ivory (2.0:1 over a photograph), so the menu's slogan keeps the wine. Other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
   SVG attributes). A green-and-purple trial exists as a preview (damson #6b478c actions, bands #332149→#684687).

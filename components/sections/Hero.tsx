@@ -219,7 +219,7 @@ export function Hero() {
         {/* a faint green gradient from the left and the foot, so the words read over any picture */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.76)_0%,rgba(9,24,19,0.67)_32%,rgba(9,24,19,0.53)_56%,rgba(9,24,19,0.3)_78%,rgba(9,24,19,0.44)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.82)_0%,rgba(9,24,19,0.64)_38%,rgba(9,24,19,0.2)_70%,rgba(9,24,19,0.06)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,24,19,0.74)_0%,rgba(9,24,19,0.6)_32%,rgba(9,24,19,0.46)_56%,rgba(9,24,19,0.3)_78%,rgba(9,24,19,0.44)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,24,19,0.82)_0%,rgba(9,24,19,0.64)_38%,rgba(9,24,19,0.2)_70%,rgba(9,24,19,0.06)_100%),linear-gradient(180deg,rgba(9,24,19,0.62)_0%,rgba(9,24,19,0.38)_11%,transparent_24%)]"
         />
 
         <div className="shell relative flex flex-1 flex-col justify-start pb-4 pt-[clamp(6.25rem,14svh,8rem)] lg:justify-center lg:pb-[5vw] lg:pt-[7vw] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-paper">
@@ -246,7 +246,7 @@ export function Hero() {
               <span className="line-mask">
                 {/* the owner's colourway: the first line ivory, the second in verdigris, which carries its
                     own shade on the glyphs (`.verdigris-on-photo`) so it is not lost in the photograph */}
-                <span className="hero-line verdigris-on-photo italic text-verdigris" style={i(1)}>
+                <span className="hero-line verdigris-on-photo italic text-verdigris-light" style={i(1)}>
                   In every direction.
                 </span>
               </span>

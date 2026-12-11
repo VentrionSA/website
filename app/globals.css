@@ -79,6 +79,9 @@
      before. 3.8:1 there, which carries the display line. It is not used on the hero (1.3:1 over those
      photographs) nor in the phone menu, whose glass is only part ivory (2.0:1 over a photograph). */
   --color-verdigris: #657f7f;
+  /* the same hue at headline brightness, for the words that stand on photographs: the deep patina
+     above is for the page's own ivory, where this one would measure 1.2:1 and vanish */
+  --color-verdigris-light: #b2dede;
 
   /* Celadon: the hero headline's second line, "In every direction." The house green-tint above is
      pitched for small emphasised words; at headline size on the glass-towers slide its hairlines
@@ -687,12 +690,10 @@
        is held back: it added little contrast and most of the visible washing, greying the yellow it
        passed over and carrying down from the descenders toward the corporate line on phones. */
     text-shadow:
-      0 0 1px rgb(4 11 9 / 1),
-      0 0 3px rgb(4 11 9 / 0.98),
-      0 0 6px rgb(4 11 9 / 0.96),
-      0 0 10px rgb(4 11 9 / 0.93),
-      0 0 20px rgb(4 11 9 / 0.86),
-      0 0 40px rgb(4 11 9 / 0.6);
+      0 0 1px rgb(4 11 9 / 0.55),
+      0 0 6px rgb(4 11 9 / 0.62),
+      0 0 16px rgb(4 11 9 / 0.55),
+      0 0 36px rgb(4 11 9 / 0.42);
   }
 
   .hero-drift {
