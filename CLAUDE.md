@@ -51,7 +51,9 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   marked by the italic alone before that, and the sulphur yellow #e9d45e they carried earlier is kept as the token `sulphur`). Celadon runs about 9.3:1
   on the ice-water photograph. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
-  #f8a8a7) so they stay readable; other italic emphasis on ivory in wine #841424
+  #f8a8a7) so they stay readable; "In every direction." in the footer is verdigris #657f7f (token `verdigris`, the owner's own colour, a muted grey-teal
+  patina): 3.8:1 on the page ivory, which carries that display line. It is not used on the hero (1.3:1 over those photographs, which is why the headline takes
+  celadon) nor in the phone menu, whose glass is only part ivory (2.0:1 over a photograph), so the menu's slogan keeps the wine. Other italic emphasis on ivory in wine #841424
   (token `damson`, historical). Every action-colour value lives in `app/globals.css` tokens plus `lib/palette.ts` (ACCENT, for
   SVG attributes). A green-and-purple trial exists as a preview (damson #6b478c actions, bands #332149→#684687).
 
