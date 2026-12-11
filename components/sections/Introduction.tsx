@@ -9,11 +9,11 @@ import { EdgeBand } from "./about/EdgeBand";
 
 export function Introduction() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pt-[clamp(2.5rem,5vw,4.5rem)] max-sm:pt-0">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-clip bg-ink pt-[clamp(1.5rem,3vw,2.75rem)] max-sm:pt-0">
       <div className="shell">
         <Ornament />
       </div>
-      <div className="shell mt-[clamp(3.5rem,7vw,6rem)] flex flex-col items-center text-center">
+      <div className="shell mt-[clamp(2rem,4.4vw,4rem)] flex flex-col items-center text-center">
         <Eyebrow index="01" align="center">
           About us
         </Eyebrow>
