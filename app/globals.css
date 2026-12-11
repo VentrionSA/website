@@ -640,21 +640,18 @@
     -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.02);
     backdrop-filter: blur(22px) saturate(1.9) brightness(1.02);
   }
-  /* over the photographs and the two coloured bands (marked data-nav-dark in the page) the same pane smokes
-     over instead. The shade is NEUTRAL, not green: a 42% Ventrion Green tint was tried and the owner found the
-     bar still read as a green band over the hero, which it did — measured over the sunset slide it sat at hue
-     123deg where the photograph beneath was at 60. A near-black veil dims without colouring, so the ground's own
-     colours come through, and the green was never carrying the contrast: the ivory measures 9.9:1 or better even
-     over a photograph's bright sky, against the 5:1 it needs. The veil is kept rather than dropped altogether so
-     the lettering still has a ground where backdrop-filter is unsupported.
-     On phones this is also what keeps the hero one unbroken photograph: the old milky page-colour veil read as an
-     ivory band laid across the top of the picture. */
+  /* over the photographs and the two coloured bands (marked data-nav-dark in the page) the same pane only
+     blurs. No veil and no dimming: a 42% Ventrion Green tint was tried and read as a green band over the hero,
+     then a neutral near-black veil, and the owner found that a dark tint too — measured, it was taking up to
+     36% of the light out of the photograph passing under it. Blur and a little saturation leave the picture
+     as bright as it was, and the ivory lettering never needed the help: it measures 11.9:1 at worst over the
+     brightest ground on the site, against the 5:1 it needs. */
   .liquid-glass.nav-on-dark:not(.nav-on-photo) {
     --color-ivory: #f4f0e6;
     --color-mark: #f4f0e6;
-    background-image: linear-gradient(rgb(11 14 13 / 0.34), rgb(11 14 13 / 0.34));
-    -webkit-backdrop-filter: blur(24px) saturate(1.3) brightness(0.68);
-    backdrop-filter: blur(24px) saturate(1.3) brightness(0.68);
+    background-image: none;
+    -webkit-backdrop-filter: blur(26px) saturate(1.3);
+    backdrop-filter: blur(26px) saturate(1.3);
   }
   .liquid-glass.nav-on-dark:not(.nav-on-photo)::before {
     opacity: 0.4;

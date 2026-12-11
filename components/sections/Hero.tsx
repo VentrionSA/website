@@ -197,9 +197,9 @@ export function Hero() {
   return (
     // the section's own ground is the photograph's dark green, not the page ivory: the stage fills it, but
     // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100lvh+env(safe-area-inset-bottom))] flex-col bg-[#0b1d17] lg:min-h-[100svh]">
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex flex-col bg-[#0b1d17]">
       {/* The photographs and films, cross-fading */}
-      <div data-nav-dark className="relative isolate flex min-h-[36rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
+      <div data-nav-dark className="relative isolate flex min-h-[calc(max(100lvh,100dvh)+env(safe-area-inset-bottom))] flex-1 flex-col overflow-hidden bg-[#0b1d17] lg:min-h-[100svh]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20 origin-top will-change-transform">
           {slides.map((s, n) => (
             <div key={n} className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${n === slide ? "opacity-100" : "opacity-0"}`}>
@@ -246,7 +246,7 @@ export function Hero() {
               <span className="line-mask">
                 {/* the owner's colourway: the first line ivory, the second in verdigris, which carries its
                     own shade on the glyphs (`.verdigris-on-photo`) so it is not lost in the photograph */}
-                <span className="hero-line verdigris-on-photo italic text-verdigris-light" style={i(1)}>
+                <span className="hero-line verdigris-on-photo italic text-celadon" style={i(1)}>
                   In every direction.
                 </span>
               </span>
@@ -260,12 +260,12 @@ export function Hero() {
               An independent trade facilitation house in Saudi Arabia, for principal traders, offtakers, distributors and consumers worldwide.
             </p>
 
-            <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-10 items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
+            <div className="hero-fade order-3 mt-12 flex flex-col max-sm:mt-auto max-sm:pt-8 max-sm:[@media(min-height:700px)]:mb-[11svh] items-start gap-3 sm:mt-12 sm:flex-row sm:flex-wrap lg:mt-14" style={i(2)}>
               <a
                 href="#about"
                 className="inline-flex items-center border border-paper/50 px-6 py-3.5 font-text text-[12.5px] font-medium uppercase tracking-[0.16em] text-paper backdrop-blur-[2px] transition-colors hover:bg-paper/10"
               >
-                About Ventrion
+                About us
               </a>
               {/* The hero invites, it does not ask: the meeting is offered at Contact, once the case
                   has been read, and in the header throughout. Here the action colour points at the
@@ -337,6 +337,9 @@ export function Hero() {
           </p>
         </div>
       </div>
+      {/* the regions stand on the floor of the stage, which is exactly the viewport; this strip sits below
+          them so the picture always overhangs and Safari's floating bar never has the ivory section under it */}
+      <div aria-hidden="true" className="h-8 shrink-0 bg-[#0b1d17] lg:hidden" />
     </section>
   );
 }

@@ -37,15 +37,14 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
 - Palette (the owner's three colours): Ventrion Green #123A2F (emblem, main headings, dark panels; tokens `ivory`, `mark`),
   Ventrion Red #B32638 (primary buttons and the selected market dot; token `--color-burgundy`, historical name), Graphite Grey
   #626A67 (map routes, diagram labels, secondary text; token `grey`, `mist`; a lighter tint for divider lines, `line`). Page
-  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in verdigris-light italic #b2dede (token `verdigris-light`: the owner's own
-  colour #657f7f at headline brightness, same hue 180deg and same 20% saturation). The deep #657f7f was tried on the hero and taken off: it is a MID tone where every other hero word
-  is light, so it sank into the photographs rather than sitting over them, and carrying it took a six-layer halo plus a deeper phone veil to reach 3.2:1. The light one clears 7.1:1
-  at worst with the veil back as it was and a far gentler halo. Both still carry `.verdigris-on-photo` in `app/globals.css`, four concentric near-black text-shadows out to 36px, which
-  seat the line on bright grounds (the glass towers, the lit warehouse); every layer is concentric because offsets lean the ink downward and the halo starts to read as a drop shadow
-  laid on the picture rather than as the picture being darker near the letters. Measured glyphs against the ring around them: 7.1:1 at worst, 8.4 to 13:1 elsewhere. The closing's
-  "counterparties" and "to them" take the same colour and halo (9.2:1 at worst). The deep #657f7f (token `verdigris`) stays on the FOOTER, where the ground is the page ivory and the
-  light one would measure 1.2:1 and vanish: one hue, light for photographs and deep for the page. Celadon #a8ddc4 (token `celadon`) carried the hero and closing before all of this and
-  is kept; champagne #f6dcb0 before that, which
+  ink #f4f0e6. Red bands #600d19→#ba293d; green bands #0a241d→#1d5141. Emphasised words, as the owner set them: the hero headline "Creating opportunities." in ivory and "In every direction." in celadon italic #a8ddc4 (token `celadon`, the owner's choice, settled after a long round of trials).
+  Two of the owner's own colour were tried on the hero and taken off: the deep #657f7f (token `verdigris`) sank into the photographs, being a MID tone where every other hero word is
+  light, and carrying it took a six-layer halo plus a deeper phone veil to reach only 3.2:1; #b2dede (token `verdigris-light`, the same hue at headline brightness) measured well at
+  7.1:1 but the owner preferred celadon. Both tokens are kept. The line still carries `.verdigris-on-photo` in `app/globals.css`, four concentric near-black text-shadows out to 36px,
+  which seat it on the bright grounds (the glass towers, the lit warehouse); every layer is concentric because offsets lean the ink downward and the halo starts to read as a drop
+  shadow laid on the picture rather than as the picture being darker near the letters. The closing's "counterparties" and "to them" take the same colour and the same halo.
+  The deep #657f7f stays on the FOOTER, where the ground is the page ivory and a light colour would measure 1.2 to 1.3:1 and vanish.
+  Champagne #f6dcb0 came before all of it and
   stands on elsewhere. The house green-tint #96d0b9 is pitched for small emphasised words and its hairlines sink into the pale
   sky of the glass-towers slide at headline size; the red trial used token `burgundy-bright` #e04a5f; above it the signature mark (the small ivory star with a fine
   rule running out), beneath it the corporate line "An independent trade facilitation house in Saudi Arabia, for principal
@@ -55,8 +54,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   "Global growth." and "Expanded possibilities." each on one line, the second indented from 640px to start at the first line's midpoint, and the staggered
   pair measured as one block and stood on the centre line (`sm:mx-auto sm:w-fit`); its label is centred, as 01, 03, 04 and 05 are (`Eyebrow align="center"`); on photographs the emphasised words are ivory (the owner found the dark red unreadable there), except the hero headline
   (above) and the closing (one ivory, below): industry cards with the numbers 01/02 in ivory, the key words ("Chemical", "Fertilizer") in ivory italic, only their dashes in
-  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; the closing is set in ivory with "counterparties" and "to them" in verdigris-light, the hero headline's colour, carrying the same
-  `.verdigris-on-photo` halo (9.2:1 at worst). They were the deep verdigris before that, celadon before that, marked by the italic alone before that, and the
+  Ventrion Red, each name on one line on phones; Contact "directly" ivory italic; the closing is set in ivory with "counterparties" and "to them" in celadon, the hero headline's colour, carrying the same
+  `.verdigris-on-photo` halo. They were #b2dede before that, the deep verdigris before that, marked by the italic alone before that, and the
   sulphur yellow #e9d45e they carried earliest is kept as the token `sulphur`. Where other emphasised words sit
   on photos or the red bands they take lighter tints of the same colours (green-tint #96d0b9, grey-tint #cfdad6, red-tint
   #f8a8a7) so they stay readable; "In every direction." in the footer is the deep verdigris #657f7f, 3.8:1 on the page ivory. It is not used in the phone
@@ -74,11 +73,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   and height and overflow visible (Safari trimmed the foot of the "O"). From 1024px the lock-up is set to the hero's own star and
   hairline (`lg:pl-[calc(0.5rem+0.72vw)]`, the hero copy's own inset), so the two stars stand on one line, measured at 0.0px apart. At every width the glass takes its colour from whatever passes under it, as glass does (the owner found the old
   bar read as a green slab over the ivory): over the page it is the page's own ivory at 68%, blurred 22px and saturated 1.9, so it all but disappears
-  over the ivory and only frosts what goes beneath, the lettering Ventrion Green as it is on phones; over the photographs and the three coloured bands it
-  smokes instead, and the shade is NEUTRAL, not green: a near-black veil at 34% over the ground blurred 24px, saturated 1.3 and dimmed to 0.68, the lettering
-  ivory. A 42% Ventrion Green tint was tried and the owner found the bar still read as a green band over the hero, which it did — over the sunset slide it sat
-  at hue 123deg where the photograph beneath was at 60. The green was never carrying the contrast: the ivory measures 9.9:1 or better even over a photograph's
-  bright sky. The veil is kept rather than dropped so the lettering still has a ground where backdrop-filter is unsupported. Those grounds carry
+  over the ivory and only frosts what goes beneath, the lettering Ventrion Green as it is on phones; over the photographs and the three coloured bands it only
+  BLURS: no veil and no dimming. A 42% Ventrion Green tint was tried and read as a green band over the hero; a neutral near-black veil at 34% replaced it and the owner found that a dark
+  tint too, which it measurably was — it took up to 36% of the light out of the photograph passing under it. Blur and a little saturation leave the picture as bright as it was, and the
+  ivory lettering never needed the help: 11.9:1 over the brightest ground on the site, and 5.3:1 at worst across twenty-five scroll positions on a phone. Those grounds carry
   `data-nav-dark` (hero stage, the About and Mission red bands, the green band of Our reach, Contact's photograph, Closing) and an IntersectionObserver
   watching a 1px band 30px down the bar switches between the two, both ways over 700ms. Measured 5.2:1 or better in both states, lettering and glass;
   a 68% ivory veil is what the green needs over the darkest corner of a photograph.
@@ -87,7 +85,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   0.15em; 11.5px, 0.18em from 1280px), chosen by a judged comparison with the serif options;
   phones take the same two states (a milky page-colour veil was tried below 1024px and taken out: over the hero it read as an ivory band laid across the
   top of the photograph, which the owner wanted unbroken; measured 7.4:1 or better on a phone at every scroll position). The hero section's own ground is
-  the photograph's dark green rather than the page ivory, so no load, rubber-band or sub-pixel seam can show ivory above the picture on an iPhone;
+  the photograph's dark green rather than the page ivory, so no load, rubber-band or sub-pixel seam can show ivory above the picture on an iPhone. The STAGE, not the section, carries the
+  viewport height — `max(100lvh,100dvh)` plus the bottom safe area — so the regions stand on its floor exactly where the eye expects them, and a 32px strip of the same dark sits below it
+  inside the section. That strip is what stops the ivory section showing under Safari's floating toolbar on an iPhone 13 Pro Max, which the owner saw: the hero now overhangs the viewport
+  by 32px on every iPhone from the SE to the 15 Pro Max, with the toolbar out or in, and the regions stay on screen on all of them.
   `html` is Ventrion Green for the same reason, behind the page. The hero's regions ("Middle East | Asia | Central Asia", the owner's order)
   stand over the foot of the photograph itself, not in a band beneath it, so the picture fills the screen at every width; the two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and on phones they carry
@@ -117,7 +118,8 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stops at 1680px, so a plain percentage drifts off the wedge as the screen widens.
 - Every numbered section (and Our industries) opens with the section break `components/ui/Ornament.tsx` (the star between hairlines;
   `light` on dark grounds). The hero copy drifts on scroll but never fades (the buttons stay solid).
-- The hero's two buttons are "About Ventrion" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). The second one
+- The hero's two buttons are "About us" (outlined, to `#about`) and "Our reach" (the action colour, to `#reach`). On phones they are lifted clear of the floor of the copy column
+  (`max-sm:[@media(min-height:700px)]:mb-[11svh]`); the lift is held back on short phones, where the iPhone SE has no room for it and the regions would go under the fold. The second one
   used to ask for the meeting; the owner found that odd at the top of the page, so the hero now invites rather than asks and the meeting
   is offered where it is earned — at Contact, and in the header throughout. "Arrange a meeting" remains the phone buttons' label (`lib/site.ts`).
 - The phone menu (`components/layout/MobileMenu.tsx`) is the same glass as the bar: the page's own ivory at 72% over a 30px blur
