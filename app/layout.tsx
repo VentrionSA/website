@@ -117,65 +117,9 @@ function StructuredData() {
   );
 }
 
-/**
- * The hero's height on phones, measured rather than inferred.
- *
- * Safari's bottom bar FLOATS over the page: it hides the foot of the canvas without shortening the
- * document, and it is translucent, so whatever sits under it is legible through it. Two numbers decide
- * whether the next section shows at landing — how much the eye can see, and how much the browser paints
- * — and `100dvh` / `100lvh` are meant to be exactly those. On the owner's phone they were not: two
- * rounds of CSS arithmetic against them left About us showing. This measures both instead.
- *
- * It runs in the document HEAD, before the first paint, so the hero is never laid out at the wrong
- * height and then corrected. It writes nothing from 1024px up, where the hero is sized by CSS alone.
- */
-const HERO_METRICS = `(function(){
-  var root = document.documentElement, lastV = -1, lastO = -1, queued = 0;
-  function measure(){
-    queued = 0;
-    if (window.innerWidth >= 1024) {
-      if (lastV !== -1) { root.style.removeProperty('--hero-visible'); root.style.removeProperty('--hero-overhang'); lastV = lastO = -1; }
-      return;
-    }
-    var vv = window.visualViewport;
-    // Pinch-zoom shrinks visualViewport.height -- at 2x it halves. Measuring then would collapse the
-    // hero to the zoomed height, so hold the last good numbers until the reader zooms back out.
-    if (vv && vv.scale && Math.abs(vv.scale - 1) > 0.01) return;
-    var visible = Math.round(vv && vv.height ? vv.height : window.innerHeight);
-    if (!visible) return;
-    // The canvas: normally the layout viewport, but iOS paints behind its floating bar without widening
-    // the layout viewport, so there the screen itself is the only honest upper bound. Two guards keep that
-    // heuristic off everything else: a touch screen, because a desktop browser's chrome does NOT slide
-    // away and the overhang would never collapse -- a narrow, tall desktop window is within a bar's height
-    // of its monitor and would otherwise take a permanent gap below the countries; and a bar-sized gap.
-    var canvas = root.clientHeight || visible;
-    var screenH = (window.screen && window.screen.height) || 0;
-    var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-    if (touch && screenH > canvas && screenH - visible <= 220) canvas = screenH;
-    var overhang = Math.max(0, Math.min(canvas - visible, 220));
-    // Write ONLY when a number actually changed. The bar slides in and out mid-scroll, and setting a
-    // custom property on the root restyles the page -- doing that on every frame is felt as stutter.
-    if (visible === lastV && overhang === lastO) return;
-    lastV = visible; lastO = overhang;
-    root.style.setProperty('--hero-visible', visible + 'px');
-    root.style.setProperty('--hero-overhang', overhang + 'px');
-  }
-  function schedule(){ if (!queued) { queued = 1; requestAnimationFrame(measure); } }
-  measure();
-  addEventListener('resize', schedule, { passive: true });
-  addEventListener('orientationchange', schedule, { passive: true });
-  // 'resize' on the visual viewport is the bar sliding in or out. Its 'scroll' is pinch-panning, which
-  // cannot change the height we care about, so it is deliberately not listened to.
-  if (window.visualViewport) visualViewport.addEventListener('resize', schedule, { passive: true });
-})();`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${serif.variable} ${textSerif.variable} ${sans.variable}`} suppressHydrationWarning>
-      <head>
-        {/* measured before the first paint; see HERO_METRICS above */}
-        <script dangerouslySetInnerHTML={{ __html: HERO_METRICS }} />
-      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

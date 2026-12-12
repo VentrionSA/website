@@ -198,15 +198,16 @@ export function Hero() {
   return (
     // the section's own ground is the photograph's dark green, not the page ivory: the stage fills it, but
     // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here.
-    // The BOX hangs well past the painted canvas while its flex CONTENT keeps the part the eye can see:
-    // under border-box, the min-height less the padding is exactly `--hero-visible`, so the photograph and
-    // the countries land at the fold, and everything Safari's floating bar covers — or shows through
-    // itself, being translucent — belongs to the hero's own ivory rather than to About us. Both numbers
-    // are MEASURED in the document head (`--hero-*` in app/globals.css and app/layout.tsx), not inferred
-    // from `dvh`/`lvh`, which did not report them honestly on the owner's phone. The overhang is doubled,
-    // so About us clears the canvas by a whole bar rather than by the 16px its own top padding allows, and
-    // it costs nothing: the overhang is 0 the moment the bar goes, so none of it can become dead space.
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[var(--hero-box)] flex-col bg-ink pb-[var(--hero-pad)] lg:min-h-[100svh] lg:pb-0">
+    // The height is deliberately dumb: one STATIC unit plus one fixed band, and no arithmetic BETWEEN
+    // units. `100svh` is the screen with Safari's bar showing, so the photograph and the countries fill
+    // what the eye sees at landing; beneath the countries the hero carries 8rem of its own ivory, which
+    // is what the bar floats over, so About us is off the screen whether or not the bar is there. The
+    // 8rem is added to the min-height as well as taken as padding, because box-sizing is border-box and
+    // the band would otherwise eat into the picture instead of hanging below it. Cleverer versions —
+    // subtracting `100dvh` from `100lvh`, then measuring the viewport in JavaScript — were both tried and
+    // taken out: the units do not report what they promise on an iPhone, and the owner asked for the
+    // simple thing. See the Header bullet in CLAUDE.md before making this clever again.
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100svh_+_8rem)] flex-col bg-ink pb-[8rem] lg:min-h-[100svh] lg:pb-0">
       {/* The photographs and films, cross-fading */}
       <div data-nav-dark className="relative isolate flex min-h-[26rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20">

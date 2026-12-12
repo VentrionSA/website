@@ -99,36 +99,21 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stand BELOW the photograph, on the page's own ivory, set in Ventrion Green as the page is. They were on the picture once so it could fill the screen; the owner asked for them outside it,
   then for the band to be the site's ivory rather than a dark one, so the ivory now runs unbroken from the foot of the photograph through to About us. The two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and the band carries `env(safe-area-inset-bottom)` in its padding so they clear the home indicator.
-  The SECTION's height is MEASURED IN JAVASCRIPT, not inferred from viewport units. `dvh` and `lvh` are supposed to be exactly the two numbers this needs — what the eye can see, and what
-  Safari paints behind its floating bar — and on the owner's phone they are not: TWO rounds of CSS arithmetic against them shipped and both left About us showing, after which the owner
-  said to stop trying to make it adapt and size it manually. A script in the document head (`HERO_METRICS` in `app/layout.tsx`, which runs before the first paint) writes
-  `--hero-visible` from `visualViewport.height` and `--hero-overhang` from the gap between that and the canvas; `app/globals.css` builds `--hero-box` and `--hero-pad` from them and the
-  section takes `min-h-[var(--hero-box)] pb-[var(--hero-pad)]`. Under border-box the min-height less the padding is exactly the visible height, so the photograph and the band land at the
-  fold, and everything the bar covers — or shows THROUGH itself, the bar being translucent, which is how the owner could see the section break's star — is the hero's own ivory rather
-  than About us. The overhang is DOUBLED, so About us clears the canvas by a whole bar (measured 116 to 197px) rather than by the 16px About us's own top padding allows; it still costs
-  nothing, because the overhang is 0 when the bar is gone. Three details carry the script and must not be lost: the canvas comes from `window.screen.height`, because on iOS the layout
-  viewport does NOT widen to include what the bar covers (`document.documentElement.clientHeight` equals the visible height, which is the whole reason the CSS units read the same);
-  that screen heuristic is gated on `(pointer: coarse)` AND a bar-sized gap, because a desktop browser's chrome never slides away, so a narrow, tall desktop window would otherwise take a
-  PERMANENT gap below the countries — the exact regression that was reverted once; and it holds its last values while `visualViewport.scale` is off 1, because pinch-zoom halves the
-  reported height and would otherwise collapse the hero. It writes nothing from 1024px up. Values are only written when a number actually changed, coalesced into a frame, and the
-  visual viewport's `scroll` event is deliberately not listened to: the bar slides mid-scroll, and restyling the root on every frame is felt as stutter. With JavaScript off the CSS
-  fallback in `:root` is the old `100dvh` / `calc(100lvh - 100dvh)` pair, which gives a full-height hero with the countries at its foot. Verified on an SE, a 13 mini, a 13, a 14 Pro and
-  a 13/15/16/17 Pro Max, in both bar states, plus desktop and two narrow desktop windows. Three heights have now been tried here and the difference between them is one
-  unit. `max(100lvh,100dvh)` put the countries below the fold at landing, so a bottom padding of `100lvh - 100svh + 2.5rem + env(safe-area-inset-bottom)` was added to lift them — two
-  STATIC units, so the padding stayed behind as a dead band of around 200px once the page was scrolled, which the owner saw. Plain `100dvh` killed that, but then the hero ended exactly
-  at the toolbar, and since the toolbar FLOATS over a canvas that is still `100lvh` tall, the section break and the "01 About us" line showed in the strip around and below the pill —
-  which the owner saw on a Pro Max. The present form is a difference against a LIVE unit, so it is the toolbar's own height while the toolbar is there and 0px the moment it goes:
-  measured 103px at landing and 0px scrolled, with 0px between the band's foot and About us once the bar is gone. One cost is worth knowing: the hero's height changes by about 103px as
-  the bar slides, so what is below it shifts by that much. That is not new — a `100dvh` hero shifted by the same amount, in the opposite direction — and in practice the bar collapses on
-  the first downward flick, while the hero still fills the screen and there is nothing below it to see move. At a single toolbar's overhang the clearance was thin — About us's own `pt-[clamp(1rem,3.7vw,3.4rem)]` resolves to its 16px floor at phone widths, so the section break's star
-  cleared the edge by only 16px, and the owner saw it a second time; at two it clears by 116 to 131px, measured on an SE, a 13 mini, a 13, a 14 Pro and a 13/15/16/17 Pro Max. Raise the
-  multiplier before reaching for anything else: a constant like `2rem` would be a permanent dead band of the kind that was already reverted once, and `env(safe-area-inset-bottom)` never
-  collapses either. All of this rests on `dvh` tracking the toolbar on the owner's device, which it demonstrably does — the hero visibly resizes as the toolbar collapses. If it ever did
-  not, the padding would compute to 0 and no amount of multiplying would help; nothing in CSS can see the toolbar except `dvh`. Write the subtraction with the underscores (`calc(100lvh_-_100dvh)`): raw `calc(100lvh-100dvh)` is invalid CSS, and although Tailwind normalises it, the
-  spaced form does not depend on that. The built CSS should read `padding-bottom:calc(100lvh - 100dvh)` — worth one grep after any edit here, since the whole fix rests on that
-  declaration. Desktop is untouched (`lg:min-h-[100svh] lg:pb-0`, measured identical at 1440x900). The hero still resizes as the toolbar collapses; what no longer happens is either a
-  dead band or About us showing at landing. On an iPhone SE the hero's natural content overflows the live viewport by about 80px, so the band's foot sits below the fold there — that is
-  older than any of this and unchanged by it. The photograph takes about 91% of the screen at
+  The SECTION's height is `min-h-[calc(100svh_+_8rem)]` with `pb-[8rem]` (`lg:min-h-[100svh] lg:pb-0`), and that deliberate dumbness is the point. `100svh` is the screen with Safari's bar
+  showing, so the photograph and the countries fill what the eye sees at landing; below the countries the hero carries 8rem of its OWN ivory, which is what the bar floats over, so About us
+  is off the screen whether the bar is there or not. The 8rem is added to the min-height as well as taken as padding because box-sizing is border-box — without that the band eats into the
+  picture instead of hanging below it, which measured as the countries sitting 45px above the fold. Verified on an SE, a 13 mini, a 13, a 14 Pro and a 13/15/16/17 Pro Max, bar out and bar
+  gone: the band's foot lands exactly on the fold and the section break's star is off the canvas in every case.
+  THREE cleverer versions were built and taken out, and the history is here so nobody builds a fourth. (1) `max(100lvh,100dvh)` put the countries below the fold, so a padding of
+  `100lvh - 100svh + 2.5rem + env(safe-area-inset-bottom)` lifted them — two STATIC units, so it stayed behind as a ~200px dead band once scrolled, which the owner saw. (2) Plain `100dvh`
+  killed that but ended the hero exactly at the bar, and since the bar FLOATS over a canvas that is still painted beneath it, and is TRANSLUCENT, the star and the "01 About us" line showed
+  through and below it. Doubling `calc(100lvh - 100dvh)` did not help either. (3) A script measured `visualViewport` and `screen.height` in the document head and wrote the numbers as
+  custom properties. All three failed or were refused, and the reason is one fact worth keeping: on the owner's iPhone the layout viewport does NOT widen to include what the bar covers, so
+  `clientHeight`, `svh`, `lvh` and `dvh` all report the same visible height and every difference between them comes out as ZERO. Nothing in CSS can see that bar. The owner's instruction
+  after the third attempt was to stop doing arithmetic and just hang an ivory band inside the hero below the countries, which is what the 8rem is. Do not reintroduce a difference between
+  viewport units here, and do not add JavaScript to measure the viewport. If the band ever needs to be deeper, raise the 8rem in both places and nothing else.
+  One happy side effect: `svh` is static, so the hero no longer resizes at all as the bar slides — the page below it does not shift, which earlier versions all did by about 103px.
+  The photograph takes about 91% of the screen at
   every size, the band the rest, and the slide dots stay on the picture. The corporate line runs to
   `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide. The TOP of that veil was 74% on phones and
   62% on wide screens, and read as a flat green band laid across the top of the photograph — the owner saw it twice and it was not the canvas, which is a separate green that was taken out

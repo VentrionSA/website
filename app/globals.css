@@ -159,24 +159,6 @@
     --gutter: clamp(1.25rem, 4.6vw, 5rem);
   }
 
-  /* The hero's height on phones, in MEASURED pixels.
-     Two numbers decide whether About us shows at landing: how much of the page the eye can see, and
-     how much Safari paints behind its floating bottom bar. `dvh` and `lvh` are supposed to be exactly
-     those two, and on this site's devices they did not report them honestly — two rounds of arithmetic
-     against them failed on the owner's phone. So the values below are a FALLBACK, and a small script in
-     the document head (`app/layout.tsx`) overwrites both with numbers it measures from
-     `visualViewport`, re-measuring whenever the bar slides in or out. Nothing here is used from 1024px
-     up, where the hero takes `lg:min-h-[100svh] lg:pb-0` and the script writes nothing.
-       --hero-visible   what the eye can see: the hero's CONTENT is this tall, so the countries land at the fold
-       --hero-overhang  what the bar covers: 0 when the bar is gone, so none of this becomes dead space
-     The box hangs TWICE the overhang past the fold, so About us clears the canvas by a whole bar. */
-  :root {
-    --hero-visible: 100dvh;
-    --hero-overhang: calc(100lvh - 100dvh);
-    --hero-box: calc(var(--hero-visible) + var(--hero-overhang) * 2);
-    --hero-pad: calc(var(--hero-overhang) * 2);
-  }
-
   body {
     min-height: 100svh;
     background-color: var(--color-ink);
