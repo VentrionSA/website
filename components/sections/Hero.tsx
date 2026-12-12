@@ -7,6 +7,7 @@ import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { BACKDROPS, type HeroVideoSlide } from "@/lib/backdrops";
 import { HERO_REGIONS } from "@/lib/content";
 import { LogoMark } from "@/components/brand/Logo";
+import { ConsulRegister } from "@/components/brand/ConsulRegister";
 
 /** How long a slide's cross-fade takes; an outgoing film plays on through it. */
 const FADE_MS = 1600;
@@ -329,6 +330,25 @@ export function Hero() {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* The consul's register, standing in the band of the page's own ivory that the padding below holds
+          open. It is laid OVER that padding rather than put inside it, so the height the band was given —
+          `100svh` plus a fixed 12rem, settled after four attempts — is not disturbed by anything in it.
+          A leaf of the book a consul kept: entries in a hand, one struck out in the open, and a
+          counter-signature running across the page and through the seal, which is a third party putting
+          his name to another man's word. Chosen over a pendant seal, an engraved safe-conduct and a stone
+          gate by a judged comparison; the other three each borrowed an idiom the site does not own. Below
+          1024px only, where the band exists.
+          The top of the leaf is masked away because the compact bar leaves about 50px of this band in the
+          open at landing, and the owner asked to see nothing there but the countries on the ivory. So the
+          leaf is not laid on the page, it RISES out of it as the reader scrolls — which is the page's own
+          idiom, the photographs fading into the ivory in Our industries and the commitments. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[12rem] select-none [mask-image:linear-gradient(to_bottom,transparent_0,transparent_28%,#000_41%,#000_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0,transparent_28%,#000_41%,#000_100%)] max-lg:block"
+      >
+        <ConsulRegister />
       </div>
 
       {/* The regions, standing BELOW the photograph rather than over it: the owner asked for them outside

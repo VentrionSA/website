@@ -115,6 +115,21 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   `clientHeight`, `svh`, `lvh` and `dvh` all report the same visible height and every difference between them comes out as ZERO. Nothing in CSS can see that bar. The owner's instruction
   after the third attempt was to stop doing arithmetic and just hang an ivory band inside the hero below the countries, which is what the 8rem is. Do not reintroduce a difference between
   viewport units here, and do not add JavaScript to measure the viewport. If the band ever needs to be deeper, raise the 8rem in both places and nothing else.
+  THE BAND IS NOT EMPTY. It holds the consul's register (`components/brand/ConsulRegister.tsx`), laid OVER the padding rather than inside it — an absolutely positioned `max-lg:block` box on the
+  section's bottom edge — so nothing in it can disturb the height above, which took four attempts to settle. It is a leaf of the book a consul kept: six ruled lines, entries in a hand, folio
+  numbers 41 to 45 in the `Eyebrow` idiom, one entry struck out IN THE OPEN rather than hidden, a red caret against the entry still unnumbered, and a counter-signature running across the page
+  and through the seal — a third party putting his name to another man's word, which is Ventrion's trade. The owner asked for "the most excellent privy consul imagery" there; a consul, before
+  the word meant a diplomat, was a merchant community's own man in a foreign port, who vouched for strangers to each other and kept the register.
+  It was chosen by a judged comparison, as the desktop menu's face was. Four were designed and built — a pendant seal, an engraved safe-conduct, this register, and a stone gate with the star
+  on its keystone — rendered in the real geometry and scored by three judges on idiom, meaning, composition and how each read behind the bar. The register won 2 to 1. The reason is worth
+  keeping: it is the only one made of the SITE'S OWN MATERIAL — ruled hairlines, a margin, small tracked numerals and the star in a plain ring, the same alphabet as the Ornament and the spine.
+  The other three each borrowed an idiom the site does not own (a bevelled medallion, banknote guilloché, a tonally shaded stone object), and this site draws no objects anywhere.
+  TWO THINGS HOLD IT IN PLACE. Nothing identifiable may survive Safari's translucent bar: the writing is deliberately light and the RULING carries what little comes through, so a hard blur
+  leaves an amorphous horizontal field with no star, no letterform and nothing nameable. Measured behind `blur(22px)` glass the band is stdev 1.64 (it was 1.25 before the revision); a judge
+  asked for 2.5 to 3.0 and that is not reachable — a 22px Gaussian is wider than the 20px line pitch, and stripes at 10 to 60px periods measure 0.000 through it, so only MASS can come through,
+  never rhythm. And the top of the leaf is masked away (`transparent` to 28%, full by 41%), because the compact bar leaves about 50px of this band in the open at landing and the owner wanted
+  nothing there but the countries on the ivory: measured, that window is flat ivory, stdev 0.000, every pixel 238. So the leaf does not lie on the page, it RISES out of it as the reader
+  scrolls, which is the page's own idiom — the photographs fading into the ivory in Our industries and the commitments. If the band's depth ever changes, the mask's percentages are tied to it.
   One happy side effect: `svh` is static, so the hero no longer resizes at all as the bar slides — the page below it does not shift, which earlier versions all did by about 103px.
   The photograph takes about 91% of the screen at
   every size, the band the rest, and the slide dots stay on the picture. The corporate line runs to
