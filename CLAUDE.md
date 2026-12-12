@@ -99,17 +99,28 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stand BELOW the photograph, on the page's own ivory, set in Ventrion Green as the page is. They were on the picture once so it could fill the screen; the owner asked for them outside it,
   then for the band to be the site's ivory rather than a dark one, so the ivory now runs unbroken from the foot of the photograph through to About us. The two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and the band carries `env(safe-area-inset-bottom)` in its padding so they clear the home indicator.
-  The SECTION's BOX hangs TWICE the toolbar's height past the painted canvas while its flex CONTENT keeps the LIVE viewport: `min-h-[calc(100dvh_+_(100lvh_-_100dvh)*2)]` with
-  `pb-[calc((100lvh_-_100dvh)*2)]` (Tailwind reduces these to `calc(200lvh - 100dvh)` and `calc(200lvh - 200dvh)`, which is the same arithmetic). Under border-box the min-height less that
-  padding is exactly `100dvh`, so the photograph and the band lay out where they always did (measured: the band's foot does not move by a pixel on an SE, a 13, a 13/15/16 Pro Max)
-  and everything Safari's floating toolbar covers — or shows THROUGH itself, the bar being translucent, which is how the owner could see the section break's star — belongs to the hero's
-  own ivory rather than to About us. The doubling is free: it is a multiple of a difference against a LIVE unit, so it is still exactly 0px once the toolbar goes. Three heights have now been tried here and the difference between them is one
+  The SECTION's height is MEASURED IN JAVASCRIPT, not inferred from viewport units. `dvh` and `lvh` are supposed to be exactly the two numbers this needs — what the eye can see, and what
+  Safari paints behind its floating bar — and on the owner's phone they are not: TWO rounds of CSS arithmetic against them shipped and both left About us showing, after which the owner
+  said to stop trying to make it adapt and size it manually. A script in the document head (`HERO_METRICS` in `app/layout.tsx`, which runs before the first paint) writes
+  `--hero-visible` from `visualViewport.height` and `--hero-overhang` from the gap between that and the canvas; `app/globals.css` builds `--hero-box` and `--hero-pad` from them and the
+  section takes `min-h-[var(--hero-box)] pb-[var(--hero-pad)]`. Under border-box the min-height less the padding is exactly the visible height, so the photograph and the band land at the
+  fold, and everything the bar covers — or shows THROUGH itself, the bar being translucent, which is how the owner could see the section break's star — is the hero's own ivory rather
+  than About us. The overhang is DOUBLED, so About us clears the canvas by a whole bar (measured 116 to 197px) rather than by the 16px About us's own top padding allows; it still costs
+  nothing, because the overhang is 0 when the bar is gone. Three details carry the script and must not be lost: the canvas comes from `window.screen.height`, because on iOS the layout
+  viewport does NOT widen to include what the bar covers (`document.documentElement.clientHeight` equals the visible height, which is the whole reason the CSS units read the same);
+  that screen heuristic is gated on `(pointer: coarse)` AND a bar-sized gap, because a desktop browser's chrome never slides away, so a narrow, tall desktop window would otherwise take a
+  PERMANENT gap below the countries — the exact regression that was reverted once; and it holds its last values while `visualViewport.scale` is off 1, because pinch-zoom halves the
+  reported height and would otherwise collapse the hero. It writes nothing from 1024px up. Values are only written when a number actually changed, coalesced into a frame, and the
+  visual viewport's `scroll` event is deliberately not listened to: the bar slides mid-scroll, and restyling the root on every frame is felt as stutter. With JavaScript off the CSS
+  fallback in `:root` is the old `100dvh` / `calc(100lvh - 100dvh)` pair, which gives a full-height hero with the countries at its foot. Verified on an SE, a 13 mini, a 13, a 14 Pro and
+  a 13/15/16/17 Pro Max, in both bar states, plus desktop and two narrow desktop windows. Three heights have now been tried here and the difference between them is one
   unit. `max(100lvh,100dvh)` put the countries below the fold at landing, so a bottom padding of `100lvh - 100svh + 2.5rem + env(safe-area-inset-bottom)` was added to lift them — two
   STATIC units, so the padding stayed behind as a dead band of around 200px once the page was scrolled, which the owner saw. Plain `100dvh` killed that, but then the hero ended exactly
   at the toolbar, and since the toolbar FLOATS over a canvas that is still `100lvh` tall, the section break and the "01 About us" line showed in the strip around and below the pill —
   which the owner saw on a Pro Max. The present form is a difference against a LIVE unit, so it is the toolbar's own height while the toolbar is there and 0px the moment it goes:
-  measured 103px at landing and 0px scrolled, with 0.0px between the band's foot and About us in the scrolled state. About us then starts at exactly `100lvh`, the bottom edge of the
-  canvas. At a single toolbar's overhang the clearance was thin — About us's own `pt-[clamp(1rem,3.7vw,3.4rem)]` resolves to its 16px floor at phone widths, so the section break's star
+  measured 103px at landing and 0px scrolled, with 0px between the band's foot and About us once the bar is gone. One cost is worth knowing: the hero's height changes by about 103px as
+  the bar slides, so what is below it shifts by that much. That is not new — a `100dvh` hero shifted by the same amount, in the opposite direction — and in practice the bar collapses on
+  the first downward flick, while the hero still fills the screen and there is nothing below it to see move. At a single toolbar's overhang the clearance was thin — About us's own `pt-[clamp(1rem,3.7vw,3.4rem)]` resolves to its 16px floor at phone widths, so the section break's star
   cleared the edge by only 16px, and the owner saw it a second time; at two it clears by 116 to 131px, measured on an SE, a 13 mini, a 13, a 14 Pro and a 13/15/16/17 Pro Max. Raise the
   multiplier before reaching for anything else: a constant like `2rem` would be a permanent dead band of the kind that was already reverted once, and `env(safe-area-inset-bottom)` never
   collapses either. All of this rests on `dvh` tracking the toolbar on the owner's device, which it demonstrably does — the hero visibly resizes as the toolbar collapses. If it ever did
