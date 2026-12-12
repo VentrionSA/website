@@ -99,9 +99,21 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stand BELOW the photograph, on the page's own ivory, set in Ventrion Green as the page is. They were on the picture once so it could fill the screen; the owner asked for them outside it,
   then for the band to be the site's ivory rather than a dark one, so the ivory now runs unbroken from the foot of the photograph through to About us. The two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and the band carries `env(safe-area-inset-bottom)` in its padding so they clear the home indicator.
-  The SECTION is `100dvh` — the LIVE viewport, not `max(100lvh,100dvh)`: sized to the tallest state the band needed `100lvh - 100svh` of bottom padding to lift the countries into view at
-  landing, and that padding showed as a dead band of around 200px once the page was scrolled, which the owner saw. Tracking the live viewport means the hero is always exactly the screen
-  and the band needs no lift. The cost is that the hero resizes as Safari's toolbar collapses; the gain is that nothing is ever dead space. The photograph takes about 91% of the screen at
+  The SECTION's BOX is `min-h-[100lvh]` — the whole painted canvas — while its flex CONTENT keeps the LIVE viewport, by `pb-[calc(100lvh_-_100dvh)]`: under border-box the min-height less
+  that padding is exactly `100dvh`, so the photograph and the band lay out where they always did (measured: the band's foot does not move by a pixel on an SE, a 13, a 13/15/16 Pro Max)
+  and the strip Safari's floating toolbar covers belongs to the hero's own ivory rather than to About us. Three heights have now been tried here and the difference between them is one
+  unit. `max(100lvh,100dvh)` put the countries below the fold at landing, so a bottom padding of `100lvh - 100svh + 2.5rem + env(safe-area-inset-bottom)` was added to lift them — two
+  STATIC units, so the padding stayed behind as a dead band of around 200px once the page was scrolled, which the owner saw. Plain `100dvh` killed that, but then the hero ended exactly
+  at the toolbar, and since the toolbar FLOATS over a canvas that is still `100lvh` tall, the section break and the "01 About us" line showed in the strip around and below the pill —
+  which the owner saw on a Pro Max. The present form is a difference against a LIVE unit, so it is the toolbar's own height while the toolbar is there and 0px the moment it goes:
+  measured 103px at landing and 0px scrolled, with 0.0px between the band's foot and About us in the scrolled state. About us then starts at exactly `100lvh`, the bottom edge of the
+  canvas. The clearance is thin — About us's own `pt-[clamp(1rem,3.7vw,3.4rem)]` resolves to its 16px floor at phone widths, so the section break's star is only 16px past the edge; if a
+  sliver of it ever shows again, add `+ env(safe-area-inset-bottom)` to BOTH the min-height and the padding, never a constant like `2rem`, which would be a permanent dead band of the kind
+  that was already reverted once. Write the subtraction with the underscores (`calc(100lvh_-_100dvh)`): raw `calc(100lvh-100dvh)` is invalid CSS, and although Tailwind normalises it, the
+  spaced form does not depend on that. The built CSS should read `padding-bottom:calc(100lvh - 100dvh)` — worth one grep after any edit here, since the whole fix rests on that
+  declaration. Desktop is untouched (`lg:min-h-[100svh] lg:pb-0`, measured identical at 1440x900). The hero still resizes as the toolbar collapses; what no longer happens is either a
+  dead band or About us showing at landing. On an iPhone SE the hero's natural content overflows the live viewport by about 80px, so the band's foot sits below the fold there — that is
+  older than any of this and unchanged by it. The photograph takes about 91% of the screen at
   every size, the band the rest, and the slide dots stay on the picture. The corporate line runs to
   `sm:max-w-[38rem]` at full ivory over a double shadow, and the veil beneath it is a little deeper than it was, so it reads over every slide. The TOP of that veil was 74% on phones and
   62% on wide screens, and read as a flat green band laid across the top of the photograph — the owner saw it twice and it was not the canvas, which is a separate green that was taken out

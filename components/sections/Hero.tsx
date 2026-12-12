@@ -197,8 +197,13 @@ export function Hero() {
 
   return (
     // the section's own ground is the photograph's dark green, not the page ivory: the stage fills it, but
-    // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100dvh] flex-col bg-ink lg:min-h-[100svh]">
+    // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here.
+    // The BOX reaches the whole painted canvas (100lvh) while its flex CONTENT keeps the live viewport:
+    // under border-box, min-height minus the padding is exactly 100dvh, so the photograph and the countries
+    // land where they always did, and the strip Safari's floating toolbar covers belongs to the hero's own
+    // ivory rather than to About us. The pad is a difference against a LIVE unit, so it is 0 once the
+    // toolbar goes — which is what the reverted `100lvh - 100svh` version, two static units, could not do.
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100lvh] flex-col bg-ink pb-[calc(100lvh_-_100dvh)] lg:min-h-[100svh] lg:pb-0">
       {/* The photographs and films, cross-fading */}
       <div data-nav-dark className="relative isolate flex min-h-[26rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20">
@@ -320,8 +325,8 @@ export function Hero() {
       </div>
 
       {/* The regions, standing BELOW the photograph rather than over it: the owner asked for them outside
-          the picture. The band is the page's own ivory, so the names are set in Ventrion Green as the page is, and the section still
-          holds the whole screen, so About us stays out of sight on landing. */}
+          the picture. The band is the page's own ivory, so the names are set in Ventrion Green as the page is, and the section's box
+          holds the whole painted canvas (see above), so About us stays out of sight on landing. */}
       <div className="relative z-10 flex shrink-0 justify-center px-[var(--gutter)] pb-[calc(clamp(1.3rem,3.4svh,2.4rem)+env(safe-area-inset-bottom))] pt-[clamp(1.1rem,3svh,2rem)]">
           {/* from 640px "Middle East" and "Central Asia" sit in equal columns either side of "Asia", so it is on the centre line and the dividers and side rules mirror each other */}
           <p className="flex items-center gap-[clamp(0.85rem,3.8vw,4rem)] sm:grid sm:w-full sm:max-w-[1680px] sm:grid-cols-[auto_1fr_auto_auto_auto_1fr_auto] font-text text-[clamp(11.5px,3.55vw,15px)] font-medium uppercase leading-none tracking-[0.16em] text-ivory sm:text-[15px] lg:text-[clamp(15px,1.66vw,28px)] lg:tracking-[0.145em]">
