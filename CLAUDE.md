@@ -99,17 +99,21 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stand BELOW the photograph, on the page's own ivory, set in Ventrion Green as the page is. They were on the picture once so it could fill the screen; the owner asked for them outside it,
   then for the band to be the site's ivory rather than a dark one, so the ivory now runs unbroken from the foot of the photograph through to About us. The two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and the band carries `env(safe-area-inset-bottom)` in its padding so they clear the home indicator.
-  The SECTION's BOX is `min-h-[100lvh]` — the whole painted canvas — while its flex CONTENT keeps the LIVE viewport, by `pb-[calc(100lvh_-_100dvh)]`: under border-box the min-height less
-  that padding is exactly `100dvh`, so the photograph and the band lay out where they always did (measured: the band's foot does not move by a pixel on an SE, a 13, a 13/15/16 Pro Max)
-  and the strip Safari's floating toolbar covers belongs to the hero's own ivory rather than to About us. Three heights have now been tried here and the difference between them is one
+  The SECTION's BOX hangs TWICE the toolbar's height past the painted canvas while its flex CONTENT keeps the LIVE viewport: `min-h-[calc(100dvh_+_(100lvh_-_100dvh)*2)]` with
+  `pb-[calc((100lvh_-_100dvh)*2)]` (Tailwind reduces these to `calc(200lvh - 100dvh)` and `calc(200lvh - 200dvh)`, which is the same arithmetic). Under border-box the min-height less that
+  padding is exactly `100dvh`, so the photograph and the band lay out where they always did (measured: the band's foot does not move by a pixel on an SE, a 13, a 13/15/16 Pro Max)
+  and everything Safari's floating toolbar covers — or shows THROUGH itself, the bar being translucent, which is how the owner could see the section break's star — belongs to the hero's
+  own ivory rather than to About us. The doubling is free: it is a multiple of a difference against a LIVE unit, so it is still exactly 0px once the toolbar goes. Three heights have now been tried here and the difference between them is one
   unit. `max(100lvh,100dvh)` put the countries below the fold at landing, so a bottom padding of `100lvh - 100svh + 2.5rem + env(safe-area-inset-bottom)` was added to lift them — two
   STATIC units, so the padding stayed behind as a dead band of around 200px once the page was scrolled, which the owner saw. Plain `100dvh` killed that, but then the hero ended exactly
   at the toolbar, and since the toolbar FLOATS over a canvas that is still `100lvh` tall, the section break and the "01 About us" line showed in the strip around and below the pill —
   which the owner saw on a Pro Max. The present form is a difference against a LIVE unit, so it is the toolbar's own height while the toolbar is there and 0px the moment it goes:
   measured 103px at landing and 0px scrolled, with 0.0px between the band's foot and About us in the scrolled state. About us then starts at exactly `100lvh`, the bottom edge of the
-  canvas. The clearance is thin — About us's own `pt-[clamp(1rem,3.7vw,3.4rem)]` resolves to its 16px floor at phone widths, so the section break's star is only 16px past the edge; if a
-  sliver of it ever shows again, add `+ env(safe-area-inset-bottom)` to BOTH the min-height and the padding, never a constant like `2rem`, which would be a permanent dead band of the kind
-  that was already reverted once. Write the subtraction with the underscores (`calc(100lvh_-_100dvh)`): raw `calc(100lvh-100dvh)` is invalid CSS, and although Tailwind normalises it, the
+  canvas. At a single toolbar's overhang the clearance was thin — About us's own `pt-[clamp(1rem,3.7vw,3.4rem)]` resolves to its 16px floor at phone widths, so the section break's star
+  cleared the edge by only 16px, and the owner saw it a second time; at two it clears by 116 to 131px, measured on an SE, a 13 mini, a 13, a 14 Pro and a 13/15/16/17 Pro Max. Raise the
+  multiplier before reaching for anything else: a constant like `2rem` would be a permanent dead band of the kind that was already reverted once, and `env(safe-area-inset-bottom)` never
+  collapses either. All of this rests on `dvh` tracking the toolbar on the owner's device, which it demonstrably does — the hero visibly resizes as the toolbar collapses. If it ever did
+  not, the padding would compute to 0 and no amount of multiplying would help; nothing in CSS can see the toolbar except `dvh`. Write the subtraction with the underscores (`calc(100lvh_-_100dvh)`): raw `calc(100lvh-100dvh)` is invalid CSS, and although Tailwind normalises it, the
   spaced form does not depend on that. The built CSS should read `padding-bottom:calc(100lvh - 100dvh)` — worth one grep after any edit here, since the whole fix rests on that
   declaration. Desktop is untouched (`lg:min-h-[100svh] lg:pb-0`, measured identical at 1440x900). The hero still resizes as the toolbar collapses; what no longer happens is either a
   dead band or About us showing at landing. On an iPhone SE the hero's natural content overflows the live viewport by about 80px, so the band's foot sits below the fold there — that is

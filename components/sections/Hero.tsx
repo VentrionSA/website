@@ -198,12 +198,15 @@ export function Hero() {
   return (
     // the section's own ground is the photograph's dark green, not the page ivory: the stage fills it, but
     // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here.
-    // The BOX reaches the whole painted canvas (100lvh) while its flex CONTENT keeps the live viewport:
-    // under border-box, min-height minus the padding is exactly 100dvh, so the photograph and the countries
-    // land where they always did, and the strip Safari's floating toolbar covers belongs to the hero's own
-    // ivory rather than to About us. The pad is a difference against a LIVE unit, so it is 0 once the
-    // toolbar goes — which is what the reverted `100lvh - 100svh` version, two static units, could not do.
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100lvh] flex-col bg-ink pb-[calc(100lvh_-_100dvh)] lg:min-h-[100svh] lg:pb-0">
+    // The BOX hangs well past the painted canvas while its flex CONTENT keeps the live viewport: under
+    // border-box, min-height minus the padding is exactly 100dvh, so the photograph and the countries land
+    // where they always did, and everything Safari's floating toolbar covers — or shows through itself,
+    // being translucent — belongs to the hero's own ivory rather than to About us. The overhang is TWICE
+    // the toolbar's own height, so About us clears the bottom of the canvas by a whole toolbar rather than
+    // by the 16px that About us's own top padding allowed. It costs nothing, because it is a multiple of a
+    // difference against a LIVE unit: it is 0 the moment the toolbar goes, which is what the reverted
+    // `100lvh - 100svh` version, two static units, could never be.
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100dvh_+_(100lvh_-_100dvh)*2)] flex-col bg-ink pb-[calc((100lvh_-_100dvh)*2)] lg:min-h-[100svh] lg:pb-0">
       {/* The photographs and films, cross-fading */}
       <div data-nav-dark className="relative isolate flex min-h-[26rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20">
