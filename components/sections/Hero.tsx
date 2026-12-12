@@ -200,14 +200,17 @@ export function Hero() {
     // nothing — a slow load, a rubber-band at the top of an iPhone, a sub-pixel seam — may show ivory here.
     // The height is deliberately dumb: one STATIC unit plus one fixed band, and no arithmetic BETWEEN
     // units. `100svh` is the screen with Safari's bar showing, so the photograph and the countries fill
-    // what the eye sees at landing; beneath the countries the hero carries 8rem of its own ivory, which
-    // is what the bar floats over, so About us is off the screen whether or not the bar is there. The
-    // 8rem is added to the min-height as well as taken as padding, because box-sizing is border-box and
+    // what the eye sees at landing; beneath the countries the hero carries 12rem of its own ivory, which
+    // is what the bar floats over, so About us is off the screen whether or not the bar is there. 8rem
+    // was not enough on a 17 Pro Max: the bar plus the home indicator is more than 128px, and the band
+    // has to cover the whole of it, since no CSS unit on that phone reports anything but the VISIBLE
+    // height. 12rem clears the widest case (a 113px expanded bar plus a 34px indicator) by 45px. The
+    // 12rem is added to the min-height as well as taken as padding, because box-sizing is border-box and
     // the band would otherwise eat into the picture instead of hanging below it. Cleverer versions —
     // subtracting `100dvh` from `100lvh`, then measuring the viewport in JavaScript — were both tried and
     // taken out: the units do not report what they promise on an iPhone, and the owner asked for the
     // simple thing. See the Header bullet in CLAUDE.md before making this clever again.
-    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100svh_+_8rem)] flex-col bg-ink pb-[8rem] lg:min-h-[100svh] lg:pb-0">
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100svh_+_12rem)] flex-col bg-ink pb-[12rem] lg:min-h-[100svh] lg:pb-0">
       {/* The photographs and films, cross-fading */}
       <div data-nav-dark className="relative isolate flex min-h-[26rem] flex-1 flex-col overflow-hidden bg-[#0b1d17]">
         <div data-hero-media aria-hidden="true" className="absolute inset-0 -z-20">

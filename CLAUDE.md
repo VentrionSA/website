@@ -99,10 +99,13 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   stand BELOW the photograph, on the page's own ivory, set in Ventrion Green as the page is. They were on the picture once so it could fill the screen; the owner asked for them outside it,
   then for the band to be the site's ivory rather than a dark one, so the ivory now runs unbroken from the foot of the photograph through to About us. The two outer names
   sit in equal columns either side of "Asia" from 640px, so "Asia" is on the centre line, and the band carries `env(safe-area-inset-bottom)` in its padding so they clear the home indicator.
-  The SECTION's height is `min-h-[calc(100svh_+_8rem)]` with `pb-[8rem]` (`lg:min-h-[100svh] lg:pb-0`), and that deliberate dumbness is the point. `100svh` is the screen with Safari's bar
-  showing, so the photograph and the countries fill what the eye sees at landing; below the countries the hero carries 8rem of its OWN ivory, which is what the bar floats over, so About us
-  is off the screen whether the bar is there or not. The 8rem is added to the min-height as well as taken as padding because box-sizing is border-box — without that the band eats into the
-  picture instead of hanging below it, which measured as the countries sitting 45px above the fold. Verified on an SE, a 13 mini, a 13, a 14 Pro and a 13/15/16/17 Pro Max, bar out and bar
+  The SECTION's height is `min-h-[calc(100svh_+_12rem)]` with `pb-[12rem]` (`lg:min-h-[100svh] lg:pb-0`), and that deliberate dumbness is the point. `100svh` is the screen with Safari's bar
+  showing, so the photograph and the countries fill what the eye sees at landing; below the countries the hero carries 12rem of its OWN ivory, which is what the bar floats over, so About us
+  is off the screen whether the bar is there or not. The 12rem is added to the min-height as well as taken as padding because box-sizing is border-box — without that the band eats into the
+  picture instead of hanging below it, which measured as the countries sitting 45px above the fold. It was 8rem first and that was NOT enough on the owner's 17 Pro Max, the largest iPhone
+  on the newest Safari: the band has to cover the bar AND the home indicator, which together are more than 128px, and on that phone nothing in CSS reports anything but the visible height,
+  so the band is the only cover there is. 12rem clears the widest case — a 113px expanded bar plus a 34px indicator — by 45px. Deepening this number is the ONLY lever here; raise it in
+  both places and change nothing else. Verified on an SE, a 13 mini, a 13, a 14 Pro and a 13/15/16/17 Pro Max, bar out and bar
   gone: the band's foot lands exactly on the fold and the section break's star is off the canvas in every case.
   THREE cleverer versions were built and taken out, and the history is here so nobody builds a fourth. (1) `max(100lvh,100dvh)` put the countries below the fold, so a padding of
   `100lvh - 100svh + 2.5rem + env(safe-area-inset-bottom)` lifted them — two STATIC units, so it stayed behind as a ~200px dead band once scrolled, which the owner saw. (2) Plain `100dvh`
