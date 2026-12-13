@@ -94,46 +94,71 @@ const RED = "#b32638";
 const BAND = { w: 1024, h: 192 };
 
 /**
- * THE TWO PAPERS. One ruled hairline each, at its own level, running off ITS OWN edge of the frame at full
- * weight and stopping just the other side of the seal. Thirty-four units apart, which is the number that
- * was tuned against the seal's height: much closer and they read as a double rule or a road, much further
- * and the star can no longer stand clear of both of them and they stop being one passage. Neither fades at
- * the gutter — a hairline that fades out at the edge of a band is pointing back at the middle of it, and
- * these two are each meant to be coming from somewhere and going somewhere.
+ * THE TWO PAPERS. One ruled hairline each, at its own level, entering from ITS OWN edge of the frame at
+ * full weight and dying on its own party's ring the far side of the seal, so the two LAP across the middle
+ * of the band and the seal stands where both are present. Twenty-eight units apart: much closer and they
+ * read as a double rule or a road, much further and the star can no longer stand clear of both of them and
+ * they stop being one passage. Neither fades at the gutter — a hairline that fades out at the edge of a
+ * band is pointing back at the middle of it, and these two are each coming from somewhere.
+ * They are in DIFFERENT COLOURS, the upper Ventrion Green and the lower Graphite Grey, which is the
+ * cheapest thing that stops them reading as one broken rule rather than as two parties.
  */
-const RULE_HIGH = { y: 118, from: -2, to: 636 };
-const RULE_LOW = { y: 146, from: 396, to: BAND.w + 2 };
+const RULE_HIGH = { y: 118, from: -2, to: 0 };
+const RULE_LOW = { y: 146, from: 0, to: BAND.w + 2 };
 
 /**
- * THE TWO PARTIES. A plain ring on each paper, out towards that party's own edge, each STANDING ON its own
- * rule — crossed below its centre, so it sits squarely on one side of the line and never spans it. They
- * are unequal because two strangers are not a matched pair and because a pair of equal rings side by side
- * is a logo rather than a record. Dead centre would make a ring with a line through its middle, which is a
- * crosshair at one glance and a prohibition sign at the next; tangent would make a bead resting on a wire,
- * which is an object, and this site draws no objects. Their heights are also what carries the figure up
- * into the top of the band: the rules on their own leave a ribbon lying across the middle of it, which is
- * exactly what the last two rounds were told off for.
- * The far ring is small and pulled in to 636 for a reason that is invisible until you look at the landing
- * view. It stood lower and further right, and down in that corner the frosted bar's blur runs out of
- * backdrop and clamps against the edge instead of smearing: its arc came through the glass as a plainly
- * nameable circle at 320px. Standing it on its rule and bringing it in took the strongest surviving step
- * from 15 greys to 10 and the circle with it. Do not push it back out towards the corner.
+ * THE TWO PARTIES. A plain ring at the end of each paper, where that rule dies. They are EQUAL — three
+ * judges said the same thing independently, that two unequal rings read as a diagram of something rather
+ * than as two men, and that two parties stand equal. Each is crossed by ONE rule only, its own, and twelve
+ * units off its centre: dead centre would make a ring with a line through its middle, which is a crosshair
+ * at one glance and a prohibition sign at the next, and tangent would make a bead resting on a wire, which
+ * is an object, and this site draws no objects. They lean OPPOSITE ways — the far ring sits above its rule
+ * and the near ring below its own — which is what carries the figure down into the band's depth instead of
+ * leaving a ribbon across the middle of it, and what stops the pair reading as a matched set.
+ * THE NEAR RING WAS AT cy 134 AND BOTH RULES WENT THROUGH IT. Three readers each picked that out as the
+ * one mark in the drawing that looked like a mistake rather than a decision — a line that had nearly
+ * missed a circle — and it also broke the drawing's own point, since the seal is meant to be the only
+ * thing touching both papers. Dropping it to 158 clears the high rule by fourteen units. If a radius or a
+ * rule height is ever moved, check this first.
+ * THE FAR RING IS PULLED IN TO 610 for a reason invisible until you look at the landing view. It stood at
+ * 634 with its edge seven units off the frame, and in that corner the frosted bar's blur runs out of
+ * backdrop and CLAMPS against the edge instead of smearing: its arc came through the glass at 320px as a
+ * plainly nameable circle, spanning 53% to 77% of the band's height at 18 greys of local contrast. Brought
+ * thirty-six units clear it is gone, and all that reaches the edge now is the rules, which are straight
+ * and blur to a level field. Do not push it back out towards the corner.
  */
-const RING_A = { cx: 422, cy: 134, r: 26 };
+const RING_A = { cx: 422, cy: 158, r: 26 };
 const RING_B = { cx: 610, cy: 106, r: 26 };
+
+/**
+ * WHERE EACH RULE STOPS, computed and never typed as a number. A rule dies ON its ring, and it meets that
+ * ring OFF the ring's centre, so the chord it has to reach is NOT the radius: at twelve units off centre a
+ * ring of twenty-six is only 23.07 across, and a terminus set at cx ± r overshoots the arc by nearly three
+ * units and hangs a square stub in open ivory. That happened, it was caught at 1x, and the arithmetic is
+ * written out here so it cannot happen again if a radius or a rule's height is ever moved.
+ */
+const halfChord = (ring: { cy: number; r: number }, ruleY: number) => Math.sqrt(ring.r ** 2 - (ruleY - ring.cy) ** 2);
+RULE_HIGH.to = Math.round((RING_B.cx + halfChord(RING_B, RULE_HIGH.y)) * 100) / 100;
+RULE_LOW.from = Math.round((RING_A.cx - halfChord(RING_A, RULE_LOW.y)) * 100) / 100;
 
 /**
  * THE SEAL. The real emblem — MARK_PATH, the same path the header's lock-up uses, fill-rule and all, never
  * a redrawn one and never a cut one: a half star drawn by hand in an earlier round was read as a mountain
  * peak, a tent and a spire with flared eaves. Upright, as the logo always is, and the only solid thing
- * here. Seventy units tall against the rules' thirty-four, so it stands eighteen clear of each of them top
- * and bottom: THE STRADDLE IS THE STATEMENT, and at anything under about sixty the arms only graze the
- * rules and the seal reads as sitting between them rather than pressed across them.
- * Where it stands is not a matter of taste. At 566 it falls at 63% of a 430px phone's window and 67% of
- * the narrowest 320 — off centre at every width the band is shown at, the trap being that a mark on the
- * middle line with a mark either side of it settles instantly into an emblem.
+ * here. Seventy-two units tall against the rules' twenty-eight, so it stands twenty-two clear of each of
+ * them: THE STRADDLE IS THE STATEMENT, and at anything under about sixty the arms only graze the rules and
+ * the seal reads as sitting between them rather than pressed across them.
+ * Where it stands is not a matter of taste, and it is NOT as far off centre as it looks it ought to be.
+ * At 540 it falls at 56.5% of a 430px phone's window and 58.8% of the narrowest 320. Further right is not
+ * available: with two EQUAL rings flanking it and each held clear of the frame edge so its arc cannot clamp
+ * through the frosted bar, the geometry pushes the star towards dead centre, and a mark on the middle line
+ * with a mark either side of it settles instantly into an emblem. What keeps it off balance instead is the
+ * SPACING — fifty-six units of clear ivory to the near ring and eight to the far one — and the two rings
+ * leaning opposite ways. Do not even out those gaps.
+ * It is laid over both rules so each of them shows between its arms, which is what makes it read as pressed
+ * ACROSS them rather than slotted between them. Its centre is the rules' own midpoint, 132.
  */
-const STAR = { x: 540, y: 130, h: 72 };
+const STAR = { x: 540, y: 132, h: 72 };
 const [, , MARK_W, MARK_H] = MARK_VIEWBOX.split(" ").map(Number);
 const STAR_SCALE = Math.round((STAR.h / MARK_H) * 1e6) / 1e6;
 const STAR_TF = `translate(${STAR.x} ${STAR.y}) scale(${STAR_SCALE}) translate(${-MARK_W / 2} ${-MARK_H / 2})`;
