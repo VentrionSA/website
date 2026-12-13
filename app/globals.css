@@ -1602,3 +1602,57 @@
     animation: none;
   }
 }
+
+/* THE STEELYARD (components/brand/Steelyard.tsx) — the ornament in the hero's foot band on phones: a merchant's unequal-arm balance HUNG from a cord, a load on the short arm, the house's own mark run out along the long one as the poise. THREE elements animate and nothing else, all of them `transform`: the beam turns in its stirrup, the poise slides along the beam, and the pan and the poise counter-turn about their own hangers so that whatever the beam does, EVERYTHING THAT HANGS HANGS PLUMB — the prototype of this drawing let its pan tilt with the beam, which is the one thing a pan never does, and the counter-rotation is the fix. Measured across the loop, the bowl's two rim ends differ in height by 0.000px and the poise's centre leans 0.000px off its stirrup. No opacity, no dash, no filter, nothing that forces layout, and deliberately NO will-change: the hero's photographs were frozen because the owner felt a promoted, repainting full-screen layer here as stutter, and the promoted layer went with them. THE STILL STATE LIVES ON THE SVG ATTRIBUTES rather than at 0% of these keyframes, so `animation: none` below leaves the beam dead true, the pan hanging even and the poise standing under the red graduation — the finished weighing, whole and worth shipping as a still. The tipped state is at 0% instead. */
+.steelyard-arm {
+  transform-box: view-box;
+  /* the stirrup, which must match FULCRUM in the component */
+  transform-origin: 468px 118px;
+  animation: steelyard-arm 20s linear infinite;
+}
+.steelyard-pan {
+  transform-box: view-box;
+  /* the pan's hook: FULCRUM.x - SHORT */
+  transform-origin: 412px 118px;
+  animation: steelyard-pan 20s linear infinite;
+}
+.steelyard-poise {
+  transform-box: view-box;
+  /* the poise's stirrup where it comes to rest: FULCRUM.x + 128 */
+  transform-origin: 596px 118px;
+  animation: steelyard-poise 20s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .steelyard-arm,
+  .steelyard-pan,
+  .steelyard-poise {
+    animation: none;
+  }
+}
+/* THE BEAM, and the one thing these three keyframes are shaped to say: THE LOOP IS A SECOND WEIGHING, NOT THE SAME FAILURE TWICE. Four judges read the bench version and the sharpest criticism was that a balance which keeps falling out of true and climbing back says "we keep having to fix this", and smells of a loading loop. There is no scroll trigger available (no JavaScript at any price), so the two halves of the cycle are made completely unalike instead. THE FALL IS ONE EVENT: 0.7s on an accelerating curve (94% to 97.5%), with the poise hauled the whole 92 units back to its zero in that same beat — the next load lands in the pan and the scale is set back for it, in a single movement. THE RESOLUTION IS FOUR TIMES SLOWER: 2.8s of steady run-out (3% to 17%) with the beam rising under it, one 0.8deg overshoot and one return. AND THE ANSWER IS WHAT YOU ALMOST ALWAYS SEE: dead true from 26% to 94%, which is 13.6 of the 20 seconds and by a long way the longest-held state in the loop. Seven times out of ten a reader scrolling past meets a finished weighing. Every percentage and every timing function here is repeated verbatim in the two keyframes below; if one moves, all three move, or the pan and the poise stop hanging plumb between keyframes. The 7deg tip lifts the long arm's tip 21.9 units and drops the pan 6.8; the 7.6deg at 97.5% is the fall's own overshoot, recoiling to 7 by 100% so the loop closes on exactly its own first frame. */
+@keyframes steelyard-arm {
+  0%, 3% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(0.4, 0, 0.25, 1); }
+  17% { transform: rotate(0.8deg); animation-timing-function: ease-in-out; }
+  21% { transform: rotate(-0.3deg); animation-timing-function: ease-in-out; }
+  26%, 94% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.3); }
+  97.5% { transform: rotate(-7.6deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1); }
+  100% { transform: rotate(-7deg); }
+}
+/* THE PAN, hanging plumb: the beam's angle negated, about its own hook. Nothing else — a pan does not slide along the arm. */
+@keyframes steelyard-pan {
+  0%, 3% { transform: rotate(7deg); animation-timing-function: cubic-bezier(0.4, 0, 0.25, 1); }
+  17% { transform: rotate(-0.8deg); animation-timing-function: ease-in-out; }
+  21% { transform: rotate(0.3deg); animation-timing-function: ease-in-out; }
+  26%, 94% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.3); }
+  97.5% { transform: rotate(7.6deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1); }
+  100% { transform: rotate(7deg); }
+}
+/* THE POISE, which both slides and hangs, and which is the thing that brings the beam true. `translateX` runs first in the list and `rotate` second, about the stirrup: the pair is exactly a rotation about the stirrup's NEW place, so the mark hangs plumb wherever it has got to along the arm. The translate is negative because the component draws the poise where it comes to REST, out under the red graduation, so that the reduced-motion still is the finished weighing: 92 units back towards the stirrup is its zero. The run out is spread across the whole rise (3% to 17%) rather than finished before it, because the point of the drawing is that the house's own mark is what takes the beam true — they must arrive together. */
+@keyframes steelyard-poise {
+  0%, 3% { transform: translateX(-92px) rotate(7deg); animation-timing-function: cubic-bezier(0.4, 0, 0.25, 1); }
+  17% { transform: translateX(0px) rotate(-0.8deg); animation-timing-function: ease-in-out; }
+  21% { transform: translateX(0px) rotate(0.3deg); animation-timing-function: ease-in-out; }
+  26%, 94% { transform: translateX(0px) rotate(0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.3); }
+  97.5% { transform: translateX(-92px) rotate(7.6deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1); }
+  100% { transform: translateX(-92px) rotate(7deg); }
+}
