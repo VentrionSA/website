@@ -1,13 +1,11 @@
-import { ConsulRegister } from "@/components/brand/ConsulRegister";
-import { ConsulLeaf } from "@/components/brand/ConsulLeaf";
-import { SplitTally } from "@/components/brand/SplitTally";
-import { CounterpartCut } from "@/components/brand/CounterpartCut";
+import { SplitTally2 } from "@/components/brand/SplitTally2";
+import { CounterSeal } from "@/components/brand/CounterSeal";
+import { CounterpartCut2 } from "@/components/brand/CounterpartCut2";
 
 const CANDIDATES = [
-  { slot: "0-register", label: "0 — the register, as it ships now", node: <ConsulRegister /> },
-  { slot: "1-leaf", label: "1 — the consul's leaf", node: <ConsulLeaf /> },
-  { slot: "2-tally", label: "2 — the split tally", node: <SplitTally /> },
-  { slot: "3-cut", label: "3 — the counterpart cut", node: <CounterpartCut /> },
+  { slot: "A-tally", label: "A — the split tally, rebuilt", node: <SplitTally2 /> },
+  { slot: "B-seal", label: "B — the counter-seal", node: <CounterSeal /> },
+  { slot: "C-cut", label: "C — the counterpart cut, rebuilt", node: <CounterpartCut2 /> },
 ];
 
 export default function BandTrial() {
