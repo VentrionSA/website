@@ -7,7 +7,7 @@ import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { BACKDROPS, type HeroVideoSlide } from "@/lib/backdrops";
 import { HERO_REGIONS } from "@/lib/content";
 import { LogoMark } from "@/components/brand/Logo";
-import { ConsulRegister } from "@/components/brand/ConsulRegister";
+import { CounterSeal } from "@/components/brand/CounterSeal";
 
 /** How long a slide's cross-fade takes; an outgoing film plays on through it. */
 const FADE_MS = 1600;
@@ -332,23 +332,27 @@ export function Hero() {
         </div>
       </div>
 
-      {/* The consul's register, standing in the band of the page's own ivory that the padding below holds
-          open. It is laid OVER that padding rather than put inside it, so the height the band was given —
+      {/* The counter-seal, standing in the band of the page's own ivory that the padding below holds open.
+          It is laid OVER that padding rather than put inside it, so the height the band was given —
           `100svh` plus a fixed 12rem, settled after four attempts — is not disturbed by anything in it.
-          A leaf of the book a consul kept: entries in a hand, one struck out in the open, and a
-          counter-signature running across the page and through the seal, which is a third party putting
-          his name to another man's word. Chosen over a pendant seal, an engraved safe-conduct and a stone
-          gate by a judged comparison; the other three each borrowed an idiom the site does not own. Below
-          1024px only, where the band exists.
-          The top of the leaf is masked away because the compact bar leaves about 50px of this band in the
-          open at landing, and the owner asked to see nothing there but the countries on the ivory. So the
-          leaf is not laid on the page, it RISES out of it as the reader scrolls — which is the page's own
-          idiom, the photographs fading into the ivory in Our industries and the commitments. */}
+          Two parties' rules lapping past each other, a plain ring standing on each, and the house's own
+          star pressed across the lap where both are present: a third party putting his name to another
+          man's word, which is the consul's whole office. Below 1024px only, where the band exists.
+          It replaced a consul's register whose entries were drawn as pseudo-cursive strokes spelling
+          nothing; the owner read them as gibberish writing and he was right. Everything since has been
+          built under one rule — NO SIMULATED WRITING ANYWHERE, no drawn pseudo-letters and no squiggle
+          standing for a word — and the register, a stripped version of it, a split tally and a counterpart
+          cut were all judged against this and all lost. Do not put drawn letterforms back in this band.
+          If words are ever wanted here they must be real type, really set, saying something true.
+          The top of the figure is masked away because the compact bar leaves about 50px of this band in
+          the open at landing, and the owner asked to see nothing there but the countries on the ivory. So
+          the drawing is not laid on the page, it RISES out of it as the reader scrolls — which is the
+          page's own idiom, the photographs fading into the ivory in Our industries and the commitments. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[12rem] select-none [mask-image:linear-gradient(to_bottom,transparent_0,transparent_28%,#000_41%,#000_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0,transparent_28%,#000_41%,#000_100%)] max-lg:block"
       >
-        <ConsulRegister />
+        <CounterSeal />
       </div>
 
       {/* The regions, standing BELOW the photograph rather than over it: the owner asked for them outside

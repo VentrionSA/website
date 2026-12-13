@@ -115,21 +115,35 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   `clientHeight`, `svh`, `lvh` and `dvh` all report the same visible height and every difference between them comes out as ZERO. Nothing in CSS can see that bar. The owner's instruction
   after the third attempt was to stop doing arithmetic and just hang an ivory band inside the hero below the countries, which is what the 8rem is. Do not reintroduce a difference between
   viewport units here, and do not add JavaScript to measure the viewport. If the band ever needs to be deeper, raise the 8rem in both places and nothing else.
-  THE BAND IS NOT EMPTY. It holds the consul's register (`components/brand/ConsulRegister.tsx`), laid OVER the padding rather than inside it — an absolutely positioned `max-lg:block` box on the
-  section's bottom edge — so nothing in it can disturb the height above, which took four attempts to settle. It is a leaf of the book a consul kept: six ruled lines, entries in a hand, folio
-  numbers 41 to 45 in the `Eyebrow` idiom, one entry struck out IN THE OPEN rather than hidden, a red caret against the entry still unnumbered, and a counter-signature running across the page
-  and through the seal — a third party putting his name to another man's word, which is Ventrion's trade. The owner asked for "the most excellent privy consul imagery" there; a consul, before
-  the word meant a diplomat, was a merchant community's own man in a foreign port, who vouched for strangers to each other and kept the register.
-  It was chosen by a judged comparison, as the desktop menu's face was. Four were designed and built — a pendant seal, an engraved safe-conduct, this register, and a stone gate with the star
-  on its keystone — rendered in the real geometry and scored by three judges on idiom, meaning, composition and how each read behind the bar. The register won 2 to 1. The reason is worth
-  keeping: it is the only one made of the SITE'S OWN MATERIAL — ruled hairlines, a margin, small tracked numerals and the star in a plain ring, the same alphabet as the Ornament and the spine.
-  The other three each borrowed an idiom the site does not own (a bevelled medallion, banknote guilloché, a tonally shaded stone object), and this site draws no objects anywhere.
-  TWO THINGS HOLD IT IN PLACE. Nothing identifiable may survive Safari's translucent bar: the writing is deliberately light and the RULING carries what little comes through, so a hard blur
-  leaves an amorphous horizontal field with no star, no letterform and nothing nameable. Measured behind `blur(22px)` glass the band is stdev 1.64 (it was 1.25 before the revision); a judge
-  asked for 2.5 to 3.0 and that is not reachable — a 22px Gaussian is wider than the 20px line pitch, and stripes at 10 to 60px periods measure 0.000 through it, so only MASS can come through,
-  never rhythm. And the top of the leaf is masked away (`transparent` to 28%, full by 41%), because the compact bar leaves about 50px of this band in the open at landing and the owner wanted
-  nothing there but the countries on the ivory: measured, that window is flat ivory, stdev 0.000, every pixel 238. So the leaf does not lie on the page, it RISES out of it as the reader
-  scrolls, which is the page's own idiom — the photographs fading into the ivory in Our industries and the commitments. If the band's depth ever changes, the mask's percentages are tied to it.
+  THE BAND IS NOT EMPTY. It holds the counter-seal (`components/brand/CounterSeal.tsx`), laid OVER the padding rather than inside it — an absolutely positioned
+  `max-lg:block` box on the section's bottom edge — so nothing in it can disturb the height above, which took four attempts to settle. Two parties' rules lapping
+  past each other, each running off its own edge of the frame and dying on a plain ring, with the house's own star pressed flat across the lap where both are
+  present, and one Ventrion Red stroke slanting across both: a third party putting his name to another man's word, which is the consul's whole office.
+  IT IS THE FOURTH ANSWER TO ONE PIECE OF FEEDBACK, and the history is here so nobody repeats the first three. The band first held a consul's register, a ruled
+  leaf whose entries were drawn as pseudo-cursive strokes spelling nothing. The owner said: "How about something else that doesn't look like just gibberish
+  writing but still PC". So: NO SIMULATED WRITING ANYWHERE in this band — no drawn pseudo-letters, no fake script, no squiggle standing for a word. If words are
+  ever wanted here they must be real type, really set, saying something true. Three replacements were built under that rule and judged: a stripped version of the
+  register (the entries deleted, one signature kept) was rejected unanimously, because removing the entries only promotes the signature to the loudest mark on
+  the page and three judges read it as a scrawl, an EKG trace and a credit-card signature strip; a split tally took 2 of 3 votes; a counterpart cut took 1, and
+  the judge playing the owner said "Zip. That is what I said out loud before I read anything." All three were rebuilt against those defects and judged again, and
+  the counter-seal — which was in NO round, and which three judges independently named when each was asked separately what a fourth idea should be — won 3-1 over
+  the rebuilt tally and cut. The tally's rebuild read as a spectrogram and put a solid pale plane on the page, which is the shaded-object idiom under another
+  name; the cut's rebuild stopped being a zip and became a square wave with a lit edge. Both are in the history if ever wanted.
+  THREE THINGS HOLD THE DRAWING IN PLACE, and each was measured. (1) THE TOP IS MASKED AWAY (`transparent` to 28%, full by 41%), because the compact bar leaves
+  about 50px of this band in the open at landing and the owner wanted nothing there but the countries on the ivory: measured, that window is flat ivory, 235.97
+  at every row, the only variation being the site's own `.grain`. So the drawing does not lie on the page, it RISES out of it as the reader scrolls, which is the
+  page's own idiom. Nothing load-bearing may sit in the top 28%. (2) NOTHING NAMEABLE MAY SURVIVE THE BAR. This is a NEGATIVE requirement only: there is no need
+  to produce texture through the glass, and an earlier round's target of stdev 2.5-3.0 is unreachable and was never the owner's requirement — a 22px Gaussian is
+  wider than any line pitch you would draw, so only mass comes through, never rhythm. Chasing it is what made two earlier candidates rule the whole band with
+  hairlines, which two judges then read as a music stave in the open, and the open view is the one that matters. (3) THE RINGS MUST KEEP CLEAR OF THE FRAME EDGE.
+  At the viewport edge the bar's blur runs out of backdrop and CLAMPS instead of smearing, so a curve near the edge comes through as a plainly nameable circle:
+  measured at 320px, a ring whose edge sat 7 units from the frame showed an arc spanning 53-77% of the band's height at 18 greys of local contrast. Moved to 36
+  units clear it is gone, and all that is left at the edge is the rules, which are straight and blur to a level field. Do not push a ring back out towards a corner.
+  GEOMETRY FORCES ONE MORE THING. With two EQUAL rings flanking the star and that edge clearance, the star is pushed to dead centre at both phone widths — and a
+  mark on the centre line with a mark either side settles instantly into an emblem. So the rings are equal (three judges: two parties, equal standing) but spaced
+  ASYMMETRICALLY, 56 units from the star on one side and 8 on the other, which keeps the star at 57-59% of the window at 430 and 320 alike. The two rules are also
+  at different levels and in different colours, the upper Ventrion Green and the lower Graphite Grey, so they read as two parties rather than one broken rule.
+  The star is NOT vertically centred between them either: centred, it is the site's own section break, which the reader meets again six seconds below at "01 About us".
   One happy side effect: `svh` is static, so the hero no longer resizes at all as the bar slides — the page below it does not shift, which earlier versions all did by about 103px.
   The photograph takes about 91% of the screen at
   every size, the band the rest, and the slide dots stay on the picture. The corporate line runs to

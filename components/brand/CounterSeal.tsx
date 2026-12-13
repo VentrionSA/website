@@ -101,8 +101,8 @@ const BAND = { w: 1024, h: 192 };
  * the gutter — a hairline that fades out at the edge of a band is pointing back at the middle of it, and
  * these two are each meant to be coming from somewhere and going somewhere.
  */
-const RULE_HIGH = { y: 118, from: -2, to: 620 };
-const RULE_LOW = { y: 152, from: 512, to: BAND.w + 2 };
+const RULE_HIGH = { y: 118, from: -2, to: 636 };
+const RULE_LOW = { y: 146, from: 396, to: BAND.w + 2 };
 
 /**
  * THE TWO PARTIES. A plain ring on each paper, out towards that party's own edge, each STANDING ON its own
@@ -119,8 +119,8 @@ const RULE_LOW = { y: 152, from: 512, to: BAND.w + 2 };
  * nameable circle at 320px. Standing it on its rule and bringing it in took the strongest surviving step
  * from 15 greys to 10 and the circle with it. Do not push it back out towards the corner.
  */
-const RING_A = { cx: 396, cy: 106, r: 26 };
-const RING_B = { cx: 636, cy: 141, r: 17 };
+const RING_A = { cx: 422, cy: 134, r: 26 };
+const RING_B = { cx: 610, cy: 106, r: 26 };
 
 /**
  * THE SEAL. The real emblem — MARK_PATH, the same path the header's lock-up uses, fill-rule and all, never
@@ -133,7 +133,7 @@ const RING_B = { cx: 636, cy: 141, r: 17 };
  * the narrowest 320 — off centre at every width the band is shown at, the trap being that a mark on the
  * middle line with a mark either side of it settles instantly into an emblem.
  */
-const STAR = { x: 566, y: 135, h: 70 };
+const STAR = { x: 540, y: 130, h: 72 };
 const [, , MARK_W, MARK_H] = MARK_VIEWBOX.split(" ").map(Number);
 const STAR_SCALE = Math.round((STAR.h / MARK_H) * 1e6) / 1e6;
 const STAR_TF = `translate(${STAR.x} ${STAR.y}) scale(${STAR_SCALE}) translate(${-MARK_W / 2} ${-MARK_H / 2})`;
@@ -146,8 +146,8 @@ const STAR_TF = `translate(${STAR.x} ${STAR.y}) scale(${STAR_SCALE}) translate($
  * anything. It was tried as a caret hanging under the rule, where it read as a floating accent, and out on
  * the far left in the open, where it read as a speck of dirt. Beside the seal it reads as deliberate.
  */
-const TICK = { x: 494, y: RULE_HIGH.y, run: 4, rise: 7.5 };
-const TICK_PATH = `M${TICK.x - TICK.run} ${TICK.y + TICK.rise}L${TICK.x + TICK.run} ${TICK.y - TICK.rise}`;
+const TICK = { x: 482, run: 5, top: RULE_HIGH.y - 4, bottom: RULE_LOW.y + 4 };
+const TICK_PATH = `M${TICK.x - TICK.run} ${TICK.bottom}L${TICK.x + TICK.run} ${TICK.top}`;
 
 export function CounterSeal() {
   return (
@@ -158,10 +158,8 @@ export function CounterSeal() {
             it is a man's name going across another man's word. Ventrion Green, because the rules are the
             instrument the house works in; set a couple of units beyond the frame at their outer ends so
             they plainly leave the band rather than finishing flush with it. */}
-        <g stroke={GREEN} strokeOpacity={0.52} strokeWidth={2}>
-          <line x1={RULE_LOW.from} y1={RULE_LOW.y} x2={RULE_LOW.to} y2={RULE_LOW.y} />
-          <line x1={RULE_HIGH.from} y1={RULE_HIGH.y} x2={RULE_HIGH.to} y2={RULE_HIGH.y} />
-        </g>
+        <line x1={RULE_LOW.from} y1={RULE_LOW.y} x2={RULE_LOW.to} y2={RULE_LOW.y} stroke={GREY} strokeOpacity={0.72} strokeWidth={2} />
+        <line x1={RULE_HIGH.from} y1={RULE_HIGH.y} x2={RULE_HIGH.to} y2={RULE_HIGH.y} stroke={GREEN} strokeOpacity={0.52} strokeWidth={2} />
 
         {/* THE TWO PARTIES, in Graphite Grey — the colour this site draws its routes and its diagram work
             in. They are not the house and must not speak in the house's own green. One flat stroke each: a
@@ -172,7 +170,7 @@ export function CounterSeal() {
         </g>
 
         {/* THE ONE RED MARK. */}
-        <path d={TICK_PATH} stroke={RED} strokeOpacity={0.9} strokeWidth={2} strokeLinecap="round" />
+        <path d={TICK_PATH} stroke={RED} strokeOpacity={0.82} strokeWidth={1.9} strokeLinecap="round" />
 
         {/* THE SEAL, laid over both rules so each of them shows between its arms — that is what makes it
             read as pressed ACROSS them rather than slotted between them. Flat Ventrion Green and nothing
