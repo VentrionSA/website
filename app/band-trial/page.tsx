@@ -4,6 +4,8 @@
 import { BandArch } from "@/components/brand/BandArch";
 import { BandArcade } from "@/components/brand/BandArcade";
 import { BandLamp } from "@/components/brand/BandLamp";
+import { BandSeat } from "@/components/brand/BandSeat";
+import { BandStamp } from "@/components/brand/BandStamp";
 
 const BAND = "relative h-[12rem] w-full overflow-hidden bg-ink";
 const MASK =
@@ -13,6 +15,8 @@ const CANDIDATES: { id: string; label: string; node: React.ReactNode }[] = [
   { id: "arch", label: "A place kept.", node: <BandArch /> },
   { id: "arcade", label: "The arcade.", node: <BandArcade /> },
   { id: "lamp", label: "The lamp.", node: <BandLamp /> },
+  { id: "seat", label: "The seat.", node: <BandSeat /> },
+  { id: "stamp", label: "The blind stamp.", node: <BandStamp /> },
 ];
 
 export default function BandTrial() {

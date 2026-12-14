@@ -1685,7 +1685,7 @@
   48% { transform: rotate(0.5deg); }
 }
 
-/* THE ARCADE (components/brand/BandArcade.tsx) — a candidate for the ornament in the hero's foot band on phones: a run of three unequal arched bays in the house's own green, carried on piers that dissolve into the page rather than reaching a floor, the row running on out of both frames in the grey this site keeps for the world, and in the middle bay alone the wall's thickness and the lit underside of its arch. THREE declarations and nothing else, all of them `opacity`. THE ARCHITECTURE IS DEAD STILL and lives entirely on the SVG attributes: what is alive here is the light, not the building, which is the whole difference between a room with someone in it and a machine that is running. Every one is `infinite alternate` on `ease-in-out`, so there is no keyframe that reads as a start, no state that reads as finished and no event that completes — NOTHING TRAVERSES, because a traverse from one end of anything to the other is a loading bar, and this band lost a whole round to exactly that word. The three round trips are 23s, 17s and 19s — three primes — so the composite configuration does not recur for two hours and four minutes and there is nothing to catch repeating. The fastest change is 0.26 of opacity over 11.5 seconds — 0.023 a second, below the rate at which an eye reads a change and above the one at which it reads nothing. No dash, no filter, no animated geometry, nothing that forces layout, and deliberately NO will-change: the hero's photographs were frozen because the owner felt a promoted, repainting full-screen layer here as stutter. THE STILL STATE LIVES ON THE SVG ATTRIBUTES rather than at 0% of these keyframes, so `animation: none` below leaves the finished picture — the row standing, the lit bay at full — which is the frame worth shipping as a still. */
+/* THE ARCADE (components/brand/BandArcade.tsx) — a candidate for the ornament in the hero's foot band on phones: a length of the house's own wall with three unequal openings cut through it, its uprights running on past the springings and dying into the page at the head and at the foot rather than reaching a floor, the run carrying on out of both frames in the grey this site keeps for the world, and through the one widest bay the thickness of the wall and what is beyond it. THREE declarations and nothing else, all of them `opacity`, and NONE of them touches the architecture. THE WALL IS DEAD STILL and lives entirely on the SVG attributes: what is alive here is what is seen through the one open bay, not the building, which is the whole difference between a room with someone in it and a machine that is running. Every one is `infinite alternate` on `ease-in-out`, so there is no keyframe that reads as a start, no state that reads as finished and no event that completes — NOTHING TRAVERSES, because a traverse from one end of anything to the other is a loading bar, and this band lost a whole round to exactly that word and then lost this drawing's own red arc to it a second time. The three round trips are 23s, 17s and 19s — three primes — so the composite configuration does not recur for two hours and four minutes and there is nothing to catch repeating. The fastest change is 0.18 of opacity over 11.5 seconds — 0.016 a second, below the rate at which an eye reads a change and above the one at which it reads nothing. No dash, no filter, no animated geometry, nothing that forces layout, and deliberately NO will-change: the hero's photographs were frozen because the owner felt a promoted, repainting full-screen layer here as stutter. THE STILL STATE LIVES ON THE SVG ATTRIBUTES rather than at 0% of these keyframes, so `animation: none` below leaves the finished picture — the wall standing, the open bay seen into — which is the frame worth shipping as a still. */
 .ac-lit {
   animation: ac-lit 11.5s ease-in-out infinite alternate;
 }
@@ -1702,20 +1702,20 @@
     animation: none;
   }
 }
-/* THE SOFFIT, warming and cooling. The lit surface of the one open bay: the thing a reader is actually looking at, and the only thing in the drawing with a real range. It never goes out — 0.56 is still plainly there — because the picture must be complete and composed at every instant, a reader scrolling past seeing one random frame. */
+/* THE SOFFIT OF THE WIDEST BAY, lightening and darkening. The underside of the one vault a reader actually looks into, and the member with the largest range in the drawing. It never goes out — 0.26 is still plainly there — and it never reaches the strength of the house's own wall in front of it, because a thing further away that is stronger than the thing in front of it is not further away. It was Ventrion Red and is now Graphite Grey: three readers of five said a saturated curve running left to right inside a neutral outline was a progress bar at 85%, which is the schema for a fill and is unanswerable. */
 @keyframes ac-lit {
-  from { opacity: 0.82; }
-  to { opacity: 0.56; }
+  from { opacity: 0.41; }
+  to { opacity: 0.28; }
 }
-/* THE REVEAL, on its own slower clock, so the lit bay never pulses as one block. A room with somebody in it does not brighten and dim as a unit; one surface changes while another holds, which is what tells an eye that something is in there rather than that a layer is fading. */
+/* THE TWO SUBORDINATE SOFFITS, on their own slower clock, so the covered walk never changes as one block. A room with somebody in it does not brighten and dim as a unit; one surface changes while another holds, which is what makes it read as a place rather than as a light being dimmed. */
 @keyframes ac-reveal {
-  from { opacity: 0.42; }
-  to { opacity: 0.3; }
+  from { opacity: 0.37; }
+  to { opacity: 0.26; }
 }
-/* THE TWO END PIERS, standing further off in the air and coming back. The slowest and faintest of the three: 0.1 of opacity over 9.5 seconds is 0.011 a second, which is not perceptible as motion and is perceptible as not-frozen. It is the only thing that happens outside the house's own three bays. */
+/* THE WORLD'S OWN UPRIGHTS at either end, standing further off in the air and coming back. The slowest and faintest of the three: 0.14 of opacity over 9.5 seconds is 0.015 a second, which is not perceptible as motion and is perceptible as not-frozen. They are the row going on past the house at either hand, so they are the part of the drawing that is allowed to be least certain. */
 @keyframes ac-ends {
-  from { opacity: 0.4; }
-  to { opacity: 0.3; }
+  from { opacity: 0.46; }
+  to { opacity: 0.32; }
 }
 
 /* THE LAMP (components/brand/BandLamp.tsx) — a candidate for the ornament in the hero's foot band on phones: two lanterns hung on the house's front, the near one in Ventrion Green with the one Ventrion Red mark of its lit wick inside it, and a smaller one in Graphite Grey standing off in the air further along. FOUR declarations and nothing else, all of them `transform` or `opacity`. THE BAND HAS NO BEGINNING, MIDDLE OR END: nothing travels, nothing arrives, nothing is drawn in and nothing is set back for a next time — the two cases sway on their cords and the light breathes, which is what a hung lamp does when nobody is doing anything to it. That is the whole brief for the motion: alive the way a room with someone in it is alive, not alive the way a machine is running, and a machine is a sequence you can learn. EVERY ONE IS A FULL ROUND TRIP ON UNEQUAL HALVES (52/48, 40/60, 45/55, 58/42) rather than an `alternate`, so each is seamless, none has a turning point you can anticipate, and no two fall into step; all four are written the same way, as full round trips that return exactly to their own first frame, and their periods are 19s, 23s, 17s and 13s — four primes inside the 8-24s budget, so the composite configuration does not recur for twenty-six hours and there is nothing to catch repeating. The phase between the two lamps is carried in the KEYFRAME PERCENTAGES and never in `animation-delay`, because the band's frame-grabber overrides `animation-delay` and a delay-based offset would look right in the browser and wrong in every judged frame. No dash, no filter, no animated geometry, nothing that forces layout, and deliberately NO will-change: the hero's photographs were frozen because the owner felt a promoted, repainting full-screen layer here as stutter, and the promoted layer went with them. THE STILL STATE LIVES ON THE SVG ATTRIBUTES rather than at 0% of these keyframes, so `animation: none` below leaves the finished picture — both lamps hanging plumb, the far one at its full strength and the wick at full — which is the frame worth shipping as a still. */
@@ -1768,4 +1768,42 @@
   0% { opacity: 0.62; }
   58% { opacity: 0.34; }
   100% { opacity: 0.62; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────
+   THE SEAT (`components/brand/BandSeat.tsx`) — the hero's foot band set as real type rather than drawn.
+   The band is a known 192px tall and exists below 1024px only, so every number here is a phone number and
+   none of it is responsive beyond the two widths that matter (430 and 320).
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.se-seat { position: absolute; inset: 0; overflow: hidden; }
+/* The block opens at y=86: the first ink lands at y=93 at 430 and y=91 at 320, clear of the y=88 limit the top mask imposes, and the last ink at y=159 and y=144 — 57px and 72px of clear ivory between the bottom of the type and the section break's hairline, which is what keeps this off that rule as a caption. Weight 300, a hair of tracking, no full stop: larger than every label near it and quieter than every heading, which is the whole setting. */
+.se-lines { position: absolute; left: 0; right: 0; top: 86px; margin: 0; padding-inline: var(--gutter); font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.7rem, 7.8vw, 2.25rem); line-height: 1.06; letter-spacing: 0.024em; color: var(--color-ivory); }
+/* Left gutter and right gutter: the pair runs across the band as a diagonal and overlaps in the middle, which is the site's own phone setting of "Global growth." / "Expanded possibilities." in Our reach. Nothing in this column is asymmetric except this, and that is the point: a centred line here would be a fourth label in a stack of four. */
+.se-one { display: block; text-align: left; white-space: nowrap; }
+.se-two { display: block; text-align: right; white-space: nowrap; font-style: italic; }
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────
+   THE BLIND STAMP (`components/brand/BandStamp.tsx`) — the house's wordmark pressed into the hero's foot
+   band without ink. The band is a known 192px tall and exists below 1024px only, so every number here is
+   a phone number. Nothing moves: the two presses are drawn in place and only their opacity changes, which
+   is the light turning across the sheet and not a highlight travelling along it — a bright band crossing a
+   pale word is the skeleton-loader shimmer, and "a logo loading" is one of the readings that would kill
+   this candidate. Read the component's header before touching any of it.
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.st-lit-a { animation: st-lit-a 20s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.st-lit-b { animation: st-lit-b 20s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .st-lit-a,
+  .st-lit-b {
+    animation: none;
+  }
+}
+/* THE LIGHT TURNING. Twenty seconds for one pass of the window and back, which is 0.09 of opacity a second — under the rate at which an eye calls a thing changing and over the rate at which it calls it still. The two presses are exact complements, so their sum is near enough constant at every instant: nothing in the band ever brightens or dims as a whole, and a reader scrolling past meets a finished press whatever frame he gets. Neither falls to nothing, because a press lit from one side still has ambient light on the other and because a half-drawn relief would be a half-built picture. */
+@keyframes st-lit-a {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.12; }
+}
+@keyframes st-lit-b {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.88; }
 }
