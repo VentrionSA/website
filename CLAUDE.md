@@ -115,55 +115,62 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   `clientHeight`, `svh`, `lvh` and `dvh` all report the same visible height and every difference between them comes out as ZERO. Nothing in CSS can see that bar. The owner's instruction
   after the third attempt was to stop doing arithmetic and just hang an ivory band inside the hero below the countries, which is what the 8rem is. Do not reintroduce a difference between
   viewport units here, and do not add JavaScript to measure the viewport. If the band ever needs to be deeper, raise the 8rem in both places and nothing else.
-  THE BAND IS NOT EMPTY. It holds the steelyard (`components/brand/Steelyard.tsx`), laid OVER the padding rather than inside it — an absolutely positioned
-  `max-lg:block` box on the section's bottom edge — so nothing in it can disturb the height above, which took four attempts to settle. A merchant's unequal-arm
-  balance HUNG from a cord that rises out of the page: a stirrup clasping the beam, a short arm carrying an open pan, a long arm running right, ONE Ventrion Red
-  graduation out on it, and the house's own mark hung beneath as the sliding poise. A load comes on, the beam drops, the house's mark runs 92 units out along the
-  arm, and as it reaches the red graduation the beam comes true and stays true for 13.6 of the loop's 20 seconds. The house puts its own weight on the beam until
-  the account is square, which is the oldest duty of the office and the one Ventrion actually performs. The drawing's own header carries every number and the full
-  reasoning; read it before touching the geometry.
-  IT IS THE SEVENTH ANSWER TO ONE PIECE OF FEEDBACK, and the history is here so nobody repeats the first six. (1) A consul's register, a ruled leaf whose entries
-  were drawn as pseudo-cursive strokes spelling nothing. The owner: "How about something else that doesn't look like just gibberish writing but still PC". So:
-  NO SIMULATED WRITING ANYWHERE in this band — no drawn pseudo-letters, no fake script, no squiggle standing for a word. If words are ever wanted here they must
-  be real type, really set, saying something true. (2) The same leaf stripped to one signature — read as a scrawl, an EKG trace and a credit-card signature strip.
-  (3) A split tally — a ruler, a chart axis, a barcode, a spectrogram. (4) A counterpart cut — "Zip. That is what I said out loud before I read anything."
-  (5) A counter-seal, two rules lapping past each other and dying on plain rings with the star pressed across the lap. THAT ONE SHIPPED, and the owner saw it on
-  his phone on the live site and said: "What's this? Nah I don't like this design. Come up with something more privy consul animated." (6) Four animated
-  candidates built against that — a press, a passage, a fold and a harbour — all four judged unshippable by three independent readers.
-  THE RULE THAT ROUND SIX COST, and the most important thing on this page: THE HOUSE'S STAR MAY NOT SIT ON A HORIZONTAL RULE IN THIS BAND. Three readers said it
-  independently — "that's the little star divider again, on a pair of wires", "a compass rose clipped over a crimp", "the section break with a wobble, standing
-  one second above the section break". The reader meets the real break (`components/ui/Ornament.tsx`, one 18px star between two collinear hairlines) 16px below
-  this band, so any star laid on, between or over long level lines tells him he has seen the same mark twice, and the bigger it is the worse it reads: the
-  counter-seal's star was 72px, four times the break's. The same panel killed a fifth candidate with one word, said by all three: "that's a loading bar."
-  A second rule from the same round: A SMALL THIN FIGURE FLOATING IN A LARGE EMPTY IVORY FIELD LOOKS LIKE A STRAY MARK, which is literally what "What's this?"
-  was. The band is 430x112 usable pixels and wants filling — but NOT by ruling it with parallel hairlines, which is the music stave that killed round three. The
-  steelyard fills it with a VERTICAL (the hanging cord, y 56 to 169) instead of a second horizontal.
-  AND THE FIX THREE OF FOUR JUDGES NAMED INDEPENDENTLY, which is why the drawing hangs: ITS BENCH VERSION HAD A GROUND. A full-width ground hairline landed 39px
-  above the section break and gave the reader two stacked edge-to-edge rules with the star hanging off the lower one — the star-on-a-rule fault creeping back in
-  by accident — and two judges read the tripod-and-plank as "a seesaw with a weight sliding on it". Both faults came from the ground. A steelyard is held up, not
-  stood on, so hanging it removed both at once. THERE IS NOW NO EDGE-TO-EDGE HORIZONTAL ANYWHERE IN THE BAND: the beam is 236 units long in a 320-unit window and
-  stops visibly at both ends. Do not give this drawing a floor again.
-  IT IS A STEELYARD AND NOT A PAIR OF SCALES, deliberately. The first version was an equal-arm balance and was wrong twice: a figure symmetric about its own
-  centre settles instantly into an emblem, and TWO EQUAL PANS ARE JUSTICE — the owner facilitates trade, he does not try anybody. The arms are 56 and 180; at
-  anything near even it reads as a courthouse. One pan, never two. The Ventrion Red appears EXACTLY ONCE, as the single graduation the poise comes to rest under:
-  the bench version marked the station with two 5-unit ticks and a judge read them as "specks of dirt on the screen", which is the worst possible use of the
-  action colour. Do not graduate the beam properly either — a steelyard and a ruler in one stroke is round three's death.
-  THE LOOP IS A SECOND WEIGHING, NOT THE SAME FAILURE TWICE. The sharpest criticism of the bench version: "a balance that keeps falling out of balance and
-  climbing back says 'we keep having to fix this' — and it is the exact smell of a loading loop." There is no scroll trigger available (no JavaScript at any
-  price), so the two halves are made unalike instead: the fall is ONE event of 0.7s with the poise hauled all the way back in the same beat, the resolution is
-  four times slower at 2.8s, and dead true is held from 26% to 94%. A reader scrolling past meets a finished weighing seven times out of ten.
-  THREE THINGS HOLD THE DRAWING IN PLACE, and each was measured. (1) THE TOP IS MASKED AWAY (`transparent` to 28%, full by 41%), because the compact bar leaves
-  about 50px of this band in the open at landing and the owner wanted nothing there but the countries on the ivory: measured on the shipped drawing at eight
-  instants across the loop at 430 and 320 alike, that window is flat ivory, mean 235.97 and stdev 1.0 at every row, the only variation being the site's own
-  `.grain`. So the drawing does not lie on the page, it RISES out of it as the reader scrolls, which is the page's own idiom. Nothing load-bearing may sit in the
-  top 28%; the steelyard's highest ink is y=88.35. The one thing that crosses the mask on purpose is the hanging cord, which carries nothing and is already gone
-  by y=54. (2) NOTHING NAMEABLE MAY SURVIVE THE BAR. This is a NEGATIVE requirement only: there is no need to produce texture through the glass, and an earlier
-  round's target of stdev 2.5-3.0 is unreachable and was never the owner's requirement — a 22px Gaussian is wider than any line pitch you would draw, so only mass
-  comes through, never rhythm. Chasing it is what made two earlier candidates rule the whole band with hairlines, which two judges then read as a music stave in
-  the open, and the open view is the one that matters. (3) CURVES MUST KEEP CLEAR OF THE FRAME EDGE. At the viewport edge the bar's blur runs out of backdrop and
-  CLAMPS instead of smearing, so a curve near the edge comes through as a plainly nameable arc: measured at 320px, a ring whose edge sat 7 units from the frame
-  showed an arc spanning 53-77% of the band's height at 18 greys of local contrast, and at 36 units clear it was gone. The steelyard's only curves are the pan's
-  bowl (36 units clear at 320), the stirrup's shoulders (107) and the star (63); everything nearer an edge is straight, and straight blurs to a level field.
+  THE BAND IS NOT EMPTY. It holds THE SEAT (`components/brand/BandSeat.tsx`), laid OVER the padding rather than inside it — an absolutely positioned `max-lg:block`
+  box on the section's bottom edge — so nothing in it can disturb the height above, which took four attempts to settle. It is NOT A DRAWING: it is the house's own
+  seat set as real type, "Eastern Province" on one line and "of *Saudi Arabia*" on the next, Cormorant at weight 300 (clamp 1.7rem to 2.25rem), 0.024em of tracking,
+  Ventrion Green, no full stop, the place italic and the connective roman as every emphasis on this site is. The second line is indented to start at the FIRST line's
+  midpoint ("Eastern Province" measures 6.92em, so `padding-left: 3.46em`) and the staggered pair, measured as one block (`width: max-content`), stands on the centre
+  line of the page — the identical rule "Our reach" is set by. The words are already public copy, under Location at Contact; the only liberty is the comma turned
+  into "of", because region-comma-country stacked is the shape of an envelope. The owner picks the final wording and nothing else moves if he changes the two strings.
+  WHY IT IS TYPE AND NOT A DRAWING, which is the most important thing on this page. TEN ORNAMENTS WERE REFUSED IN THIS BAND, and the history is here so nobody builds
+  an eleventh. (1) A consul's register, a ruled leaf whose entries were drawn as pseudo-cursive strokes spelling nothing. The owner: "How about something else that
+  doesn't look like just gibberish writing but still PC". (2) The same leaf stripped to one signature — read as a scrawl, an EKG trace and a credit-card signature
+  strip. (3) A split tally — a ruler, a chart axis, a barcode, a spectrogram. (4) A counterpart cut — "Zip. That is what I said out loud before I read anything."
+  (5) A counter-seal, two rules lapping past each other with the star pressed across the lap. THAT ONE SHIPPED, and the owner saw it on his phone on the live site
+  and said: "What's this? Nah I don't like this design. Come up with something more privy consul animated." (6) Four animated candidates built against that — a
+  press, a passage, a fold and a harbour — all four judged unshippable by three independent readers, with "that's a loading bar" said by all three about the passage.
+  (7) A merchant's steelyard, a hung unequal-arm balance with the house's mark as the poise, which the owner rejected with: "No I don't Iike this design. Think more
+  ventrion as 'privy consul'. But then make it alive and welcomingly professional and elite in its design and conveyance. Think semiotically." (8) Three semiotic
+  answers — a light past an edge, a parted line with the mark beside it, and a low segmental vault. (9) The vault revised, an arcade of unequal bays, and a hanging
+  lamp. (10) The house's own name blind-embossed into the paper.
+  EVERY ONE OF THE TEN, SHOWN COLD TO FIVE INDEPENDENT READERS IN THE REAL PAGE, EARNED A UNANIMOUS WRONG NOUN INSIDE HALF A SECOND. In order: "the little star
+  divider again, on a pair of wires", "a compass rose clipped over a crimp", "the section break with a wobble", "that's a loading bar", "is that a pencil? No, a
+  submarine", "Zip", "a music stave", "a seesaw with a weight sliding on it", "a rainbow", "three headstones", "a Ramadan lantern", "did that not load?". Each round
+  fixed the last round's noun and bought a new one. THAT IS NOT A RUN OF UNLUCKY DRAWINGS; IT IS A PROPERTY OF THE PROBLEM. A small abstract figure in hairlines,
+  alone in a large pale field at phone size, is read by pattern-match to the nearest familiar silhouette, and there is always a nearest silhouette — refining the
+  figure only changes which one. Type is the one material in the house's kit that cannot be mis-named, because it says what it says. DO NOT PUT A DRAWING BACK HERE.
+  THE SCORES, out of 500 across five readers (a brand director, a stand-in for the owner, a semiotician, a product designer, a typographer) on the owner's four
+  words: the seat 388, AN EMPTY BAND 311, the arcade 204, the blind stamp 192; and 5 of 5 named the seat as the one to ship. The round before: the vault 297, an
+  empty band 292, the arcade 287, the lamp 187. AN EMPTY BAND IS ALWAYS THE CONTROL AND IT BEATS A BAD ORNAMENT EVERY TIME — it came second of five twice, and first
+  for one reader. Anything proposed for this band must be measured against clean paper first.
+  THE OLDEST RULE, from the very first death: NO SIMULATED WRITING — no drawn pseudo-letters, no fake script, no squiggle standing for a word. That sentence has
+  always carried its own exception, written in the hero and unused for ten rounds: if words are ever wanted here they must be real type, really set, saying something
+  true. The seat is that exception taken up, which is why it is not a contradiction.
+  THE SECOND RULE, which cost a whole round: THE HOUSE'S STAR MAY NOT SIT ON A HORIZONTAL RULE IN THIS BAND, and a LOOSE FOUR-POINT STAR ANYWHERE ON THIS IVORY
+  READS AS THE "AI GENERATED" SPARKLE — five readers out of five, in the brand's own red, which is worse. The reader meets the real section break (`components/ui/
+  Ornament.tsx`, one 18px star between two collinear hairlines) 24.5px below this band, so any star laid on, between or over long level lines tells him he has seen
+  the same mark twice, and the bigger it is the worse it reads: the shipped counter-seal's star was 72px, four times the break's. There is now no star and no rule
+  of any kind in the band. A THIRD RULE, from round six: NO GROUND. A stroke that ends anywhere near the band's foot is joined by the eye to the break's hairline
+  and the figure acquires a floor, which is how the counter-seal failed. The seat has no stroke at all: its lowest ink is 42px above the band's foot and 66px clear
+  of that rule, and type sits on a baseline, which no reader confuses with support.
+  AND THE THING IT MUST NOT BECOME: A FOURTH STACKED LABEL. The reader already meets three rows of small tracked centred capitals in this column — the three region
+  names above, and "01" and "ABOUT US" below. Four differences in KIND keep the seat off that stack, and every one is load-bearing: it is twice the size of any label
+  near it (its cap height alone exceeds the whole of "ABOUT US"); it is MIXED CASE in the display serif where every label is uppercase Manrope or Source Serif; its
+  tracking is 0.024em against their 0.16em and 0.28em (at 0 it reads as a heading, at 0.05em as a tracked title — tracking IS the label idiom here); and it is NOT
+  CENTRED as a line, only as a block, so the pair runs across the band as a diagonal.
+  IT DOES NOT MOVE, AND THAT IS DELIBERATE. Every one of the ten refused figures moved, and the movement is precisely what let a reader assign a mechanism and then
+  name it. Type may not animate as type — fade, type-on, slide and shimmer are all interface idioms and three of them are loading states, and a fine hairline
+  breathing beside a line of words is a blinking caret. The only motion is the band's own: the top is MASKED AWAY (`transparent` to 28%, full by 41%), because the
+  compact bar leaves about 50px of this band in the open at landing and the owner wants nothing there but the countries on the ivory, so the seat RISES out of the
+  page as the reader scrolls rather than lying on it. Measured on the shipped setting at 320, 390 and 430: the top 54 rows are mean 235.97, stdev 1.0, spread 7
+  greys — the page's own ivory and the site's `.grain` and nothing else, identical at every instant by construction. Nothing sits above y=88. `prefers-reduced-
+  motion` changes the band by exactly 0 pixels.
+  TWO MEASURED CONSTRAINTS SURVIVE FROM THE DRAWING ROUNDS, in case anything is ever added here. (1) NOTHING NAMEABLE MAY SURVIVE THE FROSTED BAR, and this is a
+  NEGATIVE requirement only — a 22px Gaussian is wider than any line pitch you would draw, so only mass comes through, never rhythm; chasing texture through the
+  glass is what made two candidates rule the band with hairlines, which two judges then read as a music stave in the open. (2) CURVES MUST KEEP CLEAR OF THE FRAME
+  EDGE: at the viewport edge the bar's blur runs out of backdrop and CLAMPS instead of smearing, so a curve near the edge comes through as a plainly nameable arc —
+  measured at 320px, a ring whose edge sat 7 units from the frame showed an arc spanning 53-77% of the band's height at 18 greys of local contrast, and at 36 units
+  clear it was gone. The seat has no curve in it at all and stands 32px clear of both trims at 320, so neither constraint bites.
   One happy side effect: `svh` is static, so the hero no longer resizes at all as the bar slides — the page below it does not shift, which earlier versions all did by about 103px.
   The photograph takes about 91% of the screen at
   every size, the band the rest, and the slide dots stay on the picture. The corporate line runs to

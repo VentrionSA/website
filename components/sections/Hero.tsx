@@ -7,7 +7,7 @@ import { gsap, MOTION_QUERIES, useGSAP } from "@/lib/gsap";
 import { BACKDROPS, type HeroVideoSlide } from "@/lib/backdrops";
 import { HERO_REGIONS } from "@/lib/content";
 import { LogoMark } from "@/components/brand/Logo";
-import { Steelyard } from "@/components/brand/Steelyard";
+import { BandSeat } from "@/components/brand/BandSeat";
 
 /** How long a slide's cross-fade takes; an outgoing film plays on through it. */
 const FADE_MS = 1600;
@@ -332,34 +332,43 @@ export function Hero() {
         </div>
       </div>
 
-      {/* The steelyard, standing in the band of the page's own ivory that the padding below holds open.
-          It is laid OVER that padding rather than put inside it, so the height the band was given —
-          `100svh` plus a fixed 12rem, settled after four attempts — is not disturbed by anything in it.
-          A merchant's unequal-arm balance hung from a cord, a load on the short arm, and the house's own
-          mark run out along the long one as the poise until the beam comes true: the oldest duty of the
-          office, which is to attest weight and measure between two parties who have no reason to trust
-          one another. Below 1024px only, where the band exists. The drawing is `components/brand/
-          Steelyard.tsx` and its own header carries the full reasoning and every measurement.
-          SIX ORNAMENTS WERE REJECTED HERE BEFORE IT, and the history is in that file so nobody repeats
-          them. The first was a consul's register whose entries were drawn as pseudo-cursive strokes
-          spelling nothing; the owner read them as gibberish writing and he was right. Everything since
-          has been built under one rule — NO SIMULATED WRITING ANYWHERE, no drawn pseudo-letters and no
-          squiggle standing for a word. Do not put drawn letterforms back in this band; if words are ever
-          wanted here they must be real type, really set, saying something true.
-          THE SECOND RULE, which cost a whole round: THE HOUSE'S STAR MAY NOT SIT ON A HORIZONTAL RULE
-          HERE. The reader meets the real section break — one 18px star between two collinear hairlines —
-          about a second's scroll below this band, so any star laid on, between or over long level lines
-          reads as that same mark twice, and the bigger it is the worse. Four readers killed three
-          candidates on exactly this, and the shipped counter-seal's 72px star was read as a compass rose.
-          The top of the figure is masked away because the compact bar leaves about 50px of this band in
-          the open at landing, and the owner asked to see nothing there but the countries on the ivory. So
-          the drawing is not laid on the page, it RISES out of it as the reader scrolls — which is the
-          page's own idiom, the photographs fading into the ivory in Our industries and the commitments. */}
+      {/* THE SEAT, standing in the band of the page's own ivory that the padding below holds open. It is laid
+          OVER that padding rather than put inside it, so the height the band was given — `100svh` plus a
+          fixed 12rem, settled after four attempts — is not disturbed by anything in it. Below 1024px only,
+          where the band exists. The setting is `components/brand/BandSeat.tsx` and its own header carries
+          the full reasoning and every measurement; read it before touching anything here.
+          IT IS NOT A DRAWING, AND THAT IS THE WHOLE POINT. TEN ORNAMENTS WERE REFUSED IN THIS BAND BEFORE
+          IT — a consul's register, a signature, a split tally, a counterpart cut, a counter-seal (which
+          shipped, and which the owner saw on his phone and answered with "What's this?"), a press, a
+          passage, a fold, a harbour, a steelyard, a vault, an arcade, a hanging lamp, a light past an edge,
+          a parted line, and the house's own name blind-embossed into the paper. Each was drawn with care,
+          each was measured, and each, shown cold to independent readers, earned a UNANIMOUS WRONG NOUN
+          inside half a second: "the star divider again", "that's a loading bar", "a seesaw", "a rainbow",
+          "three headstones", "a Ramadan lantern", "did that not load?". That is not a run of unlucky
+          drawings. A small abstract figure in hairlines, alone in a large pale field at phone size, is read
+          by pattern-match to the nearest familiar silhouette, and there is always a nearest silhouette:
+          refining the figure only changes which one it is. Type is the one material in the house's kit that
+          cannot be mis-named, because it says what it says. DO NOT PUT A DRAWING BACK IN THIS BAND.
+          THE OLDEST RULE, from the very first death: NO SIMULATED WRITING — no drawn pseudo-letters, no
+          fake script, no squiggle standing for a word. That same sentence has always carried its own
+          exception, written here and unused for ten rounds: if words are ever wanted in this band they must
+          be real type, really set, saying something true. This is that, and the words are the house's own
+          seat, already public copy at Contact.
+          THE SECOND RULE, which cost a whole round: THE HOUSE'S STAR MAY NOT SIT ON A HORIZONTAL RULE HERE,
+          and a loose four-point star anywhere on this ivory reads as the "AI generated" sparkle — five
+          readers out of five. The reader meets the real section break — one 18px star between two collinear
+          hairlines — about a second's scroll below this band. There is no star and no rule in the band now.
+          The top of the band is masked away because the compact bar leaves about 50px of it in the open at
+          landing, and the owner asked to see nothing there but the countries on the ivory. So the seat is
+          not laid on the page, it RISES out of it as the reader scrolls — which is the page's own idiom,
+          and which is also the only motion here: the line itself never moves. That is deliberate. Every one
+          of the ten refused figures moved, and the movement is what let a reader assign a mechanism and
+          then name it. A mark that performs for you is eager; a mark that waits for you is not. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[12rem] select-none [mask-image:linear-gradient(to_bottom,transparent_0,transparent_28%,#000_41%,#000_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0,transparent_28%,#000_41%,#000_100%)] max-lg:block"
       >
-        <Steelyard />
+        <BandSeat />
       </div>
 
       {/* The regions, standing BELOW the photograph rather than over it: the owner asked for them outside

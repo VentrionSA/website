@@ -51,18 +51,28 @@
  *     Cormorant with an italic second line, so at 0 this reads as a heading for a section that is not
  *     there; at 0.05em and above it starts to read as a tracked title, and tracking IS the label idiom
  *     here. A twentieth of that, enough to open the word and no more, is an inscription.
- *   - IT IS NOT CENTRED. Everything else in the column is symmetrical about the page's centre line. Line
- *     one is set to the left gutter and line two to the right, so the pair runs across the band as a
- *     diagonal. The device is the site's own: "Global growth." / "Expanded possibilities." in Our reach is
- *     set left and right on phones, overlapping in the middle to fill the width
- *     (`components/sections/Network.tsx`), and the owner settled that setting himself.
+ *   - IT IS NOT CENTRED AS A LINE, ONLY AS A BLOCK. Everything else in the column is symmetrical about the
+ *     page's centre line. Here line two is indented to start where line one's MIDPOINT falls — "Eastern
+ *     Province" measures 6.92em, so the indent is 3.46em — and the staggered pair, measured as one block,
+ *     stands on the centre line. That is the house's own rule, the one "Our reach" is set by
+ *     (`components/sections/Network.tsx`): the second line indented to the first's midpoint, the pair
+ *     measured as one block and stood on the centre line. It was first set to the two gutters instead, left
+ *     and right, which is how Our reach sets the same pair on phones — and three independent readers said
+ *     the same thing about it unprompted: the indent then lands wherever the two measures happen to put it,
+ *     past the first line's midpoint at 430 and short of it at 320, and hard against both trims on a narrow
+ *     phone, so the stagger reads as a setting somebody liked rather than as the house's manner repeated.
+ *     On the house's rule the block runs 9.44em and stands 57px clear of both edges at 430 and 32px at 320.
  *   - IT FILLS THE BAND. Together the two lines run gutter to gutter — ink from x=21 to x=408 at 430 and
  *     x=21 to x=298 at 320 — and 67px deep, which is not the "small thin figure in a large empty ivory
  *     field" that the stray-mark rule is about, and which is the fault that killed three candidates and
  *     very nearly a fourth. The size was set by that, and only by that: at 27px the two lines no longer
- *     overlap at 430, a 50px channel opens between the end of the first and the start of the second, and
- *     the pair stops being one block and becomes two entries — which is the shape of an envelope. At 33.5
- *     they overlap by about 43px and the stagger reads as one line laid diagonally across the band.
+ *     overlap at 430, a channel opens between the end of the first and the start of the second, and the
+ *     pair stops being one block and becomes two entries — which is the shape of an envelope. At 33.5 the
+ *     overlap is deep and the stagger reads as one line laid diagonally across the band.
+ *   - THE EMPHASIS IS ON THE PLACE AND NOT ON THE CONNECTIVE. "of" is roman and "Saudi Arabia" italic, as
+ *     every emphasised phrase on this site is set ("Built on *trust and discretion.*", "Quality runs
+ *     through *everything we facilitate*"). A wholly italic second line is the one thing that tips the pair
+ *     toward a book title or a caption; the upright "of" makes it the house's own voice.
  *
  * WHAT IS NOT IN IT, AND WHY. NO STAR: the house's four-point star may not sit on, between or over a
  * horizontal rule in this band, and a loose four-point star on bare ivory reads as the "AI generated"
@@ -74,11 +84,11 @@
  * a stain or a dirty patch, and this band has no appetite for a third. What is left is the type, the page's
  * own ivory, and the air.
  *
- * WHERE IT SITS, MEASURED. The band is a known 192px and its top is masked — transparent to y=54, full by
- * y=79 — because about 50px of it stands in the open above Safari's bar at landing and the owner wants
- * nothing there but the countries on flat ivory. The block's line box opens at y=86; the first ink (the
- * cap of the "E") lands at y=93 at 430 and y=91 at 320, and NOT ONE PIXEL anywhere in the band is above
- * y=88 at either width. The last ink is at y=159 at 430 and y=144 at 320, and the section break's hairline
+ * WHERE IT SITS, MEASURED ON THE SHIPPED SETTING IN THE REAL PAGE. The band is a known 192px and its top is
+ * masked — transparent to y=54, full by y=79 — because about 50px of it stands in the open above Safari's
+ * bar at landing and the owner wants nothing there but the countries on flat ivory. The block's line box
+ * opens at y=86 and NOT ONE PIXEL anywhere in the band is above y=88 at any width. The last ink is at
+ * y=150 at 430, y=143 at 390 and y=137 at 320, and the section break's hairline
  * stands 24.5px below the band's foot, so there are 57px and 72px of clear ivory between the bottom of the
  * type and that rule. That gap is the whole defence against the caption reading: a line of type 40px above
  * a rule is a caption of that rule, and sixty of clear paper with nothing in between is a line standing in
@@ -145,8 +155,8 @@ export function BandSeat() {
       <p className="se-lines">
         {/* Set to the left gutter; the display face, mixed case, at twice the size of any label near it. */}
         <span className="se-one">Eastern Province</span>
-        {/* Set to the right gutter and in italic, as every emphasised phrase on this site is: the two lines overlap in the middle, so the pair reads as one block laid across the band and never as two rows. */}
-        <span className="se-two">of Saudi Arabia</span>
+        {/* Indented to start at the first line's midpoint, which is the rule "Our reach" is set by; the place itself in italic and the connective roman, as every emphasised phrase on this site is set. */}
+        <span className="se-two">of <em>Saudi Arabia</em></span>
       </p>
     </div>
   );
