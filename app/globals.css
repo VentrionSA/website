@@ -1656,3 +1656,116 @@
   97.5% { transform: translateX(-92px) rotate(7.6deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1); }
   100% { transform: translateX(-92px) rotate(7deg); }
 }
+
+/* A PLACE KEPT (components/brand/BandArch.tsx) — a candidate for the ornament in the hero's foot band on phones: a broad low vault of the house's own green whose haunches dissolve into the page rather than reaching a floor. TWO declarations and nothing else, one `opacity` and one `transform`, and they share ONE 18-second loop so the whole band returns exactly to its own first frame every eighteen seconds — the phase difference between them is written into the keyframe PERCENTAGES (the lean turns at 48%, the light at 31% and 69%), never into `animation-delay`, because the frame-grabber that judges this band overrides `animation-delay` on everything in it and a delay-based offset renders wrong in every judged frame. The point of both is that THE BAND HAS NO BEGINNING, MIDDLE OR END: each one leaves its first value and comes back to it on `ease-in-out`, so there is no keyframe that reads as a start, no state that reads as finished and no event that completes — nothing travels, nothing arrives, nothing is drawn in and nothing is set back for a next time. The brief for this round asked for alive the way a room with someone in it is alive, not alive the way a machine is running, and a machine is a sequence you can learn. No dash, no filter, no animated geometry, nothing that forces layout, and deliberately NO will-change: the hero's photographs were frozen because the owner felt a promoted, repainting full-screen layer here as stutter, and the promoted layer went with them. THE STILL STATE LIVES ON THE SVG ATTRIBUTES rather than at 0% of these keyframes, so `animation: none` below leaves the finished picture — the vault standing true at its own full strength — which is the frame worth shipping as a still. */
+.pc-arch-breath {
+  animation: pc-arch-breath 18s ease-in-out infinite;
+}
+.pc-arch-vault {
+  transform-box: view-box;
+  /* the vault's own crown, which must match CROWN in the component: the pivot is the crown, so the crown itself never moves and nothing can creep up into the band's top mask */
+  transform-origin: 548px 88px;
+  animation: pc-arch-lean 18s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-arch-breath,
+  .pc-arch-vault {
+    animation: none;
+  }
+}
+/* THE INK BREATHING, as the light in a room does rather than as a lamp does. Eight hundredths of opacity either side of the attribute's own 0.68, over eighteen seconds — about four greys of contrast per second at its fastest, which is below the rate at which an eye reads a change and above the one at which it reads nothing, so the drawing is never still and never seen to move. It is the WHOLE drawing that lightens, not a mark in it: a single element that pulses on its own is a notification dot, and this band has no mark to pulse since the red star was taken out of it. The two turning points are deliberately uneven — 0.60 at 31% and 0.715 at 69% — so the breath is not a metronome. */
+@keyframes pc-arch-breath {
+  0%, 100% { opacity: 0.68; }
+  31% { opacity: 0.6; }
+  69% { opacity: 0.715; }
+}
+/* THE VAULT, LEANING. Half of one degree about its own crown, which carries the dissolving haunches 0.77px sideways and the crown not at all. That is imperceptible as motion and perceptible as not-frozen, which is the entire brief for it: a structure that is STANDING rather than being drawn, and a thing that leans toward you is inclined toward you — English uses one word for both for a reason. It turns at 48% rather than 50% so the going is a hair quicker than the coming back and the pair never reads as a pendulum. It is deliberately not `emblem-draw`, the house's own and most characteristic animation, which is squarely inside the motion budget and would be the obvious flourish here: a drawing-in is an event with a beginning and an end, and this band must not perform. */
+@keyframes pc-arch-lean {
+  0%, 100% { transform: rotate(0deg); }
+  48% { transform: rotate(0.5deg); }
+}
+
+/* THE ARCADE (components/brand/BandArcade.tsx) — a candidate for the ornament in the hero's foot band on phones: a run of three unequal arched bays in the house's own green, carried on piers that dissolve into the page rather than reaching a floor, the row running on out of both frames in the grey this site keeps for the world, and in the middle bay alone the wall's thickness and the lit underside of its arch. THREE declarations and nothing else, all of them `opacity`. THE ARCHITECTURE IS DEAD STILL and lives entirely on the SVG attributes: what is alive here is the light, not the building, which is the whole difference between a room with someone in it and a machine that is running. Every one is `infinite alternate` on `ease-in-out`, so there is no keyframe that reads as a start, no state that reads as finished and no event that completes — NOTHING TRAVERSES, because a traverse from one end of anything to the other is a loading bar, and this band lost a whole round to exactly that word. The three round trips are 23s, 17s and 19s — three primes — so the composite configuration does not recur for two hours and four minutes and there is nothing to catch repeating. The fastest change is 0.26 of opacity over 11.5 seconds — 0.023 a second, below the rate at which an eye reads a change and above the one at which it reads nothing. No dash, no filter, no animated geometry, nothing that forces layout, and deliberately NO will-change: the hero's photographs were frozen because the owner felt a promoted, repainting full-screen layer here as stutter. THE STILL STATE LIVES ON THE SVG ATTRIBUTES rather than at 0% of these keyframes, so `animation: none` below leaves the finished picture — the row standing, the lit bay at full — which is the frame worth shipping as a still. */
+.ac-lit {
+  animation: ac-lit 11.5s ease-in-out infinite alternate;
+}
+.ac-reveal {
+  animation: ac-reveal 8.5s ease-in-out infinite alternate;
+}
+.ac-ends {
+  animation: ac-ends 9.5s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-lit,
+  .ac-reveal,
+  .ac-ends {
+    animation: none;
+  }
+}
+/* THE SOFFIT, warming and cooling. The lit surface of the one open bay: the thing a reader is actually looking at, and the only thing in the drawing with a real range. It never goes out — 0.56 is still plainly there — because the picture must be complete and composed at every instant, a reader scrolling past seeing one random frame. */
+@keyframes ac-lit {
+  from { opacity: 0.82; }
+  to { opacity: 0.56; }
+}
+/* THE REVEAL, on its own slower clock, so the lit bay never pulses as one block. A room with somebody in it does not brighten and dim as a unit; one surface changes while another holds, which is what tells an eye that something is in there rather than that a layer is fading. */
+@keyframes ac-reveal {
+  from { opacity: 0.42; }
+  to { opacity: 0.3; }
+}
+/* THE TWO END PIERS, standing further off in the air and coming back. The slowest and faintest of the three: 0.1 of opacity over 9.5 seconds is 0.011 a second, which is not perceptible as motion and is perceptible as not-frozen. It is the only thing that happens outside the house's own three bays. */
+@keyframes ac-ends {
+  from { opacity: 0.4; }
+  to { opacity: 0.3; }
+}
+
+/* THE LAMP (components/brand/BandLamp.tsx) — a candidate for the ornament in the hero's foot band on phones: two lanterns hung on the house's front, the near one in Ventrion Green with the one Ventrion Red mark of its lit wick inside it, and a smaller one in Graphite Grey standing off in the air further along. FOUR declarations and nothing else, all of them `transform` or `opacity`. THE BAND HAS NO BEGINNING, MIDDLE OR END: nothing travels, nothing arrives, nothing is drawn in and nothing is set back for a next time — the two cases sway on their cords and the light breathes, which is what a hung lamp does when nobody is doing anything to it. That is the whole brief for the motion: alive the way a room with someone in it is alive, not alive the way a machine is running, and a machine is a sequence you can learn. EVERY ONE IS A FULL ROUND TRIP ON UNEQUAL HALVES (52/48, 40/60, 45/55, 58/42) rather than an `alternate`, so each is seamless, none has a turning point you can anticipate, and no two fall into step; all four are written the same way, as full round trips that return exactly to their own first frame, and their periods are 19s, 23s, 17s and 13s — four primes inside the 8-24s budget, so the composite configuration does not recur for twenty-six hours and there is nothing to catch repeating. The phase between the two lamps is carried in the KEYFRAME PERCENTAGES and never in `animation-delay`, because the band's frame-grabber overrides `animation-delay` and a delay-based offset would look right in the browser and wrong in every judged frame. No dash, no filter, no animated geometry, nothing that forces layout, and deliberately NO will-change: the hero's photographs were frozen because the owner felt a promoted, repainting full-screen layer here as stutter, and the promoted layer went with them. THE STILL STATE LIVES ON THE SVG ATTRIBUTES rather than at 0% of these keyframes, so `animation: none` below leaves the finished picture — both lamps hanging plumb, the far one at its full strength and the wick at full — which is the frame worth shipping as a still. */
+.lm-near-sway {
+  transform-box: view-box;
+  /* where the near lamp's cord is made fast, 40 units ABOVE the frame: the pivot of a hung thing is never in the picture, which is why the case swings in an arc far too shallow to be seen as an arc */
+  transform-origin: 458px -40px;
+  animation: lm-near-sway 19s ease-in-out infinite;
+}
+.lm-far-sway {
+  transform-box: view-box;
+  /* the far lamp's own pivot, which must match FAR in the component */
+  transform-origin: 608px -40px;
+  animation: lm-far-sway 23s ease-in-out infinite;
+}
+.lm-far-air {
+  animation: lm-far-air 17s ease-in-out infinite;
+}
+.lm-wick {
+  animation: lm-wick 13s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-near-sway,
+  .lm-far-sway,
+  .lm-far-air,
+  .lm-wick {
+    animation: none;
+  }
+}
+/* THE NEAR LAMP, SWAYING. Half a degree either side of plumb about a point 40 units above the frame, which carries the case about 1.5px each way and the cord's visible head about a third of that. It is the only motion in this band that has a reason of its own — it is not a mechanism being demonstrated, it is air in a room — and it is deliberately NOT the house's `emblem-draw`, which would be the obvious flourish and is squarely inside the motion budget: a drawing-in is an event with a beginning and an end, and this band must not perform. The 52/48 split means the swing out and the swing back take different times, so there is no metronome in it. */
+@keyframes lm-near-sway {
+  0% { transform: rotate(-0.5deg); }
+  52% { transform: rotate(0.5deg); }
+  100% { transform: rotate(-0.5deg); }
+}
+/* THE FAR LAMP, SWAYING ON ITS OWN CLOCK, smaller in angle as well as in size because it is further off: 0.3 of a degree, started at the opposite end of its travel and split 40/60, so at no instant are the two lamps doing the same thing. Two lamps swinging together would be one object with two parts, which is a mechanism; two lamps swinging apart are two lamps in the same air. */
+@keyframes lm-far-sway {
+  0% { transform: rotate(0.3deg); }
+  40% { transform: rotate(-0.3deg); }
+  100% { transform: rotate(0.3deg); }
+}
+/* THE AIR BETWEEN HERE AND THERE. 0.28 of opacity over 17 seconds is 0.016 a second, far below the rate at which an eye reads a change and above the one at which it reads nothing: the far lamp is never still and is never seen to move. It never goes out — 0.72 of its own strength is plainly there — because the picture must be complete and composed at every instant, a reader scrolling past seeing one random frame. */
+@keyframes lm-far-air {
+  0% { opacity: 1; }
+  45% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+/* THE WICK, BREATHING. 0.28 of opacity over 13 seconds about nothing at all — no scale, because a 1.6px hairline that grows reads as a line thickening rather than as a light. The period is the defence against the one reading that cannot be designed out, a phone's own notification dot or recording light, which breathes in one or two seconds; this one takes thirteen to go down and come back, at 0.037 of opacity a second, well under the rate at which an eye calls something flashing. It is the only saturated mark in the band and it is the only thing in it that is actually alight. */
+@keyframes lm-wick {
+  0% { opacity: 0.62; }
+  58% { opacity: 0.34; }
+  100% { opacity: 0.62; }
+}
