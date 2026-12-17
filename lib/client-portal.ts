@@ -130,6 +130,8 @@ export type PipelineEntry = {
   next?: DealStage;
   eta?: string;
   completed?: boolean;
+  /** Set in the Staff Portal: the trade is kept out of the client's own portal, and shown to staff only. */
+  hidden?: boolean;
   /** The person at the counterparty the client deals with (their name and title). */
   contact?: { name: string; title?: string };
   verified?: boolean;

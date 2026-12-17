@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { FINGERPRINT_PATTERN } from "@/lib/client-portal";
-import { findClient } from "@/lib/client-registry";
-import { clientKey, refOf, saveNotice } from "@/lib/portal-server";
+import { clientKey, liveClient, refOf, saveNotice } from "@/lib/portal-server";
 import { storeAvailable } from "@/lib/store";
 
 /**
@@ -26,10 +25,11 @@ export async function POST(request: Request) {
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ status: "invalid" }, { status: 400 });
-  const record = findClient(parsed.data.fingerprint);
+  const record = await liveClient(parsed.data.fingerprint);
   const index = record?.pipeline?.findIndex((e, i) => refOf(e, i) === parsed.data.ref) ?? -1;
   const entry = index >= 0 ? record?.pipeline?.[index] : undefined;
-  if (!record || !entry) return Response.json({ status: "invalid" }, { status: 404 });
+  // a trade hidden in the Staff Portal is not in this client's portal at all, so it cannot be asked about
+  if (!record || !entry || entry.hidden) return Response.json({ status: "invalid" }, { status: 404 });
   if (!storeAvailable()) return Response.json({ status: "unavailable" }, { status: 503 });
 
   try {

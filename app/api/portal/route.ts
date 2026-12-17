@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { FINGERPRINT_PATTERN, type PortalResponse } from "@/lib/client-portal";
-import { findClient } from "@/lib/client-registry";
-import { clientKey, clientView, isFirstVisit, markWelcomed, recordLogin, visitOrigin } from "@/lib/portal-server";
+import { clientKey, clientView, isFirstVisit, liveClient, markWelcomed, recordLogin, visitOrigin } from "@/lib/portal-server";
 import { storeAvailable } from "@/lib/store";
 
 /**
@@ -67,7 +66,7 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) return respond({ status: "invalid" }, 400, started);
 
-  const record = findClient(parsed.data.fingerprint);
+  const record = await liveClient(parsed.data.fingerprint);
   if (!record) return respond({ status: "unverified" }, 200, started);
 
   const key = clientKey(parsed.data.fingerprint);

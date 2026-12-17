@@ -9,6 +9,7 @@ import {
   Landmark,
   Loader2,
   MapPin,
+  Pencil,
   Plus,
   Trash2,
   Upload,
@@ -45,6 +46,10 @@ export type StaffTools = {
   uploadDoc: (ref: string, stage: DocStage, file: File) => Promise<string | null>;
   removeDoc: (ref: string, stage: DocStage) => Promise<boolean>;
   uploadLogo: (ref: string, file: File) => Promise<string | null>;
+  /** Opens the editor for this counterparty. Absent where editing is not available. */
+  edit?: () => void;
+  /** The show / hide switch, supplied by the Staff Portal so this card stays a view. */
+  hiddenToggle?: ReactNode;
 };
 
 const TONE: Record<PipelineTone, { label: string; color: string; dot: string }> = {
@@ -393,7 +398,11 @@ export function TradeCard({ entry, fingerprint, staff, clientKey, hidden = false
   const half = docs.some((d) => d.stage === entry.stage && d.available);
 
   return (
-    <li id={clientKey ? `trade-${clientKey}-${entry.ref}` : undefined} hidden={hidden} className="search-target scroll-mt-24 overflow-hidden border border-pfg/12 bg-pcard">
+    <li
+      id={clientKey ? `trade-${clientKey}-${entry.ref}` : undefined}
+      hidden={hidden}
+      className={`search-target scroll-mt-24 overflow-hidden border bg-pcard ${entry.hidden ? "border-dashed border-pgold/45" : "border-pfg/12"}`}
+    >
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
           <span className="text-pfg/45">
@@ -404,6 +413,22 @@ export function TradeCard({ entry, fingerprint, staff, clientKey, hidden = false
             {tone.label}
           </span>
         </div>
+
+        {staff && (staff.edit || staff.hiddenToggle) ? (
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-b border-dashed border-pfg/15 pb-3">
+            {staff.hiddenToggle}
+            {staff.edit ? (
+              <button
+                type="button"
+                onClick={staff.edit}
+                className="flex items-center gap-1.5 rounded-full border border-pfg/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-pfg/70 transition-colors hover:border-pfg/50 hover:text-pfg"
+              >
+                <Pencil className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" /> Edit
+              </button>
+            ) : null}
+            {entry.hidden ? <span className="font-sans text-[11.5px] normal-case tracking-normal text-pgold/85">Not in the client&rsquo;s portal</span> : null}
+          </div>
+        ) : null}
 
         <div className="mt-3.5 flex items-start gap-3.5">
           <div className="relative">

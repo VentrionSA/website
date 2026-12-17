@@ -9,8 +9,9 @@ import { TIERS, TIER_COPY, blankProfile, priorityOf, type Profile, type Tier } f
 import type { LoginRecord, Notice } from "@/lib/portal-server";
 import { Dashboard, SHOW_ALL_EVENT } from "@/components/portal/Dashboard";
 import type { StaffTools } from "@/components/portal/TradeCard";
-import { Flag, OrgMark, OverlayHost, ThemeToggle, countryName, themeClass, usePortalTheme } from "@/components/portal/ui";
+import { Flag, OrgMark, OverlayHost, ThemeToggle, countryName, themeClass, useOverlay, usePortalTheme } from "@/components/portal/ui";
 import { ProfileCard, type Change } from "./ProfileCard";
+import { HiddenToggle, TradeEditor } from "./TradeEditor";
 import { ReportDialog } from "./ReportDialog";
 import { TZ, formatWhen, newId } from "./format";
 
@@ -35,7 +36,7 @@ const STORE = "ventrion.staff.v1";
 const SEEN = "ventrion.staff.noticesSeen";
 
 type Stored = { version: string; profiles: Profile[]; removed: string[] };
-type StaffClient = { key: string; record: ClientRecord };
+type StaffClient = { key: string; record: ClientRecord; edited?: string[] };
 
 function readStore(): Stored | null {
   try {
@@ -243,26 +244,98 @@ function ClientBlock({
   notices,
   lastLogin,
   welcomed,
+  canEdit,
 }: {
   client: StaffClient;
   profiles: Profile[];
   notices: Notice[];
   lastLogin?: LoginRecord;
   welcomed?: string;
+  /** Editing a counterparty needs the shared store, which is where the edits are kept. */
+  canEdit: boolean;
 }) {
   const [welcome, setWelcome] = useState(welcomed);
   const [record, setRecord] = useState(client.record);
   const [busy, setBusy] = useState(false);
+  /** Trades with Staff Portal edits laid over them, so the editor can offer to put one back. */
+  const [edited, setEdited] = useState<Record<string, boolean>>(() => Object.fromEntries((client.edited ?? []).map((ref) => [ref, true])));
+  /** The trade whose show / hide is being saved. */
+  const [hiding, setHiding] = useState<string | null>(null);
   const logoInput = useRef<HTMLInputElement>(null);
+  const overlay = useOverlay();
   const key = client.key;
+
+  /**
+   * Saves one counterparty's edits and puts the answer straight into this client's record, so the
+   * card changes under the hand. A patch of null drops every edit and brings the registry's own
+   * version back. The answer carries the trade as it will now be seen, so nothing is guessed here.
+   */
+  const saveTrade = useCallback(
+    async (ref: string, patch: Record<string, unknown> | null): Promise<string | null> => {
+      try {
+        const res = await fetch("/api/control/trade", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch === null ? { key, ref, reset: true } : { key, ref, patch }),
+        });
+        const data = (await res.json()) as { status: string; reason?: string; entry?: PipelineEntry; edited?: boolean };
+        if (data.status === "ok" && data.entry) {
+          const saved = data.entry;
+          // the trade is REPLACED rather than merged: a field the edit took out has no key in the answer,
+          // and spreading one object over another would quietly keep the old value. The two fields the
+          // server shapes in — the supporting documents and the stored logo — are carried across by hand.
+          setRecord((r) => ({
+            ...r,
+            pipeline: r.pipeline?.map((e) => (e.ref === ref ? { ...saved, documents: e.documents, logo: e.logo } : e)),
+          }));
+          setEdited((e) => ({ ...e, [ref]: data.edited === true }));
+          return null;
+        }
+        if (data.status === "rejected") return data.reason ?? "That change does not fit the record.";
+        if (data.status === "unavailable") return "Shared storage is not connected, so the change cannot be saved.";
+        if (data.status === "denied") return "Your session has expired. Please sign in again.";
+        return "The change could not be saved.";
+      } catch {
+        return "The change could not be saved. Check the connection and try again.";
+      }
+    },
+    [key],
+  );
 
   const staffFor = useCallback(
     (ref: string): StaffTools => {
       const entry = record.pipeline?.find((e) => e.ref === ref);
       const profile = entry ? profileForTrade(profiles, entry) : undefined;
+      const setHidden = async (hidden: boolean) => {
+        setHiding(ref);
+        const problem = await saveTrade(ref, { hidden: hidden ? true : null });
+        setHiding(null);
+        if (problem) window.alert(problem);
+      };
       return {
         known: profile?.known,
         requests: notices.filter((n) => n.key === key && n.ref === ref).map((n) => ({ at: n.at, kind: n.kind })),
+        edit: entry && canEdit
+          ? () =>
+              overlay.open(
+                <TradeEditor
+                  entry={entry}
+                  edited={edited[ref] === true}
+                  onSave={async (patch) => {
+                    const problem = await saveTrade(ref, patch);
+                    if (!problem) overlay.close();
+                    return problem;
+                  }}
+                  onReset={async () => {
+                    const problem = await saveTrade(ref, null);
+                    if (!problem) overlay.close();
+                    return problem;
+                  }}
+                  onClose={overlay.close}
+                />,
+              )
+          : undefined,
+        hiddenToggle: entry && canEdit ? <HiddenToggle hidden={entry.hidden === true} busy={hiding === ref} onToggle={() => void setHidden(!entry.hidden)} /> : undefined,
         uploadDoc: async (r: string, stage: DocStage, file: File) => {
           const form = new FormData();
           form.set("key", key);
@@ -304,7 +377,7 @@ function ClientBlock({
         },
       };
     },
-    [key, notices, profiles, record.pipeline],
+    [canEdit, edited, hiding, key, notices, overlay, profiles, record.pipeline, saveTrade],
   );
 
   const showWelcomeAgain = async () => {
@@ -621,7 +694,7 @@ export function ControlConsole({
           {problem ? <p className="mb-5 border border-pgold/35 bg-pgold/[0.08] px-4 py-3 text-[13.5px] text-pgold">{problem}</p> : null}
           {!storeReady ? (
             <p className="mb-5 border border-pgold/35 bg-pgold/[0.08] px-4 py-3 text-[13.5px] text-pgold">
-              Storage is not connected, so login history, requests and uploads are unavailable.
+              Storage is not connected, so login history, requests, uploads and counterparty edits are unavailable.
             </p>
           ) : null}
 
@@ -635,7 +708,9 @@ export function ControlConsole({
             </div>
             <div className="mt-5 space-y-5">
               {clients.length ? (
-                clients.map((c) => <ClientBlock key={c.key} client={c} profiles={profiles} notices={notices} lastLogin={lastLoginOf.get(c.key)} welcomed={welcomed[c.key]} />)
+                clients.map((c) => (
+                  <ClientBlock key={c.key} client={c} profiles={profiles} notices={notices} lastLogin={lastLoginOf.get(c.key)} welcomed={welcomed[c.key]} canEdit={storeReady} />
+                ))
               ) : (
                 <p className="border border-dashed border-pfg/20 px-5 py-8 text-center text-[14px] text-pfg/55">No clients in the registry yet.</p>
               )}

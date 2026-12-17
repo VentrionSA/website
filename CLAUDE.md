@@ -27,7 +27,10 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   welcome with its `signature`, so a new correction never retypes the existing ones),
   `CONTROL_SECRET`. Edit them with the Vercel tools; never decrypt values unless asked. The registry
   values are too large to read back whole through the tools, so make small changes in `CLIENT_EDITS`
-  rather than retyping a record (a retyped logo was corrupted once).
+  rather than retyping a record (a retyped logo was corrupted once). Better still, for anything about a
+  counterparty on a client's dashboard, do not touch the variables at all: the Staff Portal now edits
+  those itself (see Staff Portal below), and its edits are laid on after `CLIENT_EDITS`, so a correction
+  made here would be overruled by one made there.
 - Creating paid resources (databases, storage) in the Vercel account needs the owner's OK.
 - Public site copy: no commodity names (except the trades named in "Our Relationships", the owner's choice); say "principal traders", "offtakers", "distributors" or "associates" rather than "clients" wherever possible; no "connect/introduce" (say "facilitate"); no
   "call" (say "meeting"; phone buttons read "Arrange a meeting"); never "cannot" about
@@ -231,5 +234,28 @@ TypeScript, Tailwind v4, GSAP + Lenis, three.js / react-three-fiber for the glob
   closing band; embossed frame on the welcome; cropped corners on the meeting sheet and empty states).
   The counts and the stage band filter the trades. New IDs (digits only, e.g. VNR-1234-5678-4821; VNR prefilled, dashes automatic in the portal): `node scripts/client-id.mjs new "Name" [--ends 4821]`.
 - Staff Portal (`/control`): `components/control/*`, `lib/control/*`, `app/api/control/*`.
-  Edits are kept per device (localStorage). Documents and expedite requests use a private
-  Vercel Blob store (`BLOB_READ_WRITE_TOKEN`); without it those features say so.
+  PROFILE edits (Active / Prospective / On the radar) are kept per device (localStorage). Documents and
+  expedite requests use a private Vercel Blob store (`BLOB_READ_WRITE_TOKEN`); without it those features
+  say so.
+  COUNTERPARTY edits are not: every trade on a client's dashboard carries an "Edit" button and a
+  Shown / Hidden switch (`components/control/TradeEditor.tsx`, `app/api/control/trade/route.ts`,
+  `lib/control/trade-edits.ts`). They are kept in the same blob store, at `control/trade-edits.json`, and
+  laid over the registry on every read AFTER the `CLIENT_EDITS` variables, so the portal always wins over
+  a hand-written correction. They are shared: every staff member on every device sees them, and so does
+  the client, at once. Without the store the switch and the button are not shown at all.
+  WHAT IS SAVED IS A SHORT LIST OF DIFFERENCES from the registry's own version, never a copy of the
+  record — a retyped record was corrupted once — and the list prunes itself: a field typed back to what
+  the registry says stops being an edit, so a trade put back by hand ends up as clean as one reset with
+  "Put back as it was", and the file empties to `{}` when nothing is being laid over anything. An emptied
+  box REMOVES that line (saved as `null`), so the client's card loses it entirely rather than showing a
+  blank. Before anything is saved the patched trade is checked against the registry's own schema, so a
+  bad edit cannot break a record; the panel names the box that is wrong.
+  HIDDEN means hidden from the CLIENT, not from staff: the trade stays on the Staff Portal with a dashed
+  gold border and "Not in the client's portal", and is dropped from the client's view in
+  `clientView` — after the references are settled, so their counts, stage band and documents are all
+  worked out from what is left. Its meeting and expedite requests are refused and its document links stop
+  working, so a hidden trade leaves no trace.
+  The logo, the supporting documents, the product SPECIFICATIONS and the movement log are deliberately
+  NOT editable here: the first two have their own uploads on the card, and the specifications are the one
+  thing a client may hold Ventrion to, so they stay in the registry. Product NAMES can be changed, and a
+  product that keeps its name keeps its specification with it.

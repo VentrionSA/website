@@ -29,7 +29,7 @@ const documentSchema = z.object({
   source: z.string().url().max(600).optional(),
 });
 
-const entrySchema = z.object({
+export const entrySchema = z.object({
   ref: text(40).optional(),
   counterparty: z.string().min(1).max(160),
   company: text(200).optional(),
@@ -55,6 +55,7 @@ const entrySchema = z.object({
   next: stageSchema.optional(),
   eta: text(40).optional(),
   completed: z.boolean().optional(),
+  hidden: z.boolean().optional(),
   contact: z.object({ name: z.string().min(1).max(120), title: text(160).optional() }).optional(),
   verified: z.boolean().optional(),
   documents: z.array(documentSchema).max(10).optional(),

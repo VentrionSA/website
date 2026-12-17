@@ -1,6 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { DOC_STAGES, type ClientRecord, type DocStage, type PipelineEntry, type PortalDocument } from "@/lib/client-portal";
 import { listClients } from "@/lib/client-registry";
+import { readTradeEdits, sameRef, withTradeEdits } from "@/lib/control/trade-edits";
 import { exists, getObject, listObjects, putObject, removeObjects, safeSegment, storeAvailable } from "@/lib/store";
 
 /**
@@ -52,9 +53,32 @@ export function readDocToken(token: string, now = Date.now()): { key: string; re
   }
 }
 
-/** The client a key belongs to. */
+/**
+ * The client a key belongs to, as the REGISTRY has them: without the Staff Portal's own edits laid
+ * over the trades. This is the base an edit is measured against, so it is what the Staff Portal's
+ * own routes work from; anything shown to a client goes through `liveClients` below instead.
+ */
 export function clientByKey(key: string) {
   for (const { fingerprint, record } of listClients()) if (clientKey(fingerprint) === key) return { fingerprint, record };
+  return null;
+}
+
+/** Every client with the Staff Portal's counterparty edits laid over their trades. */
+export async function liveClients() {
+  const edits = await readTradeEdits();
+  return listClients().map(({ fingerprint, record }) => ({ fingerprint, record: withTradeEdits(record, edits[fingerprint]) }));
+}
+
+/** One client by fingerprint, with those edits. */
+export async function liveClient(fingerprint: string) {
+  const edits = await readTradeEdits();
+  const found = listClients().find((c) => c.fingerprint === fingerprint);
+  return found ? withTradeEdits(found.record, edits[fingerprint]) : null;
+}
+
+/** One client by key, with those edits. */
+export async function liveClientByKey(key: string) {
+  for (const { fingerprint, record } of await liveClients()) if (clientKey(fingerprint) === key) return { fingerprint, record };
   return null;
 }
 
@@ -325,25 +349,33 @@ function shape(record: ClientRecord, { key, docs, logos, link }: Shape): ClientR
   };
 }
 
-/** What a signed-in client receives: their record, with signed document links and no source links. */
+/**
+ * What a signed-in client receives: their record, with signed document links and no source links.
+ * A trade a staff member has hidden is taken out here, after the references have been settled, so
+ * it leaves no gap and no trace: the client's counts, stages and documents are all worked out from
+ * what is left. The record must already carry the Staff Portal's edits (see `liveClient`).
+ */
 export async function clientView(record: ClientRecord, key: string): Promise<ClientRecord> {
   const [docs, logos] = await Promise.all([storedDocuments(key), storedLogos(key)]);
-  return shape(record, { key, docs, logos, link: (ref, stage) => `/api/portal/doc/${signDocToken(key, ref, stage)}` });
+  const shaped = shape(record, { key, docs, logos, link: (ref, stage) => `/api/portal/doc/${signDocToken(key, ref, stage)}` });
+  return shaped.pipeline ? { ...shaped, pipeline: shaped.pipeline.filter((entry) => !entry.hidden) } : shaped;
 }
 
 /** What the Staff Portal receives for each client: the same view, with links through the staff session. */
-export async function staffViews(): Promise<{ key: string; record: ClientRecord }[]> {
-  const [docs, logos] = await Promise.all([storedDocuments(), storedLogos()]);
+export async function staffViews(): Promise<{ key: string; record: ClientRecord; edited: string[] }[]> {
+  const [docs, logos, edits] = await Promise.all([storedDocuments(), storedLogos(), readTradeEdits()]);
   return listClients().map(({ fingerprint, record }) => {
     const key = clientKey(fingerprint);
-    return {
+    const forClient = edits[fingerprint] ?? {};
+    const shaped = shape(withTradeEdits(record, forClient), {
       key,
-      record: shape(record, {
-        key,
-        docs,
-        logos,
-        link: (ref, stage) => `/api/control/portal-docs?key=${key}&ref=${encodeURIComponent(ref)}&stage=${stage}`,
-      }),
-    };
+      docs,
+      logos,
+      link: (ref, stage) => `/api/control/portal-docs?key=${key}&ref=${encodeURIComponent(ref)}&stage=${stage}`,
+    });
+    // which trades carry an edit of their own, so the portal can offer to put one back as the registry has it
+    const kept = Object.keys(forClient);
+    const edited = (shaped.pipeline ?? []).filter((entry) => kept.some((r) => sameRef(r, entry.ref))).map((entry) => entry.ref!);
+    return { key, record: shaped, edited };
   });
 }
